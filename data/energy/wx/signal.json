@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T17:49",
+ "generated": "2026-11-28T22:15",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -5.9 HDD on matched dates (\u2248+9 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -7.0 HDD on matched dates (\u2248+11 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -2.2 HDD",
+   "text": "\u2026and over ~24h: +0.6 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -6.6 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -6.5 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -48,32 +48,32 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": -2.2,
-  "bcf": -3,
+  "avg_hdd": 0.6,
+  "bcf": 1,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 4.0,
+    "hdd": 1.9,
     "days": 9,
-    "vs_run": "2026-11-27T09:14"
+    "vs_run": "2026-11-27T23:37"
    },
    "ECMWF ENS": {
-    "hdd": -8.6,
-    "days": 13,
-    "vs_run": "2026-11-27T09:14"
+    "hdd": -0.4,
+    "days": 14,
+    "vs_run": "2026-11-27T23:37"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -1.9,
+    "hdd": 0.3,
     "days": 14,
-    "vs_run": "2026-11-27T09:14"
+    "vs_run": "2026-11-27T23:37"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -5.9,
-  "bcf": -9,
+  "avg_hdd": -7.0,
+  "bcf": -11,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -0.9,
+    "hdd": -2.6,
     "days": 8,
     "vs_run": "2026-11-26T09:02"
    },
@@ -83,18 +83,18 @@
     "vs_run": "2026-11-26T09:02"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -0.5,
+    "hdd": -2.1,
     "days": 13,
     "vs_run": "2026-11-26T09:02"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -6.61,
+  "avg_per_day": -6.55,
   "by_model": {
-   "GEFS (GFS ensemble)": -10.32,
+   "GEFS (GFS ensemble)": -10.11,
    "ECMWF ENS": -4.18,
-   "ECMWF AIFS ENS": -5.34
+   "ECMWF AIFS ENS": -5.37
   }
  },
  "extended": {

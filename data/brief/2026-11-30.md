@@ -1,12 +1,11 @@
-# Morning brief · Mon Nov 30, 2026 06:41 AM ET
+# Morning brief · Mon Nov 30, 2026 11:20 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-11-30 11:41 UTC). CME open interest from 20261127. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-11-30 16:20 UTC). CME open interest from 20261127. Research only, not investment advice.
 
 ## Key points
 
 - Biggest moves vs prior settle: Lean hogs +1.050 (+2.1%); KC HRW wheat +12.00 (+2.0%); Cotton +1.42 (+1.8%).
 - Today: Aluminum Dec 26: first notice day; Gold Dec 26: first notice day; Copper Dec 26: first notice day; KC HRW wheat Dec 26: first notice day; Palladium Dec 26: first notice day.
-- 1 flash export sale announcement(s) in the last 3 days, latest: Private exporters reported sales of 132,000 MT of soybeans for delivery to the Netherlands during MY 2026/2027.
 - Strongest desk views: Corn strongly bearish; Soybeans strongly bullish; Chicago wheat strongly bearish; Cotton strongly bullish.
 - Macro backdrop for ags: headwind (-7).
 
@@ -78,7 +77,7 @@ _Directional channels from macro to ag prices are standard relationships, not si
 | Soybean meal | Dec 26 | 367.3 | +1.0 (+0.3%) | +7.7% | +11.5% | Buy | 73 | 344.2 | 369.1 | 86,283 (+14,282) | +3,160 | bullish |
 | Soybean oil | Dec 26 | 59.14 | +0.28 (+0.5%) | -1.1% | -9.9% | Strong sell | 31 | 52.69 | 64.20 | 4,024 (-3,709) | -619 | bearish |
 | Chicago wheat | Dec 26 | 571.25 | +4.75 (+0.8%) | -0.5% | -5.4% | Sell | 35 | 567.00 | 578.00 | -83,763 (-2,396) | -249 | strongly bearish |
-| KC HRW wheat | Dec 26 | 620.00 | +12.00 (+2.0%) | -0.7% | -3.9% | Sell | 40 | 617.00 | 629.50 | -19,664 (-4,729) | -1,143 | bearish |
+| KC HRW wheat | Dec 26 | 620.00 | +12.00 (+2.0%) | -0.7% | -3.9% | Sell | 40 | 617.00 | 629.50 | -19,664 (-4,729) | -1,143 | mildly bearish |
 | Cotton | Dec 26 | 81.07 | +1.42 (+1.8%) | +6.7% | +3.7% | Strong buy | 61 | 80.71 | 81.61 | 48,998 (-6,384) | – | strongly bullish |
 | Lean hogs | Dec 26 | 50.975 | +1.050 (+2.1%) | -2.8% | -13.0% | Sell | 29 | – | 71.200 | -52,250 (-1,166) | +1,426 | bearish |
 | Live cattle | Dec 26 | 224.350 | +1.025 (+0.5%) | +0.7% | -1.3% | Buy | 55 | 222.225 | 225.500 | 43,321 (+8,441) | +1,789 | bullish |
@@ -88,55 +87,53 @@ _Directional channels from macro to ag prices are standard relationships, not si
 
 Board crush 1.871 $/bu (10-yr pct 80), oil share 44.6%. Soybean / corn price ratio 2.834. Chicago wheat − corn 119.75 ¢/bu. KC HRW − Chicago SRW 41.50 ¢/bu. Soybean oil / meal value 0.803.
 
-## Flash export sales (last 3 days)
-
-- 2026-11-27: Private exporters reported sales of 132,000 MT of soybeans for delivery to the Netherlands during MY 2026/2027.
-
 ## Technical outlook by market
 
 ### Grains & oilseeds
 
 **Corn** (Dec 26, strongly bearish). Dec 26 trades at 446.25 ¢/bu (+2.7% on the week, -1.1% on the month), in a down trend: the daily rating is sell and the weekly strong sell. RSI is 46 and ADX 35 (trending). Nearest support 445.25, resistance 449.50; 52-week range 425.75–549.75. Levels to watch: a close above 448.48 (120-day momentum flip) would bring trend-follower buying; below 446.20 (20-day momentum flip) adds selling; the 445.25–449.50 band is the immediate range. Next catalysts: Corn Dec 26: first notice day Nov 30; USDA weekly export sales Dec 3; USDA WASDE Dec 10.
-Flags: Dec 26 / Mar 27 at 82% of full carry; Desk export projection -12% vs USDA; Weather watch: Pergamino, N Buenos Aires; Central Iowa.
+Flags: Dec 26 / Mar 27 at 82% of full carry; Desk export projection -12% vs USDA; Weather watch: Pergamino, N Buenos Aires; Marcos Juárez, Córdoba.
 Research signals: trend short 1.9x for 40% vol (12m excess -8%); carry -12.6%/yr (29th percentile for the month); IV-RV +0.5.
+- [Corn was down overnight | Morning Market Minute](https://news.google.com/rss/articles/CBMihwFBVV95cUxQOHNweWs0bTNscmI1eUtnLWxDZmI2b3hXNEFPd0F3UWEzZWR5dm9scGg1clBSTFlPWW9vQWVWNVUzMXFabTJXeXlmdEtaQXRjLVhmb3NjVEZ3OS02dmVqU2gzNXltQnNxcmNGYVBFazYyR09HLXg0LWZ2aE53cGlQZnVrWnVzOGM?oc=5) · Brownfield Ag News
 - [IGC raises 2026/27 global grain production forecast by 1 million tonnes as wheat, barley gains offset corn cuts](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdEdSclJkUE9nRVdQSlFNVEt0QWVhdXB0M21KQi1tYlNIbW00R2hxT3FJV2RpSWVCNHg0SE5ON2hUcG4tOGFORUs5dXRReXFGbXBWU1FYaXROWlhhemt6NmZzQnNPV3RmQWFpSU90Tm5yLTRXYl96NFc0QU91TVhqdUozT1BsRUlQYU9mUXdHaVBST3VjSE5sS0poeGxWVG84M1ptVkVlX05sVDdUeHpYQU5EZTRpdTZHTWtsT3Y1aDR6aWFkdG5rR29BdndyaE5kZG1JV2NpdVRNb0Z2RnZMR1F3?oc=5) · Fastmarkets
 - [US corn farmers’ push for ethanol ‘lifeline’ rankles oil refiners](https://news.google.com/rss/articles/CBMihAFBVV95cUxQLXhoTmNVOEFnXzhDZVdxTzA3YVNOdGNiQ0pLTEQ0ak4tc19vSHphNTY3RTdQbW9FLWVWaEJhZzNXZUtFblliWHFwUTlrWERBcmhVaXRKenBET2RkSnQ1MS1jb2k5ZjBZVE5Yb29uOFcyLXM0MVplSlB6QXZFTUVadjN5eDg?oc=5) · Financial Times
 
 **Soybeans** (Jan 27, strongly bullish). Jan 27 trades at 1268.25 ¢/bu (+3.9% on the week, +2.7% on the month), in an up trend: the daily rating is buy and the weekly buy. RSI is 62 and ADX 21 (weak trend). Nearest support 1203.25, resistance 1269.50; 52-week range 1067.25–1350.25. Levels to watch: a close above 1332.33 (60-day momentum flip) would bring trend-follower buying; below 1264.59 (50-day average) adds selling; the 1203.25–1269.50 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
-Flags: Desk export projection +14% vs USDA; Weather watch: LEM, western Bahia; Passo Fundo, Rio Grande do Sul.
+Flags: Desk export projection +14% vs USDA; Weather watch: LEM, western Bahia; Pergamino, N Buenos Aires.
 Research signals: trend long 2.3x for 40% vol (12m excess +5%); carry -0.7%/yr (84th percentile for the month); IV-RV -4.2. Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka).
+- [Soybeans Slipping to Start Monday Trade](https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbVdOcHp3SS0xMjl2UC1jVDJpSHFCSEplMmlFZTZpU1VSYVl4T3QxN0lQRV9SVVdVTjJWRkxLY1FkLXBjYzFsWmdXT1ROU2pocS04N0gyU2FkeDA0X2ZXM1lyMDA5S3JwZ2s1dUxuTzdpdnJjZThHbnFiUkNkYS1UY3BSa1F5VGlEbHdj?oc=5) · Barchart.com
 - [China’s soybean crush is slowing into year-end: what the weekly data shows](https://news.google.com/rss/articles/CBMirwFBVV95cUxQNFlOTHdtWHJwNmZucS1lMHJpWVpoUFdCakJiVWhYWW9lY0w3ZlhzNTM4a1J6TTk1T1haVk9iUmJNSXNXampDUDZrRGlaZFpPaFNOZUxDaVB5d0VWZ1R4ZktUVVBQWXBNS0p5c21ERnZvbmhpRDBJSmVlWnpUdVlTNzJ6VVRPRzlHa0VBNHZWMHhYV195VF91Vnh4dlVnVXl6VFlpMVZIT2dMdDZxRHFF?oc=5) · Fastmarkets
 - [Argentina soymeal premium over Brazil signals EU rules already reshaping trade](https://news.google.com/rss/articles/CBMiygFBVV95cUxNcjZNYzh0VENCTzlIYl85T29YVnN6elUyb3VydWMxZjVzYkNiMV91SHBOX3dad1M2WEhuN014eElNc0J5LURpNk1RYTRZb0ZIZkxaZlkwTGZhdzRRendBYzZTc09HMUMxUFAyeXZCZVdxSkdVN3lRcHJfM21hVm9iQXhNMTFndnRTV1ZjRndfcDlpLXl0ZmZDcVdySHFGenpzN1l2S2FjVi1sWHBYaXRGNmp3M2trWWhNd1JKX1AyU2pMckY5UklSQmxR?oc=5) · Reuters
 
 **Soybean meal** (Dec 26, bullish). Dec 26 trades at 367.3 $/st (+7.7% on the week, +11.5% on the month), in an up trend: the daily rating is buy and the weekly strong buy. RSI is 73 (overbought) and ADX 29 (trending). Nearest support 344.2, resistance 369.1; 52-week range 299.1–376.9. Levels to watch: below 353.5 (60-day momentum flip) adds selling; the 344.2–369.1 band is the immediate range. Next catalysts: Soybean meal Dec 26: first notice day Nov 30; USDA weekly export sales Dec 3; USDA WASDE Dec 10.
-Flags: RSI 73: overbought; Desk export projection -15% vs USDA; Weather watch: Pergamino, N Buenos Aires.
+Flags: RSI 73: overbought; Desk export projection -15% vs USDA; Weather watch: Pergamino, N Buenos Aires; Marcos Juárez, Córdoba.
 Research signals: trend long 1.8x for 40% vol (12m excess +10%); carry +2.5%/yr (62nd percentile for the month); IV-RV +3.6. Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Inverted IV curve (Jan 2027 -> Mar 2027 -2.4 pts): near-dated risk priced high; for SPX an inverted slope preceded positive returns to long variance (Johnson). Fat right tail: options price a 14% rally 2.2x as likely as a lognormal at ATM vol.
 - [China’s soybean crush is slowing into year-end: what the weekly data shows](https://news.google.com/rss/articles/CBMirwFBVV95cUxQNFlOTHdtWHJwNmZucS1lMHJpWVpoUFdCakJiVWhYWW9lY0w3ZlhzNTM4a1J6TTk1T1haVk9iUmJNSXNXampDUDZrRGlaZFpPaFNOZUxDaVB5d0VWZ1R4ZktUVVBQWXBNS0p5c21ERnZvbmhpRDBJSmVlWnpUdVlTNzJ6VVRPRzlHa0VBNHZWMHhYV195VF91Vnh4dlVnVXl6VFlpMVZIT2dMdDZxRHFF?oc=5) · Fastmarkets
 - [Argentina soymeal premium over Brazil signals EU rules already reshaping trade](https://news.google.com/rss/articles/CBMiygFBVV95cUxNcjZNYzh0VENCTzlIYl85T29YVnN6elUyb3VydWMxZjVzYkNiMV91SHBOX3dad1M2WEhuN014eElNc0J5LURpNk1RYTRZb0ZIZkxaZlkwTGZhdzRRendBYzZTc09HMUMxUFAyeXZCZVdxSkdVN3lRcHJfM21hVm9iQXhNMTFndnRTV1ZjRndfcDlpLXl0ZmZDcVdySHFGenpzN1l2S2FjVi1sWHBYaXRGNmp3M2trWWhNd1JKX1AyU2pMckY5UklSQmxR?oc=5) · Reuters
 
 **Soybean oil** (Dec 26, bearish). Dec 26 trades at 59.14 ¢/lb (-1.1% on the week, -9.9% on the month), in a down trend: the daily rating is strong sell and the weekly sell. RSI is 31 and ADX 41 (trending). Nearest support 52.69, resistance 64.20; 52-week range 48.53–74.55. Levels to watch: a close above 65.32 (50-day average) would bring trend-follower buying; below 51.54 (250-day momentum flip) adds selling; the 52.69–64.20 band is the immediate range. Next catalysts: Soybean oil Dec 26: first notice day Nov 30; USDA weekly export sales Dec 3; USDA WASDE Dec 10.
-Flags: Desk export projection -20% vs USDA; Weather watch: Pergamino, N Buenos Aires.
+Flags: Desk export projection -20% vs USDA; Weather watch: Pergamino, N Buenos Aires; Marcos Juárez, Córdoba.
 Research signals: trend long 1.7x for 40% vol (12m excess +18%); carry -5.3%/yr (37th percentile for the month); IV-RV +1.0. Fat left tail: options price a 15% drop 2.1x as likely as a lognormal at ATM vol.
 - [Palm Oil Price Heads for Worst Monthly Drop Since April 2025](https://news.google.com/rss/articles/CBMisAFBVV95cUxOTkdmQnRGV0xpYUp4a1hBd0VGaHYyT3hNY1hMSk8xM3BYaUp0aURuVzBmVDhFVURKNHlwVWZ2Z0Y4eURDRFpkTnpmSnRfMUt1NnRJQ0U0VFZmbFQ5bUdoYXZHMXplYTZKVVNfVUZDUzE4bnN4RElwSzZ5UFA2ZzlRME9DanhOaUg2eDRpcTY5YnVkMWFaOXNZeFRCZkRoTTNBVFNTQ1ZxTzgxcmdyTW5BZQ?oc=5) · Bloomberg.com
 
 **Chicago wheat** (Dec 26, strongly bearish). Dec 26 trades at 571.25 ¢/bu (-0.5% on the week, -5.4% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 35 and ADX 54 (trending). Nearest support 567.00, resistance 578.00; 52-week range 557.25–795.00. Levels to watch: a close above 596.36 (20-day momentum flip) would bring trend-follower buying; below 565.99 (250-day momentum flip) adds selling; the 567.00–578.00 band is the immediate range. Next catalysts: Chicago wheat Dec 26: first notice day Nov 30; USDA weekly export sales Dec 3; USDA WASDE Dec 10.
-Flags: Dec 26 / Mar 27 at 117% of full carry; Weather watch: Bahía Blanca, S Buenos Aires.
+Flags: Dec 26 / Mar 27 at 117% of full carry.
 Research signals: trend short 1.5x for 40% vol (12m excess -1%); carry -8.4%/yr (49th percentile for the month); IV-RV +4.7. Choppy: 3-month variance ratio 0.69 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Fat right tail: options price a 30% rally 2.2x as likely as a lognormal at ATM vol.
-- [IGC raises 2026/27 global grain production forecast by 1 million tonnes as wheat, barley gains offset corn cuts](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdEdSclJkUE9nRVdQSlFNVEt0QWVhdXB0M21KQi1tYlNIbW00R2hxT3FJV2RpSWVCNHg0SE5ON2hUcG4tOGFORUs5dXRReXFGbXBWU1FYaXROWlhhemt6NmZzQnNPV3RmQWFpSU90Tm5yLTRXYl96NFc0QU91TVhqdUozT1BsRUlQYU9mUXdHaVBST3VjSE5sS0poeGxWVG84M1ptVkVlX05sVDdUeHpYQU5EZTRpdTZHTWtsT3Y1aDR6aWFkdG5rR29BdndyaE5kZG1JV2NpdVRNb0Z2RnZMR1F3?oc=5) · Fastmarkets
-- [EU wheat stocks to fall to 6-year low on export and feed demand, Expana says](https://news.google.com/rss/articles/CBMitAFBVV95cUxOUExHQi0xbmJjUy1ONlpueXNsR21oOVRfSDRabmx1RkptUV9rSjNjT01zN1pQbEUwRm1SazQ5Z0ItaS0zb1l6N2p2SWM4UnB6NDF3aENLNXIxTFl0T3pqcy1fUFZjdkxWMFlSM053QTgyRzNabTRBS1RVRHNCbHNCdFFlX2VJTWM3RkZuUVJ4RUY1UTd0NFBTazNEUFFZZDRDTFFDWDFFcy1JR3ZpUHJkMFVJcG8?oc=5) · Reuters
+- [Wheat Starting a New Week with Gains](https://news.google.com/rss/articles/CBMihwFBVV95cUxONzljYnZFVG9BRGtKWW13NFlCNHpMbW8yQ0ZqYXg1anFlTnB5cXdFUTNmQ3Bha2Z2SmhLS1E0U3g5TlQ3eTVDVUlpbUxva2xjQy1IeFZwTmJ3alJFVjJJTkxtZ0RTZ2x1U3dyVm83b2w0TjZ6Rzg5b3NQX1I3VG12STNmSVdTODQ?oc=5) · Barchart.com
 - [Wheat Gains as Fresh Attacks in Black Sea Raise Shipping Risks](https://news.google.com/rss/articles/CBMiswFBVV95cUxQWDhPUExpWW1LenBzaGJlUlVpMVNaU0JjckR6QkUySXNFYVZMVVRpUW5pMU0wZWctMHdiaUJFVFBUNkJBUWl6UURVaU9XMGEyTVprWTZRS2RwdUlwRnc1Xy10U2xqUklHYnYzUldzVldEeFMyQ2VHVi1JTUw2UkoxQ09lQXhkR195UFhoOVhCU3hLOWxfVjU3SXdTOHZ6UUV3eWpTQmhIUmQ5c3JibEpORWhNSQ?oc=5) · Bloomberg.com
+- [IGC raises 2026/27 global grain production forecast by 1 million tonnes as wheat, barley gains offset corn cuts](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdEdSclJkUE9nRVdQSlFNVEt0QWVhdXB0M21KQi1tYlNIbW00R2hxT3FJV2RpSWVCNHg0SE5ON2hUcG4tOGFORUs5dXRReXFGbXBWU1FYaXROWlhhemt6NmZzQnNPV3RmQWFpSU90Tm5yLTRXYl96NFc0QU91TVhqdUozT1BsRUlQYU9mUXdHaVBST3VjSE5sS0poeGxWVG84M1ptVkVlX05sVDdUeHpYQU5EZTRpdTZHTWtsT3Y1aDR6aWFkdG5rR29BdndyaE5kZG1JV2NpdVRNb0Z2RnZMR1F3?oc=5) · Fastmarkets
 
-**KC HRW wheat** (Dec 26, bearish). Dec 26 trades at 620.00 ¢/bu (-0.7% on the week, -3.9% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 40 and ADX 50 (trending). Nearest support 617.00, resistance 629.50; 52-week range 564.00–858.25. Levels to watch: a close above 631.42 (20-day momentum flip) would bring trend-follower buying; below 554.07 (250-day momentum flip) adds selling; the 617.00–629.50 band is the immediate range. Next catalysts: KC HRW wheat Dec 26: first notice day Nov 30; USDA weekly export sales Dec 3; USDA WASDE Dec 10.
-Flags: Dec 26 / Mar 27 at 131% of full carry; Weather watch: Bahía Blanca, S Buenos Aires.
+**KC HRW wheat** (Dec 26, mildly bearish). Dec 26 trades at 620.00 ¢/bu (-0.7% on the week, -3.9% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 40 and ADX 50 (trending). Nearest support 617.00, resistance 629.50; 52-week range 564.00–858.25. Levels to watch: a close above 631.42 (20-day momentum flip) would bring trend-follower buying; below 554.07 (250-day momentum flip) adds selling; the 617.00–629.50 band is the immediate range. Next catalysts: KC HRW wheat Dec 26: first notice day Nov 30; USDA weekly export sales Dec 3; USDA WASDE Dec 10.
+Flags: Dec 26 / Mar 27 at 131% of full carry.
 Research signals: trend long 1.5x for 40% vol (12m excess +10%); carry -6.8%/yr (55th percentile for the month); IV-RV +2.5. Choppy: 3-month variance ratio 0.82 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Fat right tail: options price a 29% rally 2.3x as likely as a lognormal at ATM vol.
-- [IGC raises 2026/27 global grain production forecast by 1 million tonnes as wheat, barley gains offset corn cuts](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdEdSclJkUE9nRVdQSlFNVEt0QWVhdXB0M21KQi1tYlNIbW00R2hxT3FJV2RpSWVCNHg0SE5ON2hUcG4tOGFORUs5dXRReXFGbXBWU1FYaXROWlhhemt6NmZzQnNPV3RmQWFpSU90Tm5yLTRXYl96NFc0QU91TVhqdUozT1BsRUlQYU9mUXdHaVBST3VjSE5sS0poeGxWVG84M1ptVkVlX05sVDdUeHpYQU5EZTRpdTZHTWtsT3Y1aDR6aWFkdG5rR29BdndyaE5kZG1JV2NpdVRNb0Z2RnZMR1F3?oc=5) · Fastmarkets
-- [EU wheat stocks to fall to 6-year low on export and feed demand, Expana says](https://news.google.com/rss/articles/CBMitAFBVV95cUxOUExHQi0xbmJjUy1ONlpueXNsR21oOVRfSDRabmx1RkptUV9rSjNjT01zN1pQbEUwRm1SazQ5Z0ItaS0zb1l6N2p2SWM4UnB6NDF3aENLNXIxTFl0T3pqcy1fUFZjdkxWMFlSM053QTgyRzNabTRBS1RVRHNCbHNCdFFlX2VJTWM3RkZuUVJ4RUY1UTd0NFBTazNEUFFZZDRDTFFDWDFFcy1JR3ZpUHJkMFVJcG8?oc=5) · Reuters
+- [Wheat Starting a New Week with Gains](https://news.google.com/rss/articles/CBMihwFBVV95cUxONzljYnZFVG9BRGtKWW13NFlCNHpMbW8yQ0ZqYXg1anFlTnB5cXdFUTNmQ3Bha2Z2SmhLS1E0U3g5TlQ3eTVDVUlpbUxva2xjQy1IeFZwTmJ3alJFVjJJTkxtZ0RTZ2x1U3dyVm83b2w0TjZ6Rzg5b3NQX1I3VG12STNmSVdTODQ?oc=5) · Barchart.com
 - [Wheat Gains as Fresh Attacks in Black Sea Raise Shipping Risks](https://news.google.com/rss/articles/CBMiswFBVV95cUxQWDhPUExpWW1LenBzaGJlUlVpMVNaU0JjckR6QkUySXNFYVZMVVRpUW5pMU0wZWctMHdiaUJFVFBUNkJBUWl6UURVaU9XMGEyTVprWTZRS2RwdUlwRnc1Xy10U2xqUklHYnYzUldzVldEeFMyQ2VHVi1JTUw2UkoxQ09lQXhkR195UFhoOVhCU3hLOWxfVjU3SXdTOHZ6UUV3eWpTQmhIUmQ5c3JibEpORWhNSQ?oc=5) · Bloomberg.com
+- [IGC raises 2026/27 global grain production forecast by 1 million tonnes as wheat, barley gains offset corn cuts](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdEdSclJkUE9nRVdQSlFNVEt0QWVhdXB0M21KQi1tYlNIbW00R2hxT3FJV2RpSWVCNHg0SE5ON2hUcG4tOGFORUs5dXRReXFGbXBWU1FYaXROWlhhemt6NmZzQnNPV3RmQWFpSU90Tm5yLTRXYl96NFc0QU91TVhqdUozT1BsRUlQYU9mUXdHaVBST3VjSE5sS0poeGxWVG84M1ptVkVlX05sVDdUeHpYQU5EZTRpdTZHTWtsT3Y1aDR6aWFkdG5rR29BdndyaE5kZG1JV2NpdVRNb0Z2RnZMR1F3?oc=5) · Fastmarkets
 
 ### Cotton
 
 **Cotton** (Dec 26, strongly bullish). Dec 26 trades at 81.07 ¢/lb (+6.7% on the week, +3.7% on the month), in an up trend: the daily rating is strong buy and the weekly buy. RSI is 61 and ADX 14 (range-bound). Nearest support 80.71, resistance 81.61; 52-week range 66.86–93.74. Levels to watch: a close above 81.97 (100-day average) would bring trend-follower buying; below 79.50 (50-day average) adds selling; the 80.71–81.61 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
-Flags: Weather watch: Sorriso, Mato Grosso.
+Flags: Weather watch: Greenwood, Mississippi Delta (cotton).
 Research signals: trend long 1.8x for 40% vol (12m excess +13%); carry -11.1%/yr (21st percentile for the month). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka).
 
 ### Livestock
@@ -144,12 +141,15 @@ Research signals: trend long 1.8x for 40% vol (12m excess +13%); carry -11.1%/yr
 **Lean hogs** (Dec 26, bearish). Dec 26 trades at 50.975 ¢/lb (-2.8% on the week, -13.0% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 29 (oversold) and ADX 58 (trending). Against the same point of past seasons, Dec 26 sits at the 0th percentile (cheap vs a 20-year history). Levels to watch: a close above 58.875 (20-day momentum flip) would bring trend-follower buying. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Flags: Funds near a 10-yr short extreme (0th pct); RSI 29: oversold.
 Research signals: trend short 1.4x for 40% vol (12m excess -38%); carry -59.1%/yr (35th percentile for the month); IV-RV -9.5. Crowded: managed money at the 0th 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR). Fat left tail: options price a 12% drop 2.9x as likely as a lognormal at ATM vol.
+- [Hogs Look to Post-Thanksgiving Holiday Trade](https://news.google.com/rss/articles/CBMikgFBVV95cUxQeDd3S0dtbTV5UEV6dDUyR0NVX0ZtN0pfSnQwRmdDcW5wQXNnZnA2alc5VmtxM3BUdEFjc1dpUGNQT1dWSDdfdlFIUG1KQk0xS1h1NklGeVo1VGVWSHVBRm93OEZGX2NzZWYza0xDR1JJVFo0N1ZtcGhLaXVpZXJvVjhZdGlzU2NzSE9GeVFYLWY1Zw?oc=5) · Barchart.com
 
 **Live cattle** (Dec 26, bullish). Dec 26 trades at 224.350 ¢/lb (+0.7% on the week, -1.3% on the month), in a mixed trend: the daily rating is buy and the weekly buy. RSI is 55 and ADX 18 (range-bound). Nearest support 222.225, resistance 225.500; 52-week range 201.825–245.900. Levels to watch: a close above 226.650 (20-day breakout high) would bring trend-follower buying; below 223.081 (50-day average) adds selling; the 222.225–225.500 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Research signals: trend long 2.7x for 40% vol (12m excess +11%); carry -10.1%/yr (55th percentile for the month); IV-RV -2.6. Choppy: 3-month variance ratio 0.81 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Fat left tail: options price a 14% drop 2.4x as likely as a lognormal at ATM vol.
+- [Cattle Look to New Week After Posting Holiday Gains](https://news.google.com/rss/articles/CBMimwFBVV95cUxPMzdhbEpkUGJTTEVTWTVaSm9PNEpBTVVFODZjQ25Sa0xEdGNkSFFRS3FidWtwblI5YUt2T3IyNTRXNlJ1eHJtODR3YWtreGsxanJPUUZucnh1LVJ3VTV5Vk0tcVd1M0Njclp4YmdrOURDeXFXWUk0ZVNRdUxNa2oydGp6cWpiTXRsUzBaY2hqbnRDZU00X2lfaTBVSQ?oc=5) · Barchart.com
 
 **Feeder cattle** (Jan 27, mildly bullish). Jan 27 trades at 331.200 ¢/lb (-1.3% on the week, -3.2% on the month), in a mixed trend: the daily rating is sell and the weekly neutral. RSI is 50 and ADX 14 (range-bound). Nearest support 328.850, resistance 336.975; 52-week range 291.250–366.425. Levels to watch: a close above 333.729 (120-day momentum flip) would bring trend-follower buying; below 331.076 (50-day average) adds selling; the 328.850–336.975 band is the immediate range. Next catalysts: Feeder cattle Jan 27: last trading day (settles to CME Feeder Index) Jan 28.
 Research signals: trend long 2.3x for 40% vol (12m excess +17%); carry +7.2%/yr (78th percentile for the month); IV-RV -3.2. Choppy: 3-month variance ratio 0.75 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Fat left tail: options price a 15% drop 2.2x as likely as a lognormal at ATM vol.
+- [Cattle Look to New Week After Posting Holiday Gains](https://news.google.com/rss/articles/CBMimwFBVV95cUxPMzdhbEpkUGJTTEVTWTVaSm9PNEpBTVVFODZjQ25Sa0xEdGNkSFFRS3FidWtwblI5YUt2T3IyNTRXNlJ1eHJtODR3YWtreGsxanJPUUZucnh1LVJ3VTV5Vk0tcVd1M0Njclp4YmdrOURDeXFXWUk0ZVNRdUxNa2oydGp6cWpiTXRsUzBaY2hqbnRDZU00X2lfaTBVSQ?oc=5) · Barchart.com
 
 ### Dairy
 
@@ -163,4 +163,4 @@ Research signals: trend long 2.0x for 40% vol (12m excess +45%); carry +28.2%/yr
 
 ## Track record
 
-Track record: 432 calls logged since 2026-10-21; scoring needs about 50 trading days of 5-day calls before the numbers mean anything. Calls are logged daily in data/brief/calls.csv and scored in data/brief/scorecard.json.
+Track record: 444 calls logged since 2026-10-21; scoring needs about 50 trading days of 5-day calls before the numbers mean anything. Calls are logged daily in data/brief/calls.csv and scored in data/brief/scorecard.json.

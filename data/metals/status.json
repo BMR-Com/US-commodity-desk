@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 14:37 UTC",
+ "generated": "2026-11-30 23:00 UTC",
  "today": "2026-11-30",
  "sources": [
   {
@@ -41,13 +41,13 @@
   {
    "group": "Positions",
    "source": "CFTC COT, positions date (gold, silver, copper, aluminum MWP)",
-   "latest": "2026-11-17",
-   "age": 13,
+   "latest": "2026-11-24",
+   "age": 6,
    "age_unit": "days",
    "limit": 10,
    "cadence": "weekly (Tue, out Fri)",
    "manual": false,
-   "state": "late",
+   "state": "ok",
    "used_in": "COT panels, overview"
   },
   {
@@ -77,8 +77,8 @@
   {
    "group": "Gold",
    "source": "GLD option chain (Yahoo; archived each evening)",
-   "latest": "2026-11-27",
-   "age": 1,
+   "latest": "2026-11-30",
+   "age": 0,
    "age_unit": "bd",
    "limit": 1,
    "cadence": "daily",
@@ -101,8 +101,8 @@
   {
    "group": "Silver",
    "source": "SLV option chain (Yahoo; archived each evening)",
-   "latest": "2026-11-27",
-   "age": 1,
+   "latest": "2026-11-30",
+   "age": 0,
    "age_unit": "bd",
    "limit": 1,
    "cadence": "daily",
@@ -113,8 +113,8 @@
   {
    "group": "Gold",
    "source": "iShares IAU ounces in trust (product page, daily snapshot)",
-   "latest": "2026-11-27",
-   "age": 1,
+   "latest": "2026-11-30",
+   "age": 0,
    "age_unit": "bd",
    "limit": 3,
    "cadence": "daily",
@@ -125,8 +125,8 @@
   {
    "group": "Gold",
    "source": "iShares IAU shares outstanding, daily history (product-page download)",
-   "latest": "2026-11-27",
-   "age": 1,
+   "latest": "2026-11-30",
+   "age": 0,
    "age_unit": "bd",
    "limit": 3,
    "cadence": "daily",
@@ -173,8 +173,8 @@
   {
    "group": "Gold",
    "source": "US 10-yr real yield (Treasury)",
-   "latest": "2026-11-27",
-   "age": 1,
+   "latest": "2026-11-30",
+   "age": 0,
    "age_unit": "bd",
    "limit": 3,
    "cadence": "daily",
@@ -209,8 +209,8 @@
   {
    "group": "Silver",
    "source": "iShares SLV ounces in trust (product page, daily snapshot)",
-   "latest": "2026-11-27",
-   "age": 1,
+   "latest": "2026-11-30",
+   "age": 0,
    "age_unit": "bd",
    "limit": 3,
    "cadence": "daily",
@@ -221,8 +221,8 @@
   {
    "group": "Silver",
    "source": "iShares SLV shares outstanding, daily history (product-page download)",
-   "latest": "2026-11-27",
-   "age": 1,
+   "latest": "2026-11-30",
+   "age": 0,
    "age_unit": "bd",
    "limit": 3,
    "cadence": "daily",
@@ -341,13 +341,13 @@
   {
    "group": "Positions",
    "source": "CFTC COT, positions date (platinum, palladium)",
-   "latest": "2026-11-17",
-   "age": 13,
+   "latest": "2026-11-24",
+   "age": 6,
    "age_unit": "days",
    "limit": 10,
    "cadence": "weekly (Tue, out Fri)",
    "manual": false,
-   "state": "late",
+   "state": "ok",
    "used_in": "COT panels, overview"
   },
   {

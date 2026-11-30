@@ -1,121 +1,124 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "7 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 3 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "IGC lifted its world grain estimate on wheat and barley but trimmed corn, a mild positive for the global corn balance. Dec slipped to ~444 Monday, below S1 445.25, after Friday's gap higher; the ethanol-blend push in Washington is a longer-run demand story.",
       "events": [
-        "Ag Market View for Nov 27.2026 (ADMIS, 2026-11-27)",
-        "Corn Bulls Rally on the Post-Thanksgiving Session (Barchart.com, 2026-11-27)",
-        "Did Corn and Soybean Futures Break Out to End the Week? (Barchart.com, 2026-11-27)"
+        "IGC raised 2026/27 grain output 1 mt; corn cut (Fastmarkets)",
+        "Corn farmers press for ethanol 'lifeline' (FT)",
+        "Dec corn ~444, below S1 445.25 (TradingView)"
       ]
     },
     "soybeans": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "8 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (1 supply-tight, 0 supply-loose, 4 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Two-sided: China's weekly crush is slowing into year-end, a softer import pull, while rains have eased El Niño worries in Mato Grosso. The firmer real slows Brazilian farmer selling, which helped Friday's rally; Jan ~1,266 is stalling at R1.",
       "events": [
-        "Rains Ease El Niño Crop Fears in Brazil’s Top Soybean Region (Bloomberg, 2026-11-27)",
-        "Soybeans Rally on the Short Friday Session (Barchart.com, 2026-11-27)",
-        "Did Corn and Soybean Futures Break Out to End the Week? (Barchart.com, 2026-11-27)"
+        "China soybean crush slowing into year-end (Fastmarkets)",
+        "Rains ease El Niño fears in Brazil's top soy state (Bloomberg)",
+        "Soybeans rallied in the short Friday session (Barchart)"
       ]
     },
     "meal": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "EU deforestation rules are already re-routing meal trade, with Argentine meal commanding a premium over Brazilian; meal demand stays firm in spreads.",
       "events": [
-        "Grain Spreads: Impressive Meal Demand (Barchart.com, 2026-11-27)",
-        "DTN Fundamentally Speaking: Soybean Oil's Percent of Soybean Crush Value Continues to Recede (DTN Progressive Farmer, 2026-11-27)"
+        "Argentine soymeal premium over Brazil reflects EU rules (Reuters)",
+        "Grain spreads show strong meal demand (Barchart)"
       ]
     },
     "oil": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "3 headlines in the last 30 hours; the news flow is mixed on supply and demand, prices mostly reported lower (1 supply-tight, 1 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Biofuel demand keeps underpinning soyoil, but palm's worst month since April 2025 drags on the vegoil complex.",
       "events": [
-        "Indonesia Palm Oil Tenders Stall on Weak Demand and Tight Supply (Bloomberg.com, 2026-11-27)",
-        "Biofuels boom adds support to soybean prices (Brownfield Ag News, 2026-11-27)",
-        "DTN Fundamentally Speaking: Soybean Oil's Percent of Soybean Crush Value Continues to Recede (DTN Progressive Farmer, 2026-11-27)"
+        "Biofuels boom supports soybean prices (Brownfield)",
+        "Palm oil heads for worst monthly drop since April 2025 (Bloomberg)"
       ]
     },
     "wheat": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "New supply risks: fresh attacks in the Black Sea raise shipping risk, and EU stocks are seen falling to a six-year low on exports and feed use. IGC raised its wheat crop number, which caps the upside; Dec ~572 (+5).",
       "events": [
-        "Wheat Round Out Post-Thanksgiving Trade with Gains (Barchart.com, 2026-11-27)",
-        "Wheat Looks to Shortened Friday Trade (Barchart.com, 2026-11-27)"
-      ]
+        "Wheat gains on fresh Black Sea attacks (Bloomberg)",
+        "EU wheat stocks seen at 6-year low (Expana via Reuters)",
+        "IGC raises wheat and barley output (Fastmarkets)"
+      ],
+      "fund_score": 0.15,
+      "claude_fund_score": 0.15
     },
     "kc": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-26",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "KC follows Chicago higher on the Black Sea shipping risk and tighter EU stocks; Mar ~646 (+1.6%).",
       "events": [
-        "Wheat Round Out Post-Thanksgiving Trade with Gains (Barchart.com, 2026-11-27)",
-        "Wheat Looks to Shortened Friday Trade (Barchart.com, 2026-11-27)"
+        "Wheat gains on Black Sea attacks (Bloomberg)",
+        "EU wheat stocks seen at 6-year low (Reuters)"
       ]
     },
     "cotton": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Old-crop Mar eased to ~83.4 Monday after Friday's holiday-session rally, sitting right on the 83.40 support. The firmer Brazilian real after the finance-minister pick makes Brazil's dollar-priced lint dearer, a modest plus for US export competitiveness; no fresh supply data, and high-grade certificates remain a risk to watch for nearby longs.",
       "events": [
-        "Cotton Rallying on Friday (Barchart.com, 2026-11-27)",
-        "Cotton Rallying out of Thanksgiving Break (Barchart.com, 2026-11-27)"
+        "Cotton rallied in the short post-Thanksgiving session (Barchart)",
+        "Real jumped ~5.5% after Bradesco's Trabuco was named finance minister (Reuters)",
+        "Mar cotton ~83.4 Monday morning, testing S1 83.40 (TradingView)"
       ]
     },
     "hogs": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "5 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 3 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Philippines suspended pork imports for 60 days, which removes a buyer for US pork in December-January and is a negative for export demand; futures had been looking oversold.",
       "events": [
-        "Lean Hogs Moving Into Oversold (ADMIS, 2026-11-27)",
-        "Hogs Close with Gains on Short Friday Session (Barchart.com, 2026-11-27)",
-        "Cattle, hog futures higher to finish the week (Brownfield Ag News, 2026-11-27)"
-      ]
+        "Philippines suspends pork imports for 60 days (National Hog Farmer)",
+        "Lean hogs moving into oversold (ADMIS)",
+        "Hogs closed higher Friday (Barchart)"
+      ],
+      "fund_score": -0.15,
+      "claude_fund_score": -0.15
     },
     "cattle": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "7 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 5 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "No new supply signal; cattle bounced out of the Thanksgiving break with steady cash expectations.",
       "events": [
-        "Cattle Markets Rebound (Barchart.com, 2026-11-27)",
-        "Cattle Rally Out of Thanksgiving with Friday Gains (Barchart.com, 2026-11-27)",
-        "Cattle, hog futures higher to finish the week (Brownfield Ag News, 2026-11-27)"
+        "Cattle rally out of Thanksgiving with Friday gains (Barchart)",
+        "Cattle, hog futures higher to finish the week (Brownfield)"
       ]
     },
     "feeders": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "7 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 5 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "No new fundamental news; Jan ~331 is holding just above its momentum trigger after Friday's gains.",
       "events": [
-        "Cattle Markets Rebound (Barchart.com, 2026-11-27)",
-        "Cattle Rally Out of Thanksgiving with Friday Gains (Barchart.com, 2026-11-27)",
-        "Cattle, hog futures higher to finish the week (Brownfield Ag News, 2026-11-27)"
+        "Cattle markets rebound (Barchart)",
+        "Feeder Jan 331.2 above 330.48 trigger (desk data)"
       ]
     },
     "class3": {
@@ -139,58 +142,58 @@
       ]
     },
     "palm": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "1 headline in the last 30 hours; the news flow is mixed on supply and demand, prices mostly reported lower (1 supply-tight, 1 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Palm is set for its worst monthly drop since April 2025, reflecting ample supply and weaker vegoil pricing; benchmark slipped again Monday (~4,245).",
       "events": [
-        "Indonesia Palm Oil Tenders Stall on Weak Demand and Tight Supply (Bloomberg.com, 2026-11-27)"
+        "Palm oil heads for worst monthly drop since April 2025 (Bloomberg)",
+        "Malaysian benchmark ~4,245 (-0.4%) Monday (TradingView)"
       ]
     },
     "natgas": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "5 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "Milder near-term weather outlooks weigh; Qatar's LNG recovery is falling short as winter demand rises, which supports global LNG pull but not prompt Henry Hub. Jan ~3.41 (-2.3%).",
       "events": [
-        "U.S. Natural Gas Futures Fall on Milder Near-Term Weather Outlook (WSJ, 2026-11-27)",
-        "Russian domestic natural gas price may complicate talks with China, analyst says (Reuters, 2026-11-27)",
-        "Iran and Turkey Extend Natural Gas Deal Amid US Economic Pressure (Bloomberg.com, 2026-11-27)"
+        "US natgas falls on milder near-term weather (WSJ)",
+        "Qatar LNG recovery falls short as winter demand rises (OilPrice)"
       ]
     },
     "crude": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "OPEC+ is deadlocked as Iraq demands a higher quota, with reports the US encouraged Iraq and Venezuela to leave the group; that raises the risk of looser supply discipline, but Middle East attacks keep a risk premium. WTI Jan ~84.1 (+1.3%).",
       "events": [
-        "Iraq Talking to OPEC About Its Production Ceiling, Minister Says (Bloomberg.com, 2026-11-27)",
-        "Oil Futures Mixed in Shortened U.S. Trading Day (WSJ, 2026-11-27)",
-        "Rising Oil Prices Could Weigh on Euro Versus Dollar (WSJ, 2026-11-27)"
+        "OPEC deadlocked as Iraq demands higher quota (OilPrice)",
+        "OPEC+ fails to agree on handling the market (Reuters)",
+        "Oil heads for monthly loss despite Middle East tensions (OilPrice)"
       ]
     },
     "ulsd": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "1 headline in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "A forecast global diesel deficit by Q2 2027 supports distillates; Jan ~3.71 (+1%).",
       "events": [
-        "Global diesel market to run into deficit in second quarter of 2027 (Reuters, 2026-11-27)"
+        "Global diesel market to run into deficit in Q2 2027 (Reuters)",
+        "Oil prices rise as traders assess OPEC+ (WSJ)"
       ]
     },
     "rbob": {
-      "date": "2026-11-27",
-      "by": "bot",
-      "time": "22:16 CT",
-      "claude_date": "2026-11-27",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-11-30",
+      "by": "claude",
+      "time": "07:55 CT",
+      "claude_date": "2026-11-30",
+      "fundamental": "European refiners are running hard, pushing petrol near Iran-war lows, which caps transatlantic gasoline arbitrage support; Jan ~2.48 up with crude.",
       "events": [
-        "Gasoline falling while diesel stays expensive (OilPrice)",
-        "WTI ~85.1 (+1.7%) on Middle East supply risk (Reuters, WSJ)"
+        "European petrol prices near Iran war lows as refineries crank up (FT)"
       ]
     },
     "gold": {
@@ -255,6 +258,5 @@
       "fundamental": "No new headlines for this market in the last 30 hours.",
       "events": []
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-11-27 22:16 CT: Claude's desk read had not run for 5+ hours."
+  }
 }

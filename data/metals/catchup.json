@@ -218,5 +218,30 @@
    "CFTC COT, positions date (gold, silver, copper, aluminum MWP)",
    "CFTC COT, positions date (platinum, palladium)"
   ]
+ },
+ {
+  "at": "2026-11-30 14:24 UTC",
+  "late": [
+   "CFTC COT, positions date (gold, silver, copper, aluminum MWP)",
+   "CFTC COT, positions date (platinum, palladium)"
+  ],
+  "needs_mac": [
+   "NYMEX platinum and palladium warehouse stocks (via Mac collector)",
+   "COMEX warehouse stocks (CME daily reports; via Mac collector)"
+  ],
+  "last_run": {
+   "id": 46435927041,
+   "conclusion": "success",
+   "at": "2026-11-30T14:21:26Z"
+  },
+  "action": "reran metals.yml (dispatch 204)",
+  "rerun": {
+   "id": 46438662234,
+   "conclusion": "success"
+  },
+  "late_after": [
+   "CFTC COT, positions date (gold, silver, copper, aluminum MWP)",
+   "CFTC COT, positions date (platinum, palladium)"
+  ]
  }
 ]

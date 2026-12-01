@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 13:44 UTC",
+ "updated": "2026-12-01 17:58 UTC",
  "by": "claude",
  "views": {
   "corn": {
@@ -35,7 +35,7 @@
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.68
+   "score": 0.69
   },
   "hogs": {
    "view": "bearish",
@@ -75,7 +75,7 @@
   "crude": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.11
+   "score": 0.12
   },
   "ulsd": {
    "view": "bullish",
@@ -88,9 +88,9 @@
    "score": -0.07
   },
   "gold": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.51
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.39
   },
   "silver": {
    "view": "strongly bearish",
@@ -108,25 +108,28 @@
    "score": -0.03
   },
   "platinum": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.14
+   "view": "neutral",
+   "shade": "neutral",
+   "score": 0.04
   },
   "palladium": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.32
+   "score": -0.42
   }
  },
  "alerts": {
   "corn": [],
   "soybeans": [
-   "Holding above the fund buy trigger (100-day average) 1,259.26"
+   "Holding above the fund buy trigger (100-day average) 1,259.26",
+   "Broke above R1 1,269.5 (intraday)"
   ],
   "meal": [],
   "oil": [],
   "wheat": [],
-  "kc": [],
+  "kc": [
+   "Broke above R1 600.5 / R2 601.5 (intraday)"
+  ],
   "cotton": [],
   "hogs": [],
   "cattle": [],
@@ -192,6 +195,7 @@
   "2026-11-30 Corn Dec ~444 below S1 445.25; OPEC+ deadlocked on Iraq quota, WTI Jan ~84.1 (+1.3%); crude view to mildly bullish; Philippines 60-day pork import suspension; wheat up on Black Sea attacks",
   "2026-11-30 Midday: wheat reverses Black Sea gains, Dec ~560.5 below 567/564.5, KC Dec ~600 below 603.75; corn Dec ~442 below 443.5; ULSD Dec below 3.7336; natgas Jan ~3.40 (-2.6%) on warm forecasts; Saudi OSP cuts expected",
   "2026-11-30 Late: WTI Jan reverses to ~82.75 below 82.83 on Iraq-Saudi rift reports; crude view to neutral; RBOB Dec below 2.4192; feeders Jan below 328.85; ULSD ~3.63 (-2.2%); hogs +3.4%",
-  "2026-12-01 Morning: Iran steps up tanker attacks; WTI Jan ~84.0 (+2%) above R1 83.49, crude view to mildly bullish; ULSD Jan ~3.69 above R1 3.6437; RBOB Jan ~2.49 above 200-day fund trigger 2.4893, view to neutral; soybeans Jan ~1,265 holding above 1,259 fund trigger; platinum view to mildly bullish"
+  "2026-12-01 Morning: Iran steps up tanker attacks; WTI Jan ~84.0 (+2%) above R1 83.49, crude view to mildly bullish; ULSD Jan ~3.69 above R1 3.6437; RBOB Jan ~2.49 above 200-day fund trigger 2.4893, view to neutral; soybeans Jan ~1,265 holding above 1,259 fund trigger; platinum view to mildly bullish",
+  "2026-12-01 Midday: oil up >$4 on new Iranian ship attacks, WTI Jan ~86.1 (+4.5%), ULSD ~3.75, RBOB ~2.52, natgas Jan ~3.53 (+4.4%); KC Dec ~616 through 600.5/601.5; soybeans Jan ~1,273 through R1 1,269.5; screwworm cases tripled in November (Bloomberg); hogs Dec +4%; views gold to bearish, platinum to neutral"
  ]
 }

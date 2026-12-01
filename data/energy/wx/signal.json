@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T22:55",
+ "generated": "2026-12-01T06:10",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -7,7 +7,7 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -9.8 HDD on matched dates (\u2248+16 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -10.0 HDD on matched dates (\u2248+16 Bcf)",
    "role": "trigger"
   },
   {
@@ -19,7 +19,7 @@
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -6.9 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -6.5 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -31,19 +31,19 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.39 (now +0.17)",
+   "text": "GEFS AO week 2 -0.28 (now +0.17)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.14 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.08 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +17.8 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +20.5 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
@@ -52,49 +52,49 @@
   "bcf": -12,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -9.8,
-    "days": 9,
+    "hdd": -7.0,
+    "days": 8,
     "vs_run": "2026-11-29T22:19"
    },
    "ECMWF ENS": {
-    "hdd": -5.4,
-    "days": 14,
+    "hdd": -7.1,
+    "days": 13,
     "vs_run": "2026-11-29T22:19"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -7.6,
-    "days": 14,
+    "hdd": -8.6,
+    "days": 13,
     "vs_run": "2026-11-29T22:19"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -9.8,
+  "avg_hdd": -10.0,
   "bcf": -16,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -13.0,
-    "days": 8,
+    "hdd": -11.4,
+    "days": 7,
     "vs_run": "2026-11-28T22:18"
    },
    "ECMWF ENS": {
-    "hdd": -11.5,
-    "days": 13,
+    "hdd": -12.5,
+    "days": 12,
     "vs_run": "2026-11-28T22:18"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -4.8,
-    "days": 13,
+    "hdd": -6.0,
+    "days": 12,
     "vs_run": "2026-11-28T22:18"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -6.94,
+  "avg_per_day": -6.52,
   "by_model": {
-   "GEFS (GFS ensemble)": -10.32,
+   "GEFS (GFS ensemble)": -9.54,
    "ECMWF ENS": -4.04,
-   "ECMWF AIFS ENS": -6.46
+   "ECMWF AIFS ENS": -5.98
   }
  },
  "extended": {
@@ -183,35 +183,35 @@
  "teleconnections": {
   "ao": {
    "now": 0.17,
-   "wk2_mean": -0.39,
+   "wk2_mean": -0.28,
    "min": -1.24
   },
   "nao": {
    "now": 1.13,
-   "wk2_mean": 0.09,
+   "wk2_mean": 0.05,
    "min": -0.05
   },
   "pna": {
    "now": 0.55,
-   "wk2_mean": 0.14,
+   "wk2_mean": 0.08,
    "min": -0.04
   },
-  "u10_min": 17.8,
+  "u10_min": 20.5,
   "ssw": false
  },
  "positioning": {
-  "date": "2026-11-17",
-  "net": -211476,
-  "chg_1w": 12850,
-  "chg_4w": -54628,
-  "pct_3y": 1.9,
-  "pct_all": 3.1
+  "date": "2026-11-24",
+  "net": -239952,
+  "chg_1w": -28476,
+  "chg_4w": -34488,
+  "pct_3y": 0.6,
+  "pct_all": 1.7
  },
  "price": {
-  "date": "2026-11-27",
-  "last": 3.491,
-  "chg_5d_pct": 6.8,
-  "rsi14": 63.2
+  "date": "2026-11-30",
+  "last": 3.407,
+  "chg_5d_pct": -0.1,
+  "rsi14": 55.5
  },
  "exit_when": [
   "Two consecutive model cycles not colder on matched dates (24h trend \u2264 0) AND weeks 3-4 no longer colder than normal",
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -211,476 (2nd pct of 3 yrs, -54,628 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -239,952 (1st pct of 3 yrs, -34,488 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
 }

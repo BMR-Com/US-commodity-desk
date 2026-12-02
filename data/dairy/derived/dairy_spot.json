@@ -1,87 +1,87 @@
 {
- "generated": "2026-12-02T16:43+00:00",
+ "generated": "2026-12-02T21:56+00:00",
  "since": "2021-02-24",
  "tests": {
   "class3": {
    "all": {
-    "n": 288,
+    "n": 292,
     "mae_ndpsr": 0.25,
     "mae_spot": 0.321,
-    "mae_futures": 0.087,
+    "mae_futures": 0.088,
     "gap_corr": -0.1,
-    "direction_hit": 0.41,
-    "big_gap_n": 130,
+    "direction_hit": 0.42,
+    "big_gap_n": 132,
     "big_gap_hit": 0.45
    },
    "2+ weeks left": {
-    "n": 156,
+    "n": 158,
     "mae_ndpsr": 0.39,
-    "mae_spot": 0.475,
-    "mae_futures": 0.129,
+    "mae_spot": 0.476,
+    "mae_futures": 0.13,
     "gap_corr": -0.11,
     "direction_hit": 0.49,
-    "big_gap_n": 103,
+    "big_gap_n": 104,
     "big_gap_hit": 0.47
    },
    "1 week left": {
-    "n": 66,
+    "n": 67,
     "mae_ndpsr": 0.127,
-    "mae_spot": 0.236,
-    "mae_futures": 0.063,
-    "gap_corr": -0.11,
-    "direction_hit": 0.47,
-    "big_gap_n": 23,
-    "big_gap_hit": 0.35
+    "mae_spot": 0.237,
+    "mae_futures": 0.062,
+    "gap_corr": -0.1,
+    "direction_hit": 0.48,
+    "big_gap_n": 24,
+    "big_gap_hit": 0.38
    },
    "final week": {
-    "n": 66,
-    "mae_ndpsr": 0.043,
-    "mae_spot": 0.043,
-    "mae_futures": 0.012,
+    "n": 67,
+    "mae_ndpsr": 0.042,
+    "mae_spot": 0.042,
+    "mae_futures": 0.013,
     "gap_corr": 0.46,
-    "direction_hit": 0.17,
+    "direction_hit": 0.18,
     "big_gap_n": 4,
     "big_gap_hit": 0.5
    }
   },
   "class4": {
    "all": {
-    "n": 288,
-    "mae_ndpsr": 0.196,
-    "mae_spot": 0.213,
+    "n": 292,
+    "mae_ndpsr": 0.194,
+    "mae_spot": 0.217,
     "mae_futures": 0.119,
-    "gap_corr": 0.34,
+    "gap_corr": 0.33,
     "direction_hit": 0.52,
-    "big_gap_n": 94,
-    "big_gap_hit": 0.66
+    "big_gap_n": 97,
+    "big_gap_hit": 0.65
    },
    "2+ weeks left": {
-    "n": 156,
-    "mae_ndpsr": 0.302,
-    "mae_spot": 0.307,
+    "n": 158,
+    "mae_ndpsr": 0.3,
+    "mae_spot": 0.313,
     "mae_futures": 0.171,
-    "gap_corr": 0.34,
+    "gap_corr": 0.33,
     "direction_hit": 0.6,
-    "big_gap_n": 78,
+    "big_gap_n": 80,
     "big_gap_hit": 0.68
    },
    "1 week left": {
-    "n": 66,
-    "mae_ndpsr": 0.101,
-    "mae_spot": 0.164,
-    "mae_futures": 0.096,
-    "gap_corr": 0.31,
-    "direction_hit": 0.55,
-    "big_gap_n": 12,
-    "big_gap_hit": 0.67
+    "n": 67,
+    "mae_ndpsr": 0.1,
+    "mae_spot": 0.167,
+    "mae_futures": 0.095,
+    "gap_corr": 0.3,
+    "direction_hit": 0.54,
+    "big_gap_n": 13,
+    "big_gap_hit": 0.62
    },
    "final week": {
-    "n": 66,
+    "n": 67,
     "mae_ndpsr": 0.04,
     "mae_spot": 0.04,
-    "mae_futures": 0.019,
-    "gap_corr": 0.42,
-    "direction_hit": 0.29,
+    "mae_futures": 0.02,
+    "gap_corr": 0.43,
+    "direction_hit": 0.3,
     "big_gap_n": 4,
     "big_gap_hit": 0.25
    }
@@ -89,28 +89,27 @@
  },
  "current": {
   "month": "2026-12",
-  "spot_date": "2026-12-01",
+  "spot_date": "2026-12-02",
   "weeks_done": 0,
   "weeks_left": 4,
   "spot": {
    "barrels": 1.595,
    "butter": 1.26,
-   "cheese": 1.5425,
-   "ndm": 2.0,
+   "cheese": 1.56,
+   "ndm": 1.95,
    "whey": 0.88
   },
   "spread": {
-   "cheese": -0.0172,
-   "butter": 0.0525,
-   "ndm": -0.1147,
-   "whey": -0.1291
+   "cheese": -0.0211,
+   "butter": 0.0604,
+   "ndm": -0.0809,
+   "whey": -0.1322
   },
-  "class3": 16.21,
-  "class4": 19.39
+  "class3": 16.22,
+  "class4": 19.51
  },
  "spot_series": {
   "date": [
-   "2025-11-14",
    "2025-11-17",
    "2025-11-18",
    "2025-11-19",
@@ -369,10 +368,10 @@
    "2026-11-24",
    "2026-11-25",
    "2026-11-30",
-   "2026-12-01"
+   "2026-12-01",
+   "2026-12-02"
   ],
   "barrels": [
-   1.6425,
    1.6125,
    1.6125,
    1.6125,
@@ -631,10 +630,10 @@
    1.595,
    1.595,
    1.595,
+   1.595,
    1.595
   ],
   "butter": [
-   1.575,
    1.55,
    1.525,
    1.48,
@@ -893,10 +892,10 @@
    1.245,
    1.25,
    1.245,
+   1.26,
    1.26
   ],
   "cheese": [
-   1.54,
    1.5575,
    1.5625,
    1.56,
@@ -1155,10 +1154,10 @@
    1.51,
    1.54,
    1.565,
-   1.5425
+   1.5425,
+   1.56
   ],
   "ndm": [
-   1.1825,
    1.195,
    1.195,
    1.1775,
@@ -1417,10 +1416,10 @@
    2.0,
    2.0125,
    2.03,
-   2.0
+   2.0,
+   1.95
   ],
   "whey": [
-   0.78,
    0.785,
    0.785,
    0.785,
@@ -1678,6 +1677,7 @@
    0.92,
    0.92,
    0.92,
+   0.88,
    0.88,
    0.88
   ]

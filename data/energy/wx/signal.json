@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T17:22",
+ "generated": "2026-12-02T22:40",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -7,31 +7,31 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -2.7 HDD on matched dates (\u2248+4 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -3.9 HDD on matched dates (\u2248+6 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -5.2 HDD",
+   "text": "\u2026and over ~24h: -6.8 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -5.0 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -5.3 HDD/day vs normal",
    "role": "trigger"
   },
   {
    "key": "wk34",
    "on": false,
-   "text": "weeks 3-4 extended models -1 HDD/week vs normal",
+   "text": "weeks 3-4 extended models -4 HDD/week vs normal",
    "role": "trigger"
   },
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.46 (now +0.33)",
+   "text": "GEFS AO week 2 -0.16 (now +0.45)",
    "role": "pattern"
   },
   {
@@ -48,65 +48,65 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": -5.2,
-  "bcf": -8,
+  "avg_hdd": -6.8,
+  "bcf": -11,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -0.8,
+    "hdd": -1.9,
     "days": 9,
     "vs_run": "2026-12-01T16:41"
    },
    "ECMWF ENS": {
-    "hdd": -7.1,
+    "hdd": -5.6,
     "days": 14,
     "vs_run": "2026-12-01T16:41"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -7.8,
+    "hdd": -12.9,
     "days": 14,
     "vs_run": "2026-12-01T16:41"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -2.7,
-  "bcf": -4,
+  "avg_hdd": -3.9,
+  "bcf": -6,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -0.2,
+    "hdd": -1.4,
     "days": 8,
     "vs_run": "2026-11-30T09:09"
    },
    "ECMWF ENS": {
-    "hdd": -7.5,
+    "hdd": -6.0,
     "days": 12,
     "vs_run": "2026-11-30T09:09"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -0.3,
+    "hdd": -4.3,
     "days": 13,
     "vs_run": "2026-11-30T09:09"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -4.95,
+  "avg_per_day": -5.35,
   "by_model": {
-   "GEFS (GFS ensemble)": -5.9,
+   "GEFS (GFS ensemble)": -6.18,
    "ECMWF ENS": -3.7,
-   "ECMWF AIFS ENS": -5.26
+   "ECMWF AIFS ENS": -6.18
   }
  },
  "extended": {
-  "wk34_avg": -1.3,
+  "wk34_avg": -3.9,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2026-12-16",
      "to": "2026-12-22",
-     "mean": -33.0,
-     "p10": -58.6,
-     "p90": -15.7,
+     "mean": -31.1,
+     "p10": -51.6,
+     "p90": -9.6,
      "share_cold": 0.032,
      "chg_24h": null
     },
@@ -124,28 +124,28 @@
     "wk3": {
      "from": "2026-12-16",
      "to": "2026-12-22",
-     "mean": -18.5,
-     "p10": -47.7,
-     "p90": 12.7,
-     "share_cold": 0.275,
+     "mean": -11.9,
+     "p10": -39.6,
+     "p90": 12.5,
+     "share_cold": 0.373,
      "chg_24h": null
     },
     "wk4": {
      "from": "2026-12-23",
      "to": "2026-12-29",
-     "mean": 32.6,
-     "p10": -3.8,
-     "p90": 71.3,
-     "share_cold": 0.843,
+     "mean": 17.8,
+     "p10": -15.7,
+     "p90": 48.6,
+     "share_cold": 0.725,
      "chg_24h": null
     },
     "wk5": {
      "from": "2026-12-30",
      "to": "2027-01-05",
-     "mean": 22.3,
-     "p10": -25.6,
-     "p90": 59.2,
-     "share_cold": 0.784,
+     "mean": 15.6,
+     "p10": -29.3,
+     "p90": 54.2,
+     "share_cold": 0.647,
      "chg_24h": null
     }
    },
@@ -153,28 +153,28 @@
     "wk3": {
      "from": "2026-12-16",
      "to": "2026-12-22",
-     "mean": -24.0,
-     "p10": -51.1,
-     "p90": 6.8,
-     "share_cold": 0.216,
+     "mean": -17.9,
+     "p10": -45.9,
+     "p90": 9.1,
+     "share_cold": 0.255,
      "chg_24h": null
     },
     "wk4": {
      "from": "2026-12-23",
      "to": "2026-12-29",
-     "mean": 26.1,
-     "p10": -10.5,
-     "p90": 62.8,
-     "share_cold": 0.765,
+     "mean": 11.0,
+     "p10": -23.9,
+     "p90": 42.9,
+     "share_cold": 0.686,
      "chg_24h": null
     },
     "wk5": {
      "from": "2026-12-30",
      "to": "2027-01-05",
-     "mean": 15.4,
-     "p10": -31.4,
-     "p90": 53.1,
-     "share_cold": 0.686,
+     "mean": 9.1,
+     "p10": -38.2,
+     "p90": 48.2,
+     "share_cold": 0.588,
      "chg_24h": null
     }
    }
@@ -182,19 +182,19 @@
  },
  "teleconnections": {
   "ao": {
-   "now": 0.33,
-   "wk2_mean": -0.46,
-   "min": -1.15
+   "now": 0.45,
+   "wk2_mean": -0.16,
+   "min": -0.89
   },
   "nao": {
-   "now": 1.06,
-   "wk2_mean": 0.16,
-   "min": -0.05
+   "now": 1.33,
+   "wk2_mean": 0.2,
+   "min": -0.01
   },
   "pna": {
-   "now": 0.7,
+   "now": 0.79,
    "wk2_mean": 0.24,
-   "min": 0.15
+   "min": 0.2
   },
   "u10_min": 22.2,
   "ssw": false
@@ -209,9 +209,9 @@
  },
  "price": {
   "date": "2026-12-02",
-  "last": 3.489,
-  "chg_5d_pct": 5.0,
-  "rsi14": 58.1
+  "last": 3.485,
+  "chg_5d_pct": 4.9,
+  "rsi14": 58.0
  },
  "exit_when": [
   "Two consecutive model cycles not colder on matched dates (24h trend \u2264 0) AND weeks 3-4 no longer colder than normal",

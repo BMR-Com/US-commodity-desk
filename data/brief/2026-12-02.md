@@ -1,6 +1,6 @@
-# Morning brief · Wed Dec 02, 2026 03:19 AM ET
+# Morning brief · Wed Dec 02, 2026 04:28 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-02 08:18 UTC). CME open interest from 20261130. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-02 09:28 UTC). CME open interest from 20261130. Research only, not investment advice.
 
 ## Key points
 
@@ -42,16 +42,16 @@ Jobs: payrolls +165k in 2026-10 (3-month average +137k), unemployment 4.1% (-0.1
 
 ## Macro outlook and what it means for ags
 
-Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl −; mxn −; risk 0; energy −; china −; breadth −. Strongest ag/soft over the month: Soybean meal +13.8%; weakest: Soybean oil -8.0%. Key releases ahead: US Average Hourly Earnings m/m (12-04 8:30 AM ET); US Non-Farm Employment Change (12-04 8:30 AM ET); US Unemployment Rate (12-04 8:30 AM ET).
+Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl −; mxn −; risk 0; energy −; china −; breadth −. Strongest ag/soft over the month: Cotton +15.6%; weakest: Soybean oil -7.5%. Key releases ahead: US Average Hourly Earnings m/m (12-04 8:30 AM ET); US Non-Farm Employment Change (12-04 8:30 AM ET); US Unemployment Rate (12-04 8:30 AM ET).
 
 - **Rates**: US 10-year n/a% (n/a bp in a month), 2-year n/a% (n/a bp); 2s10s curve n/a bp (n/a bp in a month). Yields are little changed on the month. T-bill yield 4.21% sets the cost of carrying inventory.
-- **Dollar & farm currencies**: Dollar index 104.71 (+2.9% in a month, +6.5% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.597 (+3.0% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.658 (-0.0%); USD/MXN 19.70 (+4.8%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
-- **Risk appetite**: S&P 500 -2.3% in a month (+8.2% YTD); VIX 19.3. Neutral risk backdrop. 
-- **Energy**: WTI 87.59 $/bbl (-7.6% in a month), Brent 93.17, ULSD 3.768 $/gal (-13.1%), natural gas 3.52 (+5.1%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. 
-- **China & industrial demand**: Copper -15.4% in a month, Shanghai Composite +0.8%, Hang Seng -3.2%, yuan +0.0% vs USD. Soft China/industrial signals point to weaker import demand. 
-- **Commodity breadth**: 11 of 33 commodities trade above their 50-day average (33%); S&P GSCI -7.6% in a month; gold -9.0%. 
+- **Dollar & farm currencies**: Dollar index 104.72 (+2.9% in a month, +6.5% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.593 (+2.9% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.648 (-0.2%); USD/MXN 19.68 (+4.7%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
+- **Risk appetite**: S&P 500 -2.3% in a month (+8.2% YTD); VIX 19.7. Neutral risk backdrop. 
+- **Energy**: WTI 87.08 $/bbl (-8.1% in a month), Brent 95.71, ULSD 3.765 $/gal (-13.1%), natural gas 3.53 (+5.6%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. 
+- **China & industrial demand**: Copper -15.3% in a month, Shanghai Composite +0.8%, Hang Seng -3.1%, yuan +0.2% vs USD. Soft China/industrial signals point to weaker import demand. 
+- **Commodity breadth**: 11 of 33 commodities trade above their 50-day average (33%); S&P GSCI -7.6% in a month; gold -8.8%. 
 
-Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,395.750 (-0.26% d/d); S&P 500 7,404.200 (+0.81% d/d); VIX 19.260 (-12.30% d/d); US 10-year 5.054 (+13 bp d/d); US dollar index 104.707 (-0.01% d/d); EUR/USD 1.086 (-0.23% d/d); USD/BRL 5.597 (+0.54% d/d); USD/CNY 6.658 (-0.08% d/d); WTI crude 87.590 (+1.37% d/d); Natural gas 3.520 (+1.00% d/d); Gold 3,640.700 (+0.36% d/d); Copper 5.646 (+1.06% d/d); S&P GSCI 669.714 (+0.00% d/d).
+Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,401.750 (-0.18% d/d); S&P 500 7,404.200 (+0.81% d/d); VIX 19.700 (+2.28% d/d); US 10-year 5.054 (+13 bp d/d); US dollar index 104.716 (-0.00% d/d); EUR/USD 1.086 (-0.20% d/d); USD/BRL 5.593 (+0.47% d/d); USD/CNY 6.648 (-0.23% d/d); WTI crude 87.080 (+0.78% d/d); Natural gas 3.534 (+1.41% d/d); Gold 3,650.000 (+0.61% d/d); Copper 5.650 (+1.13% d/d); S&P GSCI 669.714 (+0.00% d/d).
 
 _Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context._
 
@@ -60,12 +60,12 @@ _Directional channels from macro to ag prices are standard relationships, not si
 | Market | Contract | Last | Chg | 1 wk | 1 m | Rating | RSI | Support | Resistance | Funds net (chg) | OI chg | View |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Corn | Dec 26 | 449.50 | +3.50 (+0.8%) | +3.6% | +0.3% | Buy | 50 | 449.25 | 452.50 | -94,892 (-23,812) | +12,029 | bearish |
-| Soybeans | Jan 27 | 1,283.00 | +12.00 (+0.9%) | +4.0% | +5.4% | Strong buy | 65 | 1,203.25 | 1,350.25 | 111,721 (+12,023) | +3,753 | strongly bullish |
-| Soybean meal | Dec 26 | 367.5 | +2.9 (+0.8%) | +6.3% | +13.2% | Buy | 72 | 344.2 | 369.1 | 111,261 (+24,978) | -796 | bullish |
+| Soybeans | Jan 27 | 1,282.75 | +11.75 (+0.9%) | +4.0% | +5.4% | Strong buy | 65 | 1,203.25 | 1,350.25 | 111,721 (+12,023) | +3,753 | strongly bullish |
+| Soybean meal | Dec 26 | 367.6 | +0.1 (+0.0%) | +4.1% | +15.0% | Buy | 72 | 344.2 | 369.1 | 111,261 (+24,978) | -796 | bullish |
 | Soybean oil | Dec 26 | 59.41 | +0.96 (+1.6%) | +0.1% | -9.8% | Sell | 35 | 52.69 | 64.20 | -7,942 (-11,966) | -1,976 | bearish |
 | Chicago wheat | Dec 26 | 564.50 | +4.00 (+0.7%) | -2.2% | -6.5% | Sell | 33 | 559.50 | 578.00 | -83,934 (-171) | +2,666 | bearish |
 | KC HRW wheat | Dec 26 | 609.00 | +9.50 (+1.6%) | -2.0% | -5.5% | Sell | 37 | 603.75 | 615.50 | -25,708 (-6,044) | +288 | mildly bearish |
-| Cotton | Mar 27 | 89.17 | +0.63 (+0.7%) | +8.7% | +9.4% | Strong buy | 73 | 83.40 | 95.59 | 46,803 (-2,195) | – | strongly bullish |
+| Cotton | Mar 27 | 89.02 | +0.48 (+0.5%) | +8.5% | +9.2% | Strong buy | 73 | 83.40 | 95.59 | 46,803 (-2,195) | – | strongly bullish |
 | Lean hogs | Dec 26 | 54.975 | +2.250 (+4.3%) | +4.8% | -6.6% | Neutral | 46 | 53.175 | 71.200 | -51,960 (+290) | -1,540 | mildly bearish |
 | Live cattle | Dec 26 | 224.700 | +1.200 (+0.5%) | +0.1% | +1.7% | Strong buy | 56 | 224.375 | 225.500 | 47,090 (+3,769) | +746 | bullish |
 | Feeder cattle | Jan 27 | 333.900 | +5.825 (+1.8%) | -0.1% | +0.6% | Buy | 53 | 328.850 | 336.975 | 8,553 (-1,120) | +1,386 | mildly bullish |
@@ -90,14 +90,14 @@ Research signals: trend short 1.9x for 40% vol (12m excess -11%); carry -12.7%/y
 - [Ag Market View for Dec 1.2026](https://www.admis.com/ag-market-view-for-dec-1-2026/) · ADMIS
 - [New markets could unlock billions in corn demand](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRnN2dkpRMWdYT1l1WXVXdlFZNE9oaGRSeUpfVG05cHNnVEFDWW1UQ05PXzBHYlhNaHNkVWxBb0FpcW1wNDRFX1RLcF9qTmRkVzdOTDNfbUZRWWtuU0dKdkd6LWxKbUdsZEJfa1Jjc2ZVZVZIenV3OHBpRlR5LTl5S3JCM1JiYks0U1hN?oc=5) · Brownfield Ag News
 
-**Soybeans** (Jan 27, strongly bullish). Jan 27 trades at 1283.00 ¢/bu (+4.0% on the week, +5.4% on the month), in an up trend: the daily rating is strong buy and the weekly strong buy. RSI is 65 and ADX 21 (weak trend). Nearest support 1203.25, resistance 1350.25; 52-week range 1067.25–1350.25. Levels to watch: a close above 1345.96 (60-day momentum flip) would bring trend-follower buying; below 1260.81 (50-day average) adds selling; the 1203.25–1350.25 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
+**Soybeans** (Jan 27, strongly bullish). Jan 27 trades at 1282.75 ¢/bu (+4.0% on the week, +5.4% on the month), in an up trend: the daily rating is strong buy and the weekly strong buy. RSI is 65 and ADX 21 (weak trend). Nearest support 1203.25, resistance 1350.25; 52-week range 1067.25–1350.25. Levels to watch: a close above 1345.96 (60-day momentum flip) would bring trend-follower buying; below 1260.81 (50-day average) adds selling; the 1203.25–1350.25 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Flags: Jan 27 / Mar 27 inverted; Desk export projection +14% vs USDA; Weather watch: LEM, western Bahia; Pergamino, N Buenos Aires.
 Research signals: trend long 2.4x for 40% vol (12m excess +4%); carry -1.9%/yr (82nd percentile for the month); IV-RV -3.1. Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka).
 - [Correction of assessment dates for soybean CFR China prices on December 1, 2026: pricing notice](https://news.google.com/rss/articles/CBMiywFBVV95cUxOMEhGUUF2eUtMM0xTWlpvQTBIVW9GUWpGX3RFWUlCQTFWSWFTQ3ZybjREQmktSFFEYzF0emp6M0tIY2U4R1pIWkZtemtYQ1ZqRDRRcXQxRGQ0R2h6OEdoUTFxc2lZRGxfU3RlVjgyOE1xUE04Z0tjQlYwekNIbjBzNjE3WHFENTR6Zy1fUFJFOXhGVElXTDJzRUI1MHh0OXVmdFhqeWhaLU9kbURDdDF1TVZjTjJJczBybFViMzNRdlQxdlJqeU1nTG1KUQ?oc=5) · Fastmarkets
 - [Soybean Spread Flips to Premium on China Sales, US Crush Pickup](https://news.google.com/rss/articles/CBMiswFBVV95cUxQUUNja3dwc3ZOdG9DenJRQUJ1cHE0NU1RdE1zR0ZuQVVUSk9XYnVKbWpIdmd1ZVFoV01xUENxeXEybVRvZFNLYUI5aEp1Z3lrX2ZtWE1WdVRTUU1HdUpOTUFCRVV2M1ZXZkN2bHF2N2s0ME8zdXJpbDFDYklYaXhDR245ajZGXzdHYjV0RDBNbUZDVGQtdk5PYlY4c3UwcHhGTmZDbXdFM3VLQU8zajRMTU9kMA?oc=5) · Bloomberg.com
 - [Soybean futures get a boost from soybean oil and soybean meal](https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjB4MHR5TURjN0p2dS1ncGZnUDRHcTFvQmsxR2NHc29mLUFOeDNCUi1uTGliWVVfUGprVjJ6Wmk4NjlsdVVkSnFqZHd5U0tfdEJENF91ZlNBbzEzZGcxZDN0ZHdVd1NkWjl3X1RwNW5NRjlIWmFXNE5MUDRzS1NaZDB2d1J1WDFzb09nVVZSb1VYc21nTFphTkxYdXZ4Vlh4UDNhTTZXRnM?oc=5) · Barchart.com
 
-**Soybean meal** (Dec 26, bullish). Dec 26 trades at 367.5 $/st (+6.3% on the week, +13.2% on the month), in an up trend: the daily rating is buy and the weekly strong buy. RSI is 72 (overbought) and ADX 30 (trending). Nearest support 344.2, resistance 369.1; 52-week range 299.1–376.9. Levels to watch: below 348.2 (60-day momentum flip) adds selling; the 344.2–369.1 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
+**Soybean meal** (Dec 26, bullish). Dec 26 trades at 367.6 $/st (+4.1% on the week, +15.0% on the month), in an up trend: the daily rating is buy and the weekly strong buy. RSI is 72 (overbought) and ADX 31 (trending). Nearest support 344.2, resistance 369.1; 52-week range 299.1–376.9. Levels to watch: below 348.2 (60-day momentum flip) adds selling; the 344.2–369.1 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Flags: Funds near a 10-yr long extreme (91th pct); RSI 72: overbought; Desk export projection -15% vs USDA; Weather watch: Pergamino, N Buenos Aires.
 Research signals: trend long 1.9x for 40% vol (12m excess +11%); carry -1.0%/yr (58th percentile for the month); IV-RV +6.6. Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Crowded: managed money at the 85th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR).
 - [USDA sharply raises September US soymeal estimate after suspect data](https://news.google.com/rss/articles/CBMivAFBVV95cUxPeDlENFl0bmJNa1oxMlJMaDZfdTdKMFd2MEZhTTB2a25mWHhiSVdjTHJULTFVeGpCeXI5ODlTSE9XM2VCWjhRd0ZSOEhqdjlHdG16SHc4M1JCSWhEWHpUMThhazM3MmRZa0pIcnREZTlwRGcwbEpsZEU5Mkc1bFhqOU5fNWp3OFpJM1dOT3VCMFZJeXFzR05UQnlhQUVGWFhRX2lqaVlKdTBUZ2FsVjlyZVZvSzdia2ZTVHVMWQ?oc=5) · Reuters
@@ -114,19 +114,19 @@ Research signals: trend long 1.7x for 40% vol (12m excess +15%); carry -4.7%/yr 
 Flags: Dec 26 / Mar 27 at 130% of full carry; Weather watch: Bahía Blanca, S Buenos Aires.
 Research signals: trend short 1.5x for 40% vol (12m excess -1%); carry -8.9%/yr (49th percentile for the month); IV-RV +3.8. Choppy: 3-month variance ratio 0.69 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Fat right tail: options price a 30% rally 2.2x as likely as a lognormal at ATM vol.
 - [Jordan buys 60,000 tons of wheat in tender, traders say](https://news.google.com/rss/articles/CBMioAFBVV95cUxNaFI1MVlTdXRvV0RCYVA2MjNvUHVOOW9PQVdDWDZ5SDlNN21QcUFWNHk0Y1haOUxBRllQajdTZDhYUUh1am1fMWY5ekpDRXRsaG16YTJqSXBlbF9WSWNUdk5sUDNSVzkzeGJJaUROY1VSaE1leWFOV1F6SEpYdFoxZXE4Tko0Wjc2WEdvLUdpMFdOMWplU0hPQ0tSNjNNZlJn?oc=5) · Reuters
+- [EU 2026/27 soft wheat exports up 6% by November 29](https://news.google.com/rss/articles/CBMiogFBVV95cUxPdEdnNFlpWEE0d2NZRVhyaFI1dnp5WUhVWjBWTDRmSFNib3Bwb2FjemVUXzlYcmxEbUFBdXRCN0FUYVY5TFNYUlBhd0tHZzNkSG84b3hBSk5wSEotY094VFhpcktrZVNOdk9ZbG5aU1lYcndwT000dmY2NEk1bWZ6Z2lNeDAyeE53a0hyM3hVY0dOd2pnMERYSDN1UG9xakEyOFE?oc=5) · Reuters
 - [Wheat Growers Say USDA Fuel Aid Would Cover Less Than 5% of Projected Losses](https://news.google.com/rss/articles/CBMisgFBVV95cUxPaDdqQkJSclNxWElldVdLcmZzNUs2R1J2MGphdDVINXV5eEltaVAtUmlCOTM1Z0J4YmlZQk1LcW1vbHdRaEtka25DMnlzVGh5LTJEZ0VkRDFQa0ZOamlIUXNYUm1rUHpCWEtnX21sS3JjVVlWb1BnbFlUOVp4elRwMWtqSU4ybzVUcV9qNnpWaTV5M2Y4QVo2ZUZBWUdFcDV0U0tyRnU4OXdLdlFfc0RtQWxB?oc=5) · Successful Farming
-- [Wheat Posting Midday Tuesday Gains](https://news.google.com/rss/articles/CBMihAFBVV95cUxPakV1dVRPQXJmQmVvZXQxcUtIRmRsRGhLc05BelItcEVCbXF0eUF0MVlrZkkxQzVTNGY3Rkc3X1lTRjEwT3kxM2t6eWhOQ2o4S0tJUGFucW5oYUV4T285X0p3RzFtN2M2TTR6SFpsU2FwN0ktVV9lSk1XZGpGVVZBWEJBYkk?oc=5) · Barchart.com
 
 **KC HRW wheat** (Dec 26, mildly bearish). Dec 26 trades at 609.00 ¢/bu (-2.0% on the week, -5.5% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 37 and ADX 50 (trending). Nearest support 603.75, resistance 615.50; 52-week range 564.00–858.25. Levels to watch: a close above 629.30 (20-day momentum flip) would bring trend-follower buying; below 562.08 (250-day momentum flip) adds selling; the 603.75–615.50 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Flags: Dec 26 / Mar 27 at 104% of full carry; Weather watch: Bahía Blanca, S Buenos Aires.
 Research signals: trend long 1.6x for 40% vol (12m excess +9%); carry -7.1%/yr (51st percentile for the month); IV-RV +0.8. Choppy: 3-month variance ratio 0.82 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Fat right tail: options price a 29% rally 2.3x as likely as a lognormal at ATM vol.
 - [Jordan buys 60,000 tons of wheat in tender, traders say](https://news.google.com/rss/articles/CBMioAFBVV95cUxNaFI1MVlTdXRvV0RCYVA2MjNvUHVOOW9PQVdDWDZ5SDlNN21QcUFWNHk0Y1haOUxBRllQajdTZDhYUUh1am1fMWY5ekpDRXRsaG16YTJqSXBlbF9WSWNUdk5sUDNSVzkzeGJJaUROY1VSaE1leWFOV1F6SEpYdFoxZXE4Tko0Wjc2WEdvLUdpMFdOMWplU0hPQ0tSNjNNZlJn?oc=5) · Reuters
+- [EU 2026/27 soft wheat exports up 6% by November 29](https://news.google.com/rss/articles/CBMiogFBVV95cUxPdEdnNFlpWEE0d2NZRVhyaFI1dnp5WUhVWjBWTDRmSFNib3Bwb2FjemVUXzlYcmxEbUFBdXRCN0FUYVY5TFNYUlBhd0tHZzNkSG84b3hBSk5wSEotY094VFhpcktrZVNOdk9ZbG5aU1lYcndwT000dmY2NEk1bWZ6Z2lNeDAyeE53a0hyM3hVY0dOd2pnMERYSDN1UG9xakEyOFE?oc=5) · Reuters
 - [Wheat Growers Say USDA Fuel Aid Would Cover Less Than 5% of Projected Losses](https://news.google.com/rss/articles/CBMisgFBVV95cUxPaDdqQkJSclNxWElldVdLcmZzNUs2R1J2MGphdDVINXV5eEltaVAtUmlCOTM1Z0J4YmlZQk1LcW1vbHdRaEtka25DMnlzVGh5LTJEZ0VkRDFQa0ZOamlIUXNYUm1rUHpCWEtnX21sS3JjVVlWb1BnbFlUOVp4elRwMWtqSU4ybzVUcV9qNnpWaTV5M2Y4QVo2ZUZBWUdFcDV0U0tyRnU4OXdLdlFfc0RtQWxB?oc=5) · Successful Farming
-- [Wheat Posting Midday Tuesday Gains](https://news.google.com/rss/articles/CBMihAFBVV95cUxPakV1dVRPQXJmQmVvZXQxcUtIRmRsRGhLc05BelItcEVCbXF0eUF0MVlrZkkxQzVTNGY3Rkc3X1lTRjEwT3kxM2t6eWhOQ2o4S0tJUGFucW5oYUV4T285X0p3RzFtN2M2TTR6SFpsU2FwN0ktVV9lSk1XZGpGVVZBWEJBYkk?oc=5) · Barchart.com
 
 ### Cotton
 
-**Cotton** (Mar 27, strongly bullish). Mar 27 trades at 89.17 ¢/lb (+8.7% on the week, +9.4% on the month), in an up trend: the daily rating is strong buy and the weekly strong buy. RSI is 73 (overbought) and ADX 20 (range-bound). Nearest support 83.40, resistance 95.59; 52-week range 68.03–95.59. Levels to watch: a close above 91.70 (60-day momentum flip) would bring trend-follower buying; below 84.73 (100-day average) adds selling; the 83.40–95.59 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
+**Cotton** (Mar 27, strongly bullish). Mar 27 trades at 89.02 ¢/lb (+8.5% on the week, +9.2% on the month), in an up trend: the daily rating is strong buy and the weekly strong buy. RSI is 73 (overbought) and ADX 20 (weak trend). Nearest support 83.40, resistance 95.59; 52-week range 68.03–95.59. Levels to watch: a close above 91.70 (60-day momentum flip) would bring trend-follower buying; below 84.73 (100-day average) adds selling; the 83.40–95.59 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Flags: RSI 73: overbought; Weather watch: Greenwood, Mississippi Delta (cotton).
 Research signals: trend long 1.7x for 40% vol (12m excess +17%); carry -9.1%/yr (27th percentile for the month). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka).
 - [Cotton Rallying on Tuesday](https://news.google.com/rss/articles/CBMiekFVX3lxTFAxclp1TWxhMDVlOHVWcGNwTkVib01RQlRsQTNFVFlIbnNBSXJETWlQWVU2TDUxLWZrQnhidU9ORkpjdi01d3kwdHdNV3ZmSXpMQ2NTWmY5UlFZbkxNNlJ3ajl0enBxT3p5Mm1halNpX2l6aHpuQVdnbmtR?oc=5) · Barchart.com
@@ -170,4 +170,4 @@ Research signals: trend long 2.0x for 40% vol (12m excess +49%); carry +4.3%/yr 
 
 ## Track record
 
-Track record: 456 calls logged since 2026-10-21; scoring needs about 50 trading days of 5-day calls before the numbers mean anything. Calls are logged daily in data/brief/calls.csv and scored in data/brief/scorecard.json.
+Track record: 468 calls logged since 2026-10-21; scoring needs about 50 trading days of 5-day calls before the numbers mean anything. Calls are logged daily in data/brief/calls.csv and scored in data/brief/scorecard.json.

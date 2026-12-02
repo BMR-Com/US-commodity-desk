@@ -1,6 +1,6 @@
-# Morning brief · Wed Dec 02, 2026 06:40 AM ET
+# Morning brief · Wed Dec 02, 2026 07:05 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-02 11:40 UTC). CME open interest from 20261130. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-02 12:05 UTC). CME open interest from 20261130. Research only, not investment advice.
 
 ## Key points
 
@@ -69,7 +69,7 @@ _Directional channels from macro to ag prices are standard relationships, not si
 | Lean hogs | Dec 26 | 54.975 | +2.250 (+4.3%) | +4.8% | -6.6% | Neutral | 46 | 53.175 | 71.200 | -51,960 (+290) | -1,540 | mildly bearish |
 | Live cattle | Dec 26 | 224.700 | +1.200 (+0.5%) | +0.1% | +1.7% | Strong buy | 56 | 224.375 | 225.500 | 47,090 (+3,769) | +746 | bullish |
 | Feeder cattle | Jan 27 | 333.900 | +5.825 (+1.8%) | -0.1% | +0.6% | Buy | 53 | 328.850 | 336.975 | 8,553 (-1,120) | +1,386 | mildly bullish |
-| Class III milk | Dec 26 | 17.40 | +0.18 (+1.0%) | +2.9% | +3.9% | Strong buy | 58 | 17.38 | 17.45 | -4,209 (+83) | -168 | bearish |
+| Class III milk | Dec 26 | 17.40 | +0.18 (+1.0%) | +2.9% | +3.9% | Strong buy | 58 | 17.38 | 17.45 | -4,209 (+83) | -168 | mildly bearish |
 | Class IV milk | Jan 27 | 19.50 | -0.02 (-0.1%) | +2.7% | +0.0% | Buy | 52 | 19.02 | 20.31 | 1,777 (-93) | +34 | mildly bullish |
 
 Board crush 1.910 $/bu (10-yr pct 81), oil share 44.7%. Soybean / corn price ratio 2.850. Chicago wheat − corn 118.50 ¢/bu. KC HRW − Chicago SRW 44.50 ¢/bu. Soybean oil / meal value 0.808.
@@ -156,7 +156,7 @@ Research signals: trend long 2.2x for 40% vol (12m excess +12%); carry +6.2%/yr 
 
 ### Dairy
 
-**Class III milk** (Dec 26, bearish). Dec 26 trades at 17.40 $/cwt (+2.9% on the week, +3.9% on the month), in a mixed trend: the daily rating is strong buy and the weekly buy. RSI is 58 and ADX 14 (range-bound). Nearest support 17.38, resistance 17.45; 52-week range 15.56–18.42. Levels to watch: a close above 17.45 (20-day momentum flip) would bring trend-follower buying; below 17.03 (100-day average) adds selling; the 17.38–17.45 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Dec 2; USDA WASDE Dec 10; USDA class & component milk prices (DC/GDK settle) Jan 6.
+**Class III milk** (Dec 26, mildly bearish). Dec 26 trades at 17.40 $/cwt (+2.9% on the week, +3.9% on the month), in a mixed trend: the daily rating is strong buy and the weekly buy. RSI is 58 and ADX 14 (range-bound). Nearest support 17.38, resistance 17.45; 52-week range 15.56–18.42. Levels to watch: a close above 17.45 (20-day momentum flip) would bring trend-follower buying; below 17.03 (100-day average) adds selling; the 17.38–17.45 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Dec 2; USDA WASDE Dec 10; USDA class & component milk prices (DC/GDK settle) Jan 6.
 Flags: 83% of fund shorts under water.
 Research signals: trend short 1.8x for 40% vol (12m excess -17%); carry -10.5%/yr (39th percentile for the month); IV-RV -8.3. Fat left tail: options price a 6% drop 2.5x as likely as a lognormal at ATM vol. Fat right tail: options price a 6% rally 2.8x as likely as a lognormal at ATM vol.
 - [US Dairy Output Rises as Industry Warns Against New Tariffs](https://news.google.com/rss/articles/CBMioAFBVV95cUxNTXR0LXlIT0pPeTdTZ1FSWUxldWpaeW82TWViQjhvZ1ZVa25WZ3B6SkdMZjZLcGd0Z25QVXpIZFdvVWxhUkR5S01PWUdiLUVVOVBaRXhxQ1gzWHhmaTBYazlSdmZBTW5sOFFFMVVlX0JNS1RaUk1EMnhfcUVPanVmN21mZ3pCTzB6TlBfUW1wZ1Z0ZEIxZHNDQ2gzbEtsUjVH?oc=5) · www.czapp.com

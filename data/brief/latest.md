@@ -1,6 +1,6 @@
-# Morning brief · Thu Dec 03, 2026 09:51 AM ET
+# Morning brief · Thu Dec 03, 2026 11:11 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-03 14:51 UTC). CME open interest from 20261201. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-03 16:11 UTC). CME open interest from 20261201. Research only, not investment advice.
 
 ## Key points
 
@@ -31,13 +31,13 @@ Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, 
 
 | Market | Last | 1 d | 1 wk | 1 m |
 |---|---|---|---|---|
-| Natural gas | 3.514 | +0.8% | +5.7% | +23.0% |
-| WTI crude | 87.35 | +1.1% | +6.5% | -9.4% |
-| ULSD | 3.75 | -0.1% | +1.3% | -15.2% |
-| RBOB | 2.571 | +1.5% | +4.8% | -11.3% |
-| Brent | 93.01 | -1.9% | +1.8% | -11.2% |
+| Natural gas | 3.544 | -0.2% | +8.4% | +22.4% |
+| WTI crude | 84.88 | -2.4% | +1.4% | -11.7% |
+| ULSD | 3.638 | -3.3% | -1.7% | -19.7% |
+| RBOB | 2.53 | -1.7% | +3.6% | -13.8% |
+| Brent | 90.58 | -5.0% | -4.3% | -12.6% |
 
-Gas storage 3,858 Bcf (week to 2026-11-20), -24 Bcf vs a 5-year average -29 for the week; +103 Bcf (+2.7%) vs the 5-year average, -66 vs last year. Crude stocks 418.9 mb (+1.1 mb on the week, -2.9% vs 5-yr avg); gasoline +1.7 mb, distillate +0.7 mb; refinery utilization 97.5%. 3-2-1 crack $37.14/bbl (ULSD $70.16, gasoline $20.63). NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -239,952 (1st pct of 3 yrs, -34,488 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve. Options: NG IV 78% vs RV 62%; CL IV 39% vs RV 39%; HO IV 49% vs RV 36%; RB IV 40% vs RV 34%. For ags: diesel and natural gas set farm fuel, drying and nitrogen fertilizer costs; crude and gasoline drive ethanol and biodiesel margins (corn, soybean oil).
+Gas storage 3,858 Bcf (week to 2026-11-20), -24 Bcf vs a 5-year average -29 for the week; +103 Bcf (+2.7%) vs the 5-year average, -66 vs last year. Crude stocks 422.2 mb (+3.3 mb on the week, -1.5% vs 5-yr avg); gasoline +1.1 mb, distillate +1.2 mb; refinery utilization 97.8%. 3-2-1 crack $36.89/bbl (ULSD $67.93, gasoline $21.38). NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -239,952 (1st pct of 3 yrs, -34,488 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve. Options: NG IV 78% vs RV 62%; CL IV 39% vs RV 39%; HO IV 49% vs RV 36%; RB IV 40% vs RV 34%. For ags: diesel and natural gas set farm fuel, drying and nitrogen fertilizer costs; crude and gasoline drive ethanol and biodiesel margins (corn, soybean oil).
 
 ## US economy
 
@@ -45,16 +45,16 @@ Jobs: payrolls +165k in 2026-10 (3-month average +137k), unemployment 4.1% (-0.1
 
 ## Macro outlook and what it means for ags
 
-Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl −; mxn −; risk 0; energy −; china −; breadth −. Strongest ag/soft over the month: Cotton +14.7%; weakest: Lean hogs -9.5%. Key releases ahead: US Average Hourly Earnings m/m (12-04 8:30 AM ET); US Non-Farm Employment Change (12-04 8:30 AM ET); US Unemployment Rate (12-04 8:30 AM ET).
+Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl −; mxn −; risk 0; energy −; china −; breadth −. Strongest ag/soft over the month: Cotton +14.7%; weakest: Soybean oil -8.0%. Key releases ahead: US Average Hourly Earnings m/m (12-04 8:30 AM ET); US Non-Farm Employment Change (12-04 8:30 AM ET); US Unemployment Rate (12-04 8:30 AM ET).
 
 - **Rates**: US 10-year n/a% (n/a bp in a month), 2-year n/a% (n/a bp); 2s10s curve n/a bp (n/a bp in a month). Yields are little changed on the month. T-bill yield 4.21% sets the cost of carrying inventory.
-- **Dollar & farm currencies**: Dollar index 105.04 (+3.1% in a month, +6.9% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.609 (+3.2% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.649 (+0.0%); USD/MXN 19.64 (+5.7%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
-- **Risk appetite**: S&P 500 -1.9% in a month (+8.1% YTD); VIX 20.4. Neutral risk backdrop. 
-- **Energy**: WTI 85.16 $/bbl (-10.1% in a month), Brent 90.72, ULSD 3.655 $/gal (-17.5%), natural gas 3.49 (+3.0%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. 
-- **China & industrial demand**: Copper -13.5% in a month, Shanghai Composite +1.5%, Hang Seng -4.2%, yuan -0.0% vs USD. Soft China/industrial signals point to weaker import demand. 
-- **Commodity breadth**: 8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -6.8% in a month; gold -4.9%. 
+- **Dollar & farm currencies**: Dollar index 105.07 (+3.1% in a month, +6.9% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.594 (+2.9% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.649 (+0.0%); USD/MXN 19.64 (+5.8%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
+- **Risk appetite**: S&P 500 -2.6% in a month (+7.7% YTD); VIX 19.5. Neutral risk backdrop. 
+- **Energy**: WTI 84.62 $/bbl (-10.7% in a month), Brent 90.36, ULSD 3.645 $/gal (-17.7%), natural gas 3.55 (+4.6%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. 
+- **China & industrial demand**: Copper -13.0% in a month, Shanghai Composite +1.5%, Hang Seng -4.2%, yuan -0.0% vs USD. Soft China/industrial signals point to weaker import demand. 
+- **Commodity breadth**: 8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -7.9% in a month; gold -4.6%. 
 
-Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,360.000 (-0.74% d/d); S&P 500 7,401.260 (-0.04% d/d); VIX 20.350 (+10.72% d/d); US 10-year 5.034 (-4 bp d/d); US dollar index 105.036 (+0.19% d/d); EUR/USD 1.081 (-0.41% d/d); USD/BRL 5.609 (+0.32% d/d); USD/CNY 6.649 (-0.21% d/d); WTI crude 85.160 (-2.10% d/d); Natural gas 3.493 (-1.66% d/d); Gold 3,776.900 (+2.65% d/d); Copper 5.628 (-0.75% d/d); S&P GSCI 671.878 (-0.00% d/d).
+Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,384.500 (-0.41% d/d); S&P 500 7,371.840 (-0.40% d/d); VIX 19.530 (+6.26% d/d); US 10-year 5.064 (-1 bp d/d); US dollar index 105.066 (+0.22% d/d); EUR/USD 1.082 (-0.35% d/d); USD/BRL 5.594 (+0.06% d/d); USD/CNY 6.649 (-0.21% d/d); WTI crude 84.620 (-2.72% d/d); Natural gas 3.549 (-0.08% d/d); Gold 3,788.500 (+2.96% d/d); Copper 5.659 (-0.20% d/d); S&P GSCI 663.833 (-1.20% d/d).
 
 _Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context._
 
@@ -117,14 +117,14 @@ Flags: Dec 26 / Mar 27 at 136% of full carry; Weather watch: Bahía Blanca, S Bu
 Research signals: trend long 1.5x for 40% vol (12m excess +0%); carry -9.6%/yr (41st percentile for the month); IV-RV +5.1. Choppy: 3-month variance ratio 0.69 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Fat right tail: options price a 30% rally 2.2x as likely as a lognormal at ATM vol.
 - [Strong El Niño may boost wheat, cut global food supply](https://news.google.com/rss/articles/CBMimwFBVV95cUxNWkwxcHdiSDNRSzBiT2E3bVFWalpKcU40UEZyZm1rZDhNLVFoZ3lvQllrb0dkU0MzQ0MzTHcwTG80ajdmRVJhYnBCQzJqTDJza1EwZnNCbHhHX01tcHFQVkJCbkdHcVVxVVgxSHk2TVpkdHZfWk0xVDNORnd4cVE3WHBHUURNWFFSVW5Kc1BqRXl6aUo2YkJvckhvOA?oc=5) · Farm Progress
 - [Russian grain export slowdown could open opportunities for U.S. wheat](https://news.google.com/rss/articles/CBMipwFBVV95cUxNVS00MDRXZ2poajhnZmdZcTVqakpXV2ZUbTNjOUxHaEQ5TWN4VmhzbUFtUFRnazY0NEs4eW5Tb2x3dVlBTmV5UFZtVlZ1TWp6MVhYbHJuZkVJbFIxUlZJMVc4Q1Zhd3daUVV1OXdlN1FMSzdqUGdzVVZDSTlUZlNCWEFfcHEzN1ZqSWVQSlc0Z2pPMWkxMTM0SXdyeXg5LW5TVWhwRUZ1aw?oc=5) · AgroLatam
-- [Rising Fuel Costs Add Pressure to Wheat Harvest](https://news.google.com/rss/articles/CBMieEFVX3lxTE9abVRjRmZYa1dsWkFBUEs0T3NUT0NRdmZKMGNFaXF3emlzaUs5bDV3QjM3MGtFZEhCQzFQYUNvWmc3UEY1cTdpUzRmdDZOSVhrY21VOWliTFdFTDRaaVFncldHb1phMm54dTRsRTRUWjFBRlAzeFpkQw?oc=5) · RFD-TV
+- [ADMISI London Wheat Report: ICE Feed Wheat 2 December 2026](https://www.admis.com/admisi-london-wheat-report-ice-feed-wheat-2-december-2026/) · ADMIS
 
 **KC HRW wheat** (Dec 26, mildly bearish). Dec 26 trades at 612.50 ¢/bu (0.0% on the week, -5.2% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 39 and ADX 50 (trending). Nearest support 603.75, resistance 615.50; 52-week range 564.00–858.25. Levels to watch: a close above 631.01 (20-day momentum flip) would bring trend-follower buying; below 571.54 (250-day momentum flip) adds selling; the 603.75–615.50 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Flags: Dec 26 / Mar 27 at 92% of full carry; Weather watch: Bahía Blanca, S Buenos Aires.
 Research signals: trend long 1.6x for 40% vol (12m excess +9%); carry -8.3%/yr (44th percentile for the month); IV-RV +2.5. Choppy: 3-month variance ratio 0.82 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Fat right tail: options price a 29% rally 2.3x as likely as a lognormal at ATM vol.
 - [Strong El Niño may boost wheat, cut global food supply](https://news.google.com/rss/articles/CBMimwFBVV95cUxNWkwxcHdiSDNRSzBiT2E3bVFWalpKcU40UEZyZm1rZDhNLVFoZ3lvQllrb0dkU0MzQ0MzTHcwTG80ajdmRVJhYnBCQzJqTDJza1EwZnNCbHhHX01tcHFQVkJCbkdHcVVxVVgxSHk2TVpkdHZfWk0xVDNORnd4cVE3WHBHUURNWFFSVW5Kc1BqRXl6aUo2YkJvckhvOA?oc=5) · Farm Progress
 - [Russian grain export slowdown could open opportunities for U.S. wheat](https://news.google.com/rss/articles/CBMipwFBVV95cUxNVS00MDRXZ2poajhnZmdZcTVqakpXV2ZUbTNjOUxHaEQ5TWN4VmhzbUFtUFRnazY0NEs4eW5Tb2x3dVlBTmV5UFZtVlZ1TWp6MVhYbHJuZkVJbFIxUlZJMVc4Q1Zhd3daUVV1OXdlN1FMSzdqUGdzVVZDSTlUZlNCWEFfcHEzN1ZqSWVQSlc0Z2pPMWkxMTM0SXdyeXg5LW5TVWhwRUZ1aw?oc=5) · AgroLatam
-- [Rising Fuel Costs Add Pressure to Wheat Harvest](https://news.google.com/rss/articles/CBMieEFVX3lxTE9abVRjRmZYa1dsWkFBUEs0T3NUT0NRdmZKMGNFaXF3emlzaUs5bDV3QjM3MGtFZEhCQzFQYUNvWmc3UEY1cTdpUzRmdDZOSVhrY21VOWliTFdFTDRaaVFncldHb1phMm54dTRsRTRUWjFBRlAzeFpkQw?oc=5) · RFD-TV
+- [ADMISI London Wheat Report: ICE Feed Wheat 2 December 2026](https://www.admis.com/admisi-london-wheat-report-ice-feed-wheat-2-december-2026/) · ADMIS
 
 ### Cotton
 
@@ -144,25 +144,27 @@ Research signals: trend short 1.3x for 40% vol (12m excess -37%); carry -83.9%/y
 
 **Live cattle** (Dec 26, neutral). Dec 26 trades at 220.050 ¢/lb (-2.6% on the week, +0.2% on the month), in a down trend: the daily rating is strong sell and the weekly sell. RSI is 45 and ADX 17 (range-bound). Nearest support 218.725, resistance 225.500; 52-week range 208.675–245.900. Levels to watch: a close above 221.794 (100-day average) would bring trend-follower buying; below 219.306 (20-day momentum flip) adds selling; the 218.725–225.500 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Research signals: trend long 2.6x for 40% vol (12m excess +5%); carry -5.8%/yr (67th percentile for the month); IV-RV -1.8. Choppy: 3-month variance ratio 0.81 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Fat left tail: options price a 14% drop 2.4x as likely as a lognormal at ATM vol.
+- [Trade Volume Shows Most Trading Was Liquidation](https://www.admis.com/trade-volume-shows-most-trading-was-liquidation/) · ADMIS
 - [Cattle futures sharply lower ahead of direct trade](https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ1ZBanBSMWxTc3JSSnJWanJtNzZqWEF1MG9KTXYwdEQwbk5ZcEczWG1tVWQ0OHV2aVl3MzNTOUpxTlNQNVhobEctZGpBdzdTWVN4eXM2Mkk1ZGZnNVZHdkdYQS05bHVGNkN2MDVrdDZYR0k3UVNpdnBQSk9Vd19samxMU1dwQ3JrQ3hzYkJn?oc=5) · Brownfield Ag News
 - [Cattle were lower Wednesday | Closing Market Minute](https://news.google.com/rss/articles/CBMijwFBVV95cUxPZzlzbHVlT05VQ1pzdFVvU0t2MlNEWlZGcy1ZZ2FWLXNQYWdfT2tMYW91cUpWdHZDMmRXMlJoc0ZiMVc0dkUteVY0ZzE3eFFLTXVtREtWVWRsR1FjUVlPdDdJSUdTMU11U1lFcTdYZ0NWem5sNWxiUWc5ZWN4SkhsaTZJbHdFSkRiZE1JdzB5VQ?oc=5) · Brownfield Ag News
-- [Grains Close Higher While Feeder Cattle Fall Limit Down | Wednesday, Dec. 2, 2026](https://news.google.com/rss/articles/CBMitwFBVV95cUxNVTRONVVUUTFjeloxTEFVUzBYNkFna29SNUhwOUppVERoREFrdnlXakxPSHlNS2t5cGdsWTA1QWVSWTFnRFBmSXJzb0lTLXk1YlJnaHZnNlJNRTAta3VoUzdRcWZQdjFFRVZBWlhQWXE5TU81ZU1kb2ZaRlNYMlMwb3poSk8wTVVITTFvSmphSjQ4Q01mQmd3V2tQMERDOUZWcW1mSXA1MnBaVFVqNG5ZTnpjWVpYcE0?oc=5) · Successful Farming
 
 **Feeder cattle** (Jan 27, neutral). Jan 27 trades at 325.400 ¢/lb (-2.3% on the week, -2.2% on the month), in a down trend: the daily rating is strong sell and the weekly neutral. RSI is 44 and ADX 14 (range-bound). Nearest support 325.000, resistance 325.600; 52-week range 296.700–366.425. Levels to watch: a close above 328.426 (20-day momentum flip) would bring trend-follower buying; below 323.299 (100-day average) adds selling; the 325.000–325.600 band is the immediate range. Next catalysts: Feeder cattle Jan 27: last trading day (settles to CME Feeder Index) Jan 28.
 Research signals: trend long 2.2x for 40% vol (12m excess +10%); carry +6.4%/yr (69th percentile for the month); IV-RV -3.9. Choppy: 3-month variance ratio 0.75 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Fat left tail: options price a 14% drop 2.2x as likely as a lognormal at ATM vol.
+- [Trade Volume Shows Most Trading Was Liquidation](https://www.admis.com/trade-volume-shows-most-trading-was-liquidation/) · ADMIS
 - [Cattle futures sharply lower ahead of direct trade](https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ1ZBanBSMWxTc3JSSnJWanJtNzZqWEF1MG9KTXYwdEQwbk5ZcEczWG1tVWQ0OHV2aVl3MzNTOUpxTlNQNVhobEctZGpBdzdTWVN4eXM2Mkk1ZGZnNVZHdkdYQS05bHVGNkN2MDVrdDZYR0k3UVNpdnBQSk9Vd19samxMU1dwQ3JrQ3hzYkJn?oc=5) · Brownfield Ag News
 - [Cattle were lower Wednesday | Closing Market Minute](https://news.google.com/rss/articles/CBMijwFBVV95cUxPZzlzbHVlT05VQ1pzdFVvU0t2MlNEWlZGcy1ZZ2FWLXNQYWdfT2tMYW91cUpWdHZDMmRXMlJoc0ZiMVc0dkUteVY0ZzE3eFFLTXVtREtWVWRsR1FjUVlPdDdJSUdTMU11U1lFcTdYZ0NWem5sNWxiUWc5ZWN4SkhsaTZJbHdFSkRiZE1JdzB5VQ?oc=5) · Brownfield Ag News
-- [Grains Close Higher While Feeder Cattle Fall Limit Down | Wednesday, Dec. 2, 2026](https://news.google.com/rss/articles/CBMitwFBVV95cUxNVTRONVVUUTFjeloxTEFVUzBYNkFna29SNUhwOUppVERoREFrdnlXakxPSHlNS2t5cGdsWTA1QWVSWTFnRFBmSXJzb0lTLXk1YlJnaHZnNlJNRTAta3VoUzdRcWZQdjFFRVZBWlhQWXE5TU81ZU1kb2ZaRlNYMlMwb3poSk8wTVVITTFvSmphSjQ4Q01mQmd3V2tQMERDOUZWcW1mSXA1MnBaVFVqNG5ZTnpjWVpYcE0?oc=5) · Successful Farming
 
 ### Dairy
 
 **Class III milk** (Dec 26, bearish). Dec 26 trades at 17.15 $/cwt (+0.2% on the week, +0.3% on the month), in a mixed trend: the daily rating is buy and the weekly neutral. RSI is 52 and ADX 13 (range-bound). Nearest support 17.07, resistance 17.20; 52-week range 15.56–18.42. Levels to watch: a close above 17.21 (20-day momentum flip) would bring trend-follower buying; below 17.02 (100-day average) adds selling; the 17.07–17.20 band is the immediate range. Next catalysts: USDA WASDE Dec 10; USDA class & component milk prices (DC/GDK settle) Jan 6; USDA class & component milk prices (DC/GDK settle) Feb 3.
 Flags: 83% of fund shorts under water.
 Research signals: trend short 1.8x for 40% vol (12m excess -19%); carry -14.3%/yr (31st percentile for the month); IV-RV -8.1. Fat left tail: options price a 6% drop 2.9x as likely as a lognormal at ATM vol.
+- [Whey Prices Plunge as Companies Turn to Protein Alternatives](https://news.google.com/rss/articles/CBMisAFBVV95cUxNZ2VuS3NmSVRWY25HMm1qcHE3S1pjeGg2WC1IVHV2U2dCX2JvWHZaQ0NNcjM4bC1aejRsTDJTd0VTZG9LOHlWVVlQNW1WalowOWx5ODZyV2ZNTDN3YllHMmZCY0pFOEwyQU5Tcng1UmFxaGcwSUFWeHhsSXoxc1E0X0dEVHllTTFXTV9VY3pfSWx1VE5JaEJLdVNWdzhCd1FnY2diU0Q1eTRvX19VRW1Tcw?oc=5) · Bloomberg.com
 
 **Class IV milk** (Dec 26, neutral). Dec 26 trades at 19.90 $/cwt (-0.3% on the week, -0.5% on the month), in a mixed trend: the daily rating is buy and the weekly buy. RSI is 50 and ADX 12 (range-bound). Nearest support 19.70, resistance 19.96; 52-week range 16.05–20.75. Levels to watch: a close above 19.96 (50-day average) would bring trend-follower buying; below 19.08 (100-day average) adds selling; the 19.70–19.96 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Jan 6; USDA class & component milk prices (DC/GDK settle) Feb 3; USDA class & component milk prices (DC/GDK settle) Mar 3.
 Flags: Funds near a 10-yr long extreme (99th pct).
 Research signals: trend long 2.0x for 40% vol (12m excess +46%); carry +5.0%/yr (68th percentile for the month); IV-RV +2.6. Crowded: managed money at the 99th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR). Fat right tail: options price a 10% rally 2.6x as likely as a lognormal at ATM vol.
+- [Whey Prices Plunge as Companies Turn to Protein Alternatives](https://news.google.com/rss/articles/CBMisAFBVV95cUxNZ2VuS3NmSVRWY25HMm1qcHE3S1pjeGg2WC1IVHV2U2dCX2JvWHZaQ0NNcjM4bC1aejRsTDJTd0VTZG9LOHlWVVlQNW1WalowOWx5ODZyV2ZNTDN3YllHMmZCY0pFOEwyQU5Tcng1UmFxaGcwSUFWeHhsSXoxc1E0X0dEVHllTTFXTV9VY3pfSWx1VE5JaEJLdVNWdzhCd1FnY2diU0Q1eTRvX19VRW1Tcw?oc=5) · Bloomberg.com
 
 ## Track record
 

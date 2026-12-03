@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 13:50 UTC",
+  "updated": "2026-12-03 17:50 UTC",
   "by": "claude",
   "views": {
     "corn": {
@@ -55,7 +55,7 @@
     "class3": {
       "view": "bearish",
       "shade": "bear2",
-      "score": -0.36
+      "score": -0.3
     },
     "class4": {
       "view": "mildly bearish",
@@ -65,17 +65,17 @@
     "palm": {
       "view": "strongly bearish",
       "shade": "bear3",
-      "score": -0.49
+      "score": -0.48
     },
     "natgas": {
       "view": "strongly bearish",
       "shade": "bear3",
-      "score": -0.54
+      "score": -0.57
     },
     "crude": {
       "view": "mildly bullish",
       "shade": "bull1",
-      "score": 0.18
+      "score": 0.14
     },
     "ulsd": {
       "view": "bullish",
@@ -85,7 +85,7 @@
     "rbob": {
       "view": "neutral",
       "shade": "neutral",
-      "score": -0.01
+      "score": 0.05
     },
     "gold": {
       "view": "strongly bearish",
@@ -93,9 +93,9 @@
       "score": -0.51
     },
     "silver": {
-      "view": "strongly bearish",
-      "shade": "bear3",
-      "score": -0.47
+      "view": "bearish",
+      "shade": "bear2",
+      "score": -0.41
     },
     "copper": {
       "view": "strongly bearish",
@@ -108,14 +108,14 @@
       "score": -0.03
     },
     "platinum": {
-      "view": "neutral",
-      "shade": "neutral",
-      "score": 0.04
+      "view": "mildly bullish",
+      "shade": "bull1",
+      "score": 0.14
     },
     "palladium": {
-      "view": "neutral",
-      "shade": "neutral",
-      "score": -0.04
+      "view": "mildly bearish",
+      "shade": "bear1",
+      "score": -0.16
     }
   },
   "alerts": {
@@ -129,12 +129,16 @@
     "hogs": [],
     "cattle": [],
     "feeders": [],
-    "class3": [],
+    "class3": [
+      "Intraday below S1 17.07 (~17.03)"
+    ],
     "class4": [],
     "palm": [],
     "natgas": [],
     "crude": [],
-    "ulsd": [],
+    "ulsd": [
+      "Intraday below S1 3.644 (~3.61)"
+    ],
     "rbob": [],
     "gold": [],
     "silver": [],
@@ -191,6 +195,10 @@
     "2026-12-02 Brent tops $96 as Iran reports two more tanker mine strikes; WTI Jan ~87.3",
     "2026-12-02 Views: cattle to mildly bullish (Dec ~223 on 222.2 support), feeders to neutral, Class III to bearish",
     "2026-12-02 Feeders limit down; Jan ~325.4 through 325.7 fund sell trigger to 325 support; live cattle close lower",
-    "2026-12-03 07:50 CT: views cattle to neutral (Dec ~220, below 222.2), feeders to mildly bearish (Jan ~325.4 on 325), Class IV to mildly bearish, crude to mildly bullish (WTI Jan ~84.8, -2.5%, US stock builds), palladium to neutral; ULSD Jan ~3.65 (-3%) tests 3.644 support; hogs Dec ~52.9 (-3.8%)"
+    "2026-12-03 07:50 CT: views cattle to neutral (Dec ~220, below 222.2), feeders to mildly bearish (Jan ~325.4 on 325), Class IV to mildly bearish, crude to mildly bullish (WTI Jan ~84.8, -2.5%, US stock builds), palladium to neutral; ULSD Jan ~3.65 (-3%) tests 3.644 support; hogs Dec ~52.9 (-3.8%)",
+    "2026-12-03 ULSD Jan -4% to ~3.61, below 3.644 S1 (Exxon lifts diesel output); WTI ~85.1 -2.1%",
+    "2026-12-03 EIA storage -24 Bcf to 3,834 (in line); natgas Jan reverses to ~3.61 +1.5%",
+    "2026-12-03 Class III Dec ~17.03 below 17.07 S1 as whey prices plunge (Bloomberg)",
+    "2026-12-03 Views: silver to bearish, platinum to mildly bullish, palladium to mildly bearish"
   ]
 }

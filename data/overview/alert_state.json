@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 17:50 UTC",
+  "updated": "2026-12-03 20:45 UTC",
   "by": "claude",
   "views": {
     "corn": {
@@ -120,7 +120,9 @@
   },
   "alerts": {
     "corn": [],
-    "soybeans": [],
+    "soybeans": [
+      "Broke below the fund sell trigger (100-day average) 1,260.77"
+    ],
     "meal": [],
     "oil": [],
     "wheat": [],
@@ -128,16 +130,20 @@
     "cotton": [],
     "hogs": [],
     "cattle": [],
-    "feeders": [],
+    "feeders": [
+      "Broke above R1 325.600"
+    ],
     "class3": [
-      "Intraday below S1 17.07 (~17.03)"
+      "Broke below S1 17.07"
     ],
     "class4": [],
     "palm": [],
     "natgas": [],
-    "crude": [],
+    "crude": [
+      "Broke below S1 84.32"
+    ],
     "ulsd": [
-      "Intraday below S1 3.644 (~3.61)"
+      "Broke below S1 3.6443"
     ],
     "rbob": [],
     "gold": [],
@@ -199,6 +205,7 @@
     "2026-12-03 ULSD Jan -4% to ~3.61, below 3.644 S1 (Exxon lifts diesel output); WTI ~85.1 -2.1%",
     "2026-12-03 EIA storage -24 Bcf to 3,834 (in line); natgas Jan reverses to ~3.61 +1.5%",
     "2026-12-03 Class III Dec ~17.03 below 17.07 S1 as whey prices plunge (Bloomberg)",
-    "2026-12-03 Views: silver to bearish, platinum to mildly bullish, palladium to mildly bearish"
+    "2026-12-03 Views: silver to bearish, platinum to mildly bullish, palladium to mildly bearish",
+    "2026-12-03 14:45 CT: WTI Jan ~84.2 (-3.2%) below 84.32 S1; soybeans Jan ~1,262 on 100-day fund trigger 1,260.8; feeders Jan ~327.6 back above 325.6; natgas Jan ~3.685 (+3.7%); ULSD ~3.59 (-4.7%). No view changes."
   ]
 }

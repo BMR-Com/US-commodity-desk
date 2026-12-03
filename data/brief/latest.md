@@ -1,12 +1,12 @@
-# Morning brief · Thu Dec 03, 2026 07:57 AM ET
+# Morning brief · Thu Dec 03, 2026 08:41 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-03 12:57 UTC). CME open interest from 20261201. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-03 13:41 UTC). CME open interest from 20261201. Research only, not investment advice.
 
 ## Key points
 
 - Biggest moves vs prior settle: Lean hogs -2.100 (-3.8%); Feeder cattle -8.500 (-2.5%); Live cattle -4.650 (-2.1%).
 - Today: EIA Weekly Natural Gas Storage Report 10:30 AM ET; USDA weekly export sales 8:30 AM ET; CFTC cotton on-call report 3:30 PM ET; Buenos Aires Grain Exchange crop progress (weekly).
-- 2 flash export sale announcement(s) in the last 3 days, latest: Private exporters reported sales of 198,000 MT of soybeans for delivery to China during MY 2026/2027.
+- 1 flash export sale announcement(s) in the last 3 days, latest: Private exporters reported sales of 198,000 MT of soybeans for delivery to China during MY 2026/2027.
 - Strongest desk views: Soybeans strongly bullish.
 - Macro backdrop for ags: headwind (-6).
 
@@ -48,13 +48,13 @@ Jobs: payrolls +165k in 2026-10 (3-month average +137k), unemployment 4.1% (-0.1
 Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl −; mxn −; risk 0; energy −; china −; breadth −. Strongest ag/soft over the month: Cotton +14.1%; weakest: Lean hogs -9.5%. Key releases ahead: US Average Hourly Earnings m/m (12-04 8:30 AM ET); US Non-Farm Employment Change (12-04 8:30 AM ET); US Unemployment Rate (12-04 8:30 AM ET).
 
 - **Rates**: US 10-year n/a% (n/a bp in a month), 2-year n/a% (n/a bp); 2s10s curve n/a bp (n/a bp in a month). Yields are little changed on the month. T-bill yield 4.21% sets the cost of carrying inventory.
-- **Dollar & farm currencies**: Dollar index 104.86 (+2.9% in a month, +6.7% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.624 (+3.4% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.648 (+0.0%); USD/MXN 19.62 (+5.7%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
+- **Dollar & farm currencies**: Dollar index 104.91 (+3.0% in a month, +6.7% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.616 (+3.3% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.658 (+0.2%); USD/MXN 19.66 (+5.9%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
 - **Risk appetite**: S&P 500 -1.9% in a month (+8.1% YTD); VIX 21.6. Neutral risk backdrop. 
-- **Energy**: WTI 85.58 $/bbl (-9.7% in a month), Brent 91.23, ULSD 3.696 $/gal (-16.6%), natural gas 3.50 (+3.2%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. 
-- **China & industrial demand**: Copper -13.4% in a month, Shanghai Composite +1.5%, Hang Seng -4.2%, yuan -0.0% vs USD. Soft China/industrial signals point to weaker import demand. 
-- **Commodity breadth**: 8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -6.8% in a month; gold -4.8%. 
+- **Energy**: WTI 85.25 $/bbl (-10.0% in a month), Brent 90.94, ULSD 3.667 $/gal (-17.2%), natural gas 3.50 (+3.3%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. 
+- **China & industrial demand**: Copper -13.3% in a month, Shanghai Composite +1.5%, Hang Seng -4.2%, yuan -0.2% vs USD. Soft China/industrial signals point to weaker import demand. 
+- **Commodity breadth**: 8 of 33 commodities trade above their 50-day average (24%); S&P GSCI -6.8% in a month; gold -4.6%. 
 
-Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,324.250 (-1.22% d/d); S&P 500 7,401.260 (-0.04% d/d); VIX 21.650 (+17.79% d/d); US 10-year 5.076 (+2 bp d/d); US dollar index 104.864 (+0.02% d/d); EUR/USD 1.084 (-0.19% d/d); USD/BRL 5.624 (+0.59% d/d); USD/CNY 6.648 (-0.23% d/d); WTI crude 85.580 (-1.62% d/d); Natural gas 3.499 (-1.49% d/d); Gold 3,780.100 (+2.73% d/d); Copper 5.633 (-0.67% d/d); S&P GSCI 671.878 (-0.00% d/d).
+Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,333.000 (-1.10% d/d); S&P 500 7,401.260 (-0.04% d/d); VIX 21.560 (+17.30% d/d); US 10-year 5.076 (+2 bp d/d); US dollar index 104.910 (+0.07% d/d); EUR/USD 1.083 (-0.28% d/d); USD/BRL 5.616 (+0.45% d/d); USD/CNY 6.658 (-0.08% d/d); WTI crude 85.250 (-2.00% d/d); Natural gas 3.503 (-1.38% d/d); Gold 3,788.200 (+2.95% d/d); Copper 5.638 (-0.58% d/d); S&P GSCI 671.878 (-0.00% d/d).
 
 _Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context._
 
@@ -80,14 +80,13 @@ Board crush 1.941 $/bu (10-yr pct 81), oil share 45.2%. Soybean / corn price rat
 ## Flash export sales (last 3 days)
 
 - 2026-12-01: Private exporters reported sales of 198,000 MT of soybeans for delivery to China during MY 2026/2027.
-- 2026-11-30: Private exporters reported the following sales activities for MY 2026/2027: 540,000 MT of soybeans for delivery to China and 486,000 MT of soybeans to unknown destinations.
 
 ## Technical outlook by market
 
 ### Grains & oilseeds
 
 **Corn** (Dec 26, bearish). Dec 26 trades at 451.75 ¢/bu (+2.7% on the week, +2.1% on the month), in a down trend: the daily rating is buy and the weekly sell. RSI is 52 and ADX 29 (trending). Nearest support 451.00, resistance 452.50; 52-week range 425.75–549.75. Levels to watch: a close above 455.50 (20-day breakout high) would bring trend-follower buying; below 443.27 (20-day momentum flip) adds selling; the 451.00–452.50 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
-Flags: 90% of fund shorts under water; Dec 26 / Mar 27 at 80% of full carry; Desk export projection -12% vs USDA; Weather watch: Rafaela, Santa Fe; Pergamino, N Buenos Aires.
+Flags: 90% of fund shorts under water; Dec 26 / Mar 27 at 80% of full carry; Desk export projection -14% vs USDA; Weather watch: Rafaela, Santa Fe; Pergamino, N Buenos Aires.
 Research signals: trend short 1.9x for 40% vol (12m excess -9%); carry -13.2%/yr (25th percentile for the month); IV-RV +0.4. Fat right tail: options price a 18% rally 2.0x as likely as a lognormal at ATM vol.
 - [French maize imports surge in November after dire harvest](https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeFd5czkwYWJOU2ppOFp2RE8xSTFMbFk1SkdFQkxUT1YwSTZjTlctelZVNGRaOF80RDFCNTdHSzlCZFg2ejBVMVZfalJiOEliZm5pY2UybXJaRU9ORGRzX19PYU5IQzRPcUVtZjRBZFdieGQ1LUVIXzdDbjlEejB4d0ZiUURPek1nRlhGYXR5LVY4ZDBZS3MtS3lGaTE5c2FveUVfY0t5aXV3QQ?oc=5) · Reuters
 - [Grain Prices Rise as Corn Breaks November High and Soybeans Gain](https://news.google.com/rss/articles/CBMiogFBVV95cUxQRm42dDNmdDh6LXZhX0hDY0paclBfdzlQOW1rU2NHNTVhd3ZrT1dLcFlZTG55VDdyOVRPeXphX21BNUdDbk8tQjdOdFc0Qk5BeTl1TG9xYS1sanZyVnhRU1pMOVFSYTd2MEJoRzRHVDFkeVRkaFhIcDhWVURTc0tQb1R5cDYwSmVybFdmcVNxeEZsNXdFOFRkZHYxQy0taUJqMVE?oc=5) · AgroLatam
@@ -101,18 +100,17 @@ Research signals: trend long 2.4x for 40% vol (12m excess +6%); carry -2.1%/yr (
 - [Soybeans Pullback from Early Highs for Slight Midday Gains](https://news.google.com/rss/articles/CBMipAFBVV95cUxPa0M1OFdlLXdaanV6ajVRWk04N2pFT0c5T1Nhb2ZKdHdPVjRwTXZvUVJZeEtVQ0laYUt0d3BoYWt6UDZsZ0xuN05vX1dwMXpVZnV3ZURWbVE0MjhWYVN6aHpVTkJJUmRtenpSWi04WEpLOVRKSUZBajlFMWhRclltN0hWd05sV1dhRTE0RjhIak9zeXFGYm9FckxoZGFpOHpwOFNoRw?oc=5) · Barchart.com
 
 **Soybean meal** (Dec 26, bullish). Dec 26 trades at 365.7 $/st (+1.1% on the week, +15.0% on the month), in an up trend: the daily rating is buy and the weekly strong buy. RSI is 69 and ADX 33 (trending). Nearest support 344.2, resistance 369.1; 52-week range 299.1–376.9. Levels to watch: below 351.6 (60-day momentum flip) adds selling; the 344.2–369.1 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
-Flags: Funds near a 10-yr long extreme (91th pct); Desk export projection -15% vs USDA; Weather watch: Rafaela, Santa Fe; Pergamino, N Buenos Aires.
+Flags: Funds near a 10-yr long extreme (91th pct); Desk export projection -14% vs USDA; Weather watch: Rafaela, Santa Fe; Pergamino, N Buenos Aires.
 Research signals: trend long 1.9x for 40% vol (12m excess +12%); carry -1.0%/yr (58th percentile for the month); IV-RV +5.8. Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Crowded: managed money at the 85th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR).
 - [Soymeal Current Outlier As Ags Are Higher](https://www.admis.com/soymeal-current-outlier-as-ags-are-higher/) · ADMIS
 - [USDA revises soybean meal figures, raising fresh concerns over agricultural data reliability](https://news.google.com/rss/articles/CBMixgFBVV95cUxPT0FYTEMzdGc2UjR6NENMaFM2cENDb20xX2cwNUVzcTN1Y2JCNmdiMEZGRjBLYm11dGI0anFrRFlOZnVEN3g5R25HTzlYdTVPZVlKSE9OR3oxZGd1YmhyR1l2VjFzWHUzQzFqUXd5elRydnpDbjhUMS1KNGtkakJPM3VlcE5TUkJnNWdNSEFtSUFUZ2ZwTzZ1di1KQzQtTHZyMDE0R205LVdEdHkwck5veTJCdUFKbmdhWVlBM2dMSkhuZl9ub0E?oc=5) · AgroLatam
 - [USDA sharply raises September US soymeal estimate after suspect data](https://news.google.com/rss/articles/CBMivAFBVV95cUxPeDlENFl0bmJNa1oxMlJMaDZfdTdKMFd2MEZhTTB2a25mWHhiSVdjTHJULTFVeGpCeXI5ODlTSE9XM2VCWjhRd0ZSOEhqdjlHdG16SHc4M1JCSWhEWHpUMThhazM3MmRZa0pIcnREZTlwRGcwbEpsZEU5Mkc1bFhqOU5fNWp3OFpJM1dOT3VCMFZJeXFzR05UQnlhQUVGWFhRX2lqaVlKdTBUZ2FsVjlyZVZvSzdia2ZTVHVMWQ?oc=5) · Reuters
 
 **Soybean oil** (Dec 26, bearish). Dec 26 trades at 60.09 ¢/lb (+3.5% on the week, -8.0% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 40 and ADX 39 (trending). Nearest support 57.35, resistance 64.20; 52-week range 48.53–74.55. Levels to watch: a close above 63.61 (20-day momentum flip) would bring trend-follower buying; below 51.24 (250-day momentum flip) adds selling; the 57.35–64.20 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
-Flags: Desk export projection -20% vs USDA; Weather watch: Rafaela, Santa Fe; Pergamino, N Buenos Aires.
+Flags: Desk export projection -21% vs USDA; Weather watch: Rafaela, Santa Fe; Pergamino, N Buenos Aires.
 Research signals: trend long 1.7x for 40% vol (12m excess +16%); carry -4.6%/yr (41st percentile for the month); IV-RV -1.2.
 - [Soybean oil slides back](https://news.google.com/rss/articles/CBMidEFVX3lxTFBQTC0xWjR1aVQzbTJvR21FVmx3MXZKTW5rRU55YlpxaFBFYzVRX0pIZlVrN0V4S1JYeEhSTFlfWXhVeWhfOEN2Y1haOUNoa2taOFgtRlM3ejZvajNlVFl5a2VScEtCVktrS0l6Q0ZCUTJYaGJ5?oc=5) · World Grain
 - [Palm Oil Rises as Chinese and Indian Buying Boost Sentiment](https://news.google.com/rss/articles/CBMirwFBVV95cUxNS2ZVUkZBRWJYWVNWXzM0d0pWVmZpSzFfY3ZKWGpOSVZhMXNBcjlZNmJIMjZEN0lqYzFiVjJWbTBuaWhHWjRPajZfeWphTGFOTTUzM1d2dWdJeVl1TnFRRHlpS21WMGZXS0lsYVlEZ1NwUHI3V0Rna1hUY3BWTm5WVDBOT0tkclk2czF1b3plNGNpbjhlaF85YnZtY3ZKSF9mb0ZPZXRtY3V6YnBzUlZN?oc=5) · Bloomberg.com
-- [Soybean futures get a boost from soybean oil and soybean meal](https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjB4MHR5TURjN0p2dS1ncGZnUDRHcTFvQmsxR2NHc29mLUFOeDNCUi1uTGliWVVfUGprVjJ6Wmk4NjlsdVVkSnFqZHd5U0tfdEJENF91ZlNBbzEzZGcxZDN0ZHdVd1NkWjl3X1RwNW5NRjlIWmFXNE5MUDRzS1NaZDB2d1J1WDFzb09nVVZSb1VYc21nTFphTkxYdXZ4Vlh4UDNhTTZXRnM?oc=5) · Barchart.com
 
 **Chicago wheat** (Dec 26, bearish). Dec 26 trades at 564.50 ¢/bu (-0.9% on the week, -6.9% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 33 and ADX 54 (trending). Nearest support 559.50, resistance 578.00; 52-week range 557.25–795.00. Levels to watch: a close above 569.12 (250-day momentum flip) would bring trend-follower buying; the 559.50–578.00 band is the immediate range. Next catalysts: USDA weekly export sales Dec 3; USDA WASDE Dec 10; USDA weekly export sales Dec 10.
 Flags: Dec 26 / Mar 27 at 136% of full carry; Weather watch: Bahía Blanca, S Buenos Aires.

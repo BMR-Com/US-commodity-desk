@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T17:31",
+ "generated": "2026-12-03T21:28",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -7,7 +7,7 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -10.2 HDD on matched dates (\u2248+16 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -11.7 HDD on matched dates (\u2248+19 Bcf)",
    "role": "trigger"
   },
   {
@@ -69,23 +69,23 @@
   }
  },
  "trend_72h": {
-  "avg_hdd": -10.2,
-  "bcf": -16,
+  "avg_hdd": -11.7,
+  "bcf": -19,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -10.8,
+    "hdd": -8.1,
     "days": 8,
-    "vs_run": "2026-12-01T10:18"
+    "vs_run": "2026-12-01T16:41"
    },
    "ECMWF ENS": {
-    "hdd": -6.4,
+    "hdd": -6.9,
     "days": 13,
-    "vs_run": "2026-12-01T10:18"
+    "vs_run": "2026-12-01T16:41"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -13.5,
+    "hdd": -20.0,
     "days": 13,
-    "vs_run": "2026-12-01T10:18"
+    "vs_run": "2026-12-01T16:41"
    }
   }
  },
@@ -104,10 +104,10 @@
     "wk3": {
      "from": "2026-12-17",
      "to": "2026-12-23",
-     "mean": -27.3,
-     "p10": -57.8,
-     "p90": 7.7,
-     "share_cold": 0.194,
+     "mean": -27.4,
+     "p10": -61.1,
+     "p90": 7.9,
+     "share_cold": 0.129,
      "chg_24h": null
     },
     "wk4": {

@@ -1,6 +1,6 @@
-# Morning brief · Fri Dec 04, 2026 03:20 AM ET
+# Morning brief · Fri Dec 04, 2026 03:25 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-04 08:20 UTC). CME open interest from 20261202. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-04 08:25 UTC). CME open interest from 20261202. Research only, not investment advice.
 
 ## Key points
 

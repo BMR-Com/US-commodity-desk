@@ -1349,46 +1349,136 @@
      "ccc_loan_value": 51.78
     }
    }
+  },
+  "2026-11": {
+   "narrative": "Spot cotton quotations were 137 points higher than the previous month. The average spot quotation in the seven designated markets for color 41, leaf 4, staple 34, mike 35-36 and 43-49, strength of 27.0-28.9 grams per tex, and uniformity of 81.0-81.9 units was 76.31 cents per pound in November 2026. This compares with 74.94 from the previous month. The average basis for the base quality at the end of November was 375 points off the ICE March 2027 No. 2 futures contract. Spot transactions reported in the designated markets for November totaled 180,801 running bales.",
+   "published": "12/03/2026 15:21:45",
+   "basis_pts": -375.0,
+   "basis_vs": "March 2027",
+   "bales": 180801.0,
+   "markets": {
+    "Total US Upland": {
+     "bales_month": 180801.0,
+     "bales_my": 272773.0,
+     "avg_41": 76.31,
+     "avg_31": 82.24,
+     "hi_41": 81.13,
+     "lo_41": 72.47,
+     "ccc_loan_value": 54.88
+    },
+    "American Pima": {
+     "bales_month": 0.0,
+     "bales_my": 0.0,
+     "avg_41": null,
+     "avg_31": null,
+     "hi_41": null,
+     "lo_41": null,
+     "ccc_loan_value": 99.62
+    },
+    "Desert Southwest": {
+     "bales_month": 641.0,
+     "bales_my": 1187.0,
+     "avg_41": 72.55,
+     "avg_31": 78.55,
+     "hi_41": 77.63,
+     "lo_41": 69.29,
+     "ccc_loan_value": 55.99
+    },
+    "East Texas - South Texas": {
+     "bales_month": 49090.0,
+     "bales_my": 109954.0,
+     "avg_41": 74.02,
+     "avg_31": 79.18,
+     "hi_41": 78.38,
+     "lo_41": 71.29,
+     "ccc_loan_value": 55.57
+    },
+    "North Delta": {
+     "bales_month": 50149.0,
+     "bales_my": 60082.0,
+     "avg_41": 79.39,
+     "avg_31": 83.72,
+     "hi_41": 84.13,
+     "lo_41": 74.79,
+     "ccc_loan_value": 55.74
+    },
+    "San Joaquin Valley": {
+     "bales_month": 0.0,
+     "bales_my": 0.0,
+     "avg_41": 72.8,
+     "avg_31": 85.2,
+     "hi_41": 77.88,
+     "lo_41": 69.54,
+     "ccc_loan_value": 56.81
+    },
+    "South Delta": {
+     "bales_month": 2746.0,
+     "bales_my": 3359.0,
+     "avg_41": 79.39,
+     "avg_31": 83.81,
+     "hi_41": 84.13,
+     "lo_41": 74.79,
+     "ccc_loan_value": 55.22
+    },
+    "Southeast": {
+     "bales_month": 36286.0,
+     "bales_my": 41360.0,
+     "avg_41": 80.55,
+     "avg_31": 86.05,
+     "hi_41": 85.38,
+     "lo_41": 76.54,
+     "ccc_loan_value": 53.75
+    },
+    "West Texas - Kansas - Oklahoma": {
+     "bales_month": 41889.0,
+     "bales_my": 56831.0,
+     "avg_41": 75.44,
+     "avg_31": 79.19,
+     "hi_41": 80.38,
+     "lo_41": 71.04,
+     "ccc_loan_value": 51.09
+    }
+   }
   }
  },
  "ccc_loans": {
-  "as_of": "2026-10",
+  "as_of": "2026-11",
   "rows": [
    {
     "crop": "2025",
     "disbursed": "2026-01",
     "matures": "2026-10",
     "made": 1139799.0,
-    "repaid": 1139353.0,
-    "forfeit": null,
-    "outstanding": 446.0
+    "repaid": 1139793.0,
+    "forfeit": 6.0,
+    "outstanding": 0.0
    },
    {
     "crop": "2025",
     "disbursed": "2026-02",
     "matures": "2026-11",
     "made": 340052.0,
-    "repaid": 304160.0,
+    "repaid": 339884.0,
     "forfeit": null,
-    "outstanding": 35892.0
+    "outstanding": 168.0
    },
    {
     "crop": "2025",
     "disbursed": "2026-03",
     "matures": "2026-12",
     "made": 74574.0,
-    "repaid": 71088.0,
+    "repaid": 71544.0,
     "forfeit": null,
-    "outstanding": 3486.0
+    "outstanding": 3030.0
    },
    {
     "crop": "2025",
     "disbursed": "2026-04",
     "matures": "2027-01",
     "made": 39421.0,
-    "repaid": 38455.0,
+    "repaid": 38917.0,
     "forfeit": null,
-    "outstanding": 966.0
+    "outstanding": 504.0
    },
    {
     "crop": "2025",
@@ -1407,60 +1497,6 @@
     "repaid": 43321.0,
     "forfeit": null,
     "outstanding": 0.0
-   },
-   {
-    "crop": "2025",
-    "disbursed": "Crop Ye",
-    "matures": "",
-    "made": 8174197.0,
-    "repaid": 8131294.0,
-    "forfeit": 26.0,
-    "outstanding": 42877.0
-   },
-   {
-    "crop": "2026",
-    "disbursed": "2026-08",
-    "matures": "2027-05",
-    "made": 14843.0,
-    "repaid": 5377.0,
-    "forfeit": null,
-    "outstanding": 9466.0
-   },
-   {
-    "crop": "2026",
-    "disbursed": "2026-09",
-    "matures": "2027-06",
-    "made": 149696.0,
-    "repaid": 52935.0,
-    "forfeit": null,
-    "outstanding": 96761.0
-   },
-   {
-    "crop": "2026",
-    "disbursed": "2026-10",
-    "matures": "2027-07",
-    "made": 1221074.0,
-    "repaid": 58357.0,
-    "forfeit": null,
-    "outstanding": 1162717.0
-   },
-   {
-    "crop": "2026",
-    "disbursed": "2026-11",
-    "matures": "2027-08",
-    "made": 13400.0,
-    "repaid": 0.0,
-    "forfeit": null,
-    "outstanding": 13400.0
-   },
-   {
-    "crop": "2026",
-    "disbursed": "Crop Ye",
-    "matures": "",
-    "made": 1399013.0,
-    "repaid": 116669.0,
-    "forfeit": null,
-    "outstanding": 1282344.0
    },
    {
     "crop": "2025",
@@ -1497,8 +1533,80 @@
     "repaid": 2481788.0,
     "forfeit": 15.0,
     "outstanding": 0.0
+   },
+   {
+    "crop": "2025",
+    "disbursed": "Crop Ye",
+    "matures": "",
+    "made": 8174197.0,
+    "repaid": 8168376.0,
+    "forfeit": 32.0,
+    "outstanding": 5789.0
+   },
+   {
+    "crop": "2026",
+    "disbursed": "2026-08",
+    "matures": "2027-05",
+    "made": 14843.0,
+    "repaid": 8131.0,
+    "forfeit": null,
+    "outstanding": 6712.0
+   },
+   {
+    "crop": "2026",
+    "disbursed": "2026-09",
+    "matures": "2027-06",
+    "made": 149696.0,
+    "repaid": 83721.0,
+    "forfeit": null,
+    "outstanding": 65975.0
+   },
+   {
+    "crop": "2026",
+    "disbursed": "2026-10",
+    "matures": "2027-07",
+    "made": 1228073.0,
+    "repaid": 253574.0,
+    "forfeit": null,
+    "outstanding": 974499.0
+   },
+   {
+    "crop": "2026",
+    "disbursed": "2026-11",
+    "matures": "2027-07",
+    "made": 13.0,
+    "repaid": 0.0,
+    "forfeit": null,
+    "outstanding": 13.0
+   },
+   {
+    "crop": "2026",
+    "disbursed": "2026-11",
+    "matures": "2027-08",
+    "made": 2249738.0,
+    "repaid": 62436.0,
+    "forfeit": null,
+    "outstanding": 2187302.0
+   },
+   {
+    "crop": "2026",
+    "disbursed": "2026-12",
+    "matures": "2027-09",
+    "made": 38392.0,
+    "repaid": 0.0,
+    "forfeit": null,
+    "outstanding": 38392.0
+   },
+   {
+    "crop": "2026",
+    "disbursed": "Crop Ye",
+    "matures": "",
+    "made": 3680755.0,
+    "repaid": 407862.0,
+    "forfeit": null,
+    "outstanding": 3272893.0
    }
   ]
  },
- "latest": "2026-10"
+ "latest": "2026-11"
 }

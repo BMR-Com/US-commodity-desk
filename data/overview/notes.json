@@ -3,204 +3,192 @@
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "4 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "fundamental": "French maize imports jumped in November after a poor EU harvest, a small plus for export competition, while Missouri ear-rot and mycotoxin reports point to quality discounts rather than lost volume. Mar is drifting ~0.4% lower with the complex.",
       "events": [
-        "French maize imports surge in November after dire harvest (Reuters, 2026-12-03)",
-        "Ag Market View for Dec 3.2026 (ADMIS, 2026-12-03)",
-        "Missouri researchers investigate mycotoxins in corn after increased ear rot reports (Brownfield Ag News, 2026-12-03)"
-      ]
+        "French maize imports surge after a dire harvest (Reuters)",
+        "Missouri researchers probe mycotoxins after more ear-rot reports (Brownfield)",
+        "Mar ~463 (-0.4%) (CBOT/Yahoo)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "soybeans": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 2 up, 4 down by keyword).",
+      "fundamental": "Export sales rebounded and inspections are still ahead of last year, but meal-led selling pushed Jan through its 50-day average, the fund sell trigger. Early talk of more US soybean acres in 2027 is a longer-run headwind.",
       "events": [
-        "Soybeans Fall as Meal Leads the Way (Barchart.com, 2026-12-03)",
-        "U.S. Soybean Export Inspections Remain Ahead of Last Year (RFD-TV, 2026-12-03)",
-        "Soybean Complex Hit With Selling Pressure, Livestock Futures Rebound | Thursday, Dec. 3, 2026 (Successful Farming, 2026-12-03)"
-      ]
+        "Jan ~1,252 (-0.8%), below the 1,259 50-day fund trigger (CBOT/Yahoo)",
+        "Soybean export sales bounce back; inspections ahead of a year ago (Brownfield, RFD-TV)",
+        "US growers expected to expand soybean acres in 2027 (Brownfield)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "meal": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "fundamental": "Meal led the soy complex lower on Thursday and is softer again overnight; nothing new on crush or Argentine supply to change the export picture.",
       "events": [
-        "Soybeans Fall as Meal Leads the Way (Barchart.com, 2026-12-03)",
-        "Soybeans Falling on Thursday Despite Export Business, as Meal Leads the Way (Barchart.com, 2026-12-03)",
-        "USDA Proposes School Meal Overhaul and Draft Ultra-Processed Food Definition; Ag Groups Respond (American Ag Network, 2026-12-03)"
-      ]
+        "Soybeans fall as meal leads the way (Barchart)",
+        "Jan meal ~350.5 (-0.7%) (CBOT/Yahoo)",
+        "Argentina moves to stem a month-long peso slide (Bloomberg)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "oil": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "fundamental": "Soyoil is following crude and diesel lower (-1.7%) with no new biofuel-policy headline; the energy link is doing the work today.",
       "events": [
-        "Jan ~59.95 (-0.8%) (CBOT/TradingView)",
-        "WTI -3%, ULSD -4.7% (NYMEX/TradingView)",
-        "Petroleum futures retreat on US stock builds (WSJ)"
-      ]
+        "Jan soyoil ~58.9 (-1.7%) (CBOT/Yahoo)",
+        "WTI -2.4%, ULSD -2.7% on supply-glut worries (NYMEX/Yahoo)",
+        "Exxon lifts diesel output (WSJ)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "wheat": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "5 headlines in the last 30 hours; the news flow is mixed on supply and demand, price reports mixed (1 supply-tight, 1 supply-loose, 0 up, 0 down by keyword).",
+      "fundamental": "Import tender activity is busy (Pakistan drew offers for 1.5 mt, Tunisia and Taiwan in the market), giving demand some support, and El Niño risk to southern-hemisphere crops is being talked up. Supplies remain ample, so it is steadying rather than turning the market.",
       "events": [
-        "Tunisia tenders to buy 125,000 tons soft wheat and 75,000 tons feed barley, traders say (Reuters, 2026-12-04)",
-        "ADMISI London Wheat Report: ICE Feed Wheat 2 December 2026 (ADMIS, 2026-12-03)",
-        "Wheat Closes Mixed Despite Increased Export Business (Barchart.com, 2026-12-03)"
-      ]
+        "Pakistan receives offers in 1.5 mt wheat tender (Reuters)",
+        "Tunisia and Taiwan (US-origin) tender for wheat (Reuters)",
+        "Strong El Niño could hit global food output (Farm Progress)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "kc": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "5 headlines in the last 30 hours; the news flow is mixed on supply and demand, price reports mixed (1 supply-tight, 1 supply-loose, 0 up, 0 down by keyword).",
+      "fundamental": "Taiwan's US-origin tender and broader import buying (Pakistan, Tunisia) are a modest positive for HRW demand; Mar KC is edging higher with Chicago.",
       "events": [
-        "Tunisia tenders to buy 125,000 tons soft wheat and 75,000 tons feed barley, traders say (Reuters, 2026-12-04)",
-        "ADMISI London Wheat Report: ICE Feed Wheat 2 December 2026 (ADMIS, 2026-12-03)",
-        "Wheat Closes Mixed Despite Increased Export Business (Barchart.com, 2026-12-03)"
-      ]
+        "Taiwan tenders for ~100k t of US-origin wheat (Reuters)",
+        "Pakistan gets offers in 1.5 mt tender (Reuters)",
+        "Mar KC ~634.5 (+0.2%) (KCBT/Yahoo)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "cotton": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "fundamental": "Nothing new on the supply side overnight; old-crop Mar is pressing the 88.6 area just under the 89.80 breakout that would flip trend funds to buyers. The firmer tape is coming despite weaker crude and the real, so the bid looks like old-crop tightness rather than macro; watch certificated stock grades into Mar, since a build in high-grade certs would hand shorts deliverable cotton.",
       "events": [
-        "Mar ~88.8 (+0.4%), high 89.5, settling around 88.6 resistance (ICE/TradingView)",
-        "WTI -3% and diesel -4.7% drag on the outside markets (NYMEX/TradingView)",
-        "No new US export-sales or certificate surprise for cotton (USDA, ICE)"
-      ]
+        "Mar ~88.5, testing 88.6 resistance below the 89.80 55-day high (ICE/Yahoo)",
+        "USDA extends ARC/PLC enrollment window, no market impact (Cotton Grower)",
+        "WTI -2.4% and the real -1.9% weigh on the wider complex (NYMEX, Yahoo)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "hogs": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "fundamental": "Hogs bounced on Thursday and the new USDA school-meals rule that raises protein servings is a small positive for pork demand; no change to the supply picture.",
       "events": [
-        "Hogs Rally on Thursday (Barchart.com, 2026-12-03)",
-        "Pork producers welcome new USDA school meals rule (National Hog Farmer, 2026-12-03)",
-        "Hogs Posting Midday Gains (Barchart.com, 2026-12-03)"
-      ]
+        "Hogs rally Thursday; Feb ~58.35 (+1.1%) (Barchart, CME/Yahoo)",
+        "Pork producers welcome USDA school-meals rule (National Hog Farmer)",
+        "USDA school lunch reform aims at more 'real food' (DTN)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "cattle": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "5 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (2 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "fundamental": "Fresh commentary underlines tight fed-cattle supplies and high beef prices into 2027, which strengthens feedlots' hand in cash trade; Thursday's firmness came mostly on liquidation-type volume.",
       "events": [
-        "Trade Volume Shows Most Trading Was Liquidation (ADMIS, 2026-12-03)",
-        "Iowa farmers morph muddy mess into reliable cattle water source (Farm Progress, 2026-12-04)",
-        "Tight Cattle Supplies Could Strengthen Feedlot Bargaining Power (RFD-TV, 2026-12-03)"
-      ]
+        "Tight supplies seen keeping beef prices high through 2027 (Drovers)",
+        "Tight supplies could boost feedlot bargaining power (RFD-TV)",
+        "Feb LC ~224.1 (+0.3%); trade volume mostly liquidation (CME/Yahoo, ADMIS)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "feeders": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "5 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (2 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "fundamental": "Same tight-supply story as fed cattle supports the feeder index, but futures stay at a wide discount to cash; nothing new on screwworm or Mexican feeder imports.",
       "events": [
-        "Trade Volume Shows Most Trading Was Liquidation (ADMIS, 2026-12-03)",
-        "Iowa farmers morph muddy mess into reliable cattle water source (Farm Progress, 2026-12-04)",
-        "Tight Cattle Supplies Could Strengthen Feedlot Bargaining Power (RFD-TV, 2026-12-03)"
-      ]
+        "Jan feeders ~327.9 (+0.8%) (CME/Yahoo)",
+        "Tight supplies seen keeping beef prices high through 2027 (Drovers)",
+        "Most trading was liquidation (ADMIS)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "class3": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "fundamental": "Whey prices are sliding as food makers switch to alternative proteins, a direct drag on Class III value alongside soft cheese; dairy was left out of USDA's fuel relief program.",
       "events": [
-        "Whey Prices Plunge as Companies Turn to Protein Alternatives (Bloomberg.com, 2026-12-03)",
-        "ADC says USDA’s Harvest Fuel Relief Program doesn’t account for dairy (Brownfield Ag News, 2026-12-03)"
-      ]
+        "Whey prices plunge as companies turn to protein alternatives (Bloomberg)",
+        "ADC says USDA Harvest Fuel Relief misses dairy (Brownfield)",
+        "Dec Class III ~17.09 (CME/Yahoo)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "class4": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "fundamental": "Butter is softer (-1.5%) while NDM holds; whey's slump matters less for Class IV, which stays the firmer of the two classes.",
       "events": [
-        "Whey Prices Plunge as Companies Turn to Protein Alternatives (Bloomberg.com, 2026-12-03)",
-        "ADC says USDA’s Harvest Fuel Relief Program doesn’t account for dairy (Brownfield Ag News, 2026-12-03)"
-      ]
+        "Dec butter ~1.31 (-1.5%), NDM ~1.94 (CME/Yahoo)",
+        "Whey prices plunge on protein substitution (Bloomberg)",
+        "Dec Class IV ~19.96 (CME/Yahoo)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "palm": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "fundamental": "No new palm-specific news; weaker crude and soyoil (-1.7%) cut biodiesel support while Malaysian stocks are already high.",
       "events": [
-        "Bursa palm ~4,169 (-0.2%) (Bursa/TradingView)",
-        "Crude -3% on US stock builds (NYMEX/TradingView)",
-        "Palm oil rose on Chinese and Indian buying earlier in the week (Bloomberg)"
-      ]
+        "Bursa Jan ~4,191 (Bursa/TradingView)",
+        "Soyoil -1.7%, WTI -2.4% (CBOT, NYMEX/Yahoo)",
+        "Chinese and Indian buying lifted palm earlier in the week (Bloomberg)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "natgas": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "7 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (1 supply-tight, 0 supply-loose, 4 up, 2 down by keyword).",
+      "fundamental": "The 24 Bcf storage draw was half the 5-year norm, and more LNG supply (LNG Canada back from maintenance, European gas -4.5% on rising flows) leans bearish for export pull; Jan is ~1% lower.",
       "events": [
-        "Natural Gas Gains 3% After Storage Report (WSJ, 2026-12-03)",
-        "Natural Gas Storage Thins by 24 Bcf (WSJ, 2026-12-03)",
-        "COMMENTARY: Asia's LNG imports set for 2026 drop as Iran conflict bites (Reuters, 2026-12-03)"
-      ]
+        "Storage draw 24 Bcf vs ~48 five-year average (EIA, WSJ)",
+        "European gas falls 4.5% as LNG flows rise (OilPrice.com)",
+        "LNG Canada advances expansion as maintenance ends (NGI)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "crude": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "7 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported lower (2 supply-tight, 1 supply-loose, 0 up, 5 down by keyword).",
+      "fundamental": "The market is shrugging off escalating attacks on Gulf energy infrastructure and Iranian threats to pipelines and terminals, focusing instead on rising US stocks and an OPEC fight over market share ahead of an expected glut. WTI is down ~2.4% and through its first two supports.",
       "events": [
-        "Oil settles $2 per barrel lower as market weighs mounting supply and Gulf tanker attacks (Reuters, 2026-12-03)",
-        "Crude Oil Settles Lower on Supply View (WSJ, 2026-12-03)",
-        "Oil Prices Fall as Rising U.S. Inventories Offset Middle East Supply Fears (WSJ, 2026-12-03)"
+        "Oil slides despite escalating attacks on Gulf energy sites; Iran threatens export terminals (OilPrice.com)",
+        "OPEC members spar over market share; Iraq rules out leaving (OilPrice.com)",
+        "WTI ~82.3 (-2.4%), Brent ~90.7 after $2 drop Thursday on US builds (NYMEX/Yahoo, Reuters, WSJ)"
       ],
-      "claude_fund_score": 0.25,
-      "fund_score": 0.25
+      "fund_score": 0.1,
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "ulsd": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "fundamental": "Exxon raising diesel output adds to supply as crude falls; Jan ULSD is down ~2.7%, though distillate stocks are still well below normal.",
       "events": [
-        "Exxon Dials Up Diesel Production (WSJ, 2026-12-03)"
-      ]
+        "Exxon dials up diesel production (WSJ)",
+        "Jan ULSD ~3.49 (-2.7%), below S1 3.57 (NYMEX/Yahoo)",
+        "Dangote eyes a third megarefinery as European refiners retreat (OilPrice.com)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "rbob": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": "2026-12-03",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "fundamental": "US pump prices have dropped close to $1/gal from their peak and gasoline stocks are normal; Jan RBOB is through its 200-day average with crude.",
       "events": [
-        "Why U.S. Gasoline Prices Have Plunged by Nearly $1 Per Gallon (Crude Oil Prices Today | OilPrice.com, 2026-12-03)"
-      ]
+        "US gasoline prices down nearly $1/gal (OilPrice.com)",
+        "Jan RBOB ~2.456 (-2.3%), below 200-day 2.497 (NYMEX/Yahoo)",
+        "India's gasoline benchmark falls 28% (OilPrice.com)"
+      ],
+      "date": "2026-12-04",
+      "by": "claude",
+      "time": "07:55 CT"
     },
     "gold": {
       "date": "2026-12-04",
@@ -264,6 +252,5 @@
       "fundamental": "No new headlines for this market in the last 30 hours.",
       "events": []
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-04 03:02 CT: Claude's desk read had not run for 5+ hours."
+  }
 }

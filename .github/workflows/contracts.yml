@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q pandas numpy requests git+https://github.com/rongardF/tvdatafeed.git
+      - run: pip install -q pandas numpy requests ./vendor/tvdatafeed websocket-client
       - run: python pipelines/contracts.py HE LE GF DC
       - run: python pipelines/contracts.py GDK CSC CB GNF DY
       - run: python pipelines/contracts.py ZC ZS ZM ZL ZW KE

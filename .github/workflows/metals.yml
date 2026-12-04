@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q pandas numpy requests lxml openpyxl xlrd pypdf playwright yfinance git+https://github.com/rongardF/tvdatafeed.git
+      - run: pip install -q pandas numpy requests lxml openpyxl xlrd pypdf playwright yfinance ./vendor/tvdatafeed websocket-client
       - name: browser for the IAI fallback
         continue-on-error: true
         run: python -m playwright install --with-deps chromium > /dev/null

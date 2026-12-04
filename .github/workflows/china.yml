@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q pandas numpy requests beautifulsoup4 playwright git+https://github.com/rongardF/tvdatafeed.git
+      - run: pip install -q pandas numpy requests beautifulsoup4 playwright ./vendor/tvdatafeed websocket-client
       - name: China customs monthly bulletin and China Cotton Association pages (new data only)
         continue-on-error: true
         timeout-minutes: 25

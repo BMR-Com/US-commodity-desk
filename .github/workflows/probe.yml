@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install requests pandas git+https://github.com/rongardF/tvdatafeed.git
+      - run: pip install requests pandas ./vendor/tvdatafeed websocket-client
       - run: python probe/sources.py || true
         env:
           AMS_API_KEY: ${{ secrets.AMS_API_KEY }}

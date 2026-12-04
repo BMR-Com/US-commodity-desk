@@ -1,256 +1,256 @@
 {
-  "updated": "2026-12-04",
-  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
-  "markets": {
-    "corn": {
-      "fundamental": "A firmer dollar and weaker crude are pressing grains; Mar corn is down ~1.1% at ~460, giving back the French-import and ear-rot support from earlier in the week. USDA's forecast of a ~15% drop in net farm income adds to talk of acreage shifts but changes nothing near term.",
-      "events": [
-        "Mar ~459.75 (-1.1%) (CBOT/TradingView)",
-        "Grains under pressure as dollar rises and crude falls (AgroLatam)",
-        "USDA sees net farm income falling nearly 15% (KFGO)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "soybeans": {
-      "fundamental": "Jan beans are extending losses (~1,253.5, -0.7%) and holding below the 1,259 50-day fund trigger; soyoil weakness with crude is adding to the meal-led selling. No new China purchase headline.",
-      "events": [
-        "Jan ~1,253.5 (-0.7%), below the 1,259 50-day average (CBOT/TradingView)",
-        "Soybeans extend weakness into Friday (Barchart)",
-        "Dollar strength and weaker crude weigh on grains (AgroLatam)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "meal": {
-      "fundamental": "Meal is down another ~1% (Jan ~349.5); nothing new on crush or Argentine exports, so this is follow-through selling.",
-      "events": [
-        "Jan meal ~349.5 (-1.0%) (CBOT/TradingView)",
-        "Soybeans extend weakness into Friday (Barchart)",
-        "Argentina moves to stem peso slide (Bloomberg)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "oil": {
-      "fundamental": "Soyoil remains tied to the energy slide (Jan ~58.9, -1.7%) with diesel down almost 4%; no new biofuel-policy news.",
-      "events": [
-        "Jan soyoil ~58.93 (-1.7%) (CBOT/TradingView)",
-        "ULSD -3.8%, WTI -1.7% (NYMEX/TradingView)",
-        "Market putting aside Gulf attacks (ADMIS)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "wheat": {
-      "fundamental": "The early gains on busy import tenders have faded; Mar Chicago is ~0.4% lower at 587 as the dollar firms. Tender demand (Pakistan, Tunisia, Taiwan) supports but ample world supply caps.",
-      "events": [
-        "Mar ~587 (-0.4%) after 594.5 high (CBOT/TradingView)",
-        "Pakistan draws offers for 1.5 mt; Tunisia and Taiwan tender (Reuters)",
-        "Dollar rises, grains under pressure (AgroLatam)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "kc": {
-      "fundamental": "HRW turned lower with Chicago (Mar ~627.75, -0.9%) despite Taiwan's US-origin tender; dollar strength outweighed the demand news.",
-      "events": [
-        "Mar KC ~627.75 (-0.9%) (KCBT/TradingView)",
-        "Taiwan tenders for ~100k t US-origin wheat (Reuters)",
-        "Dollar rises, grains under pressure (AgroLatam)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "cotton": {
-      "fundamental": "Still no fresh supply news; old-crop Mar has spent the morning in an 87.75-88.88 range, holding the 88.6 area but not yet challenging the 89.80 high that would turn trend funds into buyers. The resilience against a weaker energy complex keeps pointing to old-crop tightness; the grade mix of new certificated stock into Mar remains the key risk for longs.",
-      "events": [
-        "Mar ~88.6, flat, 87.75-88.88 range, below the 89.80 55-day high (ICE/TradingView)",
-        "Crude -1.7%, ULSD -3.8% on supply-glut focus (NYMEX/TradingView, ADMIS)",
-        "Weak US jobs report softens the rate outlook (Reuters)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "hogs": {
-      "fundamental": "Hogs are building on Thursday's rally (Feb ~59.7, +2.4%); the school-meals protein rule remains a modest demand positive and supply is unchanged.",
-      "events": [
-        "Feb ~59.73 (+2.4%) (CME/TradingView)",
-        "Hogs look to Friday trade after Thursday gains (Barchart)",
-        "Pork producers welcome USDA school-meals rule (National Hog Farmer)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "cattle": {
-      "fundamental": "After Wednesday's limit-down and Thursday's rebound, Feb live cattle are ~1.3% lower again (~221); heavy carcass weights are adding beef supply even as tight cattle numbers support cash. Volatility is high and liquidation dominates.",
-      "events": [
-        "Feb LC ~221.0 (-1.3%) (CME/TradingView)",
-        "Futures rebounded Thursday after Wednesday's limit-down (DTN)",
-        "Heavy cattle weights could weigh on other primals (ADMIS)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "feeders": {
-      "fundamental": "Feeders follow fed cattle lower (Jan ~323.6, -1.2%); farmdoc's 2027 breakeven projections highlight high input costs for feeders, while nothing new on screwworm or Mexican imports.",
-      "events": [
-        "Jan feeders ~323.6 (-1.2%) (CME/TradingView)",
-        "Projected 2027 cattle finishing breakevens (farmdoc daily)",
-        "Wednesday limit-down, Thursday rebound (DTN)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "class3": {
-      "fundamental": "Whey prices are sliding as food makers switch to alternative proteins, a direct drag on Class III value alongside soft cheese; dairy was left out of USDA's fuel relief program.",
-      "events": [
-        "Whey prices plunge as companies turn to protein alternatives (Bloomberg)",
-        "ADC says USDA Harvest Fuel Relief misses dairy (Brownfield)",
-        "Dec Class III ~17.09 (CME/Yahoo)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "07:55 CT"
-    },
-    "class4": {
-      "fundamental": "Butter is softer (-1.5%) while NDM holds; whey's slump matters less for Class IV, which stays the firmer of the two classes.",
-      "events": [
-        "Dec butter ~1.31 (-1.5%), NDM ~1.94 (CME/Yahoo)",
-        "Whey prices plunge on protein substitution (Bloomberg)",
-        "Dec Class IV ~19.96 (CME/Yahoo)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "07:55 CT"
-    },
-    "palm": {
-      "fundamental": "No new palm-specific news; weaker crude and soyoil (-1.7%) cut biodiesel support while Malaysian stocks are already high.",
-      "events": [
-        "Bursa Jan ~4,191 (Bursa/TradingView)",
-        "Soyoil -1.7%, WTI -2.4% (CBOT, NYMEX/Yahoo)",
-        "Chinese and Indian buying lifted palm earlier in the week (Bloomberg)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "07:55 CT"
-    },
-    "natgas": {
-      "fundamental": "Jan gas is down ~1.7% to ~3.60 and below 3.629 support, extending the reaction to the small storage draw and rising LNG supply; Russia's push of Arctic LNG to Asia ahead of the EU ban adds to global supply.",
-      "events": [
-        "Jan ~3.595 (-1.7%), below S1 3.629 (NYMEX/TradingView)",
-        "Russia ramps Arctic LNG shipments to Asia ahead of EU ban (OilPrice.com)",
-        "Storage draw 24 Bcf vs ~48 five-year average (EIA)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "crude": {
-      "fundamental": "WTI is ~1.7% lower near 83 as the market keeps discounting Gulf attacks and focuses on the supply glut and OPEC market-share friction; a weak US jobs report adds a demand worry.",
-      "events": [
-        "Jan WTI ~82.9 (-1.7%), range 81.65-84.58 (NYMEX/TradingView)",
-        "Market putting aside Gulf attacks (ADMIS, OilPrice.com)",
-        "Weak US jobs data (Reuters)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT",
-      "fund_score": 0.05
-    },
-    "ulsd": {
-      "fundamental": "Diesel is the weakest of the barrel (-3.8%, Jan ~3.455) and has broken its 200-day average; Exxon's higher diesel output and fading Gulf risk premium outweigh low distillate stocks for now.",
-      "events": [
-        "Jan ULSD ~3.455 (-3.8%), below the 3.5075 200-day (NYMEX/TradingView)",
-        "Exxon dials up diesel production (WSJ)",
-        "Market putting aside Gulf attacks (ADMIS)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "rbob": {
-      "fundamental": "RBOB is ~2.3% lower at ~2.455, below 2.4632 support and the 200-day; falling pump prices and normal stocks keep the bias soft.",
-      "events": [
-        "Jan RBOB ~2.455 (-2.3%), below S1 2.4632 (NYMEX/TradingView)",
-        "US gasoline down nearly $1/gal from peak (OilPrice.com)",
-        "India's gasoline benchmark falls 28% (OilPrice.com)"
-      ],
-      "date": "2026-12-04",
-      "by": "claude",
-      "time": "11:55 CT"
-    },
-    "gold": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": null,
-      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 4 up, 3 down by keyword).",
-      "events": [
-        "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls (Reuters, 2026-12-04)",
-        "India central bank sees no systemic risk in gold loans, urges restraint on auctions (Reuters, 2026-12-04)",
-        "Gold Holds Gain as AI-Driven Crypto Rout Revives Haven demand (Bloomberg.com, 2026-12-04)"
-      ]
-    },
-    "silver": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": null,
-      "fundamental": "4 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 1 down by keyword).",
-      "events": [
-        "Gold, Silver Outlook: Old Relationships Break Down as Crypto Melts Down (Investing.com, 2026-12-04)",
-        "Gold and silver rally off key support, raising hopes of a bottom (Kitco, 2026-12-04)",
-        "Santacruz Silver stock rises on Southern Silver acquisition deal (Investing.com, 2026-12-03)"
-      ]
-    },
-    "copper": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": null,
-      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
-      "events": [
-        "Copper Advances for Third Day as AI Trade Regains Momentum (Bloomberg.com, 2026-12-03)",
-        "EXCLUSIVE: Copper smelters encouraged to deal directly with miners at rare meeting (Reuters, 2026-12-03)",
-        "The Smartest Copper Stocks to Buy With $2,000 Right Now (Nasdaq, 2026-12-03)"
-      ]
-    },
-    "aluminum": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": null,
-      "fundamental": "No new headlines for this market in the last 30 hours.",
-      "events": [
-        "Cortizo to build $42 million aluminum plant in Georgia (Mining.com, 2026-12-02)"
-      ]
-    },
-    "platinum": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": null,
-      "fundamental": "No new headlines for this market in the last 30 hours.",
-      "events": []
-    },
-    "palladium": {
-      "date": "2026-12-04",
-      "by": "bot",
-      "time": "03:02 CT",
-      "claude_date": null,
-      "fundamental": "No new headlines for this market in the last 30 hours.",
-      "events": []
-    }
+ "updated": "2026-12-04",
+ "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
+ "markets": {
+  "corn": {
+   "fundamental": "Mar corn is holding near the session low (~460, -1.0%) with a firm dollar and weaker crude; no fresh demand or weather news since midday. Dec, in delivery, is ~444.5, below the 445.25 support.",
+   "events": [
+    "Mar ~460.25 (-1.0%); Dec ~444.5 below S2 445.25 (CBOT/TradingView)",
+    "Grains pressured by stronger dollar, weaker crude (AgroLatam)",
+    "USDA sees net farm income falling nearly 15% (KFGO)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "soybeans": {
+   "fundamental": "Jan beans have recovered from 1,249 to ~1,258 (-0.3%), back to the 1,259 50-day trigger. The new risk is trade policy: the USTR's proposed Section 301 tariffs on 14 countries, and China's objection, revive fears of retaliation against US farm exports just as Chinese buying was expected to pick up.",
+   "events": [
+    "Jan ~1,258 (-0.3%), low 1,249, at the 1,259 50-day average (CBOT/TradingView)",
+    "Proposed tariffs raise concerns for US soybean farmers (RFD-TV, Feedstuffs)",
+    "China opposes proposed US tariffs (Asia News Network)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "meal": {
+   "fundamental": "Meal is trimming losses (Jan ~350, -0.8%) but remains the weak leg of the complex; no new crush or Argentine export news.",
+   "events": [
+    "Jan meal ~350.1 (-0.8%), low 348.6 (CBOT/TradingView)",
+    "Soybeans falling into the weekend (Nasdaq/Barchart)",
+    "Tariff worries weigh on soy complex (RFD-TV)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "oil": {
+   "fundamental": "Soyoil has pared its loss (Jan ~59.4, -1.0%) even as diesel stays down 3.5%; still tracking energy with no new biofuel-policy news.",
+   "events": [
+    "Jan soyoil ~59.38 (-1.0%), range 58.44-60.05 (CBOT/TradingView)",
+    "ULSD -3.5%, WTI -1.5% (NYMEX/TradingView)",
+    "Oil tumbles as demand fears overshadow Hormuz risks (OilPrice.com)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "wheat": {
+   "fundamental": "Chicago has slipped further to ~584.5 (-0.8%) after failing at 594.5; tender demand from Pakistan, Tunisia and Taiwan is not enough against a firm dollar and ample world supply.",
+   "events": [
+    "Mar ~584.5 (-0.8%), high 594.5 (CBOT/TradingView)",
+    "Pakistan draws offers for 1.5 mt; Tunisia, Taiwan tender (Reuters)",
+    "Wheat early gains faded (Barchart)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "kc": {
+   "fundamental": "HRW is ~1% lower (Mar ~627) alongside Chicago; the Taiwan US-origin tender is supportive at the margin but the dollar dominated.",
+   "events": [
+    "Mar KC ~627 (-1.0%), range 624.75-638 (KCBT/TradingView)",
+    "Taiwan tenders for ~100k t US-origin wheat (Reuters)",
+    "Dollar rises, grains pressured (AgroLatam)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "cotton": {
+   "fundamental": "Old-crop Mar has pushed through the 88.6 resistance late in the session to ~89.4 (+0.9%), its best level in about a week, with no new supply headline behind it; the move keeps the old-crop tightness story intact and puts the 89.80 55-day high, where trend funds turn buyers, within reach. Grade quality of new certificated stock into Mar is still the risk for longs.",
+   "events": [
+    "Mar ~89.44 (+0.9%), session high 89.45, above R1 88.6 and below 89.80 (ICE/TradingView)",
+    "Cotton at a near one-week high (Trading Economics)",
+    "Crude -1.5%, ULSD -3.5% on supply-glut focus (NYMEX/TradingView, OilPrice.com)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "hogs": {
+   "fundamental": "Hogs closed the week strongly (Feb ~59.65, +2.2%) on short covering; pork demand remains the weak spot versus beef, so the rally is positioning more than fundamentals.",
+   "events": [
+    "Feb ~59.65 (+2.2%), high 60.0 (CME/TradingView)",
+    "Hogs higher Friday (Brownfield)",
+    "Beef demand holds as pork struggles (American Ag Network)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "cattle": {
+   "fundamental": "Feb live cattle stayed weak (~221.2, -1.2%) as early cash bids faded; heavy carcass weights add beef supply while tight cattle numbers keep the longer-term floor.",
+   "events": [
+    "Feb LC ~221.18 (-1.2%), low 220.23 (CME/TradingView)",
+    "Cattle back to weakness as cash fades (Barchart)",
+    "Beef demand holds (American Ag Network)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "feeders": {
+   "fundamental": "Jan feeders are back below the 325 support (~323.9, -1.1%) following fed cattle; high 2027 breakevens and softer cash keep feedlot buying cautious. Nothing new on screwworm or Mexican imports.",
+   "events": [
+    "Jan feeders ~323.9 (-1.1%), low 321.5, below S1 325 (CME/TradingView)",
+    "Cattle weaker as cash fades (Barchart)",
+    "farmdoc projects 2027 finishing breakevens (farmdoc daily)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "class3": {
+   "fundamental": "Class III firmed slightly (Dec ~17.16) in a mixed CME spot session; the whey slump from protein substitution is still the main drag on Class III value.",
+   "events": [
+    "Dec Class III ~17.16 (+0.6%) (CME/TradingView)",
+    "CME dairy markets mixed Friday (Brownfield)",
+    "Whey prices plunge on protein alternatives (Bloomberg)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "class4": {
+   "fundamental": "A building butter surplus is meeting holiday demand, which limits upside for Class IV even as NDM holds; Class IV remains the firmer of the two classes.",
+   "events": [
+    "Growing butter surplus meets holiday demand (Dairy Herd)",
+    "CME dairy markets mixed Friday (Brownfield)",
+    "Dec Class IV ~19.96 (CME)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "palm": {
+   "fundamental": "No new palm-specific news; weaker crude and soyoil (-1.7%) cut biodiesel support while Malaysian stocks are already high.",
+   "events": [
+    "Bursa Jan ~4,191 (Bursa/TradingView)",
+    "Soyoil -1.7%, WTI -2.4% (CBOT, NYMEX/Yahoo)",
+    "Chinese and Indian buying lifted palm earlier in the week (Bloomberg)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "07:55 CT"
+  },
+  "natgas": {
+   "fundamental": "Jan gas has extended the slide to ~3.56 (-2.8%), the session low and well under the 3.629 support, as rising global LNG supply (Russia's Arctic shipments to Asia) and the modest storage draw outweigh winter demand.",
+   "events": [
+    "Jan ~3.557 (-2.8%), low 3.553, below S1 3.629 (NYMEX/TradingView)",
+    "Russia ramps Arctic LNG to Asia ahead of EU ban (OilPrice.com)",
+    "Gas gave back gains after storage report (WSJ)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "crude": {
+   "fundamental": "WTI is ~1.5% lower near 83 as demand worries after the weak jobs report and the supply glut outweigh Gulf infrastructure attacks; OPEC market-share friction keeps the supply side heavy.",
+   "events": [
+    "Jan WTI ~83.07 (-1.5%), range 81.65-84.58 (NYMEX/TradingView)",
+    "Oil tumbles as demand fears overshadow Hormuz risks (OilPrice.com)",
+    "Market putting aside Gulf attacks (ADMIS)"
+   ],
+   "fund_score": 0.05,
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "ulsd": {
+   "fundamental": "Diesel remains the weakest product (Jan ~3.46, -3.5%), holding under its 3.5075 200-day; higher Exxon output and a fading risk premium outweigh low distillate stocks.",
+   "events": [
+    "Jan ULSD ~3.463 (-3.5%), below the 3.5075 200-day (NYMEX/TradingView)",
+    "Exxon raises diesel output (WSJ)",
+    "Demand fears overshadow Hormuz risks (OilPrice.com)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "rbob": {
+   "fundamental": "RBOB is ~2.1% lower at ~2.46, around the 2.4632 support and below the 200-day; falling pump prices and normal stocks keep the bias soft.",
+   "events": [
+    "Jan RBOB ~2.46 (-2.1%), low 2.4337 (NYMEX/TradingView)",
+    "US gasoline prices down nearly $1/gal (OilPrice.com)",
+    "Oil tumbles on demand fears (OilPrice.com)"
+   ],
+   "date": "2026-12-04",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "gold": {
+   "date": "2026-12-04",
+   "by": "bot",
+   "time": "03:02 CT",
+   "claude_date": null,
+   "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 4 up, 3 down by keyword).",
+   "events": [
+    "Gold drops over 2% as resilient dollar drags prices ahead of US payrolls (Reuters, 2026-12-04)",
+    "India central bank sees no systemic risk in gold loans, urges restraint on auctions (Reuters, 2026-12-04)",
+    "Gold Holds Gain as AI-Driven Crypto Rout Revives Haven demand (Bloomberg.com, 2026-12-04)"
+   ]
+  },
+  "silver": {
+   "date": "2026-12-04",
+   "by": "bot",
+   "time": "03:02 CT",
+   "claude_date": null,
+   "fundamental": "4 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 1 down by keyword).",
+   "events": [
+    "Gold, Silver Outlook: Old Relationships Break Down as Crypto Melts Down (Investing.com, 2026-12-04)",
+    "Gold and silver rally off key support, raising hopes of a bottom (Kitco, 2026-12-04)",
+    "Santacruz Silver stock rises on Southern Silver acquisition deal (Investing.com, 2026-12-03)"
+   ]
+  },
+  "copper": {
+   "date": "2026-12-04",
+   "by": "bot",
+   "time": "03:02 CT",
+   "claude_date": null,
+   "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+   "events": [
+    "Copper Advances for Third Day as AI Trade Regains Momentum (Bloomberg.com, 2026-12-03)",
+    "EXCLUSIVE: Copper smelters encouraged to deal directly with miners at rare meeting (Reuters, 2026-12-03)",
+    "The Smartest Copper Stocks to Buy With $2,000 Right Now (Nasdaq, 2026-12-03)"
+   ]
+  },
+  "aluminum": {
+   "date": "2026-12-04",
+   "by": "bot",
+   "time": "03:02 CT",
+   "claude_date": null,
+   "fundamental": "No new headlines for this market in the last 30 hours.",
+   "events": [
+    "Cortizo to build $42 million aluminum plant in Georgia (Mining.com, 2026-12-02)"
+   ]
+  },
+  "platinum": {
+   "date": "2026-12-04",
+   "by": "bot",
+   "time": "03:02 CT",
+   "claude_date": null,
+   "fundamental": "No new headlines for this market in the last 30 hours.",
+   "events": []
+  },
+  "palladium": {
+   "date": "2026-12-04",
+   "by": "bot",
+   "time": "03:02 CT",
+   "claude_date": null,
+   "fundamental": "No new headlines for this market in the last 30 hours.",
+   "events": []
   }
+ }
 }

@@ -327,5 +327,24 @@
    "at": "2026-12-03T23:01:13Z"
   },
   "action": "none"
+ },
+ {
+  "at": "2026-12-04 21:31 UTC",
+  "late": [],
+  "needs_mac": [
+   "NYMEX platinum and palladium warehouse stocks (via Mac collector)",
+   "COMEX warehouse stocks (CME daily reports; via Mac collector)"
+  ],
+  "last_run": {
+   "id": 47421733406,
+   "conclusion": "failure",
+   "at": "2026-12-04T20:45:39Z"
+  },
+  "action": "reran metals.yml (dispatch 204)",
+  "rerun": {
+   "id": 47429451190,
+   "conclusion": "failure"
+  },
+  "late_after": []
  }
 ]

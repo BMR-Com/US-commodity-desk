@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T18:24",
+ "generated": "2026-12-04T22:45",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -4.5 HDD on matched dates (\u2248+7 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -4.1 HDD on matched dates (\u2248+7 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: +3.8 HDD",
+   "text": "\u2026and over ~24h: +3.9 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -3.7 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -3.9 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -48,7 +48,7 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 3.8,
+  "avg_hdd": 3.9,
   "bcf": 6,
   "by_model": {
    "GEFS (GFS ensemble)": {
@@ -62,14 +62,14 @@
     "vs_run": "2026-12-03T17:29"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 10.3,
+    "hdd": 10.5,
     "days": 14,
     "vs_run": "2026-12-03T17:29"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -4.5,
+  "avg_hdd": -4.1,
   "bcf": -7,
   "by_model": {
    "GEFS (GFS ensemble)": {
@@ -83,18 +83,18 @@
     "vs_run": "2026-12-02T13:10"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -6.8,
+    "hdd": -5.6,
     "days": 13,
     "vs_run": "2026-12-02T13:10"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -3.72,
+  "avg_per_day": -3.87,
   "by_model": {
    "GEFS (GFS ensemble)": -7.15,
    "ECMWF ENS": -0.65,
-   "ECMWF AIFS ENS": -3.36
+   "ECMWF AIFS ENS": -3.81
   }
  },
  "extended": {
@@ -200,12 +200,12 @@
   "ssw": false
  },
  "positioning": {
-  "date": "2026-11-24",
-  "net": -239952,
-  "chg_1w": -28476,
-  "chg_4w": -34488,
+  "date": "2026-12-01",
+  "net": -250575,
+  "chg_1w": -10623,
+  "chg_4w": -26080,
   "pct_3y": 0.6,
-  "pct_all": 1.7
+  "pct_all": 0.9
  },
  "price": {
   "date": "2026-12-04",
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -239,952 (1st pct of 3 yrs, -34,488 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
 }

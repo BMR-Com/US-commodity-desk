@@ -346,5 +346,19 @@
    "conclusion": "failure"
   },
   "late_after": []
+ },
+ {
+  "at": "2026-12-05 12:35 UTC",
+  "late": [],
+  "needs_mac": [
+   "NYMEX platinum and palladium warehouse stocks (via Mac collector)",
+   "COMEX warehouse stocks (CME daily reports; via Mac collector)"
+  ],
+  "last_run": {
+   "id": 47475460854,
+   "conclusion": "success",
+   "at": "2026-12-05T03:59:48Z"
+  },
+  "action": "none"
  }
 ]

@@ -1,6 +1,7 @@
 // Energy section: one menu with four sub-desks (natural gas, WTI crude, ULSD, RBOB), each with numbered sub-tabs like
 // the cotton section. Everything reads repo data written by the workflows (no API key in the browser).
-// Gas panels: assets/energy_ng.js (EnergyNG); oil and product panels: assets/energy_oil.js (EnergyOil).
+// Gas panels: assets/energy_ng.js (EnergyNG); oil and product panels: assets/energy_oil.js (EnergyOil);
+// producer and customer hedge books (NG, CL): assets/energy_hedge.js (EnergyHedge).
 // Deep links: #energy/<ng|cl|ho|rb>/<tab>; old terminal links (#energy/oref etc.) map to the matching tab.
 const Energy = (() => {
   let built = false, tab = 'primer', mk = 'NG';
@@ -55,8 +56,8 @@ const Energy = (() => {
   const DESKS = { NG: 'Natural gas', CL: 'Crude oil (WTI)', HO: 'Heating oil (ULSD)', RB: 'RBOB gasoline' };
   const TABS = {
     NG: [['primer', 'Primer'], ['storage', 'Storage'], ['sd', 'Supply, demand &amp; fair value'], ['weather', 'Weather &amp; models'], ['model', 'Storage model'],
-         ['geo', 'Production, trade &amp; LNG'], ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
-    CL: [['primer', 'Primer'], ['stocks', 'Inventories'], ['refining', 'Refining &amp; demand'], ['sd', 'Supply, demand &amp; fair value'], ['geo', 'Production &amp; trade'],
+         ['geo', 'Production, trade &amp; LNG'], ['prodhedge', 'Producer hedging'], ['custhedge', 'Customer hedging'], ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
+    CL: [['primer', 'Primer'], ['stocks', 'Inventories'], ['refining', 'Refining &amp; demand'], ['sd', 'Supply, demand &amp; fair value'], ['geo', 'Production &amp; trade'], ['prodhedge', 'Producer hedging'], ['custhedge', 'Customer hedging'],
          ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
     HO: [['primer', 'Primer'], ['stocks', 'Distillate stocks'], ['refining', 'Refining, demand &amp; cracks'], ['sd', 'Supply, demand &amp; fair value'], ['geo', 'Production &amp; trade'],
          ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
@@ -168,6 +169,8 @@ const Energy = (() => {
       stocks: () => OILm() ? safe(() => OILm().stocks(body(), mk)) : missing('Inventories'),
       refining: () => OILm() ? safe(() => OILm().refining(body(), mk)) : missing('Refining'),
       geo: () => EnergyGeo.mount(body(), { NG: GEO_KEYS[1], CL: GEO_KEYS[0], HO: GEO_KEYS[2], RB: GEO_KEYS[2] }[mk]),
+      prodhedge: () => typeof EnergyHedge !== 'undefined' ? safe(() => EnergyHedge.producers(body(), mk)) : missing('Producer hedging'),
+      custhedge: () => typeof EnergyHedge !== 'undefined' ? safe(() => EnergyHedge.customers(body(), mk)) : missing('Customer hedging'),
       flows,
       rv: () => { body().innerHTML = '<div id="eCurve"></div><div id="eRv" style="margin-top:12px"></div>';
         if (OILm() && OILm().curve) safe(() => OILm().curve($('#eCurve'), mk));

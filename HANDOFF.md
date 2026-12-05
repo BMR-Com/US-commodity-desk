@@ -2,6 +2,12 @@
 
 Status as of 2026-10-19. Read this first when picking the work up in a new session.
 
+## Energy → Producer hedging and Customer hedging tabs (NG and CL desks) (2026-12-04, Ma: "producer hedging and customer hedging tabs like coffee … for oil also")
+- New tabs `#energy/ng|cl/prodhedge` and `#energy/ng|cl/custhedge`, rendered by `assets/energy_hedge.js` (`EnergyHedge.producers/customers(el, mk)`); routing in `assets/energy_desk.js`.
+- Hand-kept data (refresh after each results season, from 10-Q / 8-K hedge tables): `data/energy/hedging/manual/gas_producers.csv` (EQT, EXE, DVN incl. Coterra, AR, RRC, CNX, CRK, GPOR, NFG), `oil_producers.csv` (FANG, DVN, OXY, APA, OVV, PR, SM incl. Civitas, CHRD, NOG, CRGY incl. Vital, MTDR, MUR, EOG, non-hedgers), `consumers.csv` (LNG, LDCs, generators, industrials, airlines, cruise, refiners, transport) and `*_notes.md` (per-company changes since Q2, gaps). Every row carries its source URL; secondary sources flagged. Compiled 2026-12-04 from Q3 2026 filings.
+- `models/energy_hedging.py` → `data/energy/hedging/hedging.json`: per-company calendar-2027 swaps / collars (volume-weighted price, floor, ceiling, sold put), group totals, swaps vs the 2027 strip (12 monthly settlements from `data/contracts/{NG,CL}.csv`). Basis, roll, differential, physical and counterparty-swaption rows are excluded from price-hedge totals. Step in `energy.yml` (also runs on push to the manual folder).
+- Known gaps: EXE 2027 table (slide image; only totals in 10-Q), Matador contract periods, SM/CRGY volume units (read as MBbl), Chord post-quarter collar year, utilities' winter % for SR/OGS/SWX/D/DUK/SO, Constellation 2027.
+
 ## Goal
 Research desk for CME-listed US ags, one section per commodity with 4 tabs:
 1. **Primer** — what the contract is and how it settles, interactive; how each S&D line moves price; links to other commodities.

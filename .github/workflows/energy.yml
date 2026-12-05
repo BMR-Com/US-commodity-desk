@@ -3,7 +3,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['pipelines/energy_eia.py', 'pipelines/energy_eia_specs.json', 'pipelines/energy_prices.py', '.github/workflows/energy.yml']
+    paths: ['pipelines/energy_eia.py', 'pipelines/energy_eia_specs.json', 'pipelines/energy_prices.py', 'models/energy_hedging.py', 'data/energy/hedging/manual/**', '.github/workflows/energy.yml']
   schedule:
     - cron: '40 22 * * 1-5'   # after the US settle: prices, ETF option chains, EIA daily spot/futures
     - cron: '50 14 * * 3'     # Wednesday: EIA weekly petroleum status (10:30 ET; 14:30 UTC in daylight time)
@@ -35,6 +35,7 @@ jobs:
         run: |
           python models/energy_summary.py || echo energy_summary >> "$RUNNER_TEMP/failed"
           python -W ignore models/energy_sd.py || echo energy_sd >> "$RUNNER_TEMP/failed"
+          python models/energy_hedging.py || echo energy_hedging >> "$RUNNER_TEMP/failed"
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"

@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-04 20:43 UTC",
- "by": "claude",
+ "updated": "2026-12-05 03:07 UTC",
+ "by": "bot",
  "views": {
   "corn": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.33
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.5
   },
   "soybeans": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.52
+   "score": 0.67
   },
   "meal": {
-   "view": "strongly bullish",
-   "shade": "bull3",
-   "score": 0.48
+   "view": "bullish",
+   "shade": "bull2",
+   "score": 0.42
   },
   "oil": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.24
+   "score": -0.3
   },
   "wheat": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.61
+   "score": -0.67
   },
   "kc": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.27
+   "score": -0.33
   },
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.63
+   "score": 0.69
   },
   "hogs": {
    "view": "mildly bearish",
@@ -43,19 +43,19 @@
    "score": -0.2
   },
   "cattle": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.05
-  },
-  "feeders": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.09
+   "score": -0.12
+  },
+  "feeders": {
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.03
   },
   "class3": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.34
+   "score": -0.24
   },
   "class4": {
    "view": "mildly bearish",
@@ -65,12 +65,12 @@
   "palm": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.49
+   "score": -0.58
   },
   "natgas": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.15
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.51
   },
   "crude": {
    "view": "neutral",
@@ -90,7 +90,7 @@
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.39
+   "score": -0.33
   },
   "silver": {
    "view": "strongly bearish",
@@ -100,7 +100,7 @@
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.58
+   "score": -0.68
   },
   "aluminum": {
    "view": "neutral",
@@ -113,16 +113,14 @@
    "score": 0.14
   },
   "palladium": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.06
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.1
   }
  },
  "alerts": {
   "corn": [],
-  "soybeans": [
-   "Holding below the fund sell trigger (50-day average) 1,259.12"
-  ],
+  "soybeans": [],
   "meal": [],
   "oil": [],
   "wheat": [],
@@ -130,23 +128,14 @@
   "cotton": [],
   "hogs": [],
   "cattle": [],
-  "feeders": [
-   "Broke below S1 325.000"
-  ],
+  "feeders": [],
   "class3": [],
   "class4": [],
   "palm": [],
-  "natgas": [
-   "Broke below S1 3.629"
-  ],
+  "natgas": [],
   "crude": [],
-  "ulsd": [
-   "Broke below the fund sell trigger (200-day average) 3.5075"
-  ],
-  "rbob": [
-   "Broke below S1 2.4632",
-   "Holding below the fund sell trigger (200-day average) 2.4968"
-  ],
+  "ulsd": [],
+  "rbob": [],
   "gold": [],
   "silver": [],
   "copper": [],

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T03:08",
+ "generated": "2026-12-06T08:47",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 1,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: +2.5 HDD on matched dates (\u2248-4 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +2.8 HDD on matched dates (\u2248-4 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: +0.2 HDD",
+   "text": "\u2026and over ~24h: +0.1 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -3.2 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -3.3 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -48,32 +48,32 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 0.2,
+  "avg_hdd": 0.1,
   "bcf": 0,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 1.8,
-    "days": 8,
-    "vs_run": "2026-12-05T03:09"
+    "hdd": 3.4,
+    "days": 9,
+    "vs_run": "2026-12-05T08:30"
    },
    "ECMWF ENS": {
     "hdd": -0.3,
     "days": 13,
-    "vs_run": "2026-12-05T03:09"
+    "vs_run": "2026-12-05T08:30"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -1.0,
-    "days": 13,
-    "vs_run": "2026-12-05T03:09"
+    "hdd": -2.8,
+    "days": 14,
+    "vs_run": "2026-12-05T08:30"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": 2.5,
+  "avg_hdd": 2.8,
   "bcf": 4,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 3.8,
+    "hdd": 5.3,
     "days": 7,
     "vs_run": "2026-12-04T01:37"
    },
@@ -83,40 +83,40 @@
     "vs_run": "2026-12-04T01:37"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 4.4,
+    "hdd": 3.7,
     "days": 12,
     "vs_run": "2026-12-04T01:37"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -3.21,
+  "avg_per_day": -3.26,
   "by_model": {
-   "GEFS (GFS ensemble)": -6.92,
+   "GEFS (GFS ensemble)": -6.6,
    "ECMWF ENS": 0.12,
-   "ECMWF AIFS ENS": -2.83
+   "ECMWF AIFS ENS": -3.31
   }
  },
  "extended": {
-  "wk34_avg": 3.7,
+  "wk34_avg": 4.4,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2026-12-20",
      "to": "2026-12-26",
-     "mean": -13.7,
-     "p10": -42.0,
-     "p90": 9.9,
-     "share_cold": 0.323,
+     "mean": -19.1,
+     "p10": -45.9,
+     "p90": 8.8,
+     "share_cold": 0.29,
      "chg_24h": null
     },
     "wk4": {
      "from": "2026-12-27",
      "to": "2027-01-02",
-     "mean": -4.1,
-     "p10": -45.7,
-     "p90": 26.8,
-     "share_cold": 0.387,
+     "mean": 5.8,
+     "p10": -25.6,
+     "p90": 42.0,
+     "share_cold": 0.548,
      "chg_24h": null
     }
    },

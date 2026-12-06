@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T08:47",
+ "generated": "2026-12-06T18:17",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 1,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: +2.8 HDD on matched dates (\u2248-4 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +0.5 HDD on matched dates (\u2248-1 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: +0.1 HDD",
+   "text": "\u2026and over ~24h: -0.1 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -3.3 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -3.7 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -31,13 +31,13 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 +0.08 (now +0.38)",
+   "text": "GEFS AO week 2 +0.77 (now -0.97)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": true,
-   "text": "GEFS PNA week 2 +0.58 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.69 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
@@ -48,66 +48,66 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 0.1,
+  "avg_hdd": -0.1,
   "bcf": 0,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 3.4,
+    "hdd": 4.7,
     "days": 9,
-    "vs_run": "2026-12-05T08:30"
+    "vs_run": "2026-12-05T18:00"
    },
    "ECMWF ENS": {
-    "hdd": -0.3,
-    "days": 13,
-    "vs_run": "2026-12-05T08:30"
+    "hdd": -8.5,
+    "days": 14,
+    "vs_run": "2026-12-05T18:00"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -2.8,
+    "hdd": 3.4,
     "days": 14,
-    "vs_run": "2026-12-05T08:30"
+    "vs_run": "2026-12-05T18:00"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": 2.8,
-  "bcf": 4,
+  "avg_hdd": 0.5,
+  "bcf": 1,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 5.3,
+    "hdd": 6.0,
     "days": 7,
     "vs_run": "2026-12-04T01:37"
    },
    "ECMWF ENS": {
-    "hdd": -0.6,
+    "hdd": -9.1,
     "days": 12,
     "vs_run": "2026-12-04T01:37"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 3.7,
+    "hdd": 4.7,
     "days": 12,
     "vs_run": "2026-12-04T01:37"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -3.26,
+  "avg_per_day": -3.71,
   "by_model": {
-   "GEFS (GFS ensemble)": -6.6,
-   "ECMWF ENS": 0.12,
-   "ECMWF AIFS ENS": -3.31
+   "GEFS (GFS ensemble)": -6.71,
+   "ECMWF ENS": -1.08,
+   "ECMWF AIFS ENS": -3.35
   }
  },
  "extended": {
-  "wk34_avg": 4.4,
+  "wk34_avg": 4.1,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2026-12-20",
      "to": "2026-12-26",
-     "mean": -19.1,
-     "p10": -45.9,
-     "p90": 8.8,
-     "share_cold": 0.29,
+     "mean": -21.1,
+     "p10": -52.7,
+     "p90": 5.7,
+     "share_cold": 0.226,
      "chg_24h": null
     },
     "wk4": {
@@ -182,19 +182,19 @@
  },
  "teleconnections": {
   "ao": {
-   "now": 0.38,
-   "wk2_mean": 0.08,
-   "min": -1.09
+   "now": -0.97,
+   "wk2_mean": 0.77,
+   "min": -1.04
   },
   "nao": {
-   "now": 1.1,
-   "wk2_mean": -0.12,
-   "min": -0.28
+   "now": 0.82,
+   "wk2_mean": 0.17,
+   "min": -0.08
   },
   "pna": {
-   "now": 0.85,
-   "wk2_mean": 0.58,
-   "min": 0.27
+   "now": 0.87,
+   "wk2_mean": 0.69,
+   "min": 0.25
   },
   "u10_min": 25.7,
   "ssw": false
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). GEFS PNA week 2 +0.58 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). GEFS PNA week 2 +0.69 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve."
 }

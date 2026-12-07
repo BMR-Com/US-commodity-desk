@@ -24,6 +24,7 @@
   <button data-c="options">Options pricer</button>
   <button data-c="primer" title="Options on commodity futures in plain terms: Black-76, the greeks and how they connect, skew, strategies, hedging, with worked cotton examples">Options primer</button>
   <button data-c="backtest" title="Trend, COT, carry, fundamental and seasonal rules tested on every market">Backtest</button>
+  <button data-c="enso" title="El Niño / La Niña tracker: live state, outlook, primer, impact by crop and country, price history for ags, energy and metals">El Niño / La Niña</button>
   <button data-c="seasonal" title="Seasonal trades, heat maps, spreads and seasonal charts for every market">Seasonality</button>
   <button data-c="basis" title="Cash minus nearby futures for cotton, grains and livestock: seasonal pattern, current reading and what followed">Basis</button>
   <button data-c="signals" title="Trend, carry, inventories, options-implied odds, positioning and sizing per market, from the research library">Signals</button>
@@ -46,6 +47,7 @@
 <section id="primer" style="display:none;padding:0"><iframe id="primer-frame" title="Options primer" style="display:block;width:100%;height:calc(100vh - 92px);min-height:640px;border:0;background:#f5f5f3"></iframe></section>
 <section id="signals" style="display:none"></section>
 <section id="seasonal" style="display:none"></section>
+<section id="enso" style="display:none"></section>
 <section id="basis" style="display:none"></section>
 <section id="backtest" style="display:none"></section>
 <section id="cotton" style="display:none"></section>
@@ -284,18 +286,19 @@
 <script src="assets/energy_desk.js?v=20261204a"></script>
 <script src="assets/dairy.js?v=20261029e"></script>
 <script src="assets/grains_pack.js?v=20261105g"></script>
-<script src="assets/grains.js?v=20261111c"></script>
+<script src="assets/grains.js?v=20261207a"></script>
 <script src="assets/hogs.js?v=20261029e"></script>
 <script src="assets/cattle.js?v=20261029e"></script>
 <script src="assets/china.js?v=20261023e"></script>
-<script src="assets/palm.js?v=20261110c"></script>
+<script src="assets/enso.js?v=20261207a"></script>
+<script src="assets/palm.js?v=20261207a"></script>
 <script src="assets/price_outlook.js?v=20261029i"></script>
 <script src="assets/india.js?v=20261029g"></script>
 <script src="assets/australia.js?v=20261111a"></script>
 <script src="assets/cotton_loan.js?v=20261023a"></script>
 <script src="assets/ams_review.js?v=20261029b"></script>
 <script src="assets/fsa_acres.js?v=20261111c"></script>
-<script src="assets/cotton.js?v=20261111e"></script>
+<script src="assets/cotton.js?v=20261207a"></script>
 <script src="assets/metals.js?v=20261120d"></script>
 <script>
 // COT (full): the CFTC positioning desk (cot/index.html, port of cftc-cot-full) in a frame; #cot/<tab or ticker> deep-links
@@ -332,8 +335,8 @@ window.addEventListener('message', e => {
 });
 $$('nav.comm button[data-c]').forEach(b => b.onclick = () => {
   $$('nav.comm button').forEach(x => x.classList.toggle('on', x === b));
-  ['summary', 'overview', 'optsig', 'markets', 'options', 'primer', 'signals', 'seasonal', 'basis', 'backtest', 'dairy', 'grains', 'cotton', 'hogs', 'cattle', 'palm', 'cotfull', 'energy', 'metals'].forEach(id => $('#' + id).style.display = id === b.dataset.c ? '' : 'none');
-  if (b.dataset.c === 'grains') Grains.show(); else if (b.dataset.c === 'cotton') Cotton.show(); else if (b.dataset.c === 'hogs') Hogs.show(); else if (b.dataset.c === 'cattle') Cattle.show(); else if (b.dataset.c === 'palm') Palm.show(); else if (b.dataset.c === 'summary') Summary.show(); else if (b.dataset.c === 'optsig') { try { OptSig.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'overview') { try { Overview.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'markets') Markets.show(); else if (b.dataset.c === 'options') Options.show(); else if (b.dataset.c === 'energy') Energy.show(); else if (b.dataset.c === 'metals') { try { Metals.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'signals') Signals.show(); else if (b.dataset.c === 'seasonal') Seasonal.show(); else if (b.dataset.c === 'basis') Basis.show(); else if (b.dataset.c === 'backtest') Backtest.show(); else if (b.dataset.c === 'cotfull') CotFull.show(); else if (b.dataset.c === 'primer') Primer.show(); else if (!location.hash.startsWith('#d-')) history.replaceState(null, '', '#d-primer');
+  ['summary', 'overview', 'optsig', 'markets', 'options', 'primer', 'signals', 'seasonal', 'enso', 'basis', 'backtest', 'dairy', 'grains', 'cotton', 'hogs', 'cattle', 'palm', 'cotfull', 'energy', 'metals'].forEach(id => $('#' + id).style.display = id === b.dataset.c ? '' : 'none');
+  if (b.dataset.c === 'grains') Grains.show(); else if (b.dataset.c === 'cotton') Cotton.show(); else if (b.dataset.c === 'hogs') Hogs.show(); else if (b.dataset.c === 'cattle') Cattle.show(); else if (b.dataset.c === 'palm') Palm.show(); else if (b.dataset.c === 'summary') Summary.show(); else if (b.dataset.c === 'optsig') { try { OptSig.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'overview') { try { Overview.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'markets') Markets.show(); else if (b.dataset.c === 'options') Options.show(); else if (b.dataset.c === 'energy') Energy.show(); else if (b.dataset.c === 'metals') { try { Metals.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'signals') Signals.show(); else if (b.dataset.c === 'seasonal') Seasonal.show(); else if (b.dataset.c === 'enso') Enso.show('#enso', { group: 'Grains' }); else if (b.dataset.c === 'basis') Basis.show(); else if (b.dataset.c === 'backtest') Backtest.show(); else if (b.dataset.c === 'cotfull') CotFull.show(); else if (b.dataset.c === 'primer') Primer.show(); else if (!location.hash.startsWith('#d-')) history.replaceState(null, '', '#d-primer');
 });
 if (location.hash.startsWith('#cot/') || location.hash === '#cot') $('nav.comm button[data-c="cotfull"]').click();
 else if (location.hash.startsWith('#energy') || /^#e-(primer|sd|geo|charts|seas|news)$/.test(location.hash)) $('nav.comm button[data-c="energy"]').click();
@@ -345,6 +348,7 @@ else if (location.hash === '#overview') $('nav.comm button[data-c="overview"]').
 else if (location.hash.startsWith('#backtest') || location.hash.startsWith('#bt-')) $('nav.comm button[data-c="backtest"]').click();
 else if (location.hash.startsWith('#basis')) $('nav.comm button[data-c="basis"]').click();
 else if (location.hash.startsWith('#seasonal')) $('nav.comm button[data-c="seasonal"]').click();
+else if (location.hash.startsWith('#enso')) $('nav.comm button[data-c="enso"]').click();
 else if (location.hash.startsWith('#signals')) $('nav.comm button[data-c="signals"]').click();
 else if (location.hash.startsWith('#primer')) $('nav.comm button[data-c="primer"]').click();
 else if (location.hash.startsWith('#options')) $('nav.comm button[data-c="options"]').click();

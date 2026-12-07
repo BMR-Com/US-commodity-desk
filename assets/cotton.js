@@ -20,6 +20,7 @@ const Cotton = (() => {
   const src = (u, l) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`;
   function render() {
     history.replaceState(null, '', '#' + tab);
+    if (typeof Enso !== 'undefined') Enso.strip(body(), tab);
     ({ 'ct-primer': primer, 'ct-geo': () => Geo.mount(body(), 'cotton'),
       'ct-aus': () => { try { typeof AusCotton !== 'undefined' ? AusCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">Australia module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">Australia tab failed to load.</p></div>'; } }, 'ct-wasde': wasde, 'ct-esr': esr, 'ct-crop': cropTab,
       'ct-china': () => { try { typeof ChinaCotton !== 'undefined' ? ChinaCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">China module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">China tab failed to load.</p></div>'; } }, 'ct-india': () => { try { typeof IndiaCotton !== 'undefined' ? IndiaCotton.mount(body()) : body().innerHTML = '<div class="card"><p class="note">India module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">India tab failed to load.</p></div>'; } }, 'ct-loan': () => { try { typeof CottonLoan !== 'undefined' ? CottonLoan.mount(body()) : body().innerHTML = '<div class="card"><p class="note">Loan module not loaded.</p></div>'; } catch (e) { body().innerHTML = '<div class="card"><p class="note">Loan tab failed to load.</p></div>'; } },

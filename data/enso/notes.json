@@ -1,0 +1,879 @@
+{
+ "impacts": [
+  {
+   "crop": "Cotton",
+   "country": "United States",
+   "season": "Plant May–Jun, harvest Oct–Jan",
+   "window": "Southern Plains winter and spring soil moisture",
+   "nino": "Wetter Southern Plains: lower West Texas abandonment",
+   "nina": "Dry Plains: high Texas abandonment",
+   "nino_sign": 1,
+   "nina_sign": -2,
+   "precedents": "La Niña 2011 and 2022: extreme Texas abandonment",
+   "conf": "M-H",
+   "psd": [
+    "Cotton",
+    "United States"
+   ],
+   "src": "Texas Tech abandonment study"
+  },
+  {
+   "crop": "Cotton",
+   "country": "India",
+   "season": "Sow Jun–Jul, pick Oct–Feb",
+   "window": "Jul–Aug monsoon rain in rain-fed Maharashtra and Telangana",
+   "nino": "Small yield and area loss when the monsoon fails (about half of El Niño years)",
+   "nina": "Normal to good monsoon",
+   "nino_sign": -1,
+   "nina_sign": 1,
+   "precedents": "2014-15 kharif cotton −1.9% on a 12% monsoon deficit; 2026 monsoon −12.6%",
+   "conf": "L-M",
+   "psd": [
+    "Cotton",
+    "India"
+   ],
+   "src": "RBI Bulletin"
+  },
+  {
+   "crop": "Cotton",
+   "country": "China",
+   "season": "Apr–Oct, Xinjiang irrigated",
+   "window": "Jul–Aug heat",
+   "nino": "Heat-wave risk; irrigated, so small",
+   "nina": "Little effect",
+   "nino_sign": 0,
+   "nina_sign": 0,
+   "precedents": "No reliable link",
+   "conf": "L",
+   "psd": [
+    "Cotton",
+    "China"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Cotton",
+   "country": "Brazil",
+   "season": "Second crop: sow Dec–Feb after soy, harvest Jun–Sep",
+   "window": "Oct–Nov rain onset and Mar–Apr end of rains in Mato Grosso/Bahia",
+   "nino": "Late soy planting pushes cotton late; early end of rains cuts yield",
+   "nina": "Neutral to slightly positive",
+   "nino_sign": -1,
+   "nina_sign": 0,
+   "precedents": "USDA records show the year after strong El Niños about 5% below trend",
+   "conf": "M",
+   "psd": [
+    "Cotton",
+    "Brazil"
+   ],
+   "src": "USDA WAOB"
+  },
+  {
+   "crop": "Cotton",
+   "country": "Australia",
+   "season": "Sow Oct–Nov, pick Mar–May",
+   "window": "Irrigation water from the previous winter and spring",
+   "nino": "Water shortages cut planted area",
+   "nina": "Full dams, record crops",
+   "nino_sign": -2,
+   "nina_sign": 2,
+   "precedents": "2019-20 drought: output −72%, lowest since 1982-83; 2026-27 forecast −27% (water); La Niña 2020-22 records",
+   "conf": "H",
+   "psd": [
+    "Cotton",
+    "Australia"
+   ],
+   "src": "ABS; ABARES Dec 2026"
+  },
+  {
+   "crop": "Cotton",
+   "country": "Pakistan",
+   "season": "Sow Apr–Jun, pick Sep–Dec",
+   "window": "Jun heat; Jul–Sep monsoon",
+   "nino": "Heat and pests",
+   "nina": "Monsoon floods in Sindh",
+   "nino_sign": -1,
+   "nina_sign": -2,
+   "precedents": "La Niña 2022 floods wrecked about a third of the crop",
+   "conf": "M",
+   "psd": [
+    "Cotton",
+    "Pakistan"
+   ],
+   "src": "Context News"
+  },
+  {
+   "crop": "Cotton",
+   "country": "West Africa",
+   "season": "Sow Jun, harvest Oct–Dec",
+   "window": "Jul–Sep Sahel rains",
+   "nino": "Slightly drier Sahel",
+   "nina": "Slightly wetter",
+   "nino_sign": -1,
+   "nina_sign": 1,
+   "precedents": "Pests dominate (2022 jassids)",
+   "conf": "L",
+   "psd": [
+    "Cotton",
+    "Mali"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Coffee",
+   "country": "Brazil arabica",
+   "season": "Flowering Sep–Nov, harvest May–Sep next year",
+   "window": "Sep–Nov flowering rains, Jun–Aug frost, Jan–Mar bean filling",
+   "nino": "Mixed: wetter south, heat at flowering; shows in the next harvest. 2026: excess rain in the arabica belt",
+   "nina": "Drier, later spring rains and more frost risk",
+   "nino_sign": 0,
+   "nina_sign": -2,
+   "precedents": "La Niña 2021: drought plus July frost cut the 2022 arabica crop; 2015-16 Brazil output −9%",
+   "conf": "M (La Niña) / L (El Niño)",
+   "psd": [
+    "Coffee",
+    "Brazil"
+   ],
+   "src": "Czapp; S&P Global"
+  },
+  {
+   "crop": "Coffee",
+   "country": "Brazil conilon",
+   "season": "Flowering Sep–Oct, harvest Apr–Jul",
+   "window": "Oct–Mar rains in Espírito Santo, reservoirs",
+   "nino": "North-east Brazil drought pattern reaches northern Espírito Santo",
+   "nina": "Neutral to positive",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2015-16 Espírito Santo drought, worst in decades",
+   "conf": "M-H",
+   "psd": null,
+   "src": null
+  },
+  {
+   "crop": "Coffee",
+   "country": "Vietnam",
+   "season": "Flowering Jan–Apr, harvest Oct–Jan",
+   "window": "Jan–Apr dry-season irrigation and flowering",
+   "nino": "Drought, uneven flowering, cherry loss (hits the crop harvested the following autumn)",
+   "nina": "Excess rain at harvest: drying and quality",
+   "nino_sign": -2,
+   "nina_sign": -1,
+   "precedents": "Up to −20% in a bad year; USDA shows about −8% the year after strong El Niños",
+   "conf": "M-H",
+   "psd": [
+    "Coffee",
+    "Vietnam"
+   ],
+   "src": "StoneX"
+  },
+  {
+   "crop": "Coffee",
+   "country": "Colombia",
+   "season": "Main harvest Oct–Dec, mitaca Apr–Jun",
+   "window": "Cloud and rain at flowering and fruit set",
+   "nino": "Slightly drier and sunnier; small effect",
+   "nina": "Excess rain and cloud: poor flowering, leaf rust",
+   "nino_sign": -1,
+   "nina_sign": -2,
+   "precedents": "La Niña 2022: −12% to 11.1m bags; La Niña years about 9–10% below trend in USDA data",
+   "conf": "H (La Niña)",
+   "psd": [
+    "Coffee",
+    "Colombia"
+   ],
+   "src": "FNC"
+  },
+  {
+   "crop": "Coffee",
+   "country": "Central America / Honduras",
+   "season": "Harvest Nov–Mar",
+   "window": "May–Oct rains",
+   "nino": "Dry Corridor drought (hits maize and beans more; coffee shaded)",
+   "nina": "Hurricanes, excess rain",
+   "nino_sign": -1,
+   "nina_sign": -1,
+   "precedents": "Eta and Iota (Nov 2020)",
+   "conf": "L-M",
+   "psd": [
+    "Coffee",
+    "Honduras"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Coffee",
+   "country": "Indonesia",
+   "season": "Harvest Apr–Aug",
+   "window": "Jun–Oct dry season",
+   "nino": "Drought and heat",
+   "nina": "Heavy rain drowns flowers",
+   "nino_sign": -2,
+   "nina_sign": -1,
+   "precedents": "2023-24: −20% or more",
+   "conf": "M-H",
+   "psd": [
+    "Coffee",
+    "Indonesia"
+   ],
+   "src": "Daily Coffee News"
+  },
+  {
+   "crop": "Sugar",
+   "country": "Brazil Centre-South",
+   "season": "Crush Apr–Nov; growth Oct–Mar",
+   "window": "Oct–Mar rains for next season's cane; crush-season rain",
+   "nino": "Wetter south: more cane, but more lost crushing days",
+   "nina": "Dry spring and summer; fire risk",
+   "nino_sign": 1,
+   "nina_sign": -1,
+   "precedents": "Record crush in 2023-24 (El Niño); 2024-25 −5% after drought and fires",
+   "conf": "M",
+   "psd": [
+    "Sugar",
+    "Brazil"
+   ],
+   "src": "UNICA; Czapp"
+  },
+  {
+   "crop": "Sugar",
+   "country": "India",
+   "season": "Crush Oct–Apr",
+   "window": "Jun–Sep monsoon (this season's cane, next year's plantings and reservoirs)",
+   "nino": "Lower cane, often hitting hardest the following season",
+   "nina": "Good monsoon",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2026-27 ISMA 26.5 Mt; USDA data show about −9% the season after strong El Niños",
+   "conf": "H",
+   "psd": [
+    "Sugar",
+    "India"
+   ],
+   "src": "ISMA"
+  },
+  {
+   "crop": "Sugar",
+   "country": "Thailand",
+   "season": "Crush Dec–Apr",
+   "window": "May–Oct monsoon",
+   "nino": "Drought: 10–40% lower cane",
+   "nina": "Good rains",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2023-24 about −18%",
+   "conf": "H",
+   "psd": [
+    "Sugar",
+    "Thailand"
+   ],
+   "src": "Bloomberg"
+  },
+  {
+   "crop": "Sugar",
+   "country": "Australia",
+   "season": "Crush Jun–Dec",
+   "window": "Wet season and harvest-season rain",
+   "nino": "Drier: easier crush, less cane if prolonged",
+   "nina": "Wet harvest, standover cane, low sugar content",
+   "nino_sign": 0,
+   "nina_sign": -1,
+   "precedents": "2010 La Niña harvest disrupted",
+   "conf": "M",
+   "psd": [
+    "Sugar",
+    "Australia"
+   ],
+   "src": "BoM"
+  },
+  {
+   "crop": "Sugar",
+   "country": "China",
+   "season": "Crush Nov–Apr (Guangxi)",
+   "window": "Winter frost, summer rain",
+   "nino": "Mildly positive (warmer, wetter winter)",
+   "nina": "Cold winters bring frost",
+   "nino_sign": 1,
+   "nina_sign": -1,
+   "precedents": "2008 frost",
+   "conf": "L-M",
+   "psd": [
+    "Sugar",
+    "China"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Cocoa",
+   "country": "Côte d'Ivoire / Ghana",
+   "season": "Main crop Oct–Mar, mid-crop Apr–Sep",
+   "window": "Jun–Sep rains for pod set; harmattan Dec–Feb",
+   "nino": "Hotter and drier: lower output the same season",
+   "nina": "Wetter: same-season positive",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2023-24 world output about −11%; 2026-27 Ivory Coast forecast 1.5–1.6 Mt vs 2.15 Mt, mid-crop 300–350 kt",
+   "conf": "M",
+   "psd": null,
+   "src": "ICCO; Reuters"
+  },
+  {
+   "crop": "Cocoa",
+   "country": "Ecuador",
+   "season": "Main crop Mar–Jun",
+   "window": "Coastal rains Dec–Apr",
+   "nino": "Very strong El Niño: coastal floods and disease",
+   "nina": "Drier coast",
+   "nino_sign": -1,
+   "nina_sign": 0,
+   "precedents": "1997-98",
+   "conf": "L-M",
+   "psd": null,
+   "src": null
+  },
+  {
+   "crop": "Palm oil",
+   "country": "Malaysia",
+   "season": "Year-round, peak Aug–Nov",
+   "window": "Drought during the event; yield falls 4–12 months later",
+   "nino": "5–12% lower yield, lagged",
+   "nina": "Floods disrupt harvest; later mild positive",
+   "nino_sign": -2,
+   "nina_sign": 0,
+   "precedents": "2015-16 production −8%, yield −10%; 1997-98 yield about −12%",
+   "conf": "H",
+   "psd": [
+    "Palm oil",
+    "Malaysia"
+   ],
+   "src": "USDA FAS"
+  },
+  {
+   "crop": "Palm oil",
+   "country": "Indonesia",
+   "season": "Year-round",
+   "window": "Same as Malaysia, plus fire and haze",
+   "nino": "3–10% lower, lagged; GAPKI sees 2027 at 51.7 Mt vs 53.7",
+   "nina": "Neutral",
+   "nino_sign": -2,
+   "nina_sign": 0,
+   "precedents": "2015-16 −3%; worst fires since 2015 in 2026",
+   "conf": "H",
+   "psd": [
+    "Palm oil",
+    "Indonesia"
+   ],
+   "src": "USDA FAS; GAPKI"
+  },
+  {
+   "crop": "Soybeans",
+   "country": "Argentina",
+   "season": "Sow Oct–Dec, harvest Mar–Jun",
+   "window": "Dec–Feb rain and heat",
+   "nino": "Wet Pampas: bigger crops",
+   "nina": "Drought",
+   "nino_sign": 2,
+   "nina_sign": -2,
+   "precedents": "La Niña 2022-23: soy −51.5%; 2026-27 initial forecast 53.6 Mt vs 49.3",
+   "conf": "H",
+   "psd": [
+    "Soybeans",
+    "Argentina"
+   ],
+   "src": "USDA FAS; BAGE"
+  },
+  {
+   "crop": "Soybeans",
+   "country": "Brazil south",
+   "season": "Sow Oct–Dec, harvest Mar–May",
+   "window": "Dec–Feb rain in Rio Grande do Sul and Paraná",
+   "nino": "Wetter; flood risk",
+   "nina": "Drought",
+   "nino_sign": 1,
+   "nina_sign": -2,
+   "precedents": "Rio Grande do Sul 2019-20 −41% (La Niña)",
+   "conf": "H",
+   "psd": [
+    "Soybeans",
+    "Brazil"
+   ],
+   "src": "Dialogue Earth"
+  },
+  {
+   "crop": "Soybeans",
+   "country": "Brazil centre-north",
+   "season": "Sow Sep–Dec",
+   "window": "Sep–Nov rain onset, Dec–Feb dry spells",
+   "nino": "Late onset, heat; shrinks the second-crop corn and cotton window",
+   "nina": "Neutral to positive",
+   "nino_sign": -1,
+   "nina_sign": 0,
+   "precedents": "Mato Grosso 2015 yield about 13% below expected",
+   "conf": "M-H",
+   "psd": null,
+   "src": "USDA WAOB"
+  },
+  {
+   "crop": "Soybeans",
+   "country": "United States",
+   "season": "Plant Apr–May, pod-fill Aug",
+   "window": "Jul–Aug weather",
+   "nino": "Slightly positive",
+   "nina": "Slightly negative, very weak",
+   "nino_sign": 1,
+   "nina_sign": -1,
+   "precedents": "1988 drought at La Niña onset",
+   "conf": "L",
+   "psd": [
+    "Soybeans",
+    "United States"
+   ],
+   "src": "farmdoc daily"
+  },
+  {
+   "crop": "Corn",
+   "country": "United States",
+   "season": "Plant Apr–May, pollination Jul",
+   "window": "Jul–Aug weather",
+   "nino": "Slightly positive (+1–3% vs trend)",
+   "nina": "Slightly negative; La Niña years about −5% in USDA data",
+   "nino_sign": 1,
+   "nina_sign": -1,
+   "precedents": "2012 drought was a neutral year",
+   "conf": "L",
+   "psd": [
+    "Corn",
+    "United States"
+   ],
+   "src": "farmdoc daily"
+  },
+  {
+   "crop": "Corn",
+   "country": "Argentina",
+   "season": "Sow Sep–Dec, harvest Mar–Jul",
+   "window": "Dec–Feb rain",
+   "nino": "Positive (+5% vs trend in USDA data)",
+   "nina": "Drought (−8%)",
+   "nino_sign": 2,
+   "nina_sign": -2,
+   "precedents": "2022-23 corn about −30%",
+   "conf": "H",
+   "psd": [
+    "Corn",
+    "Argentina"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Corn",
+   "country": "South Africa",
+   "season": "Plant Nov–Dec, harvest Apr–Jun",
+   "window": "Jan–Feb rains at the event peak",
+   "nino": "Drought: 20–70% lower (strong El Niños −35% vs trend in USDA data)",
+   "nina": "Good crops",
+   "nino_sign": -2,
+   "nina_sign": 2,
+   "precedents": "2015-16 two-year drought, white maize imported; 1992 about −70%",
+   "conf": "H",
+   "psd": [
+    "Corn",
+    "South Africa"
+   ],
+   "src": "FAO"
+  },
+  {
+   "crop": "Wheat",
+   "country": "Australia",
+   "season": "Sow Apr–Jun, harvest Oct–Dec",
+   "window": "Jul–Oct rain (Indian Ocean Dipole also matters)",
+   "nino": "Usually lower (El Niño years about −20% vs trend in USDA data); 2026: 32.0 Mt, −11%, rescued by spring rain in the south",
+   "nina": "Records, but harvest-rain quality damage",
+   "nino_sign": -2,
+   "nina_sign": 2,
+   "precedents": "2002 and 2006 about −58%; 2015 only −6%",
+   "conf": "H",
+   "psd": [
+    "Wheat",
+    "Australia"
+   ],
+   "src": "ABARES"
+  },
+  {
+   "crop": "Wheat",
+   "country": "Argentina",
+   "season": "Sow May–Jul, harvest Nov–Dec",
+   "window": "Aug–Oct rains",
+   "nino": "Positive",
+   "nina": "Negative (moves with Australia)",
+   "nino_sign": 1,
+   "nina_sign": -1,
+   "precedents": "2022-23 about −45%",
+   "conf": "M-H",
+   "psd": [
+    "Wheat",
+    "Argentina"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Wheat",
+   "country": "United States (HRW)",
+   "season": "Sow Sep–Oct, harvest Jun",
+   "window": "Southern Plains winter and spring moisture",
+   "nino": "Wetter Plains (disease if wet in spring)",
+   "nina": "Drought, high Kansas abandonment",
+   "nino_sign": 1,
+   "nina_sign": -2,
+   "precedents": "La Niña 2011, 2018, 2022-23",
+   "conf": "M-H",
+   "psd": [
+    "Wheat",
+    "United States"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Wheat",
+   "country": "Canada / Russia / EU",
+   "season": "Winter and spring wheat",
+   "window": "Spring and summer",
+   "nino": "No robust link",
+   "nina": "No robust link",
+   "nino_sign": 0,
+   "nina_sign": 0,
+   "precedents": "Russia 2010 heat came at La Niña onset",
+   "conf": "L",
+   "psd": [
+    "Wheat",
+    "Russia"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Rice",
+   "country": "India",
+   "season": "Kharif Jun–Oct",
+   "window": "Jul–Aug monsoon",
+   "nino": "Foodgrains −2% to −18% in the four El Niño droughts since 1980",
+   "nina": "Good monsoon",
+   "nino_sign": -1,
+   "nina_sign": 1,
+   "precedents": "2014-15 kharif foodgrains −3.8%",
+   "conf": "M-H",
+   "psd": [
+    "Rice",
+    "India"
+   ],
+   "src": "RBI Bulletin"
+  },
+  {
+   "crop": "Rice",
+   "country": "Southeast Asia",
+   "season": "Main crop May–Nov",
+   "window": "Monsoon onset, Mekong salinity",
+   "nino": "Indonesia and Philippines rice and corn hit",
+   "nina": "Floods",
+   "nino_sign": -1,
+   "nina_sign": 1,
+   "precedents": "2009-10 losses across rice, corn and palm",
+   "conf": "M-H",
+   "psd": [
+    "Rice",
+    "Philippines"
+   ],
+   "src": "USDA FAS"
+  },
+  {
+   "crop": "Rapeseed/canola",
+   "country": "Australia",
+   "season": "Sow Apr–Jun, harvest Oct–Dec",
+   "window": "Jul–Oct rain",
+   "nino": "Lower (El Niño years about −19% vs trend in USDA data)",
+   "nina": "Higher",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2026 canola 8.6 Mt",
+   "conf": "H",
+   "psd": [
+    "Rapeseed/canola",
+    "Australia"
+   ],
+   "src": "ABARES"
+  },
+  {
+   "crop": "Fishmeal",
+   "country": "Peru",
+   "season": "Seasons Apr–Jul and Nov–Jan",
+   "window": "Coastal warming",
+   "nino": "Seasons cancelled or cut (USDA data: strong El Niños −47%), supports soymeal",
+   "nina": "Strong catches",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2023 fishmeal −76%; 1998 collapse",
+   "conf": "H",
+   "psd": [
+    "Fishmeal",
+    "Peru"
+   ],
+   "src": "IFFO"
+  },
+  {
+   "crop": "Orange juice",
+   "country": "Florida",
+   "season": "Bloom Feb–Mar, harvest Oct–Jun",
+   "window": "Freezes, Atlantic hurricanes",
+   "nino": "Fewer Atlantic hurricanes; cool, wet winter",
+   "nina": "More hurricanes (Irma 2017, Ian 2022)",
+   "nino_sign": 1,
+   "nina_sign": -1,
+   "precedents": "Freezes do not follow ENSO cleanly",
+   "conf": "M",
+   "psd": [
+    "Orange juice",
+    "United States"
+   ],
+   "src": null
+  },
+  {
+   "crop": "Natural gas",
+   "country": "United States",
+   "season": "Winter heating Dec–Feb",
+   "window": "Northern-tier temperatures",
+   "nino": "Warm north: lower heating demand",
+   "nina": "Colder north, more volatile",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2015-16 and 2023-24 mild winters, Henry Hub multi-decade real low in Feb 2024",
+   "conf": "H",
+   "psd": null,
+   "src": "S&P Global; Reuters"
+  },
+  {
+   "crop": "Metals",
+   "country": "Chile / Peru copper",
+   "season": "Year-round",
+   "window": "Southern winter (Chile), Andean summer (Peru)",
+   "nino": "Heavy rain, floods and landslides (northern Peru 2017, Atacama 2015)",
+   "nina": "Drier Chile: water constraints",
+   "nino_sign": -1,
+   "nina_sign": 0,
+   "precedents": "Mine disruptions",
+   "conf": "L-M",
+   "psd": null,
+   "src": "Mining.com"
+  },
+  {
+   "crop": "Metals",
+   "country": "Australia coal / iron ore",
+   "season": "Year-round, wet season Nov–Apr",
+   "window": "Queensland and Pilbara wet season",
+   "nino": "Neutral to positive",
+   "nina": "Bowen Basin met-coal floods, cyclones",
+   "nino_sign": 0,
+   "nina_sign": -2,
+   "precedents": "2010-11 La Niña floods cut met-coal exports",
+   "conf": "H",
+   "psd": null,
+   "src": "BoM; CRU"
+  },
+  {
+   "crop": "Metals",
+   "country": "China hydro → aluminium/silicon",
+   "season": "Summer peak; Yunnan dry season Nov–May",
+   "window": "Summer rains",
+   "nino": "Flood risk in the decaying year (1998, 2016)",
+   "nina": "Sichuan 2022 drought, power rationing; Yunnan aluminium curtailments",
+   "nino_sign": 0,
+   "nina_sign": -1,
+   "precedents": "2022",
+   "conf": "M",
+   "psd": null,
+   "src": "S&P Global"
+  },
+  {
+   "crop": "Shipping",
+   "country": "Panama Canal",
+   "season": "Dry season Jan–Apr",
+   "window": "Gatun Lake level",
+   "nino": "Drought: transits cut (2023-24; 2026 at 32 a day)",
+   "nina": "Normal",
+   "nino_sign": -2,
+   "nina_sign": 1,
+   "precedents": "2023-24",
+   "conf": "H",
+   "psd": null,
+   "src": "Rabobank; Carbon Brief"
+  }
+ ],
+ "forecast": {
+  "as_of": "2026-12-07",
+  "cpc_issued": "2026-11-12",
+  "next_cpc": "2026-12-10",
+  "cpc_probs": [
+   [
+    "DJF 2026-27",
+    100,
+    0,
+    0
+   ],
+   [
+    "MAM 2027",
+    80,
+    20,
+    0
+   ],
+   [
+    "AMJ 2027",
+    38,
+    61,
+    1
+   ],
+   [
+    "JJA 2027",
+    6,
+    61,
+    33
+   ]
+  ],
+  "wmo_nino34": [
+   [
+    "Dec",
+    3.7
+   ],
+   [
+    "Jan",
+    3.8
+   ],
+   [
+    "Feb",
+    3.4
+   ]
+  ],
+  "iri": "IRI plume (27 models): about +3.5°C in Oct–Dec and Nov–Jan; El Niño 100% through Mar–May, 92% Apr–Jun, 60% May–Jul; neutral most likely by Jun–Aug (51%).",
+  "very_strong_by_fma": 3,
+  "read": "Every official centre puts the peak in December–January and a decline through spring 2027; a still-hot February map is a slow decline, not intensification. The next question is the swing: neutral is favoured by mid-2027 and CPC gives La Niña a one-in-three chance by Jun–Aug 2027."
+ },
+ "peaks": [
+  [
+   "1972-73",
+   1.8,
+   2.0
+  ],
+  [
+   "1982-83",
+   2.1,
+   2.4
+  ],
+  [
+   "1997-98",
+   2.4,
+   2.3
+  ],
+  [
+   "2015-16",
+   2.6,
+   2.3
+  ],
+  [
+   "2023-24",
+   2.0,
+   1.4
+  ],
+  [
+   "2026-27 (to SON)",
+   2.7,
+   2.2
+  ]
+ ],
+ "observed_2026": [
+  [
+   "India",
+   "Monsoon 12.6% below normal, weakest since 2015 (South −24%, East/North-east −26%); ISMA sees 2026-27 sugar at 26.5 Mt"
+  ],
+  [
+   "Australia",
+   "Winter crop 68.9 Mt (third-largest), wheat 32.0 Mt (−11%); Queensland −44%; cotton −27% on water shortages"
+  ],
+  [
+   "South-east Asia",
+   "Malaysia palm 2027 seen 19.8–20.0 Mt (vs 20.3); Indonesia 51.7 Mt (vs 53.7); worst Indonesian fires since 2015"
+  ],
+  [
+   "Brazil",
+   "South too wet; Mato Grosso and Matopiba drier but adequate; heavy rain hurting arabica prospects in the coffee belt"
+  ],
+  [
+   "Argentina",
+   "Normal to above-normal rain: soy 53.6 Mt (vs 49.3), corn 66 Mt, wheat 23.4 Mt"
+  ],
+  [
+   "West Africa",
+   "Ivory Coast cocoa 1.5–1.6 Mt vs 2.15 Mt; mid-crop 300–350 kt vs about 600 kt"
+  ],
+  [
+   "United States",
+   "Winter outlook: warm north, wet south; EIA winter heating degree days 4% below the 10-year average"
+  ],
+  [
+   "Panama",
+   "Canal transits cut to 32 a day"
+  ]
+ ],
+ "primer": [
+  [
+   "What ENSO is",
+   "The El Niño–Southern Oscillation is a see-saw in the tropical Pacific. In El Niño the trade winds weaken, warm water spreads east toward South America and the atmosphere's rising-air centre moves from Indonesia to the central Pacific. La Niña is the reverse: stronger trades, cold water off Peru, rain concentrated over Indonesia and Australia. Each phase usually lasts 9–12 months, builds from mid-year, peaks in November–January and fades by northern spring."
+  ],
+  [
+   "How it is measured",
+   "Niño-3.4 is the sea-surface temperature anomaly in the central-east Pacific (5°N–5°S, 170°W–120°W). The ONI is its three-month average; El Niño is declared when it stays at or above +0.5°C for five overlapping seasons (strong ≥1.5, very strong ≥2.0). Because the whole tropical ocean has warmed, NOAA moved in February 2026 to the relative ONI (RONI), which subtracts the tropical-mean warming. RONI reads lower in recent events, which is why 2026 is a record on ONI (+2.7) but not yet on RONI (+2.2 vs 2.4 in 1982-83)."
+  ],
+  [
+   "How it reaches crops",
+   "Through shifted rainfall and temperature in the months around the peak. El Niño: drier India (summer monsoon, about half the time), eastern Australia, Indonesia/Malaysia, Thailand, southern Africa, northern South America, Central America and north-east Brazil; wetter Peru/Ecuador coast, southern Brazil, Argentina, Uruguay, the US Gulf states and East Africa's short rains; warmer northern US/Canada winters. La Niña largely reverses this."
+  ],
+  [
+   "Timing matters",
+   "The crop is hit only if its sensitive window overlaps the anomaly: the Indian monsoon and Australian wheat in the developing year; southern African maize, Argentine and Brazilian soy at the peak; palm oil 4–12 months later; Indian and Thai cane and Brazil coffee in the following season."
+  ],
+  [
+   "Strength is not the same as damage",
+   "The Indian Ocean Dipole, Atlantic temperatures and local weather decide a lot: India had a normal monsoon in record 1997, a poor one in moderate 2002 and 2009; Australian wheat fell 58% in moderate 2002 but only 6% in strong 2015 and 11% in 2026."
+  ],
+  [
+   "What follows",
+   "Strong El Niños are often followed by La Niña within 12–18 months (1998–2001, 2010–12, 2016–17, 2024–25). That flips the risk to Argentina and southern Brazil soy, US Southern Plains cotton and wheat, Colombian coffee, Brazilian spring dryness and Queensland coal floods."
+  ]
+ ],
+ "precedents": [
+  [
+   "1982-83",
+   "Very strong (ONI 2.1, RONI 2.4 – the RONI record)",
+   "Australian drought and dust storms, southern African maize failure, Indonesian drought; Peru/Ecuador floods and anchovy collapse; synchronous breadbasket losses in 1983"
+  ],
+  [
+   "1997-98",
+   "Very strong (ONI 2.4)",
+   "Indonesian fires and palm oil −12% yield the following year; Peru fishmeal collapse; Ecuador floods; India's monsoon normal (positive Indian Ocean Dipole); followed by La Niña 1998–2001"
+  ],
+  [
+   "2015-16",
+   "Very strong (ONI 2.6)",
+   "Two-year southern African drought, Indian cane down after two weak monsoons, Thai cane −14%, Malaysian palm −8%; Espírito Santo conilon drought; Brazil centre-north soy late; very mild US winter; weak La Niña 2016-17"
+  ],
+  [
+   "2023-24",
+   "Strong (ONI 2.0, RONI 1.4)",
+   "Cocoa output down 11% worldwide and prices up about 96% (with disease and smuggling); Thai sugar −18%; Panama Canal drought; Peru fishmeal −76%; Indonesian robusta −20%; Henry Hub multi-decade real low in February 2024"
+  ],
+  [
+   "2026-27",
+   "Very strong (ONI 2.7 to SON, RONI 2.2; WMO: strongest since 1950)",
+   "India monsoon −12.6%, Indian sugar lower, Ivory Coast cocoa sharply lower, Australian cotton −27% on water, palm output seen lower in 2027; Argentina and Australia's southern winter crop benign; wet southern Brazil"
+  ]
+ ],
+ "natgas": {
+  "eia_stoe": "EIA November STEO: winter heating degree days 4% below the 10-year average, residential/commercial use −3.8% y/y, end-November storage 3,840 Bcf, Henry Hub winter average $2.87/MMBtu (2027 $2.88)",
+  "risk": "A short Arctic outbreak can still spike prices; El Niño winters are warm on average, not every week."
+ }
+}

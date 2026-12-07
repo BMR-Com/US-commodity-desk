@@ -24,6 +24,7 @@ const Palm = (() => {
   const body = html => { $('#poBody').innerHTML = html; };
   function render() {
     history.replaceState(null, '', '#' + tab);
+    if (typeof Enso !== 'undefined' && ['po-geo', 'po-sd', 'po-outlook', 'po-primer'].includes(tab)) Enso.strip($('#poBody'), 'enso-palm');
     if (tab === 'po-geo') return Geo.mount($('#poBody'), 'palm');
     if (tab === 'po-seas') return MktStudy.mount($('#poBody'), ['FCPO']);
     if (!D && tab !== 'po-primer') return body('<div class="card"><p class="note">Palm oil data not built yet.</p></div>');

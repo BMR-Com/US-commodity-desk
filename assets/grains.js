@@ -107,7 +107,8 @@ const Grains = (() => {
   function render() {
     el('#gTabs').style.display = com === 'sa' || com === 'sum' ? 'none' : '';
     if (com === 'sum') { history.replaceState(null, '', '#g/summary'); GrainPack.mount(el('#gBody')); return; }
-    if (com === 'sa') { history.replaceState(null, '', '#g/sa'); saPage(); return; }
+    if (com === 'sa') { history.replaceState(null, '', '#g/sa'); saPage(); if (typeof Enso !== 'undefined') Enso.strip(el('#gBody'), 'enso-soy'); return; }
+    if (typeof Enso !== 'undefined' && ['g-geo', 'g-sd', 'g-outlook', 'g-primer'].includes(tab)) Enso.strip(el('#gBody'), ({ corn: 'enso-corn', soybeans: 'enso-soy', wheat: 'enso-wheat', kc: 'enso-wheat', meal: 'enso-meal', oil: 'enso-palm' })[com]);
     history.replaceState(null, '', `#g/${com}/${tab}`);
     const c = GC[com];
     ({ 'g-primer': primer, 'g-geo': () => Geo.mount(el('#gBody'), ({ corn: 'corn', soybeans: 'soybeans', meal: 'meal', oil: 'oil', wheat: 'wheat', kc: 'wheat' })[com]), 'g-sd': sd, 'g-esr': esrTab, 'g-wasde': wasdeTab, 'g-flows': flows, 'g-rv': c => RVView.mount(el('#gBody'), c.sym), 'g-outlook': outlook, 'g-seas': c => MktStudy.mount(el('#gBody'), [c.sym]) })[tab](c);

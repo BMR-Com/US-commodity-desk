@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-05 02:24 UTC",
+ "generated": "2026-12-07 01:12 UTC",
  "view": "headwind",
- "score": -6,
+ "score": -7,
  "components": {
   "rates": 0,
   "dollar": -1,
   "brl": -1,
   "mxn": -1,
   "risk": -1,
-  "energy": 0,
+  "energy": -1,
   "china": -1,
   "breadth": -1
  },
- "summary": "Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk \u2212; energy 0; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +13.7%; weakest: Soybean oil -7.0%. Key releases ahead: US Average Hourly Earnings m/m (12-04 8:30 AM ET); US Non-Farm Employment Change (12-04 8:30 AM ET); US Unemployment Rate (12-04 8:30 AM ET).",
+ "summary": "Macro backdrop for ags: headwind (score -7 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl \u2212; mxn \u2212; risk \u2212; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +13.7%; weakest: Nonfat dry milk -6.1%. Key releases ahead: US Federal Funds Rate (12-09 2:00 PM ET); US FOMC Economic Projections (12-09 2:00 PM ET); US FOMC Statement (12-09 2:00 PM ET); US FOMC Press Conference (12-09 2:30 PM ET); US Core CPI m/m (12-10 8:30 AM ET); US Core CPI y/y (12-10 8:30 AM ET).",
  "sections": [
   {
    "title": "Rates",
@@ -22,7 +22,7 @@
   {
    "title": "Dollar & farm currencies",
    "score": -2,
-   "text": "Dollar index 104.94 (+3.4% in a month, +6.8% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.703 (+3.9% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.670 (-0.0%); USD/MXN 19.75 (+5.0%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
+   "text": "Dollar index 104.93 (+2.6% in a month, +6.8% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.700 (+3.6% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.670 (-0.3%); USD/MXN 19.82 (+5.5%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
   },
   {
    "title": "Risk appetite",
@@ -31,51 +31,101 @@
   },
   {
    "title": "Energy",
-   "score": 0,
-   "text": "WTI 83.07 $/bbl (-4.6% in a month), Brent 91.44, ULSD 3.456 $/gal (-15.9%), natural gas 3.55 (+3.5%). Crude little changed on the month. "
+   "score": -1,
+   "text": "WTI 83.46 $/bbl (-6.8% in a month), Brent 91.98, ULSD 3.463 $/gal (-18.0%), natural gas 3.51 (+1.5%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
   },
   {
    "title": "China & industrial demand",
    "score": -1,
-   "text": "Copper -13.1% in a month, Shanghai Composite -1.8%, Hang Seng -6.9%, yuan +0.0% vs USD. Soft China/industrial signals point to weaker import demand. "
+   "text": "Copper -11.0% in a month, Shanghai Composite -1.8%, Hang Seng -6.9%, yuan +0.3% vs USD. Soft China/industrial signals point to weaker import demand. "
   },
   {
    "title": "Commodity breadth",
    "score": -1,
-   "text": "7 of 33 commodities trade above their 50-day average (21%); S&P GSCI -5.3% in a month; gold -7.0%. "
+   "text": "6 of 33 commodities trade above their 50-day average (18%); S&P GSCI -6.5% in a month; gold -7.2%. "
   }
  ],
  "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context.",
  "events_ahead": [
   {
-   "date": "2026-12-04",
+   "date": "2026-12-09",
+   "time": "2:00 PM ET",
+   "country": "US",
+   "title": "Federal Funds Rate",
+   "impact": "High",
+   "forecast": "4.25%",
+   "previous": "4.00%",
+   "why": "Fed policy path: rates, dollar and fund flows into commodities"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "2:00 PM ET",
+   "country": "US",
+   "title": "FOMC Economic Projections",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "why": "Fed policy path: rates, dollar and fund flows into commodities"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "2:00 PM ET",
+   "country": "US",
+   "title": "FOMC Statement",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "why": "Fed policy path: rates, dollar and fund flows into commodities"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "2:30 PM ET",
+   "country": "US",
+   "title": "FOMC Press Conference",
+   "impact": "High",
+   "forecast": "",
+   "previous": "",
+   "why": "Fed policy path: rates, dollar and fund flows into commodities"
+  },
+  {
+   "date": "2026-12-10",
    "time": "8:30 AM ET",
    "country": "US",
-   "title": "Average Hourly Earnings m/m",
+   "title": "Core CPI m/m",
    "impact": "High",
-   "forecast": "0.3%",
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "Core CPI y/y",
+   "impact": "High",
+   "forecast": "2.9%",
+   "previous": "2.6%",
+   "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "CPI m/m",
+   "impact": "High",
+   "forecast": "-0.1%",
    "previous": "0.4%",
-   "why": "Labor market sets the Fed path, dollar and demand"
+   "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
   },
   {
-   "date": "2026-12-04",
+   "date": "2026-12-10",
    "time": "8:30 AM ET",
    "country": "US",
-   "title": "Non-Farm Employment Change",
+   "title": "CPI y/y",
    "impact": "High",
-   "forecast": "92K",
-   "previous": "165K",
-   "why": "Labor market sets the Fed path, dollar and demand"
-  },
-  {
-   "date": "2026-12-04",
-   "time": "8:30 AM ET",
-   "country": "US",
-   "title": "Unemployment Rate",
-   "impact": "High",
-   "forecast": "4.1%",
-   "previous": "4.1%",
-   "why": "Labor market sets the Fed path, dollar and demand"
+   "forecast": "3.7%",
+   "previous": "3.7%",
+   "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
   }
  ]
 }

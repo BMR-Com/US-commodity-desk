@@ -113,13 +113,15 @@
    "wf": "fsa.yml",
    "cron": "35 17 * * *",
    "tz": "UTC",
-   "input": true
+   "input": true,
+   "retry": false
   },
   {
    "wf": "fsa.yml",
    "cron": "50 13 * * 1-5",
    "tz": "UTC",
-   "input": true
+   "input": true,
+   "retry": false
   },
   {
    "wf": "geo.yml",

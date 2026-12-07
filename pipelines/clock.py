@@ -128,6 +128,7 @@ def plan(E, now):
 def step(E, now, state, runs_fn, dispatch_fn, log=print):
     """One pass: start whatever is due and not yet covered. state: {(wf, t): {"ok": bool, "tries": [times]}}."""
     n = 0
+    retry = {e["wf"]: e.get("retry", True) for e in E}     # retry false: a failed run is the job's verdict (health checks), not a fault to rerun
     for wf, (t, cron) in sorted(plan(E, now).items(), key=lambda x: x[1][0]):
         s = state.setdefault((wf, t), {"ok": False, "tries": []})
         if s["ok"]:
@@ -137,7 +138,8 @@ def step(E, now, state, runs_fn, dispatch_fn, log=print):
         except Exception as e:
             log(f"  {wf}: run check failed ({e})"); continue
         live = [r for r in R if r["status"] != "completed"]
-        good = [r for r in R if r["status"] == "completed" and r["conclusion"] in ("success", "skipped", "neutral")]
+        ok_set = ("success", "skipped", "neutral") if retry.get(wf, True) else ("success", "skipped", "neutral", "failure")
+        good = [r for r in R if r["status"] == "completed" and r["conclusion"] in ok_set]
         bad = [r for r in R if r["status"] == "completed" and r["conclusion"] not in ("success", "skipped", "neutral")]
         if good:
             s["ok"] = True; continue

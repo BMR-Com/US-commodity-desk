@@ -69,10 +69,16 @@ def due_times(entry, t0, t1):
     return out
 
 
+WEEKLY_LOOKBACK = timedelta(days=8)
+
+
 def load_table():
     E = json.loads(TT.read_text())["entries"]
+    ref = datetime(2026, 1, 5, tzinfo=UTC)
     for e in E:
         e["_p"] = parse(e["cron"])
+        # entries that fire less than daily (weekly reports, monthly WASDE) are guarded over 8 days, the rest over LOOKBACK
+        e["_lb"] = WEEKLY_LOOKBACK if len(due_times(e, ref, ref + timedelta(days=28))) < 28 else LOOKBACK
     return E
 
 
@@ -113,7 +119,7 @@ def plan(E, now):
     """Latest due time per workflow within LOOKBACK, with the cron line to pass."""
     latest = {}
     for e in E:
-        for t in due_times(e, now - LOOKBACK, now):
+        for t in due_times(e, now - e.get("_lb", LOOKBACK), now):
             if e["wf"] not in latest or t > latest[e["wf"]][0]:
                 latest[e["wf"]] = (t, e["cron"] if e.get("input") else None)
     return latest
@@ -160,10 +166,25 @@ def main():
         now = datetime.now(UTC)
         step(E, now, state, runs_since, dispatch)
         if now >= deadline:
+            report(E, now, state)
             print("budget used: starting the next clock")
             dispatch("clock.yml")
             return
         time.sleep(max(5, min(NAP.total_seconds(), (deadline - datetime.now(UTC)).total_seconds())))
+
+
+def report(E, now, state):
+    """Coverage table in the job summary: every workflow's latest due time and whether a successful run followed."""
+    rows = []
+    for wf, (t, _) in sorted(plan(E, now).items()):
+        s = state.get((wf, t), {})
+        rows.append(f"| {wf} | {t:%a %d %b %H:%M} UTC | {'ok' if s.get('ok') else ('gave up after 3 failures' if s.get('gave_up') else 'pending')} | {len(s.get('tries', []))} |")
+    txt = "### Clock coverage at hand-over\n\n| Workflow | Latest due | Status | Started by this clock |\n|---|---|---|---|\n" + "\n".join(rows) + "\n"
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if p:
+        with open(p, "a") as f:
+            f.write(txt)
+    print(txt)
 
 
 # ---------------------------------------------------------------- self-test

@@ -4,12 +4,14 @@ name: metals-catchup
 # automatic source is late or the last run failed, it reruns the metals workflow, waits, and rechecks. Ends red if a
 # source is still late or the rerun failed. Log: data/metals/catchup.json (kept in the repo, not shown on the site).
 on:
-  schedule:
-    - cron: '43 3 * * *'    # 10:43 pm EST / 11:43 pm EDT, after the day's releases (same-day catch-up)
-    - cron: '23 13 * * *'   # 8:23 am EST, next-morning retry
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write, actions: write}
 concurrency: {group: metals-catchup, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

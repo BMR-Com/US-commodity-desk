@@ -2,11 +2,14 @@ name: australia
 # Australian cotton: Cotton Australia history, USDA PSD, ABS, BOM dam storages, Open-Meteo rain, ICE/AUD; desk crop model.
 # Isolated: writes data/australia only.
 on:
-  schedule:
-    - cron: '17 21 * * *'   # daily, early morning in eastern Australia
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write}
 concurrency: {group: australia, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

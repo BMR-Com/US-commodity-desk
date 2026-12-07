@@ -2,16 +2,17 @@ name: overview
 # Overview tab: rebuilds data/overview/overview.json from what the other workflows already wrote (no downloads).
 # Kept separate: if it fails, nothing else on the desk is affected.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['models/overview.py', 'assets/overview.js', 'data/overview/notes.json', 'data/optsig/optsig.json', '.github/workflows/overview.yml']
-  schedule:
-    - cron: '27 11-23 * * 1-5'    # hourly in trading hours, after the markets run (:07): intraday prices and key-level alerts
-    - cron: '53 15 * * 6'    # Saturday once
-    - cron: '22 22 * * 1-5'     # after the daily data and COT runs
 permissions: {contents: write}
 concurrency: {group: overview, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

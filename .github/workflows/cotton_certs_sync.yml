@@ -2,13 +2,14 @@ name: cotton-certs-sync
 # Certs data (ICE quality grid, ICE certs files, warehouse map, tariffs, EWR receipts) is maintained in BMR-Com/Brazil--trade;
 # this copies it here so the cotton Certs tab on this desk shows the same numbers.
 on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: '9 21 * * 1-5'
-    - cron: '9 23 * * 1-5'
-    - cron: '9 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write}
 concurrency: {group: cotton-certs-sync, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

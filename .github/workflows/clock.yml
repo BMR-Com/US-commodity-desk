@@ -1,29 +1,12 @@
-# Desk clock: starts the data workflows at the right US Eastern times (pipelines/clock.py), because GitHub's own cron
-# runs arrive hours late or not at all on this repo. A workflow_dispatch starts immediately. One clock at a time; each
-# runs up to ~5h50m and hands over to the next while the day still has entries; the crons below restart it each
-# weekday morning and on Sunday afternoon (several, because any of them may be late or skipped). No secrets: uses the job's GITHUB_TOKEN.
 name: clock
+# Starts every data workflow at its time from pipelines/clock_timetable.json (GitHub's own cron for this account runs
+# hours late or drops runs). One clock runs at a time and restarts itself before its 6-hour job limit; it also catches up
+# anything missed or failed in the last 30 hours. The crons below only restart the chain if it ever breaks.
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: '13 6 * * 1-5'
-    - cron: '41 7 * * 1-5'
-    - cron: '9 9 * * 1-5'
-    - cron: '47 9 * * 1-5'
-    - cron: '27 11 * * 1-5'
-    - cron: '17 15 * * 1-5'
-    - cron: '37 18 * * 1-5'
-    # Sunday: the 17:20 ET pre-open brief (22:20 UTC in EST, 21:20 UTC in EDT); a clock started any time from ~14:00 ET
-    # waits for it, and a late one still catches it up within the clock's 4 h grace. Saturday stays idle.
-    - cron: '7 19 * * 0'
-    - cron: '43 19 * * 0'
-    - cron: '19 20 * * 0'
-    - cron: '53 20 * * 0'
-    - cron: '29 21 * * 0'
-    - cron: '3 22 * * 0'
-permissions:
-  actions: write
-  contents: read
+    - cron: '7 1,5,9,13,17,21 * * *'
+permissions: {actions: write, contents: read}
 concurrency: {group: clock, cancel-in-progress: false}
 jobs:
   clock:
@@ -31,8 +14,7 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: pipelines/clock.py, sparse-checkout-cone-mode: false}
+        with: {sparse-checkout: "pipelines/clock.py\npipelines/clock_timetable.json", sparse-checkout-cone-mode: false}
       - name: run the timetable
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
         run: python3 -u pipelines/clock.py

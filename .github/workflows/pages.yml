@@ -6,14 +6,11 @@ name: pages
 # 20 minutes as a catch-up; a run whose commit is already live does nothing.
 # Roll back: Settings -> Pages -> Source: "Deploy from a branch" (main, / root) — the old whole-repo site.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
-  schedule:
-    - cron: '50 12,15,18,21,23 * * 1-5'   # weekdays ~7am, 10am, 1pm, 4pm, 6pm CT
-    - cron: '50 3 * * 2-6'                # late evening, after the night data runs
-    - cron: '50 16 * * 6'                 # Saturday once (Friday COT, weekly reports)
-    - cron: '50 23 * * 0'                 # Sunday evening once
 permissions:
   contents: read
   pages: write
@@ -21,6 +18,9 @@ permissions:
   deployments: read
   actions: read
 concurrency: {group: pages, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -40,7 +40,7 @@ jobs:
             echo "::warning::Pages source is '$src', not 'GitHub Actions'. The site keeps publishing the old way until Settings -> Pages -> Source is set to 'GitHub Actions'."
             echo skip=1 >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [ "$head" = "$last" ] && [ "$st" = success ]; then echo skip=1 >> "$GITHUB_OUTPUT"; fi
+          if [ "$EVT" != workflow_dispatch ] && [ "$head" = "$last" ] && [ "$st" = success ]; then echo skip=1 >> "$GITHUB_OUTPUT"; fi
   deploy:
     needs: check
     if: needs.check.outputs.skip != '1'

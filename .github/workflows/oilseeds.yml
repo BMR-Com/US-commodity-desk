@@ -1,10 +1,13 @@
 name: oilseeds monthly (NASS fats & oils, MAGyP crush/stocks)
 on:
-  workflow_dispatch: {}
-  schedule:
-    - cron: '35 17 * * 1,3,5'   # NASS Fats & Oils lands ~1st business day; MAGyP mid-month
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write}
 concurrency: {group: oilseeds, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

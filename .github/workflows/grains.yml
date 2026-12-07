@@ -1,15 +1,16 @@
 name: grains
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/crop_progress.py', '.github/workflows/grains.yml']
-  schedule:
-    - cron: '30 21 * * 1'     # Monday after Crop Progress (4 pm ET) and inspections
-    - cron: '0 14 * * 2-5'    # weekday mornings: flash sales, Thursday export sales
-    - cron: '30 17 * * 4'     # Thursday after weekly export sales (8:30 ET)
 permissions: {contents: write}
 concurrency: {group: grains, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

@@ -2,11 +2,13 @@ name: europe (EU grains, oilseeds and sugar trade, TAXUD)
 on:
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       products: {description: 'products to run (default: wheat maize); "discover" lists sectors/products', required: false, default: ''}
-  schedule:
-    - cron: '23 16 * * 3'    # weekly; the Commission updates TAXUD surveillance data early in the week
 permissions: {contents: write}
 concurrency: {group: europe, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

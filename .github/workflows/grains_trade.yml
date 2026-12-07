@@ -1,23 +1,16 @@
 name: grains-trade
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/grains_trade.py', 'models/grains_esr_brief.py', 'models/balance_sheets.py', 'models/outlook_brief.py', 'models/grains_wasde_brief.py', '.github/workflows/grains_trade.yml']
-  schedule:
-    - cron: '30 21 * * 1'     # Monday after Crop Progress (4 pm ET) and inspections
-    - cron: '31 12 * * 4'     # Thursday weekly export sales, 8:30 ET in daylight time (12:30 UTC): waits for the release
-    - cron: '31 13 * * 4'     # same in standard time (13:30 UTC); exits at once if the week is already stored
-    # GitHub delays or drops scheduled runs at busy times (12:31 UTC never started on 22 Oct 2026), so retry at off-peak minutes
-    - cron: '43 12 * * 4'
-    - cron: '53 12 * * 4'
-    - cron: '7 13 * * 4'
-    - cron: '43 13 * * 4'
-    - cron: '53 13 * * 4'
-    - cron: '0 14 * * 2-5'    # weekday mornings: flash sales; catches a holiday-shifted (Friday) export sales report
-    - cron: '30 17 * * 4'     # Thursday backstop
 permissions: {contents: write}
 concurrency: {group: grains-trade, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -29,7 +22,7 @@ jobs:
       - run: pip install -q requests pandas numpy scipy
       - name: trade (inspections, export sales, flash)
         run: |
-          if [ "${{ github.event.schedule }}" = "31 12 * * 4" ] || [ "${{ github.event.schedule }}" = "31 13 * * 4" ]; then
+          if [ "${{ env.SCHED }}" = "31 12 * * 4" ] || [ "${{ env.SCHED }}" = "31 13 * * 4" ]; then
             python pipelines/grains_trade.py export_sales_release   # release run: export sales only, as soon as it is out
           else
             python pipelines/grains_trade.py

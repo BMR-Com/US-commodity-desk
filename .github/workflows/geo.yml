@@ -2,15 +2,16 @@ name: geo
 on:
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       steps: {description: 'geo.py steps (psd comtrade nass usdm) and/or weather', required: false, default: 'all'}
   push:
     branches: [main]
     paths: ['pipelines/geo.py', 'pipelines/geo_weather.py', 'models/geo.py', '.github/workflows/geo.yml']
-  schedule:
-    - cron: '20 10 * * *'    # daily: crop-region weather (Open-Meteo) + Drought Monitor, before the morning brief
-    - cron: '40 15 * * 1'    # Mondays: PSD, Comtrade, NASS state data (PSD updates after WASDE)
 permissions: {contents: write}
 concurrency: {group: geo, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -25,7 +26,7 @@ jobs:
         env: {NASS_API_KEY: '${{ secrets.NASS_API_KEY }}'}
         run: |
           S="${{ github.event.inputs.steps }}"
-          if [ "${{ github.event.schedule }}" = "20 10 * * *" ]; then python pipelines/geo.py usdm;
+          if [ "${{ env.SCHED }}" = "20 10 * * *" ]; then python pipelines/geo.py usdm;
           elif [ -z "$S" ] || [ "$S" = "all" ]; then python pipelines/geo.py psd comtrade nass usdm;
           else python pipelines/geo.py $(echo $S | sed 's/weather//'); fi
       - name: crop-region weather vs history (Open-Meteo)

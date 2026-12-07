@@ -6,14 +6,15 @@ name: fsa
 # at once when nothing is pending. Cotton's NASS/drought inputs are read from a sparse clone of cotton-crop-progress
 # (no second collector).
 on:
-  schedule:
-    - cron: '35 17 * * *'     # daily, after the noon-ET USDA releases
-    - cron: '50 13 * * 1-5'    # backfill stages, once on weekdays (skipped when nothing is pending)
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       budget: {description: 'collector time budget, minutes', default: '40'}
 permissions: {contents: write}
 concurrency: {group: fsa, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -24,7 +25,7 @@ jobs:
         id: need
         run: |
           p=$(python3 -c "import json;print(json.load(open('data/fsa/status.json')).get('pending',1))" 2>/dev/null || echo 1)
-          if [ "${{ github.event.schedule }}" = "50 */3 * * *" ] && [ "$p" = "0" ]; then echo "go=0" >> "$GITHUB_OUTPUT"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ env.SCHED }}" = "50 */3 * * *" ] && [ "$p" = "0" ]; then echo "go=0" >> "$GITHUB_OUTPUT"; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.need.outputs.go == '1'
         with: {python-version: '3.11'}

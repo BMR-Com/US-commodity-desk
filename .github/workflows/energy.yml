@@ -1,17 +1,16 @@
 name: energy
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/energy_eia.py', 'pipelines/energy_eia_specs.json', 'pipelines/energy_prices.py', 'models/energy_hedging.py', 'data/energy/hedging/manual/**', '.github/workflows/energy.yml']
-  schedule:
-    - cron: '40 22 * * 1-5'   # after the US settle: prices, ETF option chains, EIA daily spot/futures
-    - cron: '50 14 * * 3'     # Wednesday: EIA weekly petroleum status (10:30 ET; 14:30 UTC in daylight time)
-    - cron: '50 15 * * 3'     # same in standard time
-    - cron: '50 14 * * 4'     # Thursday: EIA weekly gas storage (10:30 ET)
-    - cron: '50 15 * * 4'
 permissions: {contents: write}
 concurrency: {group: energy, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -28,7 +27,7 @@ jobs:
       - name: prices and ETF option chains (yfinance, Stooq fallback)
         continue-on-error: true
         run: |
-          S="${{ github.event.schedule }}"
+          S="${{ env.SCHED }}"
           case "$S" in "50 1"*) echo "EIA-only run";; *) python -u pipelines/energy_prices.py;; esac
       - name: energy summary for the morning brief
         continue-on-error: true

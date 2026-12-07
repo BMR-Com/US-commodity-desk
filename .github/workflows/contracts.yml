@@ -1,13 +1,16 @@
 name: contracts
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/contracts.py', '.github/workflows/contracts.yml']
-  schedule:
-    - cron: '10 23 * * 1-5'   # evening weekdays: refresh active contracts
 permissions: {contents: write}
 concurrency: {group: contracts, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

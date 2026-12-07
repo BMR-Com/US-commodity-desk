@@ -2,17 +2,17 @@ name: ng-weather-sync
 # Gas-weighted weather from BMR-Com/natgas (ensembles, polar vortex, AO/NAO/PNA, snow) copied for the energy terminal,
 # with a run-by-run history so the Weather tab can show what each new model run changed.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/ng_wx_runs.py', 'models/ng_wx_signal.py', '.github/workflows/ng_weather_sync.yml']
-  schedule:
-    - cron: '12 1 * * *'
-    - cron: '42 9 * * *'
-    - cron: '48 15 * * *'
-    - cron: '6 22 * * *'
 permissions: {contents: write}
 concurrency: {group: ng-weather-sync, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

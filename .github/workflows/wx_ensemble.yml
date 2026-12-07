@@ -1,14 +1,16 @@
 name: wx-ensemble
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/wx_ensemble.py', '.github/workflows/wx_ensemble.yml']
-  schedule:
-    - cron: '17 9 * * *'     # after the 00z ensembles; before the morning brief
-    - cron: '41 21 * * *'    # after the 12z ensembles
 permissions: {contents: write}
 concurrency: {group: wx-ensemble, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

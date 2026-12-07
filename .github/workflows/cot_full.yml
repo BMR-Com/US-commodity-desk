@@ -2,19 +2,17 @@ name: cot_full
 # CFTC COT positioning desk (port of BMR-Com/cftc-cot-full), served at /cot/ and shown as the "COT (full)" tab.
 # Large working CSVs (COT master, CIT) stay in the Actions cache; the price history (cot/data/prices) and the browser JSON are committed.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['cot/scripts/**', '.github/workflows/cot_full.yml']
-  schedule:
-    - cron: '45 19 * * 5'   # Friday after the 3:30 pm ET CFTC release (daylight time)
-    - cron: '45 20 * * 5'   # same in standard time
-    - cron: '30 23 * * 5'   # retries: Friday evening, Saturday, Monday (late or holiday-delayed reports)
-    - cron: '0 14 * * 6'
-    - cron: '0 14 * * 1'
-    - cron: '20 22 * * 1-4' # weekday prices for the triggers / levels tab
 permissions: {contents: write}
 concurrency: {group: cot_full, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

@@ -6,12 +6,13 @@ name: desk read backup
 on:
   workflow_dispatch:
     inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
       force: {description: 'Run the backup even if Claude ran recently', type: boolean, default: false}
-  schedule:
-    - cron: '45 13-22 * * 1-5'
 permissions: {contents: write, issues: write}
 concurrency: {group: overview, cancel-in-progress: false}
 env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
   BACKUP_AFTER_H: '5'
 jobs:
   run:

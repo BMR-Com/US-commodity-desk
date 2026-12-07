@@ -1,10 +1,14 @@
 name: enso
 # ENSO tracker data: NOAA CPC Thursday updates (weekly Nino, monthly ONI/probabilities ~2nd Thursday); PSD and World Bank monthly.
 on:
-  schedule: [{cron: '17 21 * * 4'}]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
 permissions: {contents: write}
 concurrency: {group: enso, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

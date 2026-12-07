@@ -1,13 +1,16 @@
 name: cotton_loan
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
     paths: ['pipelines/cotton_loan.py', 'models/cotton_loan.py', '.github/workflows/cotton_loan.yml']
-  schedule:
-    - cron: '37 15 * * 5'     # Fridays: PSL-61R weekly (as of Monday) and any new month-end reports
 permissions: {contents: write}
 concurrency: {group: cotton_loan, cancel-in-progress: false}
+env:
+  EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
+  SCHED: ${{ github.event.schedule || inputs.schedule || '' }}
 jobs:
   run:
     runs-on: ubuntu-latest

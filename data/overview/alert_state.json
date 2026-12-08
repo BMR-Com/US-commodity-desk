@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-08 13:44 UTC",
+  "updated": "2026-12-08 17:50 UTC",
   "by": "claude",
   "views": {
     "corn": {
-      "view": "bearish",
-      "shade": "bear2",
-      "score": -0.39
+      "view": "strongly bearish",
+      "shade": "bear3",
+      "score": -0.45
     },
     "soybeans": {
       "view": "strongly bullish",
       "shade": "bull3",
-      "score": 0.67
+      "score": 0.58
     },
     "meal": {
       "view": "strongly bullish",
@@ -25,7 +25,7 @@
     "wheat": {
       "view": "strongly bearish",
       "shade": "bear3",
-      "score": -0.61
+      "score": -0.72
     },
     "kc": {
       "view": "bearish",
@@ -40,7 +40,7 @@
     "hogs": {
       "view": "mildly bearish",
       "shade": "bear1",
-      "score": -0.2
+      "score": -0.14
     },
     "cattle": {
       "view": "neutral",
@@ -55,7 +55,7 @@
     "class3": {
       "view": "bearish",
       "shade": "bear2",
-      "score": -0.3
+      "score": -0.24
     },
     "class4": {
       "view": "mildly bearish",
@@ -70,7 +70,7 @@
     "natgas": {
       "view": "bearish",
       "shade": "bear2",
-      "score": -0.34
+      "score": -0.4
     },
     "crude": {
       "view": "neutral",
@@ -90,7 +90,7 @@
     "gold": {
       "view": "bearish",
       "shade": "bear2",
-      "score": -0.38
+      "score": -0.26
     },
     "silver": {
       "view": "strongly bearish",
@@ -100,7 +100,7 @@
     "copper": {
       "view": "strongly bearish",
       "shade": "bear3",
-      "score": -0.74
+      "score": -0.64
     },
     "aluminum": {
       "view": "mildly bearish",
@@ -108,9 +108,9 @@
       "score": -0.09
     },
     "platinum": {
-      "view": "neutral",
-      "shade": "neutral",
-      "score": 0.04
+      "view": "mildly bullish",
+      "shade": "bull1",
+      "score": 0.14
     },
     "palladium": {
       "view": "neutral",
@@ -120,7 +120,9 @@
   },
   "alerts": {
     "corn": [],
-    "soybeans": [],
+    "soybeans": [
+      "Broke above the fund buy trigger (50-day average) 1,255.15"
+    ],
     "meal": [],
     "oil": [],
     "wheat": [],
@@ -128,7 +130,10 @@
     "cotton": [],
     "hogs": [],
     "cattle": [],
-    "feeders": [],
+    "feeders": [
+      "Broke below S1 325.000",
+      "Broke below the fund sell trigger (20-day momentum flip) 324.791"
+    ],
     "class3": [],
     "class4": [],
     "palm": [],
@@ -140,8 +145,12 @@
     "silver": [],
     "copper": [],
     "aluminum": [],
-    "platinum": [],
-    "palladium": []
+    "platinum": [
+      "Broke below S1 1,335.0"
+    ],
+    "palladium": [
+      "Broke below S1 940.5"
+    ]
   },
   "news": [
     "2026-11-19 Crude Dec ~84.2 (+1.2%) above 83.89 R2 on Hormuz tanker attacks",
@@ -202,6 +211,7 @@
     "2026-12-07 07:55 CT: corn view to bearish from strongly bearish (score -0.39; Dec ~446); aluminum Feb ~2,832 broke above R1 2,823.8; crude WTI Jan ~83.1 as tanker attacks offset Saudi Asia price cuts; wheat near two-week low on FAO supply upgrade.",
     "2026-12-07 11:50 CT: soybeans Jan ~1,256 edges over the 50-day fund trigger 1,256.14; views meal to strongly bullish (0.48), hogs to bearish (-0.24), cattle to neutral (-0.01), aluminum to mildly bearish (Feb ~2,790, -3.1%, back below R1), palladium to neutral; Tatneft limits fuel sales after Ukrainian refinery strikes (Reuters); farm bill deal with E15 and beef labels (DTN).",
     "2026-12-07 Soyoil Jan ~57.34 (-3.4%) breaks below S1 57.56 as crude slides ~2%; meal up (oil-share unwind)",
-    "2026-12-08 07:45 CT: views hogs to mildly bearish (-0.20), natgas to bearish (-0.34; Jan ~3.56 +2.5% after Qatari LNG tanker hit in Hormuz), platinum to neutral; Mexico halts cattle exports at Agua Prieta after calf mouth lesions; China Nov soybean imports 8-yr low for the month; Argus sees smallest Ukraine wheat crop since the war began."
+    "2026-12-08 07:45 CT: views hogs to mildly bearish (-0.20), natgas to bearish (-0.34; Jan ~3.56 +2.5% after Qatari LNG tanker hit in Hormuz), platinum to neutral; Mexico halts cattle exports at Agua Prieta after calf mouth lesions; China Nov soybean imports 8-yr low for the month; Argus sees smallest Ukraine wheat crop since the war began.",
+    "2026-12-08 11:50 CT: views corn to strongly bearish (-0.45; Mar ~455), platinum to mildly bullish (0.14) though Jan ~1,327 below S1 1,335; soybeans Jan ~1,261 above 50-day trigger 1,255; feeders Jan ~323 below S1 325 and 20-day trigger 324.79; palladium Mar ~932.5 below S1 940.5; natgas Jan ~3.64 (+4.8%) as Qatar blames Iran for LNG tanker attack (WSJ)."
   ]
 }

@@ -17,8 +17,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q pandas requests openpyxl
+      - run: pip install -q pandas requests openpyxl netCDF4
       - run: python pipelines/enso_data.py
+      - run: python pipelines/enso_rain.py || echo "rain fetch failed"
       - run: python models/enso_model.py || echo "model not ready"
       - name: commit
         run: |

@@ -3,6 +3,7 @@
 - CPC ENSO probabilities table (official CPC/IRI forecast) and IRI model plume, when parsable
 - USDA PSD (all commodities) filtered to ENSO-relevant crops and countries: production, yield, area
 - World Bank Pink Sheet monthly prices (1960-): softs, grains, oilseeds, energy, metals
+- NOAA PSL monthly climate indices (IOD/DMI, TNA, SOI, Nino-1+2, Nino-4, PDO, SAM/AAO, AMO) -> indices.csv
 Outputs in data/enso/: oni.csv, roni.csv, nino_weekly.csv, cpc_probs.json, psd_enso.csv, wb_prices.csv, status.json"""
 import io, json, os, re, sys, time, zipfile
 from datetime import datetime, timezone
@@ -106,7 +107,39 @@ def worldbank():
     ST["wb"] = "not found"
 
 
-for f in (oni, weekly, cpc_probs, psd, worldbank):
+PSL = {"dmi": "https://psl.noaa.gov/gcos_wgsp/Timeseries/Data/dmi.had.long.data", "tna": "https://psl.noaa.gov/data/correlation/tna.data",
+       "soi": "https://psl.noaa.gov/data/correlation/soi.data", "nino12": "https://psl.noaa.gov/data/correlation/nina1.data",
+       "nino4": "https://psl.noaa.gov/data/correlation/nina4.data", "pdo": "https://psl.noaa.gov/data/correlation/pdo.data",
+       "aao": "https://psl.noaa.gov/data/correlation/aao.data", "amo": "https://psl.noaa.gov/data/correlation/amon.us.data"}
+
+
+def indices():
+    """Other climate drivers that condition ENSO impacts (Indian Ocean Dipole, tropical North Atlantic, SOI, Nino-1+2/4, PDO, SAM, AMO).
+    NOAA PSL monthly text format: header 'start end', rows 'year m1..m12', a missing-value line after the data. Output data/enso/indices.csv (index, year, month, value)."""
+    rows = []
+    for k, u in PSL.items():
+        r = get(u)
+        if not r:
+            ST["idx_" + k] = "failed"; continue
+        lines = r.text.splitlines(); miss = None; n = 0
+        for ln in lines[1:]:
+            t = ln.split()
+            if len(t) == 1:
+                try: miss = float(t[0])
+                except ValueError: pass
+                break
+            if len(t) == 13 and re.match(r"^\d{4}$", t[0]):
+                for m, v in enumerate(t[1:], 1):
+                    try: x = float(v)
+                    except ValueError: continue
+                    rows.append([k, int(t[0]), m, x]); n += 1
+        rows = [r_ for r_ in rows if not (r_[0] == k and miss is not None and abs(r_[3] - miss) < 1e-6) and not (r_[0] == k and abs(r_[3]) > 90)]
+        ST["idx_" + k] = n
+    if rows:
+        pd.DataFrame(rows, columns=["index", "year", "month", "value"]).to_csv(OUT / "indices.csv", index=False)
+
+
+for f in (oni, weekly, cpc_probs, psd, worldbank, indices):
     try:
         f()
     except Exception as e:

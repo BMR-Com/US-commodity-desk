@@ -1,7 +1,7 @@
 {
  "crop": "cotton",
  "crop_year": 2026,
- "built": "2026-12-05",
+ "built": "2026-12-08",
  "fsa_release": "2026-11-10",
  "inputs_through": {
   "fsa": "2026-11-10",
@@ -371,31 +371,31 @@
   }
  ],
  "texas": {
-  "asof_monday": "2026-11-30",
+  "asof_monday": "2026-12-07",
   "abandonment_drought_ratings": {
    "central": 0.517,
    "lo95": 0.348,
    "hi95": 0.686
   },
   "conditional_view": {
-   "ab": 0.4747,
-   "lo": 0.3201,
-   "hi": 0.6293,
-   "sd_pts": 0.0675,
+   "ab": 0.4262,
+   "lo": 0.298,
+   "hi": 0.5543,
+   "sd_pts": 0.0559,
    "n": 12,
    "ab_drought_ratings": 0.5167,
-   "ab_ratings_fsa": 0.4326
+   "ab_ratings_fsa": 0.3356
   },
   "conditional": {
    "tx_abandonment": {
-    "central": 0.475,
-    "lo95": 0.351,
-    "hi95": 0.655
+    "central": 0.426,
+    "lo95": 0.303,
+    "hi95": 0.606
    },
    "tx_harvested_acres": {
-    "central": 3.099,
-    "lo95": 2.036,
-    "hi95": 3.827
+    "central": 3.386,
+    "lo95": 2.322,
+    "hi95": 4.114
    },
    "tx_planted_acres": 5.9,
    "tx_yield": {
@@ -404,13 +404,13 @@
     "hi95": 618
    },
    "texas": {
-    "central": 3.261,
-    "lo68": 2.312,
-    "hi68": 3.602,
-    "lo95": 2.063,
-    "hi95": 4.192,
-    "lo99": 1.943,
-    "hi99": 4.411
+    "central": 3.562,
+    "lo68": 2.582,
+    "hi68": 3.926,
+    "lo95": 2.334,
+    "hi95": 4.51,
+    "lo99": 2.215,
+    "hi99": 4.735
    },
    "analog": {
     "min": 0.415385,
@@ -429,77 +429,77 @@
   "history": [
    {
     "year": 2014,
-    "fsa_fail_share": 0.1288,
+    "fsa_fail_share": 0.1437,
     "pvp": 26.0,
     "d2": 52.5,
     "final_ab": 0.2698
    },
    {
     "year": 2015,
-    "fsa_fail_share": 0.0473,
+    "fsa_fail_share": 0.0474,
     "pvp": 15.0,
     "d2": 2.8,
     "final_ab": 0.0625
    },
    {
     "year": 2016,
-    "fsa_fail_share": 0.0596,
+    "fsa_fail_share": 0.0612,
     "pvp": 19.0,
     "d2": 0.1,
     "final_ab": 0.0796
    },
    {
     "year": 2017,
-    "fsa_fail_share": 0.1442,
+    "fsa_fail_share": 0.1447,
     "pvp": 8.0,
     "d2": 0.3,
     "final_ab": 0.2143
    },
    {
     "year": 2018,
-    "fsa_fail_share": 0.2699,
+    "fsa_fail_share": 0.2723,
     "pvp": 36.0,
     "d2": 43.0,
     "final_ab": 0.4581
    },
    {
     "year": 2019,
-    "fsa_fail_share": 0.1182,
+    "fsa_fail_share": 0.1425,
     "pvp": 32.0,
     "d2": 8.5,
     "final_ab": 0.2695
    },
    {
     "year": 2020,
-    "fsa_fail_share": 0.3216,
+    "fsa_fail_share": 0.3294,
     "pvp": 46.0,
     "d2": 29.6,
     "final_ab": 0.5368
    },
    {
     "year": 2021,
-    "fsa_fail_share": 0.0779,
+    "fsa_fail_share": 0.0787,
     "pvp": 5.0,
     "d2": 7.2,
     "final_ab": 0.126
    },
    {
     "year": 2022,
-    "fsa_fail_share": 0.4752,
+    "fsa_fail_share": 0.4889,
     "pvp": 70.0,
     "d2": 77.5,
     "final_ab": 0.7452
    },
    {
     "year": 2023,
-    "fsa_fail_share": 0.205,
+    "fsa_fail_share": 0.3265,
     "pvp": 66.0,
     "d2": 23.6,
     "final_ab": 0.6216
    },
    {
     "year": 2024,
-    "fsa_fail_share": 0.1965,
+    "fsa_fail_share": 0.26,
     "pvp": 55.0,
     "d2": 5.0,
     "final_ab": 0.5126

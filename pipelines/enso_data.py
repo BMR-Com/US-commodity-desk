@@ -4,6 +4,7 @@
 - USDA PSD (all commodities) filtered to ENSO-relevant crops and countries: production, yield, area
 - World Bank Pink Sheet monthly prices (1960-): softs, grains, oilseeds, energy, metals
 - NOAA PSL monthly climate indices (IOD/DMI, TNA, SOI, Nino-1+2, Nino-4, PDO, SAM/AAO, AMO) -> indices.csv
+- FAOSTAT yields for coffee, sugar cane, cocoa, oil palm, seed cotton (crops PSD gives only as production) -> fao_yield.csv
 Outputs in data/enso/: oni.csv, roni.csv, nino_weekly.csv, cpc_probs.json, psd_enso.csv, wb_prices.csv, status.json"""
 import io, json, os, re, sys, time, zipfile
 from datetime import datetime, timezone
@@ -139,7 +140,27 @@ def indices():
         pd.DataFrame(rows, columns=["index", "year", "month", "value"]).to_csv(OUT / "indices.csv", index=False)
 
 
-for f in (oni, weekly, cpc_probs, psd, worldbank, indices):
+FAO_ITEMS = ["Coffee, green", "Sugar cane", "Cocoa beans", "Oil palm fruit", "Seed cotton, unginned"]
+FAO_AREAS = ["Brazil", "Viet Nam", "Colombia", "Honduras", "Guatemala", "Indonesia", "Ethiopia", "Uganda", "India", "Thailand", "Australia", "China",
+             "China, mainland", "Pakistan", "Côte d'Ivoire", "Ghana", "Cameroon", "Nigeria", "Ecuador", "Malaysia", "Mexico", "Peru", "United States of America"]
+
+
+def fao_yields():
+    """FAOSTAT crop yields (kg/ha) for crops USDA PSD reports only as production (coffee, sugar cane, cocoa, oil palm) -> fao_yield.csv."""
+    u = "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+    r = get(u, timeout=600)
+    if not r or r.content[:2] != b"PK":
+        ST["fao"] = "failed"; return
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    name = next(n for n in z.namelist() if n.endswith(".csv") and "All_Data" in n)
+    keep = []
+    for ch in pd.read_csv(z.open(name), encoding="latin-1", chunksize=500000, usecols=["Area", "Item", "Element", "Year", "Value"]):
+        ch = ch[ch.Item.isin(FAO_ITEMS) & ch.Area.isin(FAO_AREAS) & ch.Element.isin(["Yield", "Area harvested", "Production"])]
+        if len(ch): keep.append(ch)
+    df = pd.concat(keep); df.to_csv(OUT / "fao_yield.csv", index=False); ST["fao"] = [int(df.Year.max()), len(df)]
+
+
+for f in (oni, weekly, cpc_probs, psd, worldbank, indices, fao_yields):
     try:
         f()
     except Exception as e:

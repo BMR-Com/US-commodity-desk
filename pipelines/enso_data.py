@@ -155,7 +155,8 @@ def fao_yields():
     name = next(n for n in z.namelist() if n.endswith(".csv") and "All_Data" in n)
     keep = []
     for ch in pd.read_csv(z.open(name), encoding="latin-1", chunksize=500000, usecols=["Area", "Item", "Element", "Year", "Value"]):
-        ch = ch[ch.Item.isin(FAO_ITEMS) & ch.Area.isin(FAO_AREAS) & ch.Element.isin(["Yield", "Area harvested", "Production"])]
+        ch = ch[ch.Item.isin(FAO_ITEMS) & (ch.Area.isin(FAO_AREAS) | ch.Area.str.contains("Ivoire")) & ch.Element.isin(["Yield", "Area harvested", "Production"])]
+        ch.loc[ch.Area.str.contains("Ivoire"), "Area"] = "Cote d'Ivoire"
         if len(ch): keep.append(ch)
     df = pd.concat(keep); df.to_csv(OUT / "fao_yield.csv", index=False); ST["fao"] = [int(df.Year.max()), len(df)]
 

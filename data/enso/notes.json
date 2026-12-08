@@ -5,12 +5,12 @@
    "country": "United States",
    "season": "Plant May–Jun, harvest Oct–Jan",
    "window": "Southern Plains winter and spring soil moisture",
-   "nino": "Wetter Southern Plains: lower West Texas abandonment",
+   "nino": "Wetter winter tilt, reliable in central/east Texas and the Delta, weak on the High Plains; lowers West Texas abandonment only if Jan–Mar rain beats the subsoil deficit",
    "nina": "Dry Plains: high Texas abandonment",
    "nino_sign": 1,
    "nina_sign": -2,
-   "precedents": "La Niña 2011 and 2022: extreme Texas abandonment",
-   "conf": "M-H",
+   "precedents": "La Niña 2011 and 2022: extreme Texas abandonment; El Niño failed to end drought in 1953-54, 1972-73, 2023-24",
+   "conf": "M (east), L (High Plains)",
    "psd": [
     "Cotton",
     "United States"
@@ -875,5 +875,608 @@
  "natgas": {
   "eia_stoe": "EIA November STEO: winter heating degree days 4% below the 10-year average, residential/commercial use −3.8% y/y, end-November storage 3,840 Bcf, Henry Hub winter average $2.87/MMBtu (2027 $2.88)",
   "risk": "A short Arctic outbreak can still spike prices; El Niño winters are warm on average, not every week."
+ },
+ "timing": {
+  "issued": "2026-12-08",
+  "rules": [
+   [
+    "It works in season, not all year",
+    "ENSO shifts rainfall only in the months when the tropical Pacific is coupled to a region's weather. For most of the world that is the northern cool season around the peak (roughly Oct–Apr); for the Indian monsoon, Indonesia, eastern Australia and the Sahel it is the developing year (Jun–Nov). Outside those months local weather decides, so a record-dry Delta autumn or a soaked Minas Gerais spring during a record El Niño is not a failed signal."
+   ],
+   [
+    "It peaks late",
+    "Ocean temperatures peak in Nov–Jan, but the weather response across the Americas usually builds through Jan–Mar. An El Niño that has done little by December can still deliver; one that fades fast in spring can stop short."
+   ],
+   [
+    "The crop has to be in its sensitive window",
+    "Impact = signal months overlapping the crop's yield-setting months. The same El Niño hurts Indian cane (monsoon, developing year) and Malaysian palm (4–24 months later), and barely touches the US Corn Belt (signal gone by July)."
+   ],
+   [
+    "Starting conditions can outweigh the signal",
+    "A wet-leaning season refills a soil profile only if it brings more than the deficit; a dry-leaning season hurts most where reservoirs, dams and subsoil are already low. Full dams after La Niña years cushioned Australian cotton in 2015; empty dams magnify the hit in 2026. Multi-year drought in Texas means a normal or modestly wet winter still leaves subsoil short."
+   ],
+   [
+    "Odds, not outcomes, and weaker at the edges",
+    "Even strong events miss: the Southern Plains stayed in drought through El Niño in 1953-54, 1972-73 and 2023-24, and India had a normal monsoon in record 1997. Signals are strongest at the core of each pattern (central and east Texas, north-east Argentina, Zimbabwe) and fade toward the edges (West Texas, western Argentina, South Africa's west)."
+   ],
+   [
+    "Look past the event",
+    "What follows matters as much: four of nine strong El Niños since 1957 turned into La Niña within a year, flipping the risk to Argentina, southern Brazil, Texas and East Africa in the next season."
+   ]
+  ],
+  "test": {
+   "regions": 35,
+   "region_years": 2186,
+   "years": "1961–2025",
+   "old_skill": 2.2,
+   "timing_skill": 3.6,
+   "full_skill": 4.4,
+   "big_old": 71.0,
+   "big_new": 75.0,
+   "prior_muted": 69,
+   "prior_cushion": 76,
+   "prior_amplify": 49,
+   "price_text": "Neither method forecasts June-to-June prices out of sample for most markets; ENSO is one input next to stocks, demand and money flows. The timing method did better on HRW wheat and palm oil direction (about 60% right) and no better elsewhere."
+  },
+  "rows": {
+   "Cotton|United States": {
+    "signal": "Oct–Apr, strongest Jan–Mar",
+    "lag": "2027-28 crop (planted May–Jun 2027): abandonment set by winter–spring soil moisture",
+    "rel": 0.5,
+    "where": "Wet tilt reliable in central/east Texas and the Gulf coast; weak on the High Plains (Lubbock), where most dryland cotton sits",
+    "fail": "1953-54, 1972-73, 2023-24 (drought continued)",
+    "now": "South Plains had a wet October (Lubbock 227% of normal after Hurricane Polo's remnants) and drought eased 3–4 categories; Texas D2–D4 is down to 14% of the state. Subsoil is still short (Lubbock Jan–Oct −1.7\"), South Plains lakes are low (Mackenzie 13%, White River 16%) and Texas wheat rated 42% good/excellent against a 63% average. The Delta is the dry spot: 94% of Arkansas, Louisiana and Mississippi in drought, three-quarters of Arkansas in D4.",
+    "net": "West Texas starts winter better than a year ago, but El Niño's Jan–Mar wet tilt is weak on the High Plains and has failed there before; 2027 abandonment hinges on spring rain. The Delta's deficit is deep, but the Gulf-states winter signal is one of El Niño's most reliable, so relief odds are better there than in West Texas.",
+    "asof": "1 Dec",
+    "k": 0.7,
+    "test": {
+     "old": -3.0,
+     "new": -4.3,
+     "verdict": "no skill"
+    }
+   },
+   "Cotton|India": {
+    "signal": "Jun–Sep monsoon of the developing year",
+    "lag": "Already in the 2026-27 crop; reservoirs carry into rabi and 2027 sowing",
+    "rel": 0.5,
+    "where": "Rain-fed Maharashtra/Telangana most exposed; irrigated north and Gujarat less",
+    "fail": "1997 normal monsoon (positive IOD)",
+    "now": "Monsoon −12% (south −24%, Marathwada −38%); reservoirs 60% of capacity, about 21% below normal (south 38% vs 72% normal); rabi sowing −46% at end-October.",
+    "net": "El Niño's window for India is over until June 2027; the 2026-27 cotton loss (about −10%) is locked in. Low reservoirs make the 2027 monsoon decisive for sowing, and fading El Niño with rising La Niña odds leans favourable.",
+    "asof": "26 Nov",
+    "k": 1,
+    "test": {
+     "old": -2.5,
+     "new": 1.5,
+     "verdict": "weak"
+    }
+   },
+   "Cotton|China": {
+    "signal": "Jul–Aug heat, weak",
+    "lag": "Little",
+    "rel": 0.2,
+    "where": "Xinjiang irrigated",
+    "fail": "No reliable link",
+    "test": {
+     "old": 0.0,
+     "new": 0.0,
+     "verdict": "no skill"
+    }
+   },
+   "Cotton|Brazil": {
+    "signal": "Oct–Nov onset; Mar–Apr end of rains",
+    "lag": "2026-27 second crop (harvest Jun–Sep 2027)",
+    "rel": 0.4,
+    "where": "Mato Grosso onset delays; Bahia/Matopiba drier",
+    "fail": "2015-16 onset late but crop recovered",
+    "now": "Mato Grosso Sep–Oct rain −33%, the second-driest start in 27 years, but soy planting finished by 27 Nov.",
+    "net": "Second-crop cotton follows soy; the risk window is an early end to the rains in Mar–Apr 2027.",
+    "asof": "27 Nov",
+    "k": 1,
+    "test": {
+     "old": -3.5,
+     "new": -2.9,
+     "verdict": "no skill"
+    }
+   },
+   "Cotton|Australia": {
+    "signal": "Jun–Nov (winter–spring rain and dam inflows)",
+    "lag": "2026-27 crop already cut on water; signal over by planting",
+    "rel": 0.8,
+    "where": "NSW/Queensland irrigated valleys depend on dam storage",
+    "fail": "2015-16 small loss thanks to full dams",
+    "now": "ABARES: 2026-27 area −25%, lint −27% on irrigation water; Murray–Darling storage 67% (+620 GL on the year); wet Oct–Nov in northern NSW and Queensland; BoM 60–75% chance of above-median Dec–Feb rain.",
+    "net": "The hit came through last winter's water allocations; the summer signal is weak in Australia and dryland plantings are up. Water for 2027-28 is improving.",
+    "asof": "3 Dec",
+    "k": 1,
+    "test": {
+     "old": -1.1,
+     "new": 0.7,
+     "verdict": "weak"
+    }
+   },
+   "Cotton|Pakistan": {
+    "signal": "Jul–Sep monsoon",
+    "lag": "Developing year",
+    "rel": 0.3,
+    "where": "Punjab/Sindh irrigated; heat matters more",
+    "fail": "Mixed",
+    "test": {
+     "old": -3.1,
+     "new": -2.1,
+     "verdict": "no skill"
+    }
+   },
+   "Cotton|West Africa": {
+    "signal": "Jul–Sep Sahel rains",
+    "lag": "Developing year",
+    "rel": 0.3,
+    "where": "Mali/Burkina; Atlantic temperatures matter as much",
+    "fail": "Mixed",
+    "test": {
+     "old": -3.2,
+     "new": -6.6,
+     "verdict": "no skill"
+    }
+   },
+   "Coffee|Brazil arabica": {
+    "signal": "Weak in Minas Gerais; El Niño wets the south, La Niña raises Jun–Aug frost and Sep–Oct drought risk",
+    "lag": "2027 crop (bean fill Jan–Mar) and 2028 (flowering Sep–Nov 2027)",
+    "rel": 0.3,
+    "where": "Sul de Minas sits on the boundary of the wet south and dry north-east pattern",
+    "fail": "El Niño 2015-16 hot/dry spells; 2026 excess rain",
+    "now": "Sep–Oct the rainiest in 40 years of Varginha records; south-east reservoirs 59% with inflows at 148% of average.",
+    "net": "Excess rain, not drought, is the 2027 issue, and the El Niño signal is weak in Minas. The ENSO risk for arabica is a La Niña in late 2027 (frost, dry flowering) for the 2028 crop.",
+    "asof": "18 Nov",
+    "k": 1,
+    "test": {
+     "old": 0.6,
+     "new": -1.5,
+     "verdict": "no skill"
+    }
+   },
+   "Coffee|Brazil conilon": {
+    "signal": "Oct–Mar, dry and hot",
+    "lag": "2027 crop",
+    "rel": 0.6,
+    "where": "Espírito Santo north, Bahia",
+    "fail": "—",
+    "test": {
+     "old": -3.1,
+     "new": 1.0,
+     "verdict": "weak"
+    }
+   },
+   "Coffee|Vietnam": {
+    "signal": "Dec–Apr dry season",
+    "lag": "Flowering and irrigation now → 2027-28 crop",
+    "rel": 0.6,
+    "where": "Dak Lak, Gia Lai; groundwater and reservoirs decide",
+    "fail": "—",
+    "now": "Harvest about one-third done in good weather; officials warn irrigation water could fall short from February (Gia Lai).",
+    "net": "The dry season Jan–Apr is the exposure for 2027-28 flowering. USDA's record shows no reliable El Niño effect here (irrigation buffers it), so treat it as a watch, not a call.",
+    "asof": "4 Dec",
+    "k": 1,
+    "test": {
+     "old": -1.4,
+     "new": -12.3,
+     "verdict": "no skill"
+    }
+   },
+   "Coffee|Colombia": {
+    "signal": "Dec–Feb and Jun–Aug dry; La Niña wet",
+    "lag": "Mid-crop and main crop of the next year",
+    "rel": 0.6,
+    "where": "Central coffee axis",
+    "fail": "—",
+    "now": "2026 output −15% (FNC); December rain deficits expected; no 2027 projection until January.",
+    "net": "Dec–Feb is a core El Niño dry window, and the test supports it: mid-crop 2027 at risk.",
+    "asof": "2 Dec",
+    "k": 1,
+    "test": {
+     "old": 5.4,
+     "new": 11.9,
+     "verdict": "works"
+    }
+   },
+   "Coffee|Central America / Honduras": {
+    "signal": "Jul–Aug mid-summer drought (developing year)",
+    "lag": "2026-27 harvest",
+    "rel": 0.5,
+    "where": "Dry corridor most",
+    "fail": "—",
+    "now": "Dry-corridor drought peaked Jul–Aug; Honduras seen −7%, Guatemala −10%.",
+    "net": "Damage is in the current harvest; the signal fades through the dry season.",
+    "asof": "8 Oct",
+    "k": 1,
+    "test": {
+     "old": -0.5,
+     "new": 0.0,
+     "verdict": "no skill"
+    }
+   },
+   "Coffee|Indonesia": {
+    "signal": "Jul–Oct dry season",
+    "lag": "2027 crop (Sumatra robusta)",
+    "rel": 0.6,
+    "where": "Lampung, south Sumatra",
+    "fail": "—",
+    "test": {
+     "old": -0.2,
+     "new": -1.0,
+     "verdict": "no skill"
+    }
+   },
+   "Sugar|Brazil Centre-South": {
+    "signal": "Sep–Jan wetter in the south; weak in São Paulo",
+    "lag": "2027-28 cane (rain now) and crush-day losses Apr–Nov 2027",
+    "rel": 0.4,
+    "where": "Paraná and southern Mato Grosso do Sul wetter; São Paulo near boundary",
+    "fail": "—",
+    "now": "South-east/Centre-West reservoirs 59% with inflows 148% of average; Paraná and south very wet.",
+    "net": "Good moisture supports 2027-28 cane; the risk is rain delaying the crush from April.",
+    "asof": "16 Nov",
+    "k": 1,
+    "test": {
+     "old": -2.3,
+     "new": 5.2,
+     "verdict": "works"
+    }
+   },
+   "Sugar|India": {
+    "signal": "Jun–Sep monsoon",
+    "lag": "2026-27 crush now and 2027-28 via plantings/reservoirs",
+    "rel": 0.5,
+    "where": "Maharashtra, Karnataka rain-fed; UP irrigated",
+    "fail": "1997",
+    "now": "ISMA: 2026-27 sugar 26.5 Mt (−5%), Maharashtra −12%, Karnataka −7%; southern reservoirs about half of normal.",
+    "net": "The monsoon loss is in this crush; low storage carries into 2027-28 cane planting. Next test is the 2027 monsoon.",
+    "asof": "25 Nov",
+    "k": 1,
+    "test": {
+     "old": -3.3,
+     "new": -2.7,
+     "verdict": "no skill"
+    }
+   },
+   "Sugar|Thailand": {
+    "signal": "May–Oct rainy season; dry Nov–Apr",
+    "lag": "2026-27 crush now; 2027-28 plantings",
+    "rel": 0.6,
+    "where": "North-east cane, rain-fed",
+    "fail": "—",
+    "now": "Reservoirs 82% nationally (north-east 68%); Hedgepoint raised 2026-27 cane to 93 Mt from 88 Mt — less severe than 2023-24.",
+    "net": "Better rain in Jul, Sep and Nov and fuller dams cushion the El Niño hit; dry-season Nov–Apr water is the watch for 2027-28.",
+    "asof": "5 Dec",
+    "k": 0.7,
+    "test": {
+     "old": -2.9,
+     "new": -2.6,
+     "verdict": "no skill"
+    }
+   },
+   "Sugar|Australia": {
+    "signal": "Jun–Dec dry; wet season weaker",
+    "lag": "2027 crush",
+    "rel": 0.5,
+    "where": "Queensland",
+    "fail": "—",
+    "test": {
+     "old": -0.7,
+     "new": -2.9,
+     "verdict": "no skill"
+    }
+   },
+   "Sugar|China": {
+    "signal": "Weak",
+    "lag": "Little",
+    "rel": 0.2,
+    "where": "Guangxi",
+    "fail": "—",
+    "test": {
+     "old": -2.5,
+     "new": -2.5,
+     "verdict": "no skill"
+    }
+   },
+   "Cocoa|Côte d'Ivoire / Ghana": {
+    "signal": "Dec–Mar harmattan (hotter, drier); Jun–Sep developing-year rains",
+    "lag": "2027 mid-crop (Apr–Sep) set by Dec–Mar rain",
+    "rel": 0.6,
+    "where": "Western and central belt; soil moisture from Oct–Nov rains decides",
+    "fail": "—",
+    "now": "Sodexam sees annual rain 10–27% short and output −21–25%; Ghana's October was dry and the Dec–Feb outlook drier in the south; trees already hit by disease after a wet May–June.",
+    "net": "A record-El-Niño harmattan Dec–Mar on top of weak trees: the 2027 mid-crop is the most exposed crop anywhere. (Not testable with USDA data.)",
+    "asof": "11 Nov",
+    "k": 1
+   },
+   "Cocoa|Ecuador": {
+    "signal": "Dec–Apr coastal rains and floods",
+    "lag": "2027 crop, disease",
+    "rel": 0.7,
+    "where": "Coastal provinces",
+    "fail": "—"
+   },
+   "Palm oil|Malaysia": {
+    "signal": "Aug–Mar dry",
+    "lag": "Yields fall 4–12 months later, with a tail to 24 months (mid-2027 to 2028)",
+    "rel": 0.6,
+    "where": "Sabah, Sarawak more than Peninsular",
+    "fail": "—",
+    "now": "Near-daily rain with far fewer sub-100 mm months than in 2015-16; 2027 output seen 19.8–20.0 Mt; Sabah and Sarawak more at risk.",
+    "net": "Steady rain cushions the lagged yield hit; expect a smaller dip than 2016.",
+    "asof": "30 Oct",
+    "k": 0.7,
+    "test": {
+     "old": 0.5,
+     "new": 3.0,
+     "verdict": "works"
+    }
+   },
+   "Palm oil|Indonesia": {
+    "signal": "Jul–Nov dry season",
+    "lag": "Same lag; fires add haze",
+    "rel": 0.7,
+    "where": "Sumatra, Kalimantan; peat soils",
+    "fail": "—",
+    "now": "Sumatra and Kalimantan rain under 50% of normal since late June; rainy season 20–30 days late across 61% of zones; fires at a decade high; GAPKI sees 2027 output possibly −9%.",
+    "net": "A classic lagged hit, mid-2027 into 2028; the test supports the signal here.",
+    "asof": "1 Dec",
+    "k": 1,
+    "test": {
+     "old": 2.7,
+     "new": 12.7,
+     "verdict": "works"
+    }
+   },
+   "Soybeans|Argentina": {
+    "signal": "Oct–Mar wet, strongest Nov–Jan",
+    "lag": "2026-27 crop (critical Jan–Feb)",
+    "rel": 0.6,
+    "where": "North-east Pampas, Entre Ríos most; western Pampas less",
+    "fail": "2009-10 strong crop; 2023-24 hot spells",
+    "now": "99% of soy area with adequate or optimal moisture; soy 40% planted, corn 53%; waterlogging forced replanting in parts of Córdoba.",
+    "net": "The best starting point of any major crop, with El Niño's Dec–Feb wet tilt still ahead: big-crop odds high; excess water is the only risk.",
+    "asof": "25 Nov",
+    "k": 1,
+    "test": {
+     "old": 9.2,
+     "new": 3.5,
+     "verdict": "works"
+    }
+   },
+   "Soybeans|Brazil south": {
+    "signal": "Oct–Jan wet",
+    "lag": "2026-27 crop; harvest rain risk",
+    "rel": 0.7,
+    "where": "Rio Grande do Sul, Paraná",
+    "fail": "—",
+    "now": "Northern Rio Grande do Sul 325 mm in November (soil 70–90%), the southern half 17 mm (soil 20–40%).",
+    "net": "Split state: too wet north, dry south; El Niño usually wets the whole south by January.",
+    "asof": "26 Nov",
+    "k": 1
+   },
+   "Soybeans|Brazil centre-north": {
+    "signal": "Sep–Nov late onset; Feb–May dry north-east",
+    "lag": "2026-27 crop and safrinha window",
+    "rel": 0.5,
+    "where": "Matopiba more than Mato Grosso",
+    "fail": "2015-16 late planting",
+    "now": "Mato Grosso had a dry start (Sep–Oct −33%) but planting is complete.",
+    "net": "Watch Dec–Feb dry spells and an early end to the rains, which squeeze the safrinha corn and cotton window.",
+    "asof": "27 Nov",
+    "k": 1
+   },
+   "Soybeans|United States": {
+    "signal": "Signal largely gone by Jul–Aug",
+    "lag": "2027 crop only if El Niño lingers",
+    "rel": 0.2,
+    "where": "Corn Belt",
+    "fail": "—",
+    "test": {
+     "old": 4.9,
+     "new": -1.6,
+     "verdict": "no skill"
+    }
+   },
+   "Corn|United States": {
+    "signal": "Signal largely gone by Jul–Aug",
+    "lag": "2027 crop",
+    "rel": 0.2,
+    "where": "Corn Belt",
+    "fail": "—",
+    "test": {
+     "old": 5.7,
+     "new": -1.3,
+     "verdict": "no skill"
+    }
+   },
+   "Corn|Argentina": {
+    "signal": "Oct–Mar wet",
+    "lag": "Early corn flowers Dec; late corn Feb",
+    "rel": 0.6,
+    "where": "Same as soy",
+    "fail": "—",
+    "now": "As soy: full soil profile, planting ahead of average.",
+    "net": "Favourable.",
+    "asof": "25 Nov",
+    "k": 1,
+    "test": {
+     "old": 9.2,
+     "new": 6.3,
+     "verdict": "works"
+    }
+   },
+   "Corn|South Africa": {
+    "signal": "Dec–Mar dry and hot",
+    "lag": "2027 harvest (pollination Jan–Feb)",
+    "rel": 0.7,
+    "where": "Eastern Free State, North West; Zimbabwe, Zambia, Malawi too",
+    "fail": "—",
+    "now": "Early-November rains lifted soil moisture and dams after an October heatwave; maize area about 2.4 Mha (−12%); Dec–Feb forecast drier and hotter; FEWS NET concern high for Zimbabwe, southern Zambia and southern Malawi.",
+    "net": "One of El Niño's best-tested signals (Jan–Feb pollination); a decent start softens but doesn't remove it. Yield and area both down.",
+    "asof": "30 Nov",
+    "k": 0.85,
+    "test": {
+     "old": 7.2,
+     "new": 18.0,
+     "verdict": "works"
+    }
+   },
+   "Wheat|Australia": {
+    "signal": "Jun–Nov",
+    "lag": "2026-27 harvested; IOD matters",
+    "rel": 0.6,
+    "where": "East more than west",
+    "fail": "2015, 2026 southern spring rains",
+    "test": {
+     "old": 14.2,
+     "new": 14.3,
+     "verdict": "works"
+    }
+   },
+   "Wheat|Argentina": {
+    "signal": "Sep–Nov wet",
+    "lag": "2026-27 harvested",
+    "rel": 0.5,
+    "where": "Pampas",
+    "fail": "—",
+    "test": {
+     "old": -2.4,
+     "new": -4.0,
+     "verdict": "no skill"
+    }
+   },
+   "Wheat|United States (HRW)": {
+    "signal": "Nov–Apr wetter southern Plains",
+    "lag": "2027 crop (spring green-up Mar–May)",
+    "rel": 0.5,
+    "where": "Oklahoma, central Kansas more than the Panhandle/West Texas",
+    "fail": "1953-54, 2023-24",
+    "now": "Kansas 65% good/excellent, Oklahoma 47%; Texas 42% against a 63% average (8 Nov); topsoil much improved after October.",
+    "net": "The Nov–Apr wet tilt favours Oklahoma and central Kansas more than the Panhandle; supportive for 2027 yields.",
+    "asof": "29 Nov",
+    "k": 1,
+    "test": {
+     "old": -0.3,
+     "new": 5.0,
+     "verdict": "works"
+    }
+   },
+   "Wheat|Canada / Russia / EU": {
+    "signal": "No robust link",
+    "lag": "—",
+    "rel": 0.1,
+    "where": "—",
+    "fail": "—"
+   },
+   "Rice|India": {
+    "signal": "Jun–Sep monsoon",
+    "lag": "Kharif 2026 done",
+    "rel": 0.5,
+    "where": "Rain-fed east",
+    "fail": "1997",
+    "test": {
+     "old": 3.9,
+     "new": 7.3,
+     "verdict": "works"
+    }
+   },
+   "Rice|Southeast Asia": {
+    "signal": "May–Oct; dry season Nov–Apr",
+    "lag": "Dry-season crop now",
+    "rel": 0.6,
+    "where": "Thailand, Philippines, Indonesia; Mekong salinity",
+    "fail": "—",
+    "test": {
+     "old": 1.9,
+     "new": 0.1,
+     "verdict": "weak"
+    }
+   },
+   "Rapeseed/canola|Australia": {
+    "signal": "Jun–Nov",
+    "lag": "Harvested",
+    "rel": 0.6,
+    "where": "East",
+    "fail": "—",
+    "test": {
+     "old": 8.6,
+     "new": 7.8,
+     "verdict": "works"
+    }
+   },
+   "Fishmeal|Peru": {
+    "signal": "Warm coastal water Dec–Jun",
+    "lag": "First 2027 season (Apr–Jul)",
+    "rel": 0.8,
+    "where": "Coastal Peru",
+    "fail": "—",
+    "now": "Coastal sea near +5–6°C off Peru; flood emergencies in hundreds of districts.",
+    "net": "The strongest tested signal of all: the first 2027 anchovy season (Apr–Jul) is at high risk.",
+    "asof": "Dec",
+    "k": 1,
+    "test": {
+     "old": 11.8,
+     "new": 26.5,
+     "verdict": "works"
+    }
+   },
+   "Orange juice|Florida": {
+    "signal": "Dec–Feb wet, fewer freezes; quieter Aug–Oct hurricanes in El Niño years",
+    "lag": "2026-27 crop",
+    "rel": 0.5,
+    "where": "Florida",
+    "fail": "—",
+    "test": {
+     "old": -4.3,
+     "new": -4.5,
+     "verdict": "no skill"
+    }
+   },
+   "Natural gas|United States": {
+    "signal": "Dec–Mar warm northern tier",
+    "lag": "This winter",
+    "rel": 0.6,
+    "where": "Midwest/North-east demand; Arctic outbreaks still possible",
+    "fail": "Cold Feb 2015",
+    "now": "Storage 3,834 Bcf, 3.4% above the five-year average.",
+    "net": "Warm-north tilt Dec–Mar; Arctic outbreaks remain the risk.",
+    "asof": "27 Nov",
+    "k": 1
+   },
+   "Metals|Chile / Peru copper": {
+    "signal": "Jan–Apr Andean/Peru coastal rain",
+    "lag": "Short disruptions",
+    "rel": 0.4,
+    "where": "Peru",
+    "fail": "—"
+   },
+   "Metals|Australia coal / iron ore": {
+    "signal": "Dec–Mar (La Niña floods)",
+    "lag": "Short",
+    "rel": 0.4,
+    "where": "Queensland Bowen Basin",
+    "fail": "—"
+   },
+   "Metals|China hydro → aluminium/silicon": {
+    "signal": "Summer after the peak (Jun–Aug 2027)",
+    "lag": "Yangtze rain via the warm Indian Ocean",
+    "rel": 0.4,
+    "where": "Sichuan, Yunnan",
+    "fail": "—"
+   },
+   "Shipping|Panama Canal": {
+    "signal": "May–Dec wet season short of rain",
+    "lag": "Gatun Lake low through the Jan–Apr dry season",
+    "rel": 0.7,
+    "where": "Canal watershed",
+    "fail": "—",
+    "now": "Driest November on record in the watershed (75 mm vs 415 mm); Gatun Lake about 86 ft, near its 5-year average; neopanamax draft cut to 49 ft from 27 December, 34 slots a day.",
+    "net": "Starts the Jan–Apr dry season near average after a record-dry month; restrictions likely tighten into spring.",
+    "asof": "3 Dec",
+    "k": 0.85
+   }
+  }
  }
 }

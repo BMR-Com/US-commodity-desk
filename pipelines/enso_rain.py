@@ -1,5 +1,5 @@
 """Monthly rainfall for crop regions (runs in GitHub Actions with the ENSO job).
-Source: NOAA PSL PREC/L land precipitation reconstruction, 1948-present, monthly, 2.5 degree (mm/day).
+Source: NOAA PSL PREC/L land precipitation reconstruction, 1948-present, monthly, 1 degree (mm/day; PSL updates it about yearly).
 Area-mean (cos-latitude weighted) over each box in data/enso/rain_regions.json -> data/enso/rain_regions.csv (region, year, month, mm_day).
 Downloads only when the source file changes (Last-Modified kept in data/enso/rain_status.json)."""
 import json, sys
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np, pandas as pd, requests
 
 D = Path(__file__).resolve().parent.parent / "data" / "enso"
-URL = "https://downloads.psl.noaa.gov/Datasets/precl/land/precip.mon.mean.2p5deg.nc"
+URL = "https://downloads.psl.noaa.gov/Datasets/precl/1.0deg/precip.mon.mean.1x1.nc"
 H = {"User-Agent": "Mozilla/5.0 (BMR-Com research; github actions)"}
 st_f = D / "rain_status.json"; st = json.loads(st_f.read_text()) if st_f.exists() else {}
 try:
@@ -26,8 +26,8 @@ boxes = json.loads((D / "rain_regions.json").read_text())
 rows = []
 for name, (la0, la1, lo0, lo1) in boxes.items():
     lo0m, lo1m = lo0 % 360, lo1 % 360
-    li = np.where((lat >= la0 - 1.25) & (lat <= la1 + 1.25))[0]
-    lj = np.where((lon >= lo0m - 1.25) & (lon <= lo1m + 1.25))[0] if lo0m <= lo1m else np.where((lon >= lo0m - 1.25) | (lon <= lo1m + 1.25))[0]
+    li = np.where((lat >= la0 - 0.5) & (lat <= la1 + 0.5))[0]
+    lj = np.where((lon >= lo0m - 0.5) & (lon <= lo1m + 0.5))[0] if lo0m <= lo1m else np.where((lon >= lo0m - 0.5) | (lon <= lo1m + 0.5))[0]
     sub = np.ma.filled(pr[:, li, :][:, :, lj].astype(float), np.nan)
     w = np.cos(np.deg2rad(lat[li]))[None, :, None] * np.ones_like(sub)
     w[np.isnan(sub)] = 0; v = np.nansum(np.nan_to_num(sub) * w, axis=(1, 2)) / np.maximum(w.sum(axis=(1, 2)), 1e-9)

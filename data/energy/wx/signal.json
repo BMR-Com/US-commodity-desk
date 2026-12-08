@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T09:45",
+ "generated": "2026-12-08T15:51",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -2.4 HDD on matched dates (\u2248+4 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -2.3 HDD on matched dates (\u2248+4 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: +1.9 HDD",
+   "text": "\u2026and over ~24h: +3.8 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -4.1 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -4.0 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -48,8 +48,8 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 1.9,
-  "bcf": 3,
+  "avg_hdd": 3.8,
+  "bcf": 6,
   "by_model": {
    "GEFS (GFS ensemble)": {
     "hdd": 1.3,
@@ -57,7 +57,7 @@
     "vs_run": "2026-12-07T09:06"
    },
    "ECMWF ENS": {
-    "hdd": -2.9,
+    "hdd": 2.8,
     "days": 13,
     "vs_run": "2026-12-07T09:06"
    },
@@ -69,31 +69,31 @@
   }
  },
  "trend_72h": {
-  "avg_hdd": -2.4,
+  "avg_hdd": -2.3,
   "bcf": -4,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 2.1,
-    "days": 7,
-    "vs_run": "2026-12-06T02:46"
+    "hdd": -1.1,
+    "days": 8,
+    "vs_run": "2026-12-06T08:21"
    },
    "ECMWF ENS": {
-    "hdd": -11.9,
+    "hdd": -7.6,
     "days": 12,
-    "vs_run": "2026-12-06T02:46"
+    "vs_run": "2026-12-06T08:21"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 2.7,
-    "days": 12,
-    "vs_run": "2026-12-06T02:46"
+    "hdd": 1.8,
+    "days": 13,
+    "vs_run": "2026-12-06T08:21"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -4.09,
+  "avg_per_day": -3.95,
   "by_model": {
    "GEFS (GFS ensemble)": -5.34,
-   "ECMWF ENS": -2.42,
+   "ECMWF ENS": -2.01,
    "ECMWF AIFS ENS": -4.51
   }
  },

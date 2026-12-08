@@ -900,23 +900,36 @@
     "Even strong events miss: the Southern Plains stayed in drought through El Niño in 1953-54, 1972-73 and 2023-24, and India had a normal monsoon in record 1997. Signals are strongest at the core of each pattern (central and east Texas, north-east Argentina, Zimbabwe) and fade toward the edges (West Texas, western Argentina, South Africa's west)."
    ],
    [
+    "Other oceans set the size",
+    "ENSO rarely acts alone. The Indian Ocean Dipole in Sep–Nov explains more of Australian wheat than ENSO does and swings East Africa's short rains; Indian monsoon losses are larger with a positive-ENSO, negative-IOD mix; coastal Peru follows Niño-1+2, which can run far ahead of Niño-3.4 (as in 2026); the tropical Atlantic competes with ENSO over West Africa and north-east Brazil."
+   ],
+   [
+    "Compare with last season, not a trend line",
+    "Long-run yield gains are removed by judging each crop against its previous season (two seasons back for Brazilian arabica, which alternates on and off years). A season that follows a bad one tends to rebound, which this captures without a separate adjustment."
+   ],
+   [
     "Look past the event",
     "What follows matters as much: four of nine strong El Niños since 1957 turned into La Niña within a year, flipping the risk to Argentina, southern Brazil, Texas and East Africa in the next season."
    ]
   ],
   "test": {
+   "target": "year-on-year change in USDA output (two-year change for Brazilian arabica)",
    "regions": 35,
-   "region_years": 2186,
-   "years": "1961–2025",
-   "old_skill": 2.2,
-   "timing_skill": 3.6,
-   "full_skill": 4.4,
-   "big_old": 71.0,
-   "big_new": 75.0,
-   "prior_muted": 69,
-   "prior_cushion": 76,
-   "prior_amplify": 49,
-   "price_text": "Neither method forecasts June-to-June prices out of sample for most markets; ENSO is one input next to stocks, demand and money flows. The timing method did better on HRW wheat and palm oil direction (about 60% right) and no better elsewhere."
+   "rows": 2162,
+   "years": "1962–2025",
+   "old": 6.4,
+   "old_split": 4.7,
+   "timing": 8.7,
+   "timing_split": 6.8,
+   "drivers": 11.9,
+   "drivers_split": 10.8,
+   "asym": 11.0,
+   "start": 7.8,
+   "dir_old": 62.0,
+   "dir_new": 61.0,
+   "hrw_px": 23.3,
+   "hrw_dir": 68.0,
+   "fish_px": 7.1
   },
   "rows": {
    "Cotton|United States": {
@@ -928,11 +941,12 @@
     "now": "South Plains had a wet October (Lubbock 227% of normal after Hurricane Polo's remnants) and drought eased 3–4 categories; Texas D2–D4 is down to 14% of the state. Subsoil is still short (Lubbock Jan–Oct −1.7\"), South Plains lakes are low (Mackenzie 13%, White River 16%) and Texas wheat rated 42% good/excellent against a 63% average. The Delta is the dry spot: 94% of Arkansas, Louisiana and Mississippi in drought, three-quarters of Arkansas in D4.",
     "net": "West Texas starts winter better than a year ago, but El Niño's Jan–Mar wet tilt is weak on the High Plains and has failed there before; 2027 abandonment hinges on spring rain. The Delta's deficit is deep, but the Gulf-states winter signal is one of El Niño's most reliable, so relief odds are better there than in West Texas.",
     "asof": "1 Dec",
-    "k": 0.7,
+    "k": 1,
     "test": {
-     "old": -3.0,
-     "new": -4.3,
-     "verdict": "no skill"
+     "old": -2.0,
+     "new": -4.1,
+     "verdict": "no skill",
+     "better": "old"
     }
    },
    "Cotton|India": {
@@ -947,8 +961,9 @@
     "k": 1,
     "test": {
      "old": -2.5,
-     "new": 1.5,
-     "verdict": "weak"
+     "new": 1.9,
+     "verdict": "no skill",
+     "better": "new"
     }
    },
    "Cotton|China": {
@@ -960,8 +975,10 @@
     "test": {
      "old": 0.0,
      "new": 0.0,
-     "verdict": "no skill"
-    }
+     "verdict": "no skill",
+     "better": "similar"
+    },
+    "k": 1
    },
    "Cotton|Brazil": {
     "signal": "Oct–Nov onset; Mar–Apr end of rains",
@@ -974,9 +991,10 @@
     "asof": "27 Nov",
     "k": 1,
     "test": {
-     "old": -3.5,
-     "new": -2.9,
-     "verdict": "no skill"
+     "old": -3.0,
+     "new": -4.8,
+     "verdict": "no skill",
+     "better": "old"
     }
    },
    "Cotton|Australia": {
@@ -990,9 +1008,10 @@
     "asof": "3 Dec",
     "k": 1,
     "test": {
-     "old": -1.1,
-     "new": 0.7,
-     "verdict": "weak"
+     "old": -3.3,
+     "new": 4.5,
+     "verdict": "weak",
+     "better": "new"
     }
    },
    "Cotton|Pakistan": {
@@ -1002,10 +1021,12 @@
     "where": "Punjab/Sindh irrigated; heat matters more",
     "fail": "Mixed",
     "test": {
-     "old": -3.1,
-     "new": -2.1,
-     "verdict": "no skill"
-    }
+     "old": -1.5,
+     "new": -2.0,
+     "verdict": "no skill",
+     "better": "similar"
+    },
+    "k": 1
    },
    "Cotton|West Africa": {
     "signal": "Jul–Sep Sahel rains",
@@ -1014,10 +1035,12 @@
     "where": "Mali/Burkina; Atlantic temperatures matter as much",
     "fail": "Mixed",
     "test": {
-     "old": -3.2,
-     "new": -6.6,
-     "verdict": "no skill"
-    }
+     "old": -3.3,
+     "new": -3.7,
+     "verdict": "no skill",
+     "better": "similar"
+    },
+    "k": 1
    },
    "Coffee|Brazil arabica": {
     "signal": "Weak in Minas Gerais; El Niño wets the south, La Niña raises Jun–Aug frost and Sep–Oct drought risk",
@@ -1030,9 +1053,10 @@
     "asof": "18 Nov",
     "k": 1,
     "test": {
-     "old": 0.6,
-     "new": -1.5,
-     "verdict": "no skill"
+     "old": -1.2,
+     "new": -2.3,
+     "verdict": "no skill",
+     "better": "old"
     }
    },
    "Coffee|Brazil conilon": {
@@ -1042,10 +1066,12 @@
     "where": "Espírito Santo north, Bahia",
     "fail": "—",
     "test": {
-     "old": -3.1,
-     "new": 1.0,
-     "verdict": "weak"
-    }
+     "old": -2.4,
+     "new": -0.6,
+     "verdict": "no skill",
+     "better": "new"
+    },
+    "k": 1
    },
    "Coffee|Vietnam": {
     "signal": "Dec–Apr dry season",
@@ -1058,9 +1084,10 @@
     "asof": "4 Dec",
     "k": 1,
     "test": {
-     "old": -1.4,
-     "new": -12.3,
-     "verdict": "no skill"
+     "old": -2.0,
+     "new": -0.1,
+     "verdict": "no skill",
+     "better": "new"
     }
    },
    "Coffee|Colombia": {
@@ -1070,13 +1097,14 @@
     "where": "Central coffee axis",
     "fail": "—",
     "now": "2026 output −15% (FNC); December rain deficits expected; no 2027 projection until January.",
-    "net": "Dec–Feb is a core El Niño dry window, and the test supports it: mid-crop 2027 at risk.",
+    "net": "Dec–Feb is a core El Niño dry window, but research finds Colombian output responds with a 12–21 month lag and the tested effect is weak; treat the 2027 mid-crop risk as a watch.",
     "asof": "2 Dec",
     "k": 1,
     "test": {
-     "old": 5.4,
-     "new": 11.9,
-     "verdict": "works"
+     "old": -1.4,
+     "new": 2.6,
+     "verdict": "weak",
+     "better": "new"
     }
    },
    "Coffee|Central America / Honduras": {
@@ -1090,9 +1118,10 @@
     "asof": "8 Oct",
     "k": 1,
     "test": {
-     "old": -0.5,
-     "new": 0.0,
-     "verdict": "no skill"
+     "old": -0.1,
+     "new": -3.0,
+     "verdict": "no skill",
+     "better": "old"
     }
    },
    "Coffee|Indonesia": {
@@ -1102,10 +1131,12 @@
     "where": "Lampung, south Sumatra",
     "fail": "—",
     "test": {
-     "old": -0.2,
-     "new": -1.0,
-     "verdict": "no skill"
-    }
+     "old": 4.9,
+     "new": -2.1,
+     "verdict": "no skill",
+     "better": "old"
+    },
+    "k": 1
    },
    "Sugar|Brazil Centre-South": {
     "signal": "Sep–Jan wetter in the south; weak in São Paulo",
@@ -1118,9 +1149,10 @@
     "asof": "16 Nov",
     "k": 1,
     "test": {
-     "old": -2.3,
-     "new": 5.2,
-     "verdict": "works"
+     "old": -3.9,
+     "new": 1.6,
+     "verdict": "no skill",
+     "better": "new"
     }
    },
    "Sugar|India": {
@@ -1134,9 +1166,10 @@
     "asof": "25 Nov",
     "k": 1,
     "test": {
-     "old": -3.3,
-     "new": -2.7,
-     "verdict": "no skill"
+     "old": -2.2,
+     "new": -3.8,
+     "verdict": "no skill",
+     "better": "old"
     }
    },
    "Sugar|Thailand": {
@@ -1148,12 +1181,25 @@
     "now": "Reservoirs 82% nationally (north-east 68%); Hedgepoint raised 2026-27 cane to 93 Mt from 88 Mt — less severe than 2023-24.",
     "net": "Better rain in Jul, Sep and Nov and fuller dams cushion the El Niño hit; dry-season Nov–Apr water is the watch for 2027-28.",
     "asof": "5 Dec",
-    "k": 0.7,
+    "k": 1,
     "test": {
-     "old": -2.9,
-     "new": -2.6,
-     "verdict": "no skill"
-    }
+     "old": -2.2,
+     "new": 6.2,
+     "verdict": "works",
+     "better": "new"
+    },
+    "fc": [
+     {
+      "country": "Thailand",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": -6.0,
+      "lo": -28.0,
+      "hi": 24.0,
+      "enso": -12.0,
+      "old": 4.0
+     }
+    ]
    },
    "Sugar|Australia": {
     "signal": "Jun–Dec dry; wet season weaker",
@@ -1162,10 +1208,12 @@
     "where": "Queensland",
     "fail": "—",
     "test": {
-     "old": -0.7,
-     "new": -2.9,
-     "verdict": "no skill"
-    }
+     "old": 1.1,
+     "new": -0.2,
+     "verdict": "no skill",
+     "better": "old"
+    },
+    "k": 1
    },
    "Sugar|China": {
     "signal": "Weak",
@@ -1174,10 +1222,12 @@
     "where": "Guangxi",
     "fail": "—",
     "test": {
-     "old": -2.5,
-     "new": -2.5,
-     "verdict": "no skill"
-    }
+     "old": -2.2,
+     "new": -1.5,
+     "verdict": "no skill",
+     "better": "similar"
+    },
+    "k": 1
    },
    "Cocoa|Côte d'Ivoire / Ghana": {
     "signal": "Dec–Mar harmattan (hotter, drier); Jun–Sep developing-year rains",
@@ -1195,7 +1245,8 @@
     "lag": "2027 crop, disease",
     "rel": 0.7,
     "where": "Coastal provinces",
-    "fail": "—"
+    "fail": "—",
+    "k": 1
    },
    "Palm oil|Malaysia": {
     "signal": "Aug–Mar dry",
@@ -1206,11 +1257,12 @@
     "now": "Near-daily rain with far fewer sub-100 mm months than in 2015-16; 2027 output seen 19.8–20.0 Mt; Sabah and Sarawak more at risk.",
     "net": "Steady rain cushions the lagged yield hit; expect a smaller dip than 2016.",
     "asof": "30 Oct",
-    "k": 0.7,
+    "k": 1,
     "test": {
-     "old": 0.5,
-     "new": 3.0,
-     "verdict": "works"
+     "old": -3.0,
+     "new": 0.9,
+     "verdict": "no skill",
+     "better": "new"
     }
    },
    "Palm oil|Indonesia": {
@@ -1224,10 +1276,23 @@
     "asof": "1 Dec",
     "k": 1,
     "test": {
-     "old": 2.7,
-     "new": 12.7,
-     "verdict": "works"
-    }
+     "old": 9.7,
+     "new": 11.2,
+     "verdict": "works",
+     "better": "new"
+    },
+    "fc": [
+     {
+      "country": "Indonesia",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": 4.0,
+      "lo": -4.0,
+      "hi": 12.0,
+      "enso": -6.0,
+      "old": 6.0
+     }
+    ]
    },
    "Soybeans|Argentina": {
     "signal": "Oct–Mar wet, strongest Nov–Jan",
@@ -1240,10 +1305,23 @@
     "asof": "25 Nov",
     "k": 1,
     "test": {
-     "old": 9.2,
-     "new": 3.5,
-     "verdict": "works"
-    }
+     "old": 12.4,
+     "new": 7.8,
+     "verdict": "works",
+     "better": "old"
+    },
+    "fc": [
+     {
+      "country": "Argentina",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": 18.0,
+      "lo": -7.0,
+      "hi": 49.0,
+      "enso": 17.0,
+      "old": 15.0
+     }
+    ]
    },
    "Soybeans|Brazil south": {
     "signal": "Oct–Jan wet",
@@ -1274,10 +1352,12 @@
     "where": "Corn Belt",
     "fail": "—",
     "test": {
-     "old": 4.9,
-     "new": -1.6,
-     "verdict": "no skill"
-    }
+     "old": 6.6,
+     "new": -1.2,
+     "verdict": "no skill",
+     "better": "old"
+    },
+    "k": 1
    },
    "Corn|United States": {
     "signal": "Signal largely gone by Jul–Aug",
@@ -1286,10 +1366,12 @@
     "where": "Corn Belt",
     "fail": "—",
     "test": {
-     "old": 5.7,
-     "new": -1.3,
-     "verdict": "no skill"
-    }
+     "old": 9.3,
+     "new": 0.2,
+     "verdict": "no skill",
+     "better": "old"
+    },
+    "k": 1
    },
    "Corn|Argentina": {
     "signal": "Oct–Mar wet",
@@ -1302,10 +1384,23 @@
     "asof": "25 Nov",
     "k": 1,
     "test": {
-     "old": 9.2,
-     "new": 6.3,
-     "verdict": "works"
-    }
+     "old": 16.3,
+     "new": 14.8,
+     "verdict": "works",
+     "better": "old"
+    },
+    "fc": [
+     {
+      "country": "Argentina",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": 19.0,
+      "lo": -2.0,
+      "hi": 46.0,
+      "enso": 17.0,
+      "old": 16.0
+     }
+    ]
    },
    "Corn|South Africa": {
     "signal": "Dec–Mar dry and hot",
@@ -1316,12 +1411,25 @@
     "now": "Early-November rains lifted soil moisture and dams after an October heatwave; maize area about 2.4 Mha (−12%); Dec–Feb forecast drier and hotter; FEWS NET concern high for Zimbabwe, southern Zambia and southern Malawi.",
     "net": "One of El Niño's best-tested signals (Jan–Feb pollination); a decent start softens but doesn't remove it. Yield and area both down.",
     "asof": "30 Nov",
-    "k": 0.85,
+    "k": 1,
     "test": {
-     "old": 7.2,
-     "new": 18.0,
-     "verdict": "works"
-    }
+     "old": 14.8,
+     "new": 25.2,
+     "verdict": "works",
+     "better": "new"
+    },
+    "fc": [
+     {
+      "country": "South Africa",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": -32.0,
+      "lo": -54.0,
+      "hi": 1.0,
+      "enso": -33.0,
+      "old": -20.0
+     }
+    ]
    },
    "Wheat|Australia": {
     "signal": "Jun–Nov",
@@ -1330,10 +1438,24 @@
     "where": "East more than west",
     "fail": "2015, 2026 southern spring rains",
     "test": {
-     "old": 14.2,
-     "new": 14.3,
-     "verdict": "works"
-    }
+     "old": 25.5,
+     "new": 32.5,
+     "verdict": "works",
+     "better": "new"
+    },
+    "fc": [
+     {
+      "country": "Australia",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": -14.0,
+      "lo": -38.0,
+      "hi": 20.0,
+      "enso": -15.0,
+      "old": -23.0
+     }
+    ],
+    "k": 1
    },
    "Wheat|Argentina": {
     "signal": "Sep–Nov wet",
@@ -1342,10 +1464,12 @@
     "where": "Pampas",
     "fail": "—",
     "test": {
-     "old": -2.4,
-     "new": -4.0,
-     "verdict": "no skill"
-    }
+     "old": -3.0,
+     "new": -3.1,
+     "verdict": "no skill",
+     "better": "similar"
+    },
+    "k": 1
    },
    "Wheat|United States (HRW)": {
     "signal": "Nov–Apr wetter southern Plains",
@@ -1358,17 +1482,31 @@
     "asof": "29 Nov",
     "k": 1,
     "test": {
-     "old": -0.3,
-     "new": 5.0,
-     "verdict": "works"
-    }
+     "old": 1.9,
+     "new": 13.3,
+     "verdict": "works",
+     "better": "new"
+    },
+    "fc": [
+     {
+      "country": "United States",
+      "label": 2027,
+      "compare": "vs 2026",
+      "change": 8.0,
+      "lo": -2.0,
+      "hi": 18.0,
+      "enso": 6.0,
+      "old": 2.0
+     }
+    ]
    },
    "Wheat|Canada / Russia / EU": {
     "signal": "No robust link",
     "lag": "—",
     "rel": 0.1,
     "where": "—",
-    "fail": "—"
+    "fail": "—",
+    "k": 1
    },
    "Rice|India": {
     "signal": "Jun–Sep monsoon",
@@ -1377,10 +1515,24 @@
     "where": "Rain-fed east",
     "fail": "1997",
     "test": {
-     "old": 3.9,
-     "new": 7.3,
-     "verdict": "works"
-    }
+     "old": 9.2,
+     "new": 12.4,
+     "verdict": "works",
+     "better": "new"
+    },
+    "fc": [
+     {
+      "country": "India",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": -6.0,
+      "lo": -14.0,
+      "hi": 4.0,
+      "enso": -7.0,
+      "old": -3.0
+     }
+    ],
+    "k": 1
    },
    "Rice|Southeast Asia": {
     "signal": "May–Oct; dry season Nov–Apr",
@@ -1389,10 +1541,12 @@
     "where": "Thailand, Philippines, Indonesia; Mekong salinity",
     "fail": "—",
     "test": {
-     "old": 1.9,
-     "new": 0.1,
-     "verdict": "weak"
-    }
+     "old": 4.4,
+     "new": 3.4,
+     "verdict": "weak",
+     "better": "similar"
+    },
+    "k": 1
    },
    "Rapeseed/canola|Australia": {
     "signal": "Jun–Nov",
@@ -1401,10 +1555,24 @@
     "where": "East",
     "fail": "—",
     "test": {
-     "old": 8.6,
-     "new": 7.8,
-     "verdict": "works"
-    }
+     "old": 28.2,
+     "new": 28.7,
+     "verdict": "works",
+     "better": "similar"
+    },
+    "fc": [
+     {
+      "country": "Australia",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": -13.0,
+      "lo": -37.0,
+      "hi": 22.0,
+      "enso": -14.0,
+      "old": -24.0
+     }
+    ],
+    "k": 1
    },
    "Fishmeal|Peru": {
     "signal": "Warm coastal water Dec–Jun",
@@ -1417,10 +1585,23 @@
     "asof": "Dec",
     "k": 1,
     "test": {
-     "old": 11.8,
-     "new": 26.5,
-     "verdict": "works"
-    }
+     "old": 17.1,
+     "new": 43.9,
+     "verdict": "works",
+     "better": "new"
+    },
+    "fc": [
+     {
+      "country": "Peru",
+      "label": 2026,
+      "compare": "vs 2025",
+      "change": -58.0,
+      "lo": -71.0,
+      "hi": -38.0,
+      "enso": -58.0,
+      "old": -26.0
+     }
+    ]
    },
    "Orange juice|Florida": {
     "signal": "Dec–Feb wet, fewer freezes; quieter Aug–Oct hurricanes in El Niño years",
@@ -1429,10 +1610,12 @@
     "where": "Florida",
     "fail": "—",
     "test": {
-     "old": -4.3,
-     "new": -4.5,
-     "verdict": "no skill"
-    }
+     "old": -4.5,
+     "new": -4.7,
+     "verdict": "no skill",
+     "better": "similar"
+    },
+    "k": 1
    },
    "Natural gas|United States": {
     "signal": "Dec–Mar warm northern tier",
@@ -1450,21 +1633,24 @@
     "lag": "Short disruptions",
     "rel": 0.4,
     "where": "Peru",
-    "fail": "—"
+    "fail": "—",
+    "k": 1
    },
    "Metals|Australia coal / iron ore": {
     "signal": "Dec–Mar (La Niña floods)",
     "lag": "Short",
     "rel": 0.4,
     "where": "Queensland Bowen Basin",
-    "fail": "—"
+    "fail": "—",
+    "k": 1
    },
    "Metals|China hydro → aluminium/silicon": {
     "signal": "Summer after the peak (Jun–Aug 2027)",
     "lag": "Yangtze rain via the warm Indian Ocean",
     "rel": 0.4,
     "where": "Sichuan, Yunnan",
-    "fail": "—"
+    "fail": "—",
+    "k": 1
    },
    "Shipping|Panama Canal": {
     "signal": "May–Dec wet season short of rain",
@@ -1475,7 +1661,7 @@
     "now": "Driest November on record in the watershed (75 mm vs 415 mm); Gatun Lake about 86 ft, near its 5-year average; neopanamax draft cut to 49 ft from 27 December, 34 slots a day.",
     "net": "Starts the Jan–Apr dry season near average after a record-dry month; restrictions likely tighten into spring.",
     "asof": "3 Dec",
-    "k": 0.85
+    "k": 1
    }
   }
  }

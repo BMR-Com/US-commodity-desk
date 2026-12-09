@@ -3,77 +3,63 @@
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "fundamental": "Mar has bounced to ~457 (+0.7%) off Tuesday's two-week low as beans lead the complex, but soft export and ethanol demand signals leave the bounce without a demand story ahead of Thursday's WASDE.",
+      "fundamental": "Mar is up modestly (~455.5, +0.4%) with beans, but still has no demand catalyst after soft export and ethanol readings; Thursday's WASDE is the next test.",
       "events": [
-        "Corn at two-week low on weak export and ethanol demand (Bloomberg)",
-        "Mar ~457, +0.7% midday (CBOT)"
+        "Corn posts midweek gains (Barchart)",
+        "Wheat weakness limits the complex (Pro Farmer)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "soybeans": {
-      "fundamental": "Jan (~1,277, +1%) has broken above 1,269.50 resistance on South American weather worries; next resistance is 1,286 into Thursday's WASDE update of Brazil and Argentina crops.",
+      "fundamental": "Jan (~1,271, +0.5%) is clinging to the break above 1,269.50 on South American weather concerns; a settle back below would undo the breakout ahead of WASDE's South American estimates.",
       "events": [
-        "Jan ~1,277, through 1,269.50 resistance (CBOT)",
-        "Beans higher overnight on South America weather (Brownfield)",
-        "USDA trade mission to Southeast Asia (World Grain)"
+        "Soybeans extend gains (Barchart)",
+        "Jan ~1,271, just above 1,269.50 (CBOT)",
+        "Beans and corn up, wheat down at the close (Pro Farmer)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "meal": {
-      "fundamental": "Meal is flat (Jan ~352) after following beans higher; Argentine crush remains the competitor and there is no fresh news on it.",
+      "fundamental": "Meal has slipped (~348.6, -1%) while beans hold up, drifting toward 345 support; product weakness rather than any new Argentine crush news.",
       "events": [
-        "Jan ~352, flat early (CBOT)",
-        "Beans firmer on South American weather (Brownfield)"
+        "Jan ~348.6, -1% (CBOT)",
+        "Beans firm on South American weather (Barchart)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "07:45 CT"
+      "date": "2026-12-09"
     },
     "oil": {
-      "fundamental": "Soyoil (Jan ~58.2) has held the 57.56 support; the drop in RIN values after the farm bill's year-round E15 provision still trims biodiesel margins, while firmer Brent offers some support until an RVO decision.",
+      "fundamental": "Soyoil (~57.8, -0.4%) is still just above 57.56 support; a bigger-than-expected US crude build softened energy, and lower RIN values after the year-round E15 provision keep biodiesel margins under pressure.",
       "events": [
-        "RIN prices fell after farm bill backed year-round E15 (Reuters)",
-        "Brent back above $90 on Middle East tension (OilPrice)"
+        "Oil falls on bigger US crude build (Reuters)",
+        "RINs lower after farm bill backed year-round E15 (Reuters)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "07:45 CT"
+      "date": "2026-12-09"
     },
     "wheat": {
-      "fundamental": "Chicago Mar (~570.5, -1.6%) has broken its 52-week low of 571.75, leaving no chart support; strong EU export pace and heavy world supply keep pressure on US wheat into Thursday's WASDE.",
+      "fundamental": "Chicago Mar sank to new lows (~566.5, -2.3%) even as corn and beans rose, with heavy world supply and strong EU exports leaving no chart support below; a stem-rust resistance breakthrough is long-run news only.",
       "events": [
-        "Mar breaks 52-week low 571.75 (CBOT)",
-        "Wheat weakness extends into Wednesday (Barchart/Nasdaq)",
+        "Wheat falls to new lows (Barchart)",
+        "Winter wheat falls despite corn, bean gains (Pro Farmer)",
         "EU soft wheat exports up 6% y/y (Reuters)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "kc": {
-      "fundamental": "KC Mar (~617.5, -1.3%) is following Chicago lower after briefly testing 617.50 resistance; world competition remains the weight and there is nothing new on Plains crop conditions.",
+      "fundamental": "KC Mar (~614.25, -1.8%) has fallen back below 617.50 and is testing 614 support as Chicago breaks to new lows; nothing new on Plains crop conditions.",
       "events": [
-        "Mar ~617.5, -1.3% (KC)",
-        "Chicago at 52-week low (CBOT)"
+        "Mar ~614, back below 617.50 (KC)",
+        "Winter wheat lower (Pro Farmer)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "cotton": {
-      "fundamental": "Mar has pushed to ~91.5 (+2.2%), clearing the 90.52 level where trend-following funds flip to buying, on export strength and India's import pull; that adds technical fuel ahead of Thursday's WASDE but no new balance data. Watch high-grade certificated stocks into Mar: more certs are deliverable supply, not a comfort for longs.",
+      "fundamental": "Mar is holding most of its gain near 91.2 (+1.9%) and has stayed above the 90.52 fund buy trigger through the afternoon; export pull and India's record import needs remain the drivers into Thursday's WASDE. Old-crop longs should still watch high-grade certificated stocks into Mar, since added certs are deliverable supply.",
       "events": [
-        "Mar ~91.5, +2.2%, through the 90.52 fund buy trigger (ICE)",
-        "Export demand keeps driving the rally (ADMIS)",
-        "India set for record cotton imports after a short crop (Reuters)"
+        "Mar ~91.2, +1.9%, holding above 90.52 (ICE)",
+        "Export strength keeps the rally going (ADMIS)",
+        "India heads for record cotton imports (Reuters)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "hogs": {
       "fundamental": "Deferred hogs jumped (Feb ~60.4, +3.7%), reversing Tuesday's slide as futures' discount-to-cash worries eased; the US push for wider pork access in the Philippines and Thailand is a modest export positive. No disease news.",
@@ -87,35 +73,30 @@
       "time": "11:45 CT"
     },
     "cattle": {
-      "fundamental": "Live cattle steadied (Feb ~220.7, +0.4%) after Tuesday's dip; higher beef imports are cited as weighing on wholesale prices, while the herd is only stabilising with rebuilding years away, which keeps longer-run supply tight.",
+      "fundamental": "Live cattle are flat (Feb ~219.9); packer scrutiny is building, with a new USDA probe into two Brazilian meatpackers and Grassley pushing reforms ahead of a USDA/DOJ announcement, which could shift packer margins and import flows but changes no supply numbers yet.",
       "events": [
-        "Feb ~220.7, +0.4% (CME)",
-        "Beef imports have lowered prices (ADMIS)",
-        "Herd stabilises, rebuilding years away (RFD-TV)"
+        "USDA opens new probe into two Brazilian meatpackers (WSJ)",
+        "Grassley eyes meatpacking reforms before USDA/DOJ announcement (Agri-Pulse)",
+        "Feb ~219.9, flat (CME)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "feeders": {
-      "fundamental": "Jan dipped below the 100-day fund sell trigger (~323.3) early before recovering to ~324.7; resumed Mexican feeder exports and deep feedlot losses still cap the market under 325.10.",
+      "fundamental": "Jan (~322.4, -0.75%) is back below the 100-day fund sell trigger (~323.3); resumed Mexican feeder imports and feedlot losses cap it, and packer-policy headlines add uncertainty.",
       "events": [
-        "Jan dipped to ~322.5, now ~324.7 (CME)",
-        "Mexico feeder exports to resume (Reuters)"
+        "Jan ~322.4, below 323.3 (CME)",
+        "Mexico feeder exports to resume (Reuters)",
+        "USDA/DOJ packer announcement pending (Agri-Pulse)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "class3": {
-      "fundamental": "Class III (Jan ~16.75, -0.7%) is softer with cheese and whey; heavy milk output continues to cap rallies despite firmer demand reports.",
+      "fundamental": "Class III (Jan ~16.68, -1.1%) is weaker with cheese (-1.3%); heavy milk output keeps capping rallies.",
       "events": [
-        "Jan ~16.75, -0.7% (CME)",
+        "Jan ~16.68, -1.1%; cheese -1.3% (CME)",
         "Stronger dairy demand, mixed prices (Feedstuffs)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "class4": {
       "fundamental": "Class IV (Dec ~19.98) holds near resistance on firm nonfat dry milk, while butter surplus remains the drag; nothing new today.",
@@ -139,45 +120,38 @@
       ]
     },
     "natgas": {
-      "fundamental": "Jan (~3.62) keeps failing near $3.61-3.65 as mild weather and record production offset firm LNG feedgas; traders want colder forecasts before pushing higher.",
+      "fundamental": "Jan (~3.68, +2%) has pushed through the $3.61-3.65 ceiling; record US LNG exports, with Europe taking three-quarters, and Hormuz-related delays to Qatar's expansion projects strengthen the export pull, though mild weather and record output still need colder forecasts to sustain it.",
       "events": [
-        "Gains rebuffed at $3.61 awaiting weather signals (NGI)",
-        "Mild weather, strong production (ADMIS)"
+        "Record US LNG exports; Europe takes 75% (NGI)",
+        "Hormuz constraints delay Qatar LNG expansions (NGI)",
+        "US LNG exports seen surging in 2027 (NGI)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "crude": {
-      "fundamental": "WTI Jan (~82.4) is just below the 83.49 resistance; Brent is back above $90 on Middle East tension, but a big bank cutting its outlook on a 2027 supply glut and large US product-stock builds lean against further gains.",
+      "fundamental": "WTI Jan (~82.0, -0.3%) stays below 83.49 resistance after EIA showed a bigger-than-expected crude build, extending the run of US stock gains; Middle East tension and a dovish-leaning bond rally ahead of the Fed are the offsets.",
       "events": [
-        "Brent back above $90 on Middle East tension (OilPrice)",
-        "Morgan Stanley cuts oil outlook on 2027 surplus (Bloomberg)",
-        "Big US gasoline and distillate stock builds (OilPrice)"
+        "Oil falls on larger-than-expected US crude build (Reuters)",
+        "Morgan Stanley cuts outlook on 2027 surplus (Bloomberg)",
+        "Treasury yields sharply lower before Fed decision (markets)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "07:45 CT"
+      "date": "2026-12-09"
     },
     "ulsd": {
-      "fundamental": "ULSD (Jan ~3.345, -1.8%) is pressing the 3.29 support as last week's large US distillate build keeps outweighing Russian refinery outages.",
+      "fundamental": "ULSD (Jan ~3.37, -1%) is holding above 3.29 support; ample US distillate stocks keep outweighing Russian refinery outages.",
       "events": [
-        "Jan ~3.345, -1.8% (NYMEX)",
-        "Huge US distillate inventory build (OilPrice)"
+        "Jan ~3.37, -1% (NYMEX)",
+        "Oil lower on US crude build (Reuters)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "11:45 CT"
+      "date": "2026-12-09"
     },
     "rbob": {
-      "fundamental": "Gasoline (Jan ~2.49) is softer after a large US gasoline stock build and EIA's lower 2027 pump-price forecast; year-round E15 is a slow negative for blendstock demand.",
+      "fundamental": "Gasoline (Jan ~2.48) is little changed, just above 2.463 support; big gasoline stock builds and EIA's lower 2027 pump-price view keep it heavy.",
       "events": [
-        "Huge US gasoline inventory build (OilPrice)",
-        "EIA lowers 2027 gasoline price forecast (Bloomberg)"
+        "Large US gasoline stock build (OilPrice)",
+        "EIA lowers 2027 gasoline forecast (Bloomberg)"
       ],
-      "date": "2026-12-09",
-      "by": "claude",
-      "time": "07:45 CT"
+      "date": "2026-12-09"
     },
     "gold": {
       "date": "2026-12-04",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T22:08",
+ "generated": "2026-12-09T01:13",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 1,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: +5.4 HDD on matched dates (\u2248-9 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +6.8 HDD on matched dates (\u2248-11 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": true,
-   "text": "\u2026and over ~24h: +6.8 HDD",
+   "text": "\u2026and over ~24h: +8.3 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -3.3 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -3.0 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -31,33 +31,33 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 +0.69 (now -0.12)",
+   "text": "GEFS AO week 2 +0.55 (now -0.12)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.41 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.33 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +26.3 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +28.0 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
  "trend_24h": {
-  "avg_hdd": 6.8,
-  "bcf": 11,
+  "avg_hdd": 8.3,
+  "bcf": 13,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 1.7,
+    "hdd": 1.9,
     "days": 9,
     "vs_run": "2026-12-07T22:50"
    },
    "ECMWF ENS": {
-    "hdd": 5.2,
+    "hdd": 9.7,
     "days": 14,
     "vs_run": "2026-12-07T22:50"
    },
@@ -69,16 +69,16 @@
   }
  },
  "trend_72h": {
-  "avg_hdd": 5.4,
-  "bcf": 9,
+  "avg_hdd": 6.8,
+  "bcf": 11,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -0.3,
+    "hdd": 0.1,
     "days": 8,
     "vs_run": "2026-12-06T21:02"
    },
    "ECMWF ENS": {
-    "hdd": 3.4,
+    "hdd": 7.0,
     "days": 13,
     "vs_run": "2026-12-06T21:02"
    },
@@ -90,10 +90,10 @@
   }
  },
  "back_end": {
-  "avg_per_day": -3.26,
+  "avg_per_day": -3.05,
   "by_model": {
-   "GEFS (GFS ensemble)": -4.35,
-   "ECMWF ENS": -2.01,
+   "GEFS (GFS ensemble)": -4.48,
+   "ECMWF ENS": -1.24,
    "ECMWF AIFS ENS": -3.42
   }
  },
@@ -183,20 +183,20 @@
  "teleconnections": {
   "ao": {
    "now": -0.12,
-   "wk2_mean": 0.69,
+   "wk2_mean": 0.55,
    "min": -0.59
   },
   "nao": {
    "now": 0.28,
-   "wk2_mean": 0.48,
+   "wk2_mean": 0.54,
    "min": -0.18
   },
   "pna": {
    "now": 0.56,
-   "wk2_mean": 0.41,
+   "wk2_mean": 0.33,
    "min": 0.03
   },
-  "u10_min": 26.3,
+  "u10_min": 28.0,
   "ssw": false
  },
  "positioning": {
@@ -208,9 +208,9 @@
   "pct_all": 0.9
  },
  "price": {
-  "date": "2026-12-07",
-  "last": 3.502,
-  "chg_5d_pct": 3.5,
+  "date": "2026-12-08",
+  "last": 3.6,
+  "chg_5d_pct": 3.3,
   "rsi14": 61.3
  },
  "exit_when": [
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). \u2026and over ~24h: +6.8 HDD. No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). \u2026and over ~24h: +8.3 HDD. No colder forecast trend; trade the fundamentals and the curve."
 }

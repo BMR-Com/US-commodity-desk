@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 13:46 UTC",
+  "updated": "2026-12-09 17:50 UTC",
   "by": "claude",
   "views": {
     "corn": {
@@ -113,22 +113,30 @@
       "score": 0.04
     },
     "palladium": {
-      "view": "neutral",
-      "shade": "neutral",
-      "score": -0.07
+      "view": "mildly bearish",
+      "shade": "bear1",
+      "score": -0.16
     }
   },
   "alerts": {
     "corn": [],
-    "soybeans": [],
+    "soybeans": [
+      "Broke above R1 1,269.50"
+    ],
     "meal": [],
     "oil": [],
-    "wheat": [],
-    "kc": [],
+    "wheat": [
+      "Broke below the 52-wk low 571.75"
+    ],
+    "kc": [
+      "Broke above R1 617.50"
+    ],
     "cotton": [],
     "hogs": [],
     "cattle": [],
-    "feeders": [],
+    "feeders": [
+      "Broke below the fund sell trigger (100-day average) 323.286"
+    ],
     "class3": [],
     "class4": [],
     "palm": [],
@@ -139,7 +147,9 @@
     "gold": [],
     "silver": [],
     "copper": [],
-    "aluminum": [],
+    "aluminum": [
+      "Broke above R1 2,800.5"
+    ],
     "platinum": [],
     "palladium": []
   },
@@ -207,6 +217,7 @@
     "2026-12-08 14:50 CT: corn Mar ~453.5 breaks S1 455 and S2 454.25; soybeans Jan pierced 100-day fund trigger 1,261.91 (~1,258-1,260); natgas Jan dipped below S1 3.629 (~3.64) as EIA sees lower 2027 prices; cattle view to mildly bearish (-0.12; Dec ~216.6 near S1 216.43); RINs fall on E15 (Reuters); Brent briefly below $90 (OilPrice.com).",
     "2026-12-09 Wheat Mar ~573 at 52-week low; EU exports +6% y/y",
     "2026-12-09 Mexico clears border-crossing cattle disease scare, feeder exports to resume",
-    "2026-12-09 Natgas view to strongly bearish; hogs to bearish; class IV to neutral"
+    "2026-12-09 Natgas view to strongly bearish; hogs to bearish; class IV to neutral",
+    "2026-12-09 11:45 CT: soybeans Jan ~1,277 breaks R1 1,269.50; wheat Mar ~570.5 breaks 52-wk low 571.75; KC Mar tested R1 617.50 (~617.5, -1.3%); feeders Jan dipped below 100-day trigger 323.29 then back to ~324.7; aluminum Feb ~2,817 above R1 2,800.5; palladium view to mildly bearish (-0.16); hogs Feb +3.7% ~60.4."
   ]
 }

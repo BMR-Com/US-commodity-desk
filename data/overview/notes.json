@@ -3,101 +3,100 @@
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "fundamental": "Mar is little changed (~454) ahead of today's WASDE; Wednesday's near-record ethanol output was the only demand positive, and funds bought alongside beans overnight. The report's US ending stocks and South American numbers decide the next move.",
+      "fundamental": "USDA cut 2026/27 US corn exports by 100m bu, lifting ending stocks to 1,858m (stocks/use 11.5%). The trade had not expected a build that large. World output was cut about 9.5 Mt (EU, Ukraine, Canada lower), while Brazil and Argentina were left unchanged. Mar is edging lower (~452) and testing 451 support.",
       "events": [
-        "Ethanol output near record (Barchart)",
-        "Fund buying in corn and beans (AgWeb)",
-        "WASDE at 11:00 CT today (USDA)"
+        "US exports -100m bu, stocks 1,858m (USDA WASDE)",
+        "Ending stocks above trade expectations (Successful Farming)",
+        "Mar ~452, testing 451 (CBOT)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "soybeans": {
-      "fundamental": "Jan (~1,277, +0.6%) is holding above the 1,269.50 breakout on fund buying and South American weather; today's WASDE Brazil/Argentina estimates are the test for the move.",
+      "fundamental": "WASDE left US soybean stocks at 300m bu, moving 20m bu out of crush and into exports, and kept Brazil (186 Mt) and Argentina (50 Mt) unchanged. Nothing in the report challenges the rally, and Jan (~1,280) is holding above the 1,269.50 breakout, just under 1,286 resistance.",
       "events": [
-        "Jan ~1,277, above 1,269.50 (CBOT)",
-        "Fund buying on demand and SA weather (AgWeb)",
-        "Beans close higher, off highs on product pressure (Barchart)"
+        "US stocks unchanged at 300m; exports +20m, crush -20m (USDA WASDE)",
+        "Brazil 186 Mt, Argentina 50 Mt unchanged (USDA WASDE)",
+        "Jan ~1,280 (CBOT)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "meal": {
-      "fundamental": "Meal has steadied (~349.2, +0.4%) above 345 support after lagging beans on Wednesday; no new Argentine crush news.",
+      "fundamental": "The lower US crush estimate trimmed meal output by about 0.26m short tons, with domestic use cut by a matching amount, so meal stocks are unchanged. Jan (~345.6, -1%) is back on the 345 support after losing its morning gains.",
       "events": [
-        "Jan ~349.2, +0.4% (CBOT)",
-        "Product pressure trimmed bean gains Wednesday (Barchart)"
+        "US crush -20m bu, meal output and use both cut (USDA WASDE)",
+        "Jan ~345.6, at 345 support (CBOT)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "oil": {
-      "fundamental": "Soyoil has bounced (~58.7, +1.6%) away from 57.56 support as crude steadies; the lower-RIN backdrop after the E15 provision still caps biodiesel margins.",
+      "fundamental": "USDA trimmed soyoil output on the lower crush and cut domestic use by 50m lb, leaving stocks down only 10m lb at 1,688m. Jan (~58.8, +0.7%) holds its bounce off 57.56 support. The lower-RIN backdrop after the E15 provision still caps biodiesel demand.",
       "events": [
-        "Jan ~58.7, +1.6% (CBOT)",
-        "Oil steadies after crude-build selloff (OilPrice)",
+        "Soyoil stocks -10m lb to 1,688m (USDA WASDE)",
+        "Jan ~58.8 (CBOT)",
         "RINs lower after E15 provision (Reuters)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "wheat": {
-      "fundamental": "Chicago Mar has bounced (~574, +1.5%) back above the 571 area on dip-buying into WASDE, but heavy world supply that drove contract lows has not changed; treat it as short covering until the report.",
+      "fundamental": "WASDE raised US wheat stocks by 5m bu to 748m on higher spring-wheat imports. World stocks rose about 2 Mt on bigger crops in the EU, Canada and Argentina. The report confirms the heavy-supply story, and Mar has given back part of the pre-report bounce (~572) to sit just below 572.50 support.",
       "events": [
-        "Wheat jumps on dip-buying before USDA (Bloomberg)",
-        "US wheat hits contract lows on global supply (Investing.com)",
-        "Mar ~574, +1.5% (CBOT)"
+        "US stocks +5m bu to 748m; world +2.1 Mt (USDA WASDE)",
+        "EU, Canada, Argentina crops raised (USDA WASDE)",
+        "Mar ~572, below S1 572.50 (CBOT)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "kc": {
-      "fundamental": "KC Mar (~622, +1.5%) is back above 617.50 with Chicago's rebound; no new Plains crop news, so WASDE is the next driver.",
+      "fundamental": "HRW ending stocks fell 5m bu to 339m on lower imports, a small offset to the bigger world wheat supply in the report. KC Mar (~622) is holding near 620 support.",
       "events": [
-        "Mar ~622, +1.5% (KC)",
-        "Wheat bounces before USDA (Bloomberg)"
+        "HRW stocks -5m bu to 339m (USDA WASDE)",
+        "Mar ~622 (KC)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "cotton": {
-      "fundamental": "Mar is steady near 91.3 and still above the 90.52 fund buy trigger after Wednesday's jump; today's USDA WASDE (11:00 CT) and the weekly export sales are the tests for the export-pull story. For old-crop longs the watch item into Mar remains high-grade certificated stock, which adds deliverable supply.",
+      "fundamental": "USDA's December WASDE cut the US crop by about 0.5m bales to 12.65m (yield down 32 lb), raised exports 0.2m and trimmed mill use, taking 2026/27 ending stocks to 3.0m from 3.7m; world stocks fell almost 2.9m bales on a smaller India crop and bigger Indian imports. The move is toward the desk's tighter view but USDA is still well above it. Mar is firmer near 91.7 after the report, above the 90.52 fund buy trigger; for old-crop longs, high-grade certificated stock remains the delivery risk into Mar.",
       "events": [
-        "Mar ~91.3, flat, above 90.52 (ICE)",
-        "WASDE and export sales due today (USDA)",
-        "India heads for record cotton imports (Reuters)"
+        "US crop cut to 12.65m bales, stocks 3.0m (USDA WASDE)",
+        "India crop down 1.0m, imports up 0.7m (USDA WASDE)",
+        "Mar ~91.7, +0.5% after report (ICE)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "hogs": {
-      "fundamental": "Hogs extended Wednesday's rally (Feb ~60.0), and USMEF data showing pork exports at their highest weekly volume since May back the move with real demand; no disease news.",
+      "fundamental": "The US export pull is firm, with weekly pork exports at their highest since May. EU producers are seeking emergency support for a slumping pork sector, though, a sign of heavy European supply competing for Asian demand.",
       "events": [
-        "US pork exports highest since May (USMEF/The Pig Site)",
-        "Hogs extend rally (Nasdaq)",
-        "Feb ~60.0, +3.1% Wed (CME)"
+        "EU seeks emergency aid for pork sector (Bloomberg)",
+        "US pork exports highest since May (USMEF/The Pig Site)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "cattle": {
-      "fundamental": "Cattle eased Wednesday (Feb ~219.8) as USDA and DOJ launched a Packers and Stockyards compliance review of JBS and National Beef; the probe targets packer conduct and could squeeze packer margins, but it changes no cattle supply.",
+      "fundamental": "Cash trade is starting the week weaker, and the USDA/DOJ compliance review of JBS and National Beef is now under way. The review bears on packer margins and pricing behaviour, not on cattle numbers, and herd rebuilding still looks years off, which keeps supply tight.",
       "events": [
-        "USDA/DOJ review JBS, National Beef (Agri-Pulse)",
-        "US probes Brazilian-owned packers (Reuters)",
-        "Cattle futures lower Wednesday (Brownfield)"
+        "Cash starts weaker (Nasdaq)",
+        "USDA begins full compliance reviews of JBS, National Beef (RFD-TV)",
+        "Herd rebuilding still years away (RFD-TV)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "feeders": {
       "fundamental": "Jan (~322.8) stays below the 100-day fund sell trigger (~323.3); resumed Mexican feeder imports and the new packer review add pressure.",
@@ -142,26 +141,26 @@
       ]
     },
     "natgas": {
-      "fundamental": "Jan (~3.81, +4%) is extending its break above $3.65 into today's EIA storage report; the US LNG export pull is the support, but European gas near two-month lows as cargoes pour in shows that pull has limits, and mild weather still argues against chasing it.",
+      "fundamental": "Jan is up about 8% to ~3.93, its highest since January (44-week high). The move has cleared R1 3.808 and is pressing 3.94. December LNG feedgas is running at a record pace near 19.8 bcfd and is the main support. Record Lower-48 output, storage about 4.5% above normal and mild forecasts through Dec 23 argue the rally is running ahead of weather.",
       "events": [
-        "Jan ~3.81, +4% (NYMEX)",
-        "European gas near two-month lows on LNG inflow (OilPrice)",
-        "Benign weather weighs on cash prices (NGI)"
+        "Natgas at 44-week high (Trading Economics)",
+        "LNG feedgas record ~19.8 bcfd in Dec (Reuters via Trading Economics)",
+        "Chicago gas at record discount to Henry Hub on mild winter (NGI)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "crude": {
-      "fundamental": "WTI Jan (~82.4, +0.5%) is steadying after the stock-build selloff, still below 83.49 resistance; surplus worries outweigh Middle East risk, and China's heavy buying looks temporary.",
+      "fundamental": "WTI Jan (~81.5, -0.9%) has slipped back below 82, with Gulf producers cutting their official selling prices and Russian Baltic crude exports up 7% as Russian refining slumps. Both add to the surplus case, against the Middle East risk.",
       "events": [
-        "Oil slips as glut fears outweigh Mideast tension (OilPrice)",
-        "China's crude buying spree may fade (OilPrice)",
-        "Oil settles $1 lower on US build (Reuters)"
+        "Mideast producers cut prices (ADMIS)",
+        "Russia's Baltic crude exports +7.3% (OilPrice)",
+        "Jan ~81.5 (NYMEX)"
       ],
       "date": "2026-12-10",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "11:50 CT"
     },
     "ulsd": {
       "fundamental": "ULSD (Jan ~3.37) is holding above 3.29 support; ample US distillate stocks and a possible restart of an idled Louisiana refinery outweigh Russian refinery outages.",

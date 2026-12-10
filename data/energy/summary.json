@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-10 15:43 UTC",
+ "generated": "2026-12-10 23:45 UTC",
  "inventories": {
   "storL48": {
-   "date": "2026-11-27",
-   "value": 3834.0,
-   "chg": -24.0,
-   "yago": 3913.0,
-   "avg5": 3707.2,
-   "vs_avg5": 126.80000000000018,
-   "vs_avg5_pct": 3.420371169615888,
-   "vs_yago": -79.0,
-   "chg_avg5": -47.6,
+   "date": "2026-12-04",
+   "value": 3811.0,
+   "chg": -23.0,
+   "yago": 3735.0,
+   "avg5": 3595.0,
+   "vs_avg5": 216.0,
+   "vs_avg5_pct": 6.00834492350486,
+   "vs_yago": 76.0,
+   "chg_avg5": -112.2,
    "name": "Natural gas storage, Lower 48",
    "unit": "Bcf"
   },
@@ -84,63 +84,63 @@
  "prices": {
   "NG": {
    "date": "2026-12-10",
-   "last": 3.919,
-   "d1": 7.428728070175428,
-   "w1": 7.105766602896968,
-   "m1": 18.901699029126217
+   "last": 4.031,
+   "d1": 10.498903508771917,
+   "w1": 10.166712216452577,
+   "m1": 22.2997572815534
   },
   "CL": {
    "date": "2026-12-10",
-   "last": 82.010002,
-   "d1": 0.0,
-   "w1": -2.785679198842106,
-   "m1": -4.6838667516984405
+   "last": 81.209999,
+   "d1": -0.9754944281064715,
+   "w1": -3.7339994815789534,
+   "m1": -5.613670320622155
   },
   "HO": {
    "date": "2026-12-10",
-   "last": 3.4064,
-   "d1": 1.119126072372123,
-   "w1": -5.116849112838084,
-   "m1": -17.538550921106765
+   "last": 3.3069,
+   "d1": -1.834535577522478,
+   "w1": -7.88835965571989,
+   "m1": -19.94722699653827
   },
   "RB": {
    "date": "2026-12-10",
-   "last": 2.4844,
-   "d1": -0.20886889460153268,
-   "w1": -1.1302133078637366,
-   "m1": -4.768475927629567
+   "last": 2.4591,
+   "d1": -1.2250964010282805,
+   "w1": -2.1370582617000977,
+   "m1": -5.73827046918124
   },
   "BZ": {
    "date": "2026-12-10",
-   "last": 89.949997,
-   "d1": 0.2787068097672263,
-   "w1": -3.217134641335617,
-   "m1": -1.6832452002021103
+   "last": 89.529999,
+   "d1": -0.18951840098723194,
+   "w1": -3.6690369341717877,
+   "m1": -2.1423095888580046
   }
  },
  "cracks": {
-  "321": 35.24279799999999,
-  "ho": 61.05879800000001,
-  "rb": 22.334797999999992
+  "321": 33.941401000000006,
+  "ho": 57.67980100000001,
+  "rb": 22.072200999999993
  },
  "vol": {
   "NG": {
    "atm": 78.69,
    "label": "Jan 2027",
    "rr25": 18.86,
-   "rv20": 58.9
+   "rv20": 67.0
   },
   "CL": {
-   "atm": 39.36,
+   "atm": 32.98,
    "label": "Jan 2027",
-   "rr25": 2.85,
+   "rr25": -0.01,
    "rv20": 36.1
   },
   "HO": {
    "atm": 40.97,
    "label": "Jan 2027",
    "rr25": 3.33,
-   "rv20": 35.3
+   "rv20": 35.2
   },
   "RB": {
    "atm": 36.74,
@@ -150,10 +150,10 @@
   }
  },
  "ng_signal": {
-  "generated": "2026-12-10T09:44",
-  "regime": "HIGH",
-  "cold_checks_on": 2,
-  "action": "Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls."
+  "generated": "2026-12-10T22:06",
+  "regime": "LOW",
+  "cold_checks_on": 0,
+  "action": "No colder forecast trend; trade the fundamentals and the curve."
  },
- "read": "Gas storage 3,834 Bcf (week to 2026-11-27), -24 Bcf vs a 5-year average -48 for the week; +127 Bcf (+3.4%) vs the 5-year average, -79 vs last year. Crude stocks 424.6 mb (+2.4 mb on the week, -0.8% vs 5-yr avg); gasoline +4.4 mb, distillate +5.9 mb; refinery utilization 97.7%. 3-2-1 crack $35.24/bbl (ULSD $61.06, gasoline $22.33). NG weather/positioning: squeeze risk HIGH (2 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). 15-day ensembles colder over 2-3 days: +11.1 HDD on matched dates (\u2248-18 Bcf); \u2026and over ~24h: +4.9 HDD. Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls. Options: NG IV 79% vs RV 59%; CL IV 39% vs RV 36%; HO IV 41% vs RV 35%; RB IV 37% vs RV 32%. For ags: diesel and natural gas set farm fuel, drying and nitrogen fertilizer costs; crude and gasoline drive ethanol and biodiesel margins (corn, soybean oil)."
+ "read": "Gas storage 3,811 Bcf (week to 2026-12-04), -23 Bcf vs a 5-year average -112 for the week; +216 Bcf (+6.0%) vs the 5-year average, +76 vs last year. Crude stocks 424.6 mb (+2.4 mb on the week, -0.8% vs 5-yr avg); gasoline +4.4 mb, distillate +5.9 mb; refinery utilization 97.7%. 3-2-1 crack $33.94/bbl (ULSD $57.68, gasoline $22.07). NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve. Options: NG IV 79% vs RV 67%; CL IV 33% vs RV 36%; HO IV 41% vs RV 35%; RB IV 37% vs RV 32%. For ags: diesel and natural gas set farm fuel, drying and nitrogen fertilizer costs; crude and gasoline drive ethanol and biodiesel margins (corn, soybean oil)."
 }

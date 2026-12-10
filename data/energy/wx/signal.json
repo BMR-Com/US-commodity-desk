@@ -1,31 +1,31 @@
 {
- "generated": "2026-12-10T01:14",
+ "generated": "2026-12-10T09:44",
  "regime": "HIGH",
  "action": "Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls.",
- "cold_checks_on": 1,
+ "cold_checks_on": 2,
  "cold_checks": [
   {
    "key": "trend72",
    "on": true,
-   "text": "15-day ensembles colder over 2-3 days: +11.6 HDD on matched dates (\u2248-19 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +11.1 HDD on matched dates (\u2248-18 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
-   "on": false,
-   "text": "\u2026and over ~24h: +3.4 HDD",
+   "on": true,
+   "text": "\u2026and over ~24h: +4.9 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -2.6 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -2.1 HDD/day vs normal",
    "role": "trigger"
   },
   {
    "key": "wk34",
    "on": false,
-   "text": "weeks 3-4 extended models +1 HDD/week vs normal",
+   "text": "weeks 3-4 extended models +5 HDD/week vs normal",
    "role": "trigger"
   },
   {
@@ -48,75 +48,75 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 3.4,
-  "bcf": 5,
+  "avg_hdd": 4.9,
+  "bcf": 8,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 1.5,
-    "days": 8,
-    "vs_run": "2026-12-08T23:59"
+    "hdd": -0.3,
+    "days": 9,
+    "vs_run": "2026-12-09T06:16"
    },
    "ECMWF ENS": {
     "hdd": 5.7,
     "days": 13,
-    "vs_run": "2026-12-08T23:59"
+    "vs_run": "2026-12-09T06:16"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 3.0,
+    "hdd": 9.3,
     "days": 13,
-    "vs_run": "2026-12-08T23:59"
+    "vs_run": "2026-12-09T06:16"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": 11.6,
-  "bcf": 19,
+  "avg_hdd": 11.1,
+  "bcf": 18,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 4.0,
+    "hdd": 4.9,
     "days": 7,
     "vs_run": "2026-12-07T22:50"
    },
    "ECMWF ENS": {
-    "hdd": 15.4,
+    "hdd": 14.4,
     "days": 12,
     "vs_run": "2026-12-07T22:50"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 15.5,
+    "hdd": 13.9,
     "days": 12,
     "vs_run": "2026-12-07T22:50"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -2.59,
+  "avg_per_day": -2.06,
   "by_model": {
-   "GEFS (GFS ensemble)": -2.73,
+   "GEFS (GFS ensemble)": -2.01,
    "ECMWF ENS": -1.53,
-   "ECMWF AIFS ENS": -3.51
+   "ECMWF AIFS ENS": -2.64
   }
  },
  "extended": {
-  "wk34_avg": 1.1,
+  "wk34_avg": 4.8,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2026-12-24",
      "to": "2026-12-30",
-     "mean": -8.1,
-     "p10": -54.5,
-     "p90": 24.5,
-     "share_cold": 0.419,
+     "mean": 9.1,
+     "p10": -23.9,
+     "p90": 32.6,
+     "share_cold": 0.613,
      "chg_24h": null
     },
     "wk4": {
      "from": "2026-12-31",
      "to": "2027-01-06",
-     "mean": -9.9,
-     "p10": -42.8,
-     "p90": 26.4,
-     "share_cold": 0.355,
+     "mean": -5.0,
+     "p10": -47.2,
+     "p90": 50.0,
+     "share_cold": 0.419,
      "chg_24h": null
     }
    },
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk HIGH (1 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). 15-day ensembles colder over 2-3 days: +11.6 HDD on matched dates (\u2248-19 Bcf). Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls."
+ "read": "NG weather/positioning: squeeze risk HIGH (2 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). 15-day ensembles colder over 2-3 days: +11.1 HDD on matched dates (\u2248-18 Bcf); \u2026and over ~24h: +4.9 HDD. Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls."
 }

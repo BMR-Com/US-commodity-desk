@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-11T15:50",
+ "generated": "2026-12-11T22:07",
  "regime": "HIGH",
  "action": "Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls.",
- "cold_checks_on": 1,
+ "cold_checks_on": 2,
  "cold_checks": [
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: +0.1 HDD on matched dates (\u2248+0 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +3.4 HDD on matched dates (\u2248-5 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
-   "on": false,
-   "text": "\u2026and over ~24h: +3.3 HDD",
+   "on": true,
+   "text": "\u2026and over ~24h: +5.7 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -2.5 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -2.1 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -48,65 +48,65 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 3.3,
-  "bcf": 5,
+  "avg_hdd": 5.7,
+  "bcf": 9,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 1.5,
+    "hdd": 5.0,
     "days": 9,
     "vs_run": "2026-12-10T14:59"
    },
    "ECMWF ENS": {
-    "hdd": 4.8,
+    "hdd": 5.8,
     "days": 14,
     "vs_run": "2026-12-10T14:59"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 3.7,
+    "hdd": 6.4,
     "days": 14,
     "vs_run": "2026-12-10T14:59"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": 0.1,
-  "bcf": 0,
+  "avg_hdd": 3.4,
+  "bcf": 5,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -5.2,
+    "hdd": 0.8,
     "days": 8,
-    "vs_run": "2026-12-09T06:16"
+    "vs_run": "2026-12-09T12:04"
    },
    "ECMWF ENS": {
-    "hdd": -0.5,
-    "days": 12,
-    "vs_run": "2026-12-09T06:16"
+    "hdd": -0.7,
+    "days": 13,
+    "vs_run": "2026-12-09T12:04"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 6.1,
-    "days": 12,
-    "vs_run": "2026-12-09T06:16"
+    "hdd": 10.1,
+    "days": 13,
+    "vs_run": "2026-12-09T12:04"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -2.47,
+  "avg_per_day": -2.11,
   "by_model": {
-   "GEFS (GFS ensemble)": -2.06,
+   "GEFS (GFS ensemble)": -1.2,
    "ECMWF ENS": -2.26,
-   "ECMWF AIFS ENS": -3.08
+   "ECMWF AIFS ENS": -2.88
   }
  },
  "extended": {
-  "wk34_avg": 11.9,
+  "wk34_avg": 11.7,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2026-12-25",
      "to": "2026-12-31",
-     "mean": 9.9,
-     "p10": -24.2,
-     "p90": 42.9,
+     "mean": 8.2,
+     "p10": -33.0,
+     "p90": 37.0,
      "share_cold": 0.645,
      "chg_24h": null
     },
@@ -200,12 +200,12 @@
   "ssw": false
  },
  "positioning": {
-  "date": "2026-12-01",
-  "net": -250575,
-  "chg_1w": -10623,
-  "chg_4w": -26080,
+  "date": "2026-12-08",
+  "net": -257219,
+  "chg_1w": -6644,
+  "chg_4w": -32893,
   "pct_3y": 0.6,
-  "pct_all": 0.9
+  "pct_all": 0.8
  },
  "price": {
   "date": "2026-12-10",
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk HIGH (1 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). weeks 3-4 extended models +12 HDD/week vs normal. Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls."
+ "read": "NG weather/positioning: squeeze risk HIGH (2 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). \u2026and over ~24h: +5.7 HDD; weeks 3-4 extended models +12 HDD/week vs normal. Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls."
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 17:44 UTC",
+  "updated": "2026-12-11 20:50 UTC",
   "by": "claude",
   "views": {
     "corn": {
@@ -119,9 +119,14 @@
     }
   },
   "alerts": {
-    "corn": [],
+    "corn": [
+      "Broke below S1 446.25"
+    ],
     "soybeans": [],
-    "meal": [],
+    "meal": [
+      "Broke below S1 345.0",
+      "Broke below the fund sell trigger (50-day average) 343.4"
+    ],
     "oil": [],
     "wheat": [],
     "kc": [
@@ -145,8 +150,13 @@
     "rbob": [],
     "gold": [],
     "silver": [],
-    "copper": [],
-    "aluminum": [],
+    "copper": [
+      "Broke above R1 5.4810"
+    ],
+    "aluminum": [
+      "Broke above R1 2,783.2",
+      "Broke above R2 2,800.5"
+    ],
     "platinum": [],
     "palladium": []
   },
@@ -215,6 +225,7 @@
     "2026-12-11 KC Mar ~609 below S1 614; Chicago wheat new contract lows ~561",
     "2026-12-11 Feeders Jan ~322.1 below S1 325 and 100-day trigger 323.26; view to neutral",
     "2026-12-11 Soyoil view to strongly bearish (Jan ~57.1); crude -6% on peace hopes, WTI back above R1 76.61",
-    "2026-12-11 Natgas view to mildly bearish (Jan ~4.00)"
+    "2026-12-11 Natgas view to mildly bearish (Jan ~4.00)",
+    "2026-12-11 14:50 CT: corn Mar ~444.5 below S1 446.25; meal Jan ~343.3 below S1 345 and 343.4 fund sell trigger; WTI ~77 (-6%) on peace hopes; Chicago wheat new contract low ~560; hogs Feb +3% ~61.5"
   ]
 }

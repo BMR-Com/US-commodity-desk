@@ -3,120 +3,122 @@
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "fundamental": "Mar is sitting right on support near 446.5, testing the 446.17 fund trigger after the WASDE export cut. CoBank's view that biofuel expansion will lift 2027 corn and oilseed demand is a longer-run support, but it does not change the current heavy carryout.",
+      "fundamental": "Mar closed near 444.5, slipping below the 446.25 support and the 446.17 fund trigger as crude's slide hit the whole grain complex. CoBank's biofuel-led 2027 demand outlook is a longer-run support, but the WASDE-raised carryout is in charge for now.",
       "events": [
+        "Falling crude weighs on grain complex (Pro Farmer)",
         "Biofuel expansion to drive 2027 corn, oilseeds (CoBank/World Grain)",
-        "Corn fades to new lows on larger US stocks (Barchart)",
-        "Mar ~446.5, on 446.17 (CBOT)"
+        "Mar ~444.5, below 446.25 (CBOT)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "soybeans": {
-      "fundamental": "Jan (~1,271) is holding above the 1,269.50 breakout level as China steps up purchases of US beans. The demand story is exports rather than crush, after USDA moved crush lower and exports higher with stocks unchanged.",
+      "fundamental": "Jan gave back about 0.6% to near 1,265, slipping back under the 1,269.50 breakout level as soyoil and crude fell. China buying of US beans is still the support; it did not offset the energy-led selling today.",
       "events": [
-        "Soybeans firm as China boosts US purchases (Czapp)",
-        "Beans hold gains on export business (Barchart)",
-        "Jan ~1,271, above 1,269.50 (CBOT)"
+        "Falling crude weighs on grain complex (Pro Farmer)",
+        "Grains eye China buys (AgWeb)",
+        "Jan ~1,265, below 1,269.50 (CBOT)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "14:50 CT"
     },
     "meal": {
-      "fundamental": "Jan has recovered to about 346.7, back above the 343.6 fund trigger (50-day), with beans firm on China buying. The crush revision cut meal supply and use equally, so the balance is unchanged.",
+      "fundamental": "Jan was flat near 343.3 but slipped below S1 345 and, just, the 343.4 fund sell trigger (50-day), as weak energy and soy selling spilled over. The balance is unchanged after USDA cut crush and meal use equally.",
       "events": [
-        "China boosts US soybean purchases (Czapp)",
-        "Jan ~346.7, back above 343.6 (CBOT)"
+        "Falling crude weighs on grain complex (Pro Farmer)",
+        "Jan ~343.3, below 345 and 343.4 (CBOT)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "07:55 CT"
+      "time": "14:50 CT"
     },
     "oil": {
-      "fundamental": "Soyoil Jan (~57.1, -2%) is under pressure with crude down sharply again; the energy link is still the driver. CoBank's biofuel-expansion outlook for 2027 is supportive further out but not for the nearby.",
+      "fundamental": "Soyoil Jan lost nearly 3% to about 56.7 as crude fell close to 6%; the energy link remains the driver. Sinopec's view that China's oil demand has peaked adds to the soft energy backdrop, while CoBank's 2027 biofuel growth story supports deferred rather than nearby prices.",
       "events": [
-        "Oil slides 7% as peace hopes outrun Gulf risks (OilPrice)",
-        "Biofuel expansion to drive 2027 oilseeds (CoBank/World Grain)",
-        "Jan ~57.1, -2% (CBOT)"
+        "Oil slides on peace hopes (OilPrice)",
+        "China past peak oil demand, says Sinopec (OilPrice)",
+        "Jan ~56.7, -2.8% (CBOT)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "wheat": {
-      "fundamental": "Chicago Mar has given back Thursday's bounce and printed new contract lows near 561, with the larger US and world carryout from the WASDE back in charge.",
+      "fundamental": "Chicago Mar finished near 560, a new contract low, as Thursday's bounce failed and crude's slide added pressure. The larger US and world carryout from the WASDE remains the backdrop; a rebranded US wheat body aiming at domestic demand is a long-run effort only.",
       "events": [
         "Wheat futures at new contract lows (DTN)",
-        "Wheat posts gains despite carryout rise, Thu (Barchart)",
-        "Mar ~561, new contract low (CBOT)"
+        "Falling crude weighs on grain complex (Pro Farmer)",
+        "Mar ~560, new contract low (CBOT)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "kc": {
-      "fundamental": "KC Mar has reversed to about 609, back below S1 614 after briefly clearing 617.50 yesterday; the HRW stocks cut is not enough to resist Chicago's slide to contract lows.",
+      "fundamental": "KC Mar fell about 2% to near 606, extending the break below S1 614 and losing more than Chicago. The HRW stocks cut in the WASDE is not holding it up against the wider wheat sell-off.",
       "events": [
         "Wheat futures at new contract lows (DTN)",
         "HRW stocks -5m bu (USDA WASDE)",
-        "Mar ~609, below 614 (KC)"
+        "Mar ~606 (-2%), below 614 (KC)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "cotton": {
-      "fundamental": "Mar has turned up about 1.3% to near 92.5, back above the 90.52 fund buy trigger, as buyers return after the two-day post-WASDE fade. There is no new supply news behind it: USDA's smaller crop and 3.0m-bale stocks are already priced and in the desk model. Old-crop Mar/May longs should still respect the high-grade certificated stock as a delivery risk.",
+      "fundamental": "Mar settled near 92.2 (+1%), holding back above the 90.52 fund buy trigger after a wide session (low 88.6), so dips are still being bought. Nothing new on supply: USDA's smaller crop and 3.0m-bale stocks are in the desk model. Old-crop Mar/May longs should keep watching the high-grade certificated stock as a delivery risk.",
       "events": [
-        "Mar ~92.5 (+1.3%), back above 90.52 (ICE)",
-        "Cotton fades back after bullish USDA report (Barchart)",
-        "USDA cuts crop guess, lowers ending stocks (Brownfield)"
+        "Mar ~92.2 (+1%), range 88.6-92.9, above 90.52 (ICE)",
+        "Cotton fades back after bullish USDA report, Thu (Barchart)",
+        "India's imports seen at a record as El Niño cuts output (Reuters)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "hogs": {
-      "fundamental": "USDA's monthly outlook raised red-meat production while trimming poultry. Feb hogs (~59.7) face added competition for export demand from a heavily supplied EU pork sector now seeking emergency aid.",
+      "fundamental": "Feb hogs jumped about 3% to near 61.5 into the weekend, a sharp short-covering style rally, even with the EU pork surplus competing for export demand. USDA's higher red-meat output outlook still argues against chasing it.",
       "events": [
-        "USDA raises red meat output, cuts poultry (Brownfield)",
-        "EU seeks emergency support for pork sector (National Hog Farmer)"
+        "Hogs rallying into the weekend (Barchart)",
+        "EU seeks emergency support for pork sector (National Hog Farmer)",
+        "Feb ~61.5 (+3%) (CME)"
       ],
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "by": "claude",
       "time": "14:50 CT"
     },
     "cattle": {
-      "fundamental": "CattleFax flags more price risk for cattle in 2027, and heavy-weight cattle are being pushed out of feedlots. The packer probe is about margins, not supply, which stays tight; the House-passed Farm Bill is a policy positive rather than a supply change.",
+      "fundamental": "Feb cattle eased about 1% to near 219 as softer cash trade added pressure, and choice beef weakness is coming from the middle meats. CattleFax's cautious 2027 view adds to the tone; supply itself stays tight, and the packer probe is about margins.",
       "events": [
-        "CattleFax: more cattle market risk expected in 2027 (Brownfield)",
-        "Heavy cattle purged; can market recover? (AgWeb)",
-        "Farm Bill clears House (AgroLatam)"
-      ],
-      "date": "2026-12-11",
-      "by": "claude",
-      "time": "11:45 CT"
-    },
-    "feeders": {
-      "fundamental": "Jan has slipped about 1% to near 322.1, back through S1 325 and the 323.3 100-day fund sell trigger, as CattleFax's cautious 2027 outlook and lower cash weigh. Mexican feeder imports resuming remains a medium-term supply offset.",
-      "events": [
-        "Jan ~322.1, below 323.3 (CME)",
+        "Cattle falling as cash adds pressure (Barchart)",
+        "Weakness on Choice beef from mid-meats (ADMIS)",
         "CattleFax: more cattle market risk in 2027 (Brownfield)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
+    },
+    "feeders": {
+      "fundamental": "Jan fell about 1.4% to near 320.7, staying below S1 325 and the 323.3 100-day fund sell trigger as live cattle and cash weakened. Resumed Mexican feeder imports remain a medium-term supply offset.",
+      "events": [
+        "Jan ~320.7, below 323.3 (CME)",
+        "Cattle falling as cash adds pressure (Barchart)",
+        "CattleFax: more cattle market risk in 2027 (Brownfield)"
+      ],
+      "date": "2026-12-11",
+      "by": "claude",
+      "time": "14:50 CT"
     },
     "class3": {
-      "fundamental": "Barrel cheese rallied today and US dairy exports are up about 14%, a supportive demand signal; Jan Class III (~16.71) is steadier but near-term milk supply still caps rallies.",
+      "fundamental": "Jan Class III firmed to about 16.80 with cheese steady and whey higher, while CME cash dairy trade was mixed. Strong exports help, but near-term milk supply still caps rallies.",
       "events": [
-        "Cheese barrels rally (Brownfield)",
+        "Mixed cash dairy trade on the CME (Brownfield)",
         "US dairy exports climb 14% (Dairy Herd)",
-        "Jan ~16.71 (CME)"
+        "Jan ~16.80 (CME)"
       ],
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "by": "claude",
       "time": "14:50 CT"
     },
@@ -142,48 +144,48 @@
       ]
     },
     "natgas": {
-      "fundamental": "Jan is back near 4.00, just under 4.038 resistance. Record LNG feedgas supports it, but Europe's LNG imports near record highs are pushing TTF lower, which narrows the export arb, and mild weather still caps upside.",
+      "fundamental": "Jan briefly traded above 4.00 then slipped back to about 3.996, just under 4.038 resistance. Record LNG feedgas supports it, but near-record European LNG imports are weighing on TTF and the export arb, and mild weather caps upside.",
       "events": [
+        "January futures claim, then cede, $4 handle (NGI)",
         "Europe's gas prices slide as LNG imports near record (OilPrice)",
-        "Futures unfazed by bearish storage surprise (NGI)",
         "Jan ~4.00 (NYMEX)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "crude": {
-      "fundamental": "WTI Jan is near 77 after another hard drop overnight on peace hopes and recovering Gulf exports, but has bounced off the lows and back above 76.61. The supply-recovery story still leads; any setback in diplomacy or new Hormuz incidents is the upside risk.",
+      "fundamental": "WTI Jan fell nearly 6% to about 77, with Brent near 83, as peace hopes and recovering Gulf exports outweighed lingering risks; US crude stocks rose about 2m barrels and Sinopec says China's oil demand has already peaked. The supply-recovery story leads; a diplomatic setback or new Hormuz incident is the upside risk.",
       "events": [
         "Oil slides 7% as peace hopes outrun Gulf risks (OilPrice)",
-        "Recovering Gulf exports ease supply fears (OilPrice)",
-        "Jan ~77.0, back above 76.61 (NYMEX)"
+        "China past peak oil demand, says Sinopec (OilPrice)",
+        "US crude stocks +2m bbl w/w (Rigzone)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "ulsd": {
-      "fundamental": "ULSD Jan (~3.24) remains below the 3.292 100-day breakout-low trigger, following crude. Oversupplied European jet and ample distillate stocks keep the bias soft.",
+      "fundamental": "ULSD Jan fell about 4% to near 3.21, staying under the 3.292 100-day breakout-low trigger as crude slid. Oversupplied European jet and ample distillate stocks keep the bias soft.",
       "events": [
-        "Oil slides 7% on peace hopes (OilPrice)",
+        "Oil slides on peace hopes (OilPrice)",
         "Europe's jet fuel market looks oversupplied (Bloomberg)",
-        "Jan ~3.24, below 3.292 (NYMEX)"
+        "Jan ~3.21 (-4%) (NYMEX)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "rbob": {
-      "fundamental": "Gasoline Jan (~2.38) is down nearly 4% with crude, holding above 2.327 support; large US stock builds give little offset.",
+      "fundamental": "Gasoline Jan dropped about 5% to near 2.35, still just above 2.327 support. Large US gasoline stock builds and crude's slide leave little support.",
       "events": [
-        "Oil slides 7% on peace hopes (OilPrice)",
+        "Oil slides on peace hopes (OilPrice)",
         "Large US gasoline stock build (OilPrice)",
-        "Jan ~2.38 (NYMEX)"
+        "Jan ~2.35 (-5%), above 2.327 (NYMEX)"
       ],
       "date": "2026-12-11",
       "by": "claude",
-      "time": "11:45 CT"
+      "time": "14:50 CT"
     },
     "gold": {
       "date": "2026-12-04",

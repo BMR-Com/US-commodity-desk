@@ -1,31 +1,31 @@
 {
- "generated": "2026-12-11T01:15",
- "regime": "LOW",
- "action": "No colder forecast trend; trade the fundamentals and the curve.",
- "cold_checks_on": 0,
+ "generated": "2026-12-11T09:44",
+ "regime": "HIGH",
+ "action": "Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls.",
+ "cold_checks_on": 1,
  "cold_checks": [
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: +3.0 HDD on matched dates (\u2248-5 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +0.9 HDD on matched dates (\u2248-1 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -1.1 HDD",
+   "text": "\u2026and over ~24h: -4.1 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -3.3 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -2.1 HDD/day vs normal",
    "role": "trigger"
   },
   {
    "key": "wk34",
-   "on": false,
-   "text": "weeks 3-4 extended models +5 HDD/week vs normal",
+   "on": true,
+   "text": "weeks 3-4 extended models +12 HDD/week vs normal",
    "role": "trigger"
   },
   {
@@ -48,133 +48,133 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": -1.1,
-  "bcf": -2,
+  "avg_hdd": -4.1,
+  "bcf": -7,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -2.2,
+    "hdd": -4.6,
     "days": 9,
-    "vs_run": "2026-12-09T12:04"
+    "vs_run": "2026-12-10T05:56"
    },
    "ECMWF ENS": {
-    "hdd": -6.9,
-    "days": 14,
-    "vs_run": "2026-12-09T12:04"
+    "hdd": -2.5,
+    "days": 13,
+    "vs_run": "2026-12-10T05:56"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 5.8,
-    "days": 14,
-    "vs_run": "2026-12-09T12:04"
+    "hdd": -5.2,
+    "days": 13,
+    "vs_run": "2026-12-10T05:56"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": 3.0,
-  "bcf": 5,
+  "avg_hdd": 0.9,
+  "bcf": 1,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 2.3,
+    "hdd": -5.2,
     "days": 8,
-    "vs_run": "2026-12-08T11:19"
+    "vs_run": "2026-12-09T06:16"
    },
    "ECMWF ENS": {
-    "hdd": -2.1,
-    "days": 13,
-    "vs_run": "2026-12-08T11:19"
+    "hdd": 1.7,
+    "days": 12,
+    "vs_run": "2026-12-09T06:16"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 8.9,
-    "days": 13,
-    "vs_run": "2026-12-08T11:19"
+    "hdd": 6.1,
+    "days": 12,
+    "vs_run": "2026-12-09T06:16"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -3.3,
+  "avg_per_day": -2.1,
   "by_model": {
-   "GEFS (GFS ensemble)": -3.18,
-   "ECMWF ENS": -2.75,
-   "ECMWF AIFS ENS": -3.97
+   "GEFS (GFS ensemble)": -2.06,
+   "ECMWF ENS": -1.15,
+   "ECMWF AIFS ENS": -3.08
   }
  },
  "extended": {
-  "wk34_avg": 4.8,
+  "wk34_avg": 11.9,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
-     "from": "2026-12-24",
-     "to": "2026-12-30",
-     "mean": 9.1,
-     "p10": -16.3,
-     "p90": 33.2,
-     "share_cold": 0.742,
+     "from": "2026-12-25",
+     "to": "2026-12-31",
+     "mean": 9.9,
+     "p10": -24.2,
+     "p90": 42.9,
+     "share_cold": 0.645,
      "chg_24h": null
     },
     "wk4": {
-     "from": "2026-12-31",
-     "to": "2027-01-06",
-     "mean": -5.0,
-     "p10": -47.2,
-     "p90": 50.0,
-     "share_cold": 0.419,
+     "from": "2027-01-01",
+     "to": "2027-01-07",
+     "mean": -17.1,
+     "p10": -59.2,
+     "p90": 32.4,
+     "share_cold": 0.355,
      "chg_24h": null
     }
    },
    "ECMWF extended (EC46)": {
     "wk3": {
-     "from": "2026-12-24",
-     "to": "2026-12-30",
-     "mean": 15.2,
-     "p10": -8.0,
-     "p90": 45.0,
-     "share_cold": 0.784,
+     "from": "2026-12-25",
+     "to": "2026-12-31",
+     "mean": 28.6,
+     "p10": 1.4,
+     "p90": 64.5,
+     "share_cold": 0.902,
      "chg_24h": null
     },
     "wk4": {
-     "from": "2026-12-31",
-     "to": "2027-01-06",
-     "mean": 3.7,
-     "p10": -38.6,
-     "p90": 34.7,
-     "share_cold": 0.588,
+     "from": "2027-01-01",
+     "to": "2027-01-07",
+     "mean": 17.2,
+     "p10": -27.8,
+     "p90": 60.3,
+     "share_cold": 0.647,
      "chg_24h": null
     },
     "wk5": {
-     "from": "2027-01-07",
-     "to": "2027-01-13",
-     "mean": 15.9,
-     "p10": -28.4,
-     "p90": 77.9,
-     "share_cold": 0.569,
+     "from": "2027-01-08",
+     "to": "2027-01-14",
+     "mean": 20.9,
+     "p10": -15.4,
+     "p90": 80.1,
+     "share_cold": 0.627,
      "chg_24h": null
     }
    },
    "ECMWF seasonal (SEAS5)": {
     "wk3": {
-     "from": "2026-12-24",
-     "to": "2026-12-30",
-     "mean": 8.8,
-     "p10": -15.4,
-     "p90": 42.0,
-     "share_cold": 0.667,
+     "from": "2026-12-25",
+     "to": "2026-12-31",
+     "mean": 22.5,
+     "p10": -5.1,
+     "p90": 59.9,
+     "share_cold": 0.824,
      "chg_24h": null
     },
     "wk4": {
-     "from": "2026-12-31",
-     "to": "2027-01-06",
-     "mean": -3.3,
-     "p10": -45.6,
-     "p90": 30.6,
-     "share_cold": 0.49,
+     "from": "2027-01-01",
+     "to": "2027-01-07",
+     "mean": 10.5,
+     "p10": -30.4,
+     "p90": 53.9,
+     "share_cold": 0.608,
      "chg_24h": null
     },
     "wk5": {
-     "from": "2027-01-07",
-     "to": "2027-01-13",
-     "mean": 8.8,
-     "p10": -35.2,
-     "p90": 68.5,
-     "share_cold": 0.49,
+     "from": "2027-01-08",
+     "to": "2027-01-14",
+     "mean": 13.8,
+     "p10": -25.6,
+     "p90": 74.1,
+     "share_cold": 0.588,
      "chg_24h": null
     }
    }
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk HIGH (1 of 7 cold-risk checks on; managed money net -250,575 (1st pct of 3 yrs, -26,080 in 4 wks)). weeks 3-4 extended models +12 HDD/week vs normal. Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls."
 }

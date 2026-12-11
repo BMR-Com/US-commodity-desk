@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 13:55 UTC",
+  "updated": "2026-12-11 17:44 UTC",
   "by": "claude",
   "views": {
     "corn": {
@@ -10,7 +10,7 @@
     "soybeans": {
       "view": "strongly bullish",
       "shade": "bull3",
-      "score": 0.64
+      "score": 0.7
     },
     "meal": {
       "view": "neutral",
@@ -18,9 +18,9 @@
       "score": 0.01
     },
     "oil": {
-      "view": "bearish",
-      "shade": "bear2",
-      "score": -0.44
+      "view": "strongly bearish",
+      "shade": "bear3",
+      "score": -0.55
     },
     "wheat": {
       "view": "strongly bearish",
@@ -30,7 +30,7 @@
     "kc": {
       "view": "bearish",
       "shade": "bear2",
-      "score": -0.32
+      "score": -0.37
     },
     "cotton": {
       "view": "strongly bullish",
@@ -48,9 +48,9 @@
       "score": -0.07
     },
     "feeders": {
-      "view": "mildly bearish",
-      "shade": "bear1",
-      "score": -0.09
+      "view": "neutral",
+      "shade": "neutral",
+      "score": -0.03
     },
     "class3": {
       "view": "bearish",
@@ -68,9 +68,9 @@
       "score": -0.46
     },
     "natgas": {
-      "view": "bearish",
-      "shade": "bear2",
-      "score": -0.28
+      "view": "mildly bearish",
+      "shade": "bear1",
+      "score": -0.16
     },
     "crude": {
       "view": "mildly bearish",
@@ -88,9 +88,9 @@
       "score": -0.14
     },
     "gold": {
-      "view": "mildly bearish",
-      "shade": "bear1",
-      "score": -0.14
+      "view": "bearish",
+      "shade": "bear2",
+      "score": -0.2
     },
     "silver": {
       "view": "strongly bearish",
@@ -100,7 +100,7 @@
     "copper": {
       "view": "strongly bearish",
       "shade": "bear3",
-      "score": -0.65
+      "score": -0.5
     },
     "aluminum": {
       "view": "mildly bearish",
@@ -115,46 +115,38 @@
     "palladium": {
       "view": "bearish",
       "shade": "bear2",
-      "score": -0.32
+      "score": -0.22
     }
   },
   "alerts": {
-    "corn": [
-      "Holding above the fund buy trigger (120-day momentum flip) 446.17"
-    ],
-    "soybeans": [
-      "Broke above R1 1,269.50"
-    ],
-    "meal": [
-      "Holding above the fund buy trigger (50-day average) 343.6"
-    ],
+    "corn": [],
+    "soybeans": [],
+    "meal": [],
     "oil": [],
     "wheat": [],
-    "kc": [],
+    "kc": [
+      "Broke below S1 614.00"
+    ],
     "cotton": [],
     "hogs": [],
     "cattle": [],
     "feeders": [
-      "Broke above R1 325.600"
+      "Broke below S1 325.000",
+      "Broke below the fund sell trigger (100-day average) 323.261"
     ],
     "class3": [],
     "class4": [],
     "palm": [],
     "natgas": [],
-    "crude": [],
-    "ulsd": [
-      "Broke below S1 3.2920",
-      "Broke below the fund sell trigger (100-day breakout low) 3.2920"
+    "crude": [
+      "Broke above R1 76.61"
     ],
+    "ulsd": [],
     "rbob": [],
     "gold": [],
-    "silver": [
-      "Broke above R1 44.322"
-    ],
+    "silver": [],
     "copper": [],
-    "aluminum": [
-      "Broke above R1 2,783.2"
-    ],
+    "aluminum": [],
     "platinum": [],
     "palladium": []
   },
@@ -219,6 +211,10 @@
     "2026-12-10 Natgas Jan +8% to ~3.93, 44-week high, above R1 3.808",
     "2026-12-10 Wheat Mar ~572 below S1 572.50; copper below S1 5.57; meal view to mildly bullish",
     "2026-12-10 14:50 CT: corn Mar ~446 below S2 446.25/100-day fund sell trigger (2-week low); meal Jan ~343.2 below 343.6 fund sell trigger, view to neutral; KC Mar ~618.75 above R1 617.50; feeders Jan ~325.9 above R2 325.60 and fund buy trigger 325.16; natgas Jan ~4.00 (+9%) view to mildly bearish despite bearish storage; palm view to bearish; platinum below S1 1,305; USDA/DOJ antitrust probe of JBS/National Beef",
-    "2026-12-11 07:55 CT: WTI Jan ~77.2 (-5%) on Middle East supply-recovery bets, crude view to mildly bearish; ULSD Jan ~3.28 below S1/fund sell trigger 3.292; RBOB to mildly bearish (~2.39); natgas to bearish (Jan ~3.95); soybeans Jan ~1,271 above R1 1,269.50 on China buying (Czapp); corn Mar ~448 back above 446.17; meal ~346.7 back above 343.6; palm to strongly bearish; class4 to mildly bullish; gold to mildly bearish; silver above R1 44.32; aluminum above R1 2,783."
+    "2026-12-11 07:55 CT: WTI Jan ~77.2 (-5%) on Middle East supply-recovery bets, crude view to mildly bearish; ULSD Jan ~3.28 below S1/fund sell trigger 3.292; RBOB to mildly bearish (~2.39); natgas to bearish (Jan ~3.95); soybeans Jan ~1,271 above R1 1,269.50 on China buying (Czapp); corn Mar ~448 back above 446.17; meal ~346.7 back above 343.6; palm to strongly bearish; class4 to mildly bullish; gold to mildly bearish; silver above R1 44.32; aluminum above R1 2,783.",
+    "2026-12-11 KC Mar ~609 below S1 614; Chicago wheat new contract lows ~561",
+    "2026-12-11 Feeders Jan ~322.1 below S1 325 and 100-day trigger 323.26; view to neutral",
+    "2026-12-11 Soyoil view to strongly bearish (Jan ~57.1); crude -6% on peace hopes, WTI back above R1 76.61",
+    "2026-12-11 Natgas view to mildly bearish (Jan ~4.00)"
   ]
 }

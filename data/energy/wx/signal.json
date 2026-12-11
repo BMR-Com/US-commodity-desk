@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T09:44",
+ "generated": "2026-12-11T15:50",
  "regime": "HIGH",
  "action": "Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls.",
  "cold_checks_on": 1,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: +0.9 HDD on matched dates (\u2248-1 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +0.1 HDD on matched dates (\u2248+0 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -4.1 HDD",
+   "text": "\u2026and over ~24h: +3.3 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -2.1 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -2.5 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -48,29 +48,29 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": -4.1,
-  "bcf": -7,
+  "avg_hdd": 3.3,
+  "bcf": 5,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -4.6,
+    "hdd": 1.5,
     "days": 9,
-    "vs_run": "2026-12-10T05:56"
+    "vs_run": "2026-12-10T14:59"
    },
    "ECMWF ENS": {
-    "hdd": -2.5,
-    "days": 13,
-    "vs_run": "2026-12-10T05:56"
+    "hdd": 4.8,
+    "days": 14,
+    "vs_run": "2026-12-10T14:59"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -5.2,
-    "days": 13,
-    "vs_run": "2026-12-10T05:56"
+    "hdd": 3.7,
+    "days": 14,
+    "vs_run": "2026-12-10T14:59"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": 0.9,
-  "bcf": 1,
+  "avg_hdd": 0.1,
+  "bcf": 0,
   "by_model": {
    "GEFS (GFS ensemble)": {
     "hdd": -5.2,
@@ -78,7 +78,7 @@
     "vs_run": "2026-12-09T06:16"
    },
    "ECMWF ENS": {
-    "hdd": 1.7,
+    "hdd": -0.5,
     "days": 12,
     "vs_run": "2026-12-09T06:16"
    },
@@ -90,10 +90,10 @@
   }
  },
  "back_end": {
-  "avg_per_day": -2.1,
+  "avg_per_day": -2.47,
   "by_model": {
    "GEFS (GFS ensemble)": -2.06,
-   "ECMWF ENS": -1.15,
+   "ECMWF ENS": -2.26,
    "ECMWF AIFS ENS": -3.08
   }
  },

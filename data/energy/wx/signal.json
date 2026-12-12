@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T22:07",
+ "generated": "2026-12-12T01:16",
  "regime": "HIGH",
  "action": "Squeeze risk high: forecasts are turning colder into a crowded fund short. Do not sell rallies or add outright shorts; short ideas wait until the forecast trend stalls.",
  "cold_checks_on": 2,
@@ -31,13 +31,13 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.17 (now +0.99)",
+   "text": "GEFS AO week 2 -0.39 (now +0.99)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.33 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.31 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
@@ -183,17 +183,17 @@
  "teleconnections": {
   "ao": {
    "now": 0.99,
-   "wk2_mean": -0.17,
+   "wk2_mean": -0.39,
    "min": -1.3
   },
   "nao": {
    "now": 0.37,
-   "wk2_mean": 0.38,
+   "wk2_mean": 0.35,
    "min": -0.15
   },
   "pna": {
    "now": 0.41,
-   "wk2_mean": 0.33,
+   "wk2_mean": 0.31,
    "min": 0.09
   },
   "u10_min": 30.3,
@@ -208,10 +208,10 @@
   "pct_all": 0.8
  },
  "price": {
-  "date": "2026-12-10",
-  "last": 4.031,
-  "chg_5d_pct": 10.2,
-  "rsi14": 70.0
+  "date": "2026-12-11",
+  "last": 4.001,
+  "chg_5d_pct": 11.6,
+  "rsi14": 67.0
  },
  "exit_when": [
   "Two consecutive model cycles not colder on matched dates (24h trend \u2264 0) AND weeks 3-4 no longer colder than normal",

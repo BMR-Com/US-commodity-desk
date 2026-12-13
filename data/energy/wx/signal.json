@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T22:08",
+ "generated": "2026-12-13T01:13",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -31,13 +31,13 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.12 (now -0.19)",
+   "text": "GEFS AO week 2 -0.56 (now -0.19)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.35 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.41 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
@@ -183,17 +183,17 @@
  "teleconnections": {
   "ao": {
    "now": -0.19,
-   "wk2_mean": -0.12,
+   "wk2_mean": -0.56,
    "min": -1.57
   },
   "nao": {
    "now": -0.09,
-   "wk2_mean": 0.51,
+   "wk2_mean": 0.36,
    "min": -0.11
   },
   "pna": {
    "now": 0.82,
-   "wk2_mean": 0.35,
+   "wk2_mean": 0.41,
    "min": 0.06
   },
   "u10_min": 30.3,

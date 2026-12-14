@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-14 13:58 UTC",
+ "updated": "2026-12-14 17:43 UTC",
  "by": "claude",
  "views": {
   "corn": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.7
+   "score": -0.64
   },
   "soybeans": {
    "view": "strongly bullish",
@@ -15,7 +15,7 @@
   "meal": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.13
+   "score": -0.18
   },
   "oil": {
    "view": "strongly bearish",
@@ -25,12 +25,12 @@
   "wheat": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.6
+   "score": -0.71
   },
   "kc": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.26
+   "score": -0.32
   },
   "cotton": {
    "view": "strongly bullish",
@@ -45,12 +45,12 @@
   "cattle": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.18
+   "score": -0.08
   },
   "feeders": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.15
+   "score": -0.09
   },
   "class3": {
    "view": "bearish",
@@ -80,7 +80,7 @@
   "ulsd": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.15
+   "score": 0.09
   },
   "rbob": {
    "view": "mildly bearish",
@@ -90,12 +90,12 @@
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.36
+   "score": -0.24
   },
   "silver": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.57
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.37
   },
   "copper": {
    "view": "strongly bearish",
@@ -120,11 +120,9 @@
  },
  "alerts": {
   "corn": [],
-  "soybeans": [
-   "Holding below the fund sell trigger (100-day average) 1,262.74"
-  ],
+  "soybeans": [],
   "meal": [
-   "Holding below the fund sell trigger (100-day average) 342.7"
+   "Broke above R1 339.4"
   ],
   "oil": [],
   "wheat": [],
@@ -142,7 +140,9 @@
   "rbob": [],
   "gold": [],
   "silver": [],
-  "copper": [],
+  "copper": [
+   "Broke above R1 5.3405"
+  ],
   "aluminum": [],
   "platinum": [],
   "palladium": []
@@ -207,6 +207,7 @@
   "2026-12-11 14:50 CT: corn Mar ~444.5 below S1 446.25; meal Jan ~343.3 below S1 345 and 343.4 fund sell trigger; WTI ~77 (-6%) on peace hopes; Chicago wheat new contract low ~560; hogs Feb +3% ~61.5",
   "2026-12-14 US to reopen Texas port to Mexican cattle despite screwworm; feeders view to mildly bearish",
   "2026-12-14 Crude +0.5-1% on Houthi attack reports on Saudi; natgas ~3.87 tests 3.863, view to bearish",
-  "2026-12-14 Wheat new lows on Argentina outlook, Ukraine truce; meal below 342.7 trigger, view mildly bearish"
+  "2026-12-14 Wheat new lows on Argentina outlook, Ukraine truce; meal below 342.7 trigger, view mildly bearish",
+  "2026-12-14 11:45 CT: meal Jan ~340 back above R1 339.4 (still under 342.7 trigger); silver view to bearish; copper briefly above R1 5.3405; KC Mar ~600 below 605.75; USDA review of JBS/National Beef"
  ]
 }

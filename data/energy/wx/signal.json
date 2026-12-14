@@ -1,31 +1,31 @@
 {
- "generated": "2026-12-14T01:13",
+ "generated": "2026-12-14T09:43",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
- "cold_checks_on": 1,
+ "cold_checks_on": 0,
  "cold_checks": [
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -4.4 HDD on matched dates (\u2248+7 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -2.9 HDD on matched dates (\u2248+5 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: +2.4 HDD",
+   "text": "\u2026and over ~24h: +2.1 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
-   "on": true,
-   "text": "back end of the 15-day window (last 5 days) +0.5 HDD/day vs normal",
+   "on": false,
+   "text": "back end of the 15-day window (last 5 days) -0.1 HDD/day vs normal",
    "role": "trigger"
   },
   {
    "key": "wk34",
    "on": false,
-   "text": "weeks 3-4 extended models -7 HDD/week vs normal",
+   "text": "weeks 3-4 extended models -10 HDD/week vs normal",
    "role": "trigger"
   },
   {
@@ -48,75 +48,75 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 2.4,
-  "bcf": 4,
+  "avg_hdd": 2.1,
+  "bcf": 3,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 6.8,
-    "days": 8,
-    "vs_run": "2026-12-12T15:07"
+    "hdd": -5.9,
+    "days": 9,
+    "vs_run": "2026-12-13T09:24"
    },
    "ECMWF ENS": {
-    "hdd": 3.7,
+    "hdd": 8.1,
     "days": 13,
-    "vs_run": "2026-12-12T15:07"
+    "vs_run": "2026-12-13T09:24"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -3.2,
-    "days": 13,
-    "vs_run": "2026-12-12T15:07"
+    "hdd": 4.0,
+    "days": 14,
+    "vs_run": "2026-12-13T09:24"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -4.4,
-  "bcf": -7,
+  "avg_hdd": -2.9,
+  "bcf": -5,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -3.3,
+    "hdd": -5.0,
     "days": 7,
     "vs_run": "2026-12-11T15:51"
    },
    "ECMWF ENS": {
-    "hdd": -5.1,
+    "hdd": -2.9,
     "days": 12,
     "vs_run": "2026-12-11T15:51"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -4.7,
+    "hdd": -0.7,
     "days": 12,
     "vs_run": "2026-12-11T15:51"
    }
   }
  },
  "back_end": {
-  "avg_per_day": 0.53,
+  "avg_per_day": -0.08,
   "by_model": {
-   "GEFS (GFS ensemble)": -3.13,
+   "GEFS (GFS ensemble)": -5.13,
    "ECMWF ENS": 3.0,
-   "ECMWF AIFS ENS": 1.72
+   "ECMWF AIFS ENS": 1.89
   }
  },
  "extended": {
-  "wk34_avg": -7.1,
+  "wk34_avg": -10.5,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2026-12-28",
      "to": "2027-01-03",
-     "mean": 2.8,
-     "p10": -29.8,
-     "p90": 39.8,
-     "share_cold": 0.581,
+     "mean": -15.6,
+     "p10": -55.3,
+     "p90": 18.8,
+     "share_cold": 0.323,
      "chg_24h": null
     },
     "wk4": {
      "from": "2027-01-04",
      "to": "2027-01-10",
-     "mean": -22.1,
-     "p10": -50.6,
-     "p90": 6.9,
-     "share_cold": 0.161,
+     "mean": -23.8,
+     "p10": -62.7,
+     "p90": 7.8,
+     "share_cold": 0.226,
      "chg_24h": null
     }
    },
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). back end of the 15-day window (last 5 days) +0.5 HDD/day vs normal. No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
 }

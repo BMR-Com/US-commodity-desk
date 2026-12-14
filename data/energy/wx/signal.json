@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-14T09:43",
+ "generated": "2026-12-14T15:49",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
- "cold_checks_on": 0,
+ "cold_checks_on": 1,
  "cold_checks": [
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -2.9 HDD on matched dates (\u2248+5 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -0.4 HDD on matched dates (\u2248+1 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: +2.1 HDD",
+   "text": "\u2026and over ~24h: +3.0 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
-   "on": false,
-   "text": "back end of the 15-day window (last 5 days) -0.1 HDD/day vs normal",
+   "on": true,
+   "text": "back end of the 15-day window (last 5 days) +1.2 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -31,13 +31,13 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.60 (now +0.56)",
+   "text": "GEFS AO week 2 +0.04 (now +1.40)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.29 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.37 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
@@ -48,53 +48,53 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": 2.1,
-  "bcf": 3,
+  "avg_hdd": 3.0,
+  "bcf": 5,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -5.9,
+    "hdd": -3.2,
     "days": 9,
-    "vs_run": "2026-12-13T09:24"
+    "vs_run": "2026-12-13T13:59"
    },
    "ECMWF ENS": {
-    "hdd": 8.1,
-    "days": 13,
-    "vs_run": "2026-12-13T09:24"
+    "hdd": 11.6,
+    "days": 14,
+    "vs_run": "2026-12-13T13:59"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 4.0,
+    "hdd": 0.7,
     "days": 14,
-    "vs_run": "2026-12-13T09:24"
+    "vs_run": "2026-12-13T13:59"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -2.9,
-  "bcf": -5,
+  "avg_hdd": -0.4,
+  "bcf": -1,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -5.0,
-    "days": 7,
-    "vs_run": "2026-12-11T15:51"
+    "hdd": 2.8,
+    "days": 8,
+    "vs_run": "2026-12-12T07:52"
    },
    "ECMWF ENS": {
-    "hdd": -2.9,
+    "hdd": -7.6,
     "days": 12,
-    "vs_run": "2026-12-11T15:51"
+    "vs_run": "2026-12-12T07:52"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -0.7,
-    "days": 12,
-    "vs_run": "2026-12-11T15:51"
+    "hdd": 3.5,
+    "days": 13,
+    "vs_run": "2026-12-12T07:52"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -0.08,
+  "avg_per_day": 1.18,
   "by_model": {
-   "GEFS (GFS ensemble)": -5.13,
-   "ECMWF ENS": 3.0,
-   "ECMWF AIFS ENS": 1.89
+   "GEFS (GFS ensemble)": -5.31,
+   "ECMWF ENS": 4.64,
+   "ECMWF AIFS ENS": 4.2
   }
  },
  "extended": {
@@ -104,10 +104,10 @@
     "wk3": {
      "from": "2026-12-28",
      "to": "2027-01-03",
-     "mean": -15.6,
-     "p10": -55.3,
-     "p90": 18.8,
-     "share_cold": 0.323,
+     "mean": -15.8,
+     "p10": -56.7,
+     "p90": 26.9,
+     "share_cold": 0.258,
      "chg_24h": null
     },
     "wk4": {
@@ -182,19 +182,19 @@
  },
  "teleconnections": {
   "ao": {
-   "now": 0.56,
-   "wk2_mean": -0.6,
-   "min": -1.45
+   "now": 1.4,
+   "wk2_mean": 0.04,
+   "min": -0.46
   },
   "nao": {
-   "now": 0.11,
-   "wk2_mean": 0.46,
-   "min": 0.06
+   "now": 0.1,
+   "wk2_mean": 0.33,
+   "min": 0.1
   },
   "pna": {
-   "now": 0.77,
-   "wk2_mean": 0.29,
-   "min": -0.15
+   "now": 0.95,
+   "wk2_mean": 0.37,
+   "min": 0.03
   },
   "u10_min": 30.3,
   "ssw": false
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). back end of the 15-day window (last 5 days) +1.2 HDD/day vs normal. No colder forecast trend; trade the fundamentals and the curve."
 }

@@ -92,7 +92,7 @@ SOURCES = [
     ("Prices", "COMEX gold, silver, copper, aluminum futures (Yahoo, TradingView fallback)", "daily", 2, B, False, lambda: min(tech_last(s) for s in ("GC", "SI", "HG")), "prices, curve, technicals, overview"),
     ("Prices", "Aluminum Midwest premium futures, AUP (Yahoo/TradingView)", "daily", 3, B, False, lambda: tech_last("AUP"), "aluminum desk"),
     ("Prices", "Per-contract history (TradingView)", "daily", 3, B, False, lambda: contracts_last("GC"), "seasonality, spreads, COT money-under-water"),
-    ("Positions", "CFTC COT, positions date (gold, silver, copper, aluminum MWP)", "weekly (Tue, out Fri)", 10, C, False, lambda: min(J(f"cot_desk/{s}.json")["date"] for s in ("GC", "SI", "HG", "AUP")), "COT panels, overview"),
+    ("Positions", "CFTC COT, positions date (gold, silver, copper, aluminum MWP)", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: min(J(f"cot_desk/{s}.json")["date"] for s in ("GC", "SI", "HG", "AUP")), "COT panels, overview"),
     ("Gold", "SPDR GLD shares outstanding, daily (State Street NAV-history file on ssga.com); ounces derived", "daily", 3, B, False,
      lambda: max_csv("etf_gld_ssga.csv"), "ETF holdings, gold ETF-flows read"),
     ("Gold", "GLD price and volume (Yahoo)", "daily", 2, B, False, lambda: max_csv("../etf/GLD_px.csv"), "ETFs & options tab"),
@@ -118,7 +118,7 @@ SOURCES = [
     ("Aluminum", "IAI primary aluminium production (data month)", "monthly (~20th of next month)", 55, C, False, iai_month, "aluminum supply"),
     ("Prices", "NYMEX platinum and palladium futures (Yahoo, TradingView fallback)", "daily", 2, B, False, lambda: min(tech_last(s) for s in ("PL", "PA")), "platinum, palladium desks"),
     ("Prices", "Per-contract history, platinum and palladium (TradingView)", "daily", 3, B, False, lambda: min(contracts_last(s) for s in ("PL", "PA")), "seasonality, spreads"),
-    ("Positions", "CFTC COT, positions date (platinum, palladium)", "weekly (Tue, out Fri)", 10, C, False, lambda: min(J(f"cot_desk/{s}.json")["date"] for s in ("PL", "PA")), "COT panels, overview"),
+    ("Positions", "CFTC COT, positions date (platinum, palladium)", "twice weekly (Mon out Wed, Wed out Fri)", 9, C, False, lambda: min(J(f"cot_desk/{s}.json")["date"] for s in ("PL", "PA")), "COT panels, overview"),
     ("Platinum", "WPIC Platinum Quarterly (quarter covered)", "quarterly (Mar, May, Sep, Nov)", 150, C, False, wpic_release, "platinum S&D"),
     ("Platinum", "abrdn PPLT ounces held (SEC 10-Q/10-K, quarter end)", "quarterly (~6 weeks after quarter end)", 140, C, False, lambda: pgm_etf_last("PPLT"), "platinum ETF"),
     ("Palladium", "abrdn PALL ounces held (SEC 10-Q/10-K, quarter end)", "quarterly (~6 weeks after quarter end)", 140, C, False, lambda: pgm_etf_last("PALL"), "palladium ETF"),
@@ -247,7 +247,7 @@ def calendar(rows):
     up = sorted([u for u in up if str(TODAY - timedelta(days=3)) <= u["date"] <= str(end)], key=lambda u: u["date"])
     timing = [
         {"report": "COMEX futures settlement", "when": "Daily, 1:30 pm ET (gold, silver), 1:00 pm ET (copper)", "desk": "metals workflow 5:50 pm ET weekdays (clock), 9:10 am ET refresh"},
-        {"report": "CFTC Commitments of Traders", "when": "Friday 3:30 pm ET (Tuesday positions)", "desk": "metals workflow 3:45 pm ET Friday (clock), retry 5:50 pm; data workflow 4:40 pm CT"},
+        {"report": "CFTC Commitments of Traders", "when": "Wednesday 3:30 pm ET (Monday positions) and Friday 3:30 pm ET (Wednesday positions), from 16 Dec 2026", "desk": "metals workflow 3:45 pm ET Wed and Fri (clock), retry 5:50 pm; data workflow 5:40 pm ET Wed and Fri"},
         {"report": "ETF holdings (GLD, IAU, SLV, Sprott, abrdn, GraniteShares)", "when": "Each trading day, evening / next morning", "desk": "9:10 am and 5:50 pm ET weekdays"},
         {"report": "GLD and SLV prices and option chains (Yahoo)", "when": "Each trading day after the 4 pm ET close (open interest updates the next morning)", "desk": "5:50 pm ET weekdays; 9:10 am ET re-read before the open refreshes open interest"},
         {"report": "LME official prices and stocks", "when": "Each LME day, London afternoon (stocks 9:00 am London, a day's lag)", "desk": "9:10 am and 5:50 pm ET weekdays"},

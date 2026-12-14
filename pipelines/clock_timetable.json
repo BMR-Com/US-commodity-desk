@@ -431,13 +431,13 @@
   },
   {
    "wf": "cot_full.yml",
-   "cron": "40 15 * * 5",
+   "cron": "40 15 * * 3,5",
    "tz": "America/New_York",
    "input": false
   },
   {
    "wf": "cot_full.yml",
-   "cron": "15 16 * * 5",
+   "cron": "15 16 * * 3,5",
    "tz": "America/New_York",
    "input": false
   },
@@ -455,7 +455,7 @@
   },
   {
    "wf": "data.yml",
-   "cron": "40 17 * * 5",
+   "cron": "40 17 * * 3,5",
    "tz": "America/New_York",
    "input": false
   },
@@ -479,7 +479,7 @@
   },
   {
    "wf": "metals.yml",
-   "cron": "45 15 * * 5",
+   "cron": "45 15 * * 3,5",
    "tz": "America/New_York",
    "input": false
   },

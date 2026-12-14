@@ -49,7 +49,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
-          git add cot/data/web cot/data/latest_summary.json cot/data/prices
+          git add cot/data/web cot/data/latest_summary.json cot/data/prices $(ls cot/data/cot_reports_semiweekly.csv 2>/dev/null)   # every report since the CFTC went twice weekly (small)
           git diff --cached --quiet && exit 0
           git commit -q -m "cot: CFTC positioning desk $(date -u +%F' '%H:%M)"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }

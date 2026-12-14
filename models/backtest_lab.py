@@ -4,7 +4,8 @@
 Markets: the desk's 20 futures (daily, roll-adjusted from data/contracts: Gorton-Rouwenhorst roll, no roll gaps) and the
 extra BCOM markets in the COT (full) desk (coffee, sugar, cocoa, gold, silver, copper, Brent; weekly prices from
 cot/data/web/series, roll gaps removed as >4-sigma weekly moves).
-Timing (no look-ahead): CFTC positions as of Tuesday are released Friday 3:30 pm ET, after the ag close, so every
+Timing (no look-ahead): CFTC positions as of Tuesday are released Friday 3:30 pm ET (from Dec 2026: Monday positions
+Wednesday, Wednesday positions Friday), after the ag close, so every
 signal is formed on Friday's information and traded from the NEXT trading day's close (desk markets: Friday signal ->
 enter Monday close, hold to the following Monday close; COT-full markets: enter at the next weekly price).
 Sizing: each strategy is scaled to 10% annual volatility per market (EWMA vol, centre of mass 60 days, capped at 3x),
@@ -93,11 +94,13 @@ def desk_market(sym):
         up = (daily.px > daily[f"hi{n}"]).resample("W-FRI").max()
         dn = (daily.px < daily[f"lo{n}"]).resample("W-FRI").max()
         fri[f"bo_up{n}"], fri[f"bo_dn{n}"] = up.reindex(fri.index).fillna(False), dn.reindex(fri.index).fillna(False)
-    # COT (Tuesday report -> the Friday it is released)
+    # COT -> the day it is released: Tuesday positions out Friday (+3 days) until Dec 2026; from 16 Dec 2026 Monday
+    # positions out Wednesday and Wednesday positions out Friday (+2 days). <sym>_fo.csv holds the newest report per week.
     cp = D / "cot" / f"{sym}_fo.csv"
     if cp.exists():
         c = pd.read_csv(cp)
-        c["date"] = pd.to_datetime(c.report_date_as_yyyy_mm_dd.str[:10]) + pd.Timedelta(days=3)
+        pd_ = pd.to_datetime(c.report_date_as_yyyy_mm_dd.str[:10])
+        c["date"] = pd_ + pd.to_timedelta((pd_ >= "2026-12-14").map({True: 2, False: 3}), unit="D")
         c = c.sort_values("date").drop_duplicates("date").set_index("date")
         num = lambda k: pd.to_numeric(c[k], errors="coerce")
         cot = pd.DataFrame({"mm_n": num("m_money_positions_long_all") - num("m_money_positions_short_all"), "pm_n": num("prod_merc_positions_long") - num("prod_merc_positions_short"),

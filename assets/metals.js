@@ -101,7 +101,7 @@ const Metals = (() => {
       season: 'No reliable seasonal: price follows auto production, Russian supply news and substitution. Chinese restocking before Lunar New Year has occasionally given a Dec-Jan lift.',
       links: ['Platinum: shared mines and the substitution trade (platinum/palladium ratio).', 'Car production and the EV share link palladium to industrial and energy-transition markets.', 'Russia sanctions and trade policy (see News).'] },
   };
-  const REPORTS = [['CFTC Commitments of Traders', 'Fri 3:30 pm ET', 'Positions as of Tuesday (gold, silver, copper, aluminum Midwest premium, platinum, palladium)'],
+  const REPORTS = [['CFTC Commitments of Traders', 'Wed and Fri 3:30 pm ET', 'Positions as of Monday (Wed release) and Wednesday (Fri release): gold, silver, copper, aluminum Midwest premium, platinum, palladium'],
     ['COMEX / NYMEX warehouse stocks', 'Daily, evening', 'Registered (deliverable) and eligible metal in exchange warehouses and vaults'],
     ['LME official prices and stocks', 'Daily, London', 'Cash, 3-month, warehouse stocks, cancelled warrants'],
     ['ETF holdings (GLD, IAU, SLV, Sprott, abrdn, GraniteShares)', 'Daily', 'Metal held by the US-listed physical ETFs, from each sponsor\'s site (Supply &amp; demand tab)'],
@@ -476,7 +476,7 @@ const Metals = (() => {
         ${CAL.timing.map(t => `<tr><td class="l">${esc(t.report)}</td><td class="l">${esc(t.when)}</td><td class="l">${esc(t.desk)}</td></tr>`).join('')}</table></div></div>
         <div class="card"><h2>Next releases</h2><div class="tbl"><table><tr><th class="l">Date</th><th class="l">Report</th></tr>
         ${CAL.upcoming.filter(u => !/Commitments/.test(u.event)).slice(0, 14).map(u => `<tr><td class="l">${u.date}</td><td class="l">${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">${esc(u.event)}</a>` : esc(u.event)}${u.estimated ? ' <span class="note">(estimated)</span>' : ''}</td></tr>`).join('')}</table></div>
-        <p class="note">Plus the CFTC report every Friday at 3:30 pm ET.</p></div></div>` : ''}
+        <p class="note">Plus the CFTC report every Wednesday and Friday at 3:30 pm ET.</p></div></div>` : ''}
       <div class="card" style="margin-top:12px"><h2>What could not be automated</h2><ul class="read">
         <li><b>COMEX and NYMEX warehouse stocks</b> (incl. platinum and palladium): cmegroup.com blocks GitHub's servers; the desk's Mac collector downloads the daily reports.</li>
         <li><b>Daily PPLT/PALL holdings</b>: the fund pages render their figures only in a browser; the desk reads the ounces from the trusts' quarterly SEC filings.</li>

@@ -102,6 +102,29 @@ def load_cot(sym):
     return out
 
 
+def last_report(sym, c):
+    """Change since the previous CFTC report (twice weekly from 16 Dec 2026: Monday and Wednesday positions).
+    The main series holds one reading per week (newest report of each week) so weekly windows stay comparable;
+    data/cot/<sym>_fo_reports.csv holds every report since Dec 2026."""
+    p = ROOT / "data" / "cot" / f"{sym}_fo_reports.csv"
+    if not p.exists():
+        return None
+    d = pd.read_csv(p, low_memory=False)
+    d["date"] = pd.to_datetime(d.report_date_as_yyyy_mm_dd)
+    d = d.sort_values("date").drop_duplicates("date", keep="last")
+    d = d[d.date <= c.index[-1]]
+    if len(d) < 2 or d.date.iloc[-1] != c.index[-1]:
+        return None
+    a, b = d.iloc[-1], d.iloc[-2]
+    out = {"date": str(a.date.date()), "prev_date": str(b.date.date())}
+    for k, (l, s_, *_rest) in CATS.items():
+        out[f"d{k}"] = num(float(a[l]) - float(a[s_]) - (float(b[l]) - float(b[s_])))
+    l, s_ = CATS["mm"][0], CATS["mm"][1]
+    out["dL"], out["dS"] = num(float(a[l]) - float(b[l])), num(float(a[s_]) - float(b[s_]))
+    out["doi"] = num(float(a.open_interest_all) - float(b.open_interest_all))
+    return out
+
+
 def cat_metrics(c, k):
     N, L, S, oi = c[f"{k}_n"].to_numpy(float), c[f"{k}_l"].to_numpy(float), c[f"{k}_s"].to_numpy(float), c.oi.to_numpy(float)
     dN = np.diff(N)
@@ -327,6 +350,10 @@ def build(sym):
     out = {"sym": sym, "name": NAMES[sym], "date": str(c.index[-1].date()), "history_since": str(c.index[0].date()), "oi": num(c.oi.iloc[-1]), "doi": num(c.oi.iloc[-1] - c.oi.iloc[-2]),
            "cats": cats, "cat_names": {k: v[4] for k, v in CATS.items()}, "driver": driver(mm["dL"], mm["dS"]),
            "conc": {k: num(c[k].iloc[-1]) for k in c.columns if k.startswith("conc_")}}
+    lr = last_report(sym, c)
+    out["prev_week_date"] = str(c.index[-2].date())
+    if lr:   # twice-weekly CFTC: change since the previous report (weekly changes above compare week to week)
+        out["last_report"] = lr
     lvl, f, front = price_series(sym)
     hist = c.iloc[-520:]
     if lvl is not None:
@@ -378,7 +405,8 @@ if __name__ == "__main__":
                       "pm_pct3": o["cats"]["pm"]["pct"]["y3"], "usdN": (o.get("usd") or {}).get("N"), "usd_dN": (o.get("usd") or {}).get("dN"),
                       "long_uw": (uw.get("long") or {}).get("pct_underwater"), "short_uw": (uw.get("short") or {}).get("pct_underwater"),
                       "long_pnl": (uw.get("long") or {}).get("pnl_usd"), "short_pnl": (uw.get("short") or {}).get("pnl_usd"),
-                      "cta_score": ct.get("score"), "cta_gap": ct.get("gap_lots"), "next": ct.get("next"), "front": o.get("front")}
+                      "cta_score": ct.get("score"), "cta_gap": ct.get("gap_lots"), "next": ct.get("next"), "front": o.get("front"),
+                      "prev_report": (o.get("last_report") or {}).get("prev_date"), "dN_rpt": (o.get("last_report") or {}).get("dmm")}
         print(s, o["date"], "MM", mm["N"], mm["dN"], o["driver"], "pct3", mm["pct"]["y3"], "| longs uw", summary[s]["long_uw"], "shorts uw", summary[s]["short_uw"],
               "| cta", ct.get("score"), "beta", round(ct.get("beta_lots") or 0), "r2", round(ct.get("r2") or 0, 2))
     if not sys.argv[1:]:

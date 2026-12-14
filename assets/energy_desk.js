@@ -51,7 +51,7 @@ const Energy = (() => {
     ['API weekly inventories', 'Tue 4:30 pm ET', 'Industry estimate a day before EIA'], ['Baker Hughes rig count', 'Fri 1:00 pm ET', 'Oil and gas rigs: drilling activity'],
     ['EIA Short-Term Energy Outlook', 'Monthly (early in the month)', 'EIA forecasts of production, demand, prices, storage'],
     ['OPEC Monthly Oil Market Report / IEA Oil Market Report', 'Monthly, mid-month', 'Global supply-demand balances and OPEC output'],
-    ['CFTC Commitments of Traders', 'Fri 3:30 pm ET', 'Fund positioning as of Tuesday']];
+    ['CFTC Commitments of Traders', 'Wed and Fri 3:30 pm ET', 'Fund positioning as of Monday (Wed release) and Wednesday (Fri release)']];
   // one Energy menu, four sub-desks, numbered sub-tabs (cotton style). Deep links: #energy/<ng|cl|ho|rb>/<tab>.
   const DESKS = { NG: 'Natural gas', CL: 'Crude oil (WTI)', HO: 'Heating oil (ULSD)', RB: 'RBOB gasoline' };
   const TABS = {

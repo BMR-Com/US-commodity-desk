@@ -36,7 +36,7 @@ const CotDesk = (() => {
       <h3 style="margin-top:14px">Seasonality of managed-money net</h3>
       <div class="chart"><canvas data-r="c-seas"></canvas></div>
       <h3 style="margin-top:14px" data-r="grp-h">Group monitor</h3><div class="tbl" data-r="grp"></div>
-      <p class="note">CFTC disaggregated futures and options combined, report as of Tuesday, released Friday. Positioning is secondary in these cash-settled and delivery markets: settlement is set by cash prices, so read it as information about flows and crowding, not a forecast. Under-water and CTA figures are model estimates (method notes under each table).</p></div>`;
+      <p class="note">CFTC disaggregated futures and options combined, twice weekly from 16 Dec 2026 (Monday positions released Wednesday, Wednesday positions released Friday; Tuesday positions released Friday before). History keeps the newest report of each week, so weekly changes and percentiles compare week to week. Positioning is secondary in these cash-settled and delivery markets: settlement is set by cash prices, so read it as information about flows and crowding, not a forecast. Under-water and CTA figures are model estimates (method notes under each table).</p></div>`;
     const R = n => root.querySelector(`[data-r="${n}"]`);
     function chips(name, items, cur, cb) { const g = R(name); if (!g) return; g.querySelectorAll('button').forEach(b => b.remove());
       items.forEach(([key, lab]) => { const b = document.createElement('button'); b.className = 'chip' + (cur === key ? ' on' : ''); b.textContent = lab; b.onclick = () => cb(key); g.appendChild(b); }); }
@@ -48,7 +48,7 @@ const CotDesk = (() => {
       R('asof').textContent = `${D.name} · CFTC report ${D.date}${D.front ? ` · prices on ${D.front}` : ''} · open interest ${k(D.oi)} (${D.doi >= 0 ? '+' : ''}${k(D.doi)} w/w)`;
       const kpi = (l, v, s) => `<div class="kpi card" style="padding:10px"><div class="lbl">${l}</div><div class="val" style="font-size:19px">${v}</div><div class="sub">${s}</div></div>`;
       R('kpis').innerHTML = kpi('Managed money net', `${k(mm.N)} <span class="note">lots</span>`, `${usd(u.N)} · ${pc(mm.np_oi)} of OI`) +
-        kpi('This week', sk(mm.dN), `${susd(u.dN)} · ${D.driver || ''} · z ${mm.z ?? '–'} · streak ${mm.streak}`) +
+        kpi('This week', sk(mm.dN), `${susd(u.dN)} · ${D.driver || ''} · z ${mm.z ?? '–'} · streak ${mm.streak}${D.prev_week_date ? ` · vs ${D.prev_week_date}` : ''}${D.last_report ? ` · since ${D.last_report.prev_date} report ${sk(D.last_report.dmm)}` : ''}`) +
         kpi('Percentile 3y · 10y · all', `${ord(mm.pct.y3)} · ${ord(mm.pct.y10)} · ${ord(mm.pct.all)}`, `5y ${ord(mm.pct.y5)} · all = since ${(D.history_since || '2006').slice(0, 4)} · COT index ${mm.cot.y3 ?? '–'} (3y), ${mm.cot.y10 ?? '–'} (10y)`) +
         kpi('4 weeks', sk(mm.dN4), `${susd(u.dN4)} · longs ${k(mm.L)} (${ord(mm.pct_L)}) · shorts ${k(mm.S)} (${ord(mm.pct_S)})`);
       // chart

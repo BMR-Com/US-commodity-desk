@@ -1,245 +1,267 @@
 {
- "updated": "2026-12-15",
- "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
- "markets": {
-  "corn": {
-   "fundamental": "Mar is unchanged near 445 overnight, still holding the 441 June/contract low. No balance-sheet news since Monday; the firm dollar caps export hopes, while steady inspections keep the low intact for now.",
-   "events": [
-    "Mar ~445 (flat), above 441 low (CBOT)",
-    "Corn holds the June low (Barchart)",
-    "Dollar at 20-month high (Kitco)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
+  "updated": "2026-12-15",
+  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
+  "markets": {
+    "corn": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 4 up, 3 down by keyword).",
+      "events": [
+        "Ag Market View for Dec 14.2026 (ADMIS, 2026-12-14)",
+        "Get higher yields, more standability with short-stature corn (Farm Progress, 2026-12-15)",
+        "Where do corn and soybean markets stand? (Farm Progress, 2026-12-15)"
+      ]
+    },
+    "soybeans": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 1 up, 4 down by keyword).",
+      "events": [
+        "Wkly Futures Market Summary For 12.14.26 (ADMIS, 2026-12-14)",
+        "Where do corn and soybean markets stand? (Farm Progress, 2026-12-15)",
+        "Soybeans Fall on Monday (Barchart.com, 2026-12-14)"
+      ]
+    },
+    "meal": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "events": [
+        "Jan ~342.8, flat, at 342.7 trigger (CBOT)",
+        "Oil-to-meal spread shifts toward meal (CBOT)"
+      ]
+    },
+    "oil": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "events": [
+        "Jan ~55.7 (-1.8%) (CBOT)",
+        "WTI firmer near 77.6 (NYMEX)",
+        "Palm little changed (Bursa Malaysia)"
+      ]
+    },
+    "wheat": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 1 up, 5 down by keyword).",
+      "events": [
+        "Wheat Extends Drop on Argentina Outlook, Ukraine ‘Holiday’ Truce (Bloomberg.com, 2026-12-14)",
+        "Wheat Falls on Monday, as Dollar Adds Pressure (Barchart.com, 2026-12-14)",
+        "Chicago Wheat Hits New Contract Lows as Soybeans Slide and Corn Struggles to Recover (AgroLatam, 2026-12-14)"
+      ]
+    },
+    "kc": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 1 up, 5 down by keyword).",
+      "events": [
+        "Wheat Extends Drop on Argentina Outlook, Ukraine ‘Holiday’ Truce (Bloomberg.com, 2026-12-14)",
+        "Wheat Falls on Monday, as Dollar Adds Pressure (Barchart.com, 2026-12-14)",
+        "Chicago Wheat Hits New Contract Lows as Soybeans Slide and Corn Struggles to Recover (AgroLatam, 2026-12-14)"
+      ]
+    },
+    "cotton": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "3 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
+      "events": [
+        "Ramkumar, Inventor of Cotton-Based FiberTect, Named a National Academy of Inventors Fellow (Cotton Grower, 2026-12-14)",
+        "Cotton Stands Out as Prices Rally: Why Wheat, Corn, and Soybean Prices Are Lagging This Week (Barchart.com, 2026-12-14)",
+        "USDA Raises Cotton Price Forecast As Supplies Tighten (RFD-TV, 2026-12-14)"
+      ]
+    },
+    "hogs": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "4 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 2 up, 2 down by keyword).",
+      "events": [
+        "Lean Hog Open Interest Dropping (ADMIS, 2026-12-14)",
+        "Hogs Posting Mostly Lower Monday Trade (Nasdaq, 2026-12-14)",
+        "Hogs Look to New Week Following Gains (Nasdaq, 2026-12-14)"
+      ]
+    },
+    "cattle": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 5 up, 2 down by keyword).",
+      "events": [
+        "Lean Hog Open Interest Dropping (ADMIS, 2026-12-14)",
+        "Cattle Hold onto Monday Gains but Pulls Back from Highs (Nasdaq, 2026-12-15)",
+        "Grains Lower Except Corn on Dollar, G20 and Farm Bill: Cattle Bounce (AgWeb, 2026-12-14)"
+      ]
+    },
+    "feeders": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 5 up, 2 down by keyword).",
+      "events": [
+        "Lean Hog Open Interest Dropping (ADMIS, 2026-12-14)",
+        "Cattle Hold onto Monday Gains but Pulls Back from Highs (Nasdaq, 2026-12-15)",
+        "Grains Lower Except Corn on Dollar, G20 and Farm Bill: Cattle Bounce (AgWeb, 2026-12-14)"
+      ]
+    },
+    "class3": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "1 headline in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "events": [
+        "Golden Era or Tightrope? What CoBank's 2027 Dairy Outlook Really Means for Your Operation (Dairy Herd, 2026-12-14)"
+      ]
+    },
+    "class4": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-10",
+      "fundamental": "1 headline in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "events": [
+        "Golden Era or Tightrope? What CoBank's 2027 Dairy Outlook Really Means for Your Operation (Dairy Herd, 2026-12-14)"
+      ]
+    },
+    "palm": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-07",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "events": [
+        "Bursa Jan ~4,077, down about 2% on the week (Bursa Malaysia)",
+        "MPOC sees CPO holding above RM4,100 in December (NST)",
+        "Saudi Arabia cuts January oil prices to Asia (Bloomberg)"
+      ]
+    },
+    "natgas": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (1 supply-tight, 0 supply-loose, 3 up, 2 down by keyword).",
+      "events": [
+        "U.S. Natural Gas Futures Slip As Rally Loses Steam (WSJ, 2026-12-14)",
+        "U.S. Natural Gas Futures Give Back Gains (WSJ, 2026-12-14)",
+        "Trinidad Is Feeding Its LNG Plant and Starving Its Chemical Industry (Crude Oil Prices Today | OilPrice.com, 2026-12-15)"
+      ]
+    },
+    "crude": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "8 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported lower (3 supply-tight, 2 supply-loose, 2 up, 5 down by keyword).",
+      "events": [
+        "Oil prices edge lower on surplus concerns, even as Saudi Arabia cuts output (Reuters, 2026-12-15)",
+        "Treasuries Rise as Gains Fade for US Stocks and Oil Prices (Bloomberg.com, 2026-12-14)",
+        "Saudi Crude Output Falls in November Amid Escalating Attacks (WSJ, 2026-12-14)"
+      ]
+    },
+    "ulsd": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "events": [
+        "Tanker carrying Russian diesel, redirected from US, to discharge in Brazil, port data shows (Reuters, 2026-12-14)"
+      ]
+    },
+    "rbob": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": "2026-12-14",
+      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "events": [
+        "RBOB Jan ~2.35 (-0.3%) (NYMEX)",
+        "Crude modestly higher (NYMEX)"
+      ]
+    },
+    "gold": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": null,
+      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 3 up, 1 down by keyword).",
+      "events": [
+        "Gold gains 1% as US yields ease ahead of inflation data (Reuters, 2026-12-15)",
+        "Gold Rises Ahead of U.S. Inflation Data (WSJ, 2026-12-15)",
+        "Indian Push to Mine More Gold Fails as Auctioned Blocks Sit Idle (Bloomberg.com, 2026-12-15)"
+      ]
+    },
+    "silver": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": null,
+      "fundamental": "3 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported lower (1 supply-tight, 0 supply-loose, 1 up, 2 down by keyword).",
+      "events": [
+        "Dollar Hits a 20-Month High as Gold and Silver Extend Their Losses (Kitco, 2026-12-14)",
+        "Gold could gain as Fed rate bets shift again, gold and silver ETFs increase despite price weakness – Heraeus (Kitco, 2026-12-14)",
+        "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report (Kitco, 2026-12-14)"
+      ]
+    },
+    "copper": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": null,
+      "fundamental": "5 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
+      "events": [
+        "India weighs copper producers' requests for import tariffs, source and documents say (Reuters, 2026-12-15)",
+        "Copper Falls to One-Year Low on AI Spending Doubts and Fed Hikes (Bloomberg.com, 2026-12-15)",
+        "China Copper Smelters Plan Output Cuts as Processing Costs Bite (Bloomberg, 2026-12-14)"
+      ]
+    },
+    "aluminum": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": null,
+      "fundamental": "5 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "events": [
+        "COMMENTARY: Aluminium market has sleepwalked into current LME crisis (Reuters, 2026-12-14)",
+        "LME Makes Third Market Intervention to Rein In Aluminum Squeeze (Bloomberg.com, 2026-12-14)",
+        "Watch LME Puts the Squeeze on Aluminum Prices (Bloomberg, 2026-12-14)"
+      ]
+    },
+    "platinum": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": null,
+      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "events": []
+    },
+    "palladium": {
+      "date": "2026-12-15",
+      "by": "bot",
+      "time": "07:46 CT",
+      "claude_date": null,
+      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "events": []
+    }
   },
-  "soybeans": {
-   "fundamental": "Jan is down about 1% to near 1,241, below the 1,252 fund sell trigger and Monday's lows. US-China trade talk is the demand hope farmers are watching, but nothing concrete has landed and the strong dollar is weighing on the complex.",
-   "events": [
-    "Jan ~1,241 (-1.0%), below 1,252 trigger (CBOT)",
-    "Farmers watch US-China trade talks (Brownfield)",
-    "Soybeans fall Monday (Barchart)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "meal": {
-   "fundamental": "Jan is down about 1.3% to near 338.4, back under 339.4 and the 342.7 fund sell trigger. Meal is following beans lower; there is no new crush or export news behind the move.",
-   "events": [
-    "Jan ~338.4 (-1.3%), below 339.4 (CBOT)",
-    "Soy complex lower overnight (Barchart)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "oil": {
-   "fundamental": "Soyoil Jan is steady near 55.7 after Monday's slide, with crude a touch softer and palm stocks at a record. No new biofuel policy news; the oil-share unwind looks paused rather than reversed.",
-   "events": [
-    "Jan ~55.7 (flat) (CBOT)",
-    "Malaysian palm stocks at record 3.70 Mt (MPOB via Bernama)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "wheat": {
-   "fundamental": "Chicago Mar set another contract low overnight near 550 and trades about 552 (-0.8%). The dollar at a 20-month high adds to ample Argentine and Black Sea supply; there is no weather or policy offset in the news.",
-   "events": [
-    "Mar ~552 (-0.8%), new contract low ~550 (CBOT)",
-    "Wheat falls as dollar adds pressure (Barchart)",
-    "Chicago wheat notches another contract low (Pro Farmer)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "kc": {
-   "fundamental": "KC Mar is near 598 (-0.7%), just above 596.5 support, tracking Chicago lower. No new Plains crop issue; the dollar and exporter competition drive it.",
-   "events": [
-    "KC Mar ~598 (-0.7%), near 596.5 support (CBOT)",
-    "Dollar pressure on wheat (Barchart)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "cotton": {
-   "fundamental": "Mar is flat near 91.0 early, still holding the 90.52 fund buy trigger. Nothing new overnight on the crop, exports or policy, so the move rests on positioning; a dollar at a 20-month high is the main headwind, and for old-crop Mar/May longs the high-grade certificated stock still counts as delivery supply.",
-   "events": [
-    "Mar ~91.0 (flat), above 90.52 trigger (ICE)",
-    "Dollar at 20-month high (Kitco)",
-    "No new crop or export headlines overnight (news feed)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "hogs": {
-   "fundamental": "Feb is down about 0.4% to near 61.2, a quiet consolidation after last week's short-covering rally. Falling open interest and ample red-meat supply still argue against chasing it.",
-   "events": [
-    "Feb ~61.2 (-0.4%) (CME)",
-    "Hogs mostly lower Monday (Nasdaq)",
-    "Lean hog open interest dropping (ADMIS)"
-   ],
-   "date": "2026-12-14",
-   "by": "claude",
-   "time": "14:45 CT"
-  },
-  "cattle": {
-   "fundamental": "Feb holds a gain of about 0.4% near 220.3, but feedlot margins are shrinking and cash is soft into the next USDA report. The USDA review of JBS and National Beef adds packer scrutiny rather than a supply change.",
-   "events": [
-    "Feb ~220.3 (+0.4%) (CME)",
-    "Feedlot margins shrink ahead of USDA report (AgroLatam)",
-    "USDA review of JBS, National Beef (Farms.com)"
-   ],
-   "date": "2026-12-14",
-   "by": "claude",
-   "time": "14:45 CT"
-  },
-  "feeders": {
-   "fundamental": "Jan is up about 0.2% to near 321.7, still below 325 and the 323.3 trigger. Reopening a Texas port to Mexican cattle despite screwworm still points to more feeder supply into 2027.",
-   "events": [
-    "Jan ~321.7 (+0.2%) (CME)",
-    "Texas port to reopen to Mexican cattle (news feed)"
-   ],
-   "date": "2026-12-14",
-   "by": "claude",
-   "time": "14:45 CT"
-  },
-  "class3": {
-   "fundamental": "Jan Class III is up about 0.8% to near 16.9 with spot cheese firmer. Export demand is good but milk supply still caps rallies.",
-   "events": [
-    "Jan Class III ~16.9 (+0.8%) (CME)",
-    "Cheese firmer, whey higher (CME)",
-    "CoBank 2027 dairy outlook (Dairy Herd)"
-   ],
-   "date": "2026-12-14",
-   "by": "claude",
-   "time": "14:45 CT"
-  },
-  "class4": {
-   "fundamental": "Nonfat dry milk is holding above $2 spot and exports are rising, which supports Class IV; the butter surplus remains the drag.",
-   "events": [
-    "NDM holds above $2 (Brownfield)",
-    "US dairy exports +14% (Dairy Herd)"
-   ],
-   "date": "2026-12-10",
-   "by": "claude",
-   "time": "14:50 CT"
-  },
-  "palm": {
-   "fundamental": "November MPOB data showed Malaysian stocks up again to a record 3.70 Mt, which outweighs better export estimates. Feb trades near 4,314 ringgit; with soyoil and crude soft there is little to absorb the stock build.",
-   "events": [
-    "Malaysian palm stocks record 3.70 Mt in Nov (MPOB via Bernama)",
-    "Better export estimates lift CPO briefly (Bernama)",
-    "Feb ~4,314 (Bursa Malaysia)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "natgas": {
-   "fundamental": "Jan is down about 1.6% to near 3.88, sitting on the 3.863 support. Southeast cash prices spiked on cold and pipeline limits, but futures are looking past the cold snap toward milder weather and ample LNG supply.",
-   "events": [
-    "Jan ~3.88 (-1.6%), on 3.863 support (NYMEX)",
-    "Southeast cash surges on cold, pipeline squeeze (NGI)",
-    "Futures slip as rally loses steam (WSJ)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "crude": {
-   "fundamental": "WTI Jan is near 77.3 (-0.3%). Reports of a Saudi output cut and Middle East attacks are not enough to offset the glut narrative, so the risk premium is fading again.",
-   "events": [
-    "WTI ~77.3 (-0.3%) (NYMEX)",
-    "Oil edges lower on surplus worries despite Saudi cut (Reuters)",
-    "Traders bet on glut despite attacks (OilPrice.com)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "ulsd": {
-   "fundamental": "ULSD Jan has firmed about 0.5% to near 3.18 but stays below 3.268 resistance and the 3.292 trigger. A Russian diesel cargo diverted from the US to Brazil is a reminder that Atlantic Basin supply is finding homes; no new US stock data yet.",
-   "events": [
-    "ULSD ~3.18 (+0.5%) (NYMEX)",
-    "Russian diesel cargo redirected from US to Brazil (Reuters)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "rbob": {
-   "fundamental": "Gasoline is near 2.35, holding just above the 2.33 support zone. It follows crude; nothing new on US stocks or demand.",
-   "events": [
-    "RBOB ~2.35 (+0.3%) (NYMEX)",
-    "Crude slightly lower on glut talk (Reuters)"
-   ],
-   "date": "2026-12-15",
-   "by": "claude",
-   "time": "07:50 CT"
-  },
-  "gold": {
-   "date": "2026-12-04",
-   "by": "bot",
-   "time": "21:07 CT",
-   "claude_date": null,
-   "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 4 up, 5 down by keyword).",
-   "events": [
-    "Gold Holds Gain as AI-Driven Crypto Rout Revives Haven demand (Bloomberg.com, 2026-12-04)",
-    "Gold heads for second weekly gain as weak US jobs data eases higher-rate worries (Reuters, 2026-12-04)",
-    "Gold Futures Pick Up on Weaker-Than-Expected U.S. Payrolls (WSJ, 2026-12-04)"
-   ]
-  },
-  "silver": {
-   "date": "2026-12-04",
-   "by": "bot",
-   "time": "21:07 CT",
-   "claude_date": null,
-   "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
-   "events": [
-    "Gold, Silver Outlook: Old Relationships Break Down as Crypto Melts Down (Investing.com, 2026-12-04)",
-    "Gold and silver rally off key support, raising hopes of a bottom (Kitco, 2026-12-04)"
-   ]
-  },
-  "copper": {
-   "date": "2026-12-04",
-   "by": "bot",
-   "time": "21:07 CT",
-   "claude_date": null,
-   "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
-   "events": [
-    "Copper Slumps as Fresh Tech Selloff Spoils the Week’s Advance (Bloomberg.com, 2026-12-04)"
-   ]
-  },
-  "aluminum": {
-   "date": "2026-12-04",
-   "by": "bot",
-   "time": "21:07 CT",
-   "claude_date": null,
-   "fundamental": "No new headlines for this market in the last 30 hours.",
-   "events": [
-    "Cortizo to build $42 million aluminum plant in Georgia (Mining.com, 2026-12-02)"
-   ]
-  },
-  "platinum": {
-   "date": "2026-12-04",
-   "by": "bot",
-   "time": "21:07 CT",
-   "claude_date": null,
-   "fundamental": "No new headlines for this market in the last 30 hours.",
-   "events": []
-  },
-  "palladium": {
-   "date": "2026-12-04",
-   "by": "bot",
-   "time": "21:07 CT",
-   "claude_date": null,
-   "fundamental": "No new headlines for this market in the last 30 hours.",
-   "events": []
-  }
- }
+  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-15 07:46 CT: Claude's desk read had not run for 5+ hours."
 }

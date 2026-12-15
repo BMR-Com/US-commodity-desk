@@ -3,188 +3,189 @@
  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
  "markets": {
   "corn": {
-   "fundamental": "Mar is about 1% lower near 442 after the early bounce faded. CONAB trimmed Brazil's crop estimate, a mild positive for US export chances, but the second-largest US crop on record and a firm dollar keep supply heavy.",
+   "fundamental": "Mar closed lower near 444 and Successful Farming reports a new contract low in the session. No fresh supply news; the record-sized US crop and soft energy (crude at a four-month low weighs on ethanol margins) keep sellers in control, with CONAB's Brazil trim only a minor offset.",
    "events": [
-    "Mar ~442 (-0.9%) (CBOT)",
-    "CONAB trims Brazil output estimate (Barchart)",
-    "2026 US crop second-largest on record (USGBC via Ethanol Producer Magazine)"
+    "Mar ~444 (-0.4%), new contract low (Successful Farming)",
+    "Crude at 4-month low, ethanol margins (Reuters)",
+    "CONAB trims Brazil crop estimate (Barchart)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "soybeans": {
-   "fundamental": "Jan is slightly lower near 1,240 as speculators keep liquidating. Brazil cut its export outlook by about 3 Mt on US competition, and China and Mexico are leading US inspections, a modestly better demand picture; Brazil's crop weather remains the swing factor.",
+   "fundamental": "Jan settled slightly lower near 1,242 even though November NOPA crush came in strong. The crush number supports meal and domestic demand, but the soyoil slide and spec liquidation outweighed it; Brazil's ~3 Mt export cut is the main new demand positive for US beans.",
    "events": [
-    "Jan ~1,240 (-0.4%), below 1,252 trigger (CBOT)",
-    "Brazil export forecast cut ~3 Mt as US competes (AgroLatam)",
-    "Specs keep shedding longs (ADMIS); China, Mexico lead inspections (Brownfield)"
+    "Jan ~1,242 (-0.2%) despite strong NOPA crush (Barchart)",
+    "Soybeans slide at the close (Successful Farming)",
+    "Brazil export forecast cut ~3 Mt (AgroLatam)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "meal": {
-   "fundamental": "Jan is flat near 340, still under the 342.7 trigger. No meal-specific news; weaker soyoil leaves crush margins leaning on meal.",
+   "fundamental": "Jan is up about 0.8% near 342, back toward the 342.7 trigger. Strong NOPA crush adds product supply, but with soyoil down sharply the crush value is leaning on meal, which kept it bid.",
    "events": [
-    "Jan ~340, flat, under 342.7 trigger (CBOT)",
-    "Soyoil slide shifts crush value to meal (CBOT)"
+    "Jan ~342 (+0.8%), near 342.7 trigger (CBOT)",
+    "Strong NOPA November crush (Barchart)",
+    "Oil share falls as soyoil drops (CBOT)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "oil": {
-   "fundamental": "Jan is down about 2.6% near 54.2, tracking the slide in crude on oversupply worries. Commentary on the US biofuels rule highlights uncertainty for feedstock demand, and nothing new from palm has offered support.",
+   "fundamental": "Jan is down about 2.2% near 54.5, tracking crude to a four-month low. Strong NOPA crush means more oil output at a time when energy demand worries dominate; biofuel policy remains the only potential support.",
    "events": [
-    "Jan ~54.2 (-2.6%) (CBOT)",
-    "WTI down ~2% on 2027 glut fears (OilPrice.com, Reuters)",
-    "US biofuels rule commentary (World Grain)"
+    "Jan ~54.5 (-2.2%) (CBOT)",
+    "Crude falls to 4-month low (Reuters)",
+    "Strong NOPA crush adds oil supply (Barchart)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "wheat": {
-   "fundamental": "Mar has bounced about 1% to near 558 off Monday's contract low. The backdrop is unchanged: a bigger Argentine crop and a Ukraine holiday truce keep export competition heavy, so this looks like short covering.",
+   "fundamental": "Mar closed up about 1.9% near 563, back above the 558.3 fund buy trigger after Monday's contract low. No supply news behind it; this is short covering against a heavy fund short, while Argentine and Black Sea competition remains the backdrop.",
    "events": [
-    "Mar ~558 (+1.0%) off contract low (CBOT)",
-    "Argentina outlook, Ukraine truce weigh (Bloomberg)",
-    "Contract lows Monday (Pro Farmer)"
+    "Mar ~563 (+1.9%), above 558.3 trigger (CBOT)",
+    "Wheat closes higher (Brownfield, Successful Farming)",
+    "Argentina crop and Ukraine truce still weigh (Bloomberg)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "kc": {
-   "fundamental": "Mar is up about 0.9% to near 603, just below 605.75, in line with the Chicago bounce. No new Plains crop news; world export competition still caps rallies.",
+   "fundamental": "Mar closed up about 1.8% near 608, through 605.75, following Chicago's short-covering bounce. No new Plains crop news; export competition still limits follow-through.",
    "events": [
-    "Mar ~603 (+0.9%), under 605.75 (KC)",
-    "Chicago bounce from contract low (CBOT)"
+    "Mar ~608 (+1.8%), above 605.75 (KC)",
+    "Wheat complex short covering (Brownfield)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "cotton": {
-   "fundamental": "Mar has slipped about 1% to near 90.1, testing the 90.52 fund buy trigger from above after the run toward 95. Trade is described as steady with no fresh crop or export shock; USDA's higher price outlook reflects tighter supplies, but a dollar at 20-month highs weighs, and for old-crop Mar/May longs the high-grade certificated stock remains deliverable supply rather than a comfort.",
+   "fundamental": "Mar is about 0.9% lower near 90.2, now just under the 90.52 fund buy trigger after the pullback from the 95 area. No new crop or export news this afternoon; the move is position-squaring rather than a change in supply. For old-crop Mar/May longs the high-grade certificated stock is still deliverable supply, so a failure to recover 90.52 would argue for patience.",
    "events": [
-    "Mar ~90.1 (-1.0%), at the 90.52 trigger (ICE)",
-    "Steady trade into Tuesday (Nasdaq)",
-    "USDA lifts season price outlook as supplies tighten (RFD-TV)"
+    "Mar ~90.2 (-0.9%), just under 90.52 trigger (ICE)",
+    "Quiet, steady trade, no fresh crop shock (Nasdaq)",
+    "USDA higher season price outlook still the backdrop (RFD-TV)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "hogs": {
-   "fundamental": "Feb is down about 1.1% near 60.5 and has slipped under the 60.875 fund sell trigger after the one-month high faded. Higher sow productivity keeps supply ample, putting the onus on pork demand.",
+   "fundamental": "Feb is down about 2.2% near 59.8, extending below the 60.875 fund sell trigger. No disease or trade headline; ample hog supply from higher sow productivity leaves the market reliant on pork demand into the holidays.",
    "events": [
-    "Feb ~60.5 (-1.1%), below 60.875 trigger (CME)",
-    "Hogs ease after one-month high (The Pig Site)",
-    "Pork productivity raises demand stakes (National Hog Farmer)"
+    "Feb ~59.8 (-2.2%), below 60.875 trigger (CME)",
+    "Productivity keeps supply ample (National Hog Farmer)",
+    "Hogs ease after one-month high (The Pig Site)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "cattle": {
-   "fundamental": "Feb is up about 0.3% near 221, recovering above the 220.85/220.55 area. Packers face a softer holiday beef market and producers stay cautious on herd expansion, so supply stays tight but demand is the open question.",
+   "fundamental": "Feb is little changed near 220, giving back the morning gain. Softer holiday beef demand against tight cattle supply keeps it range-bound.",
    "events": [
-    "Feb ~221 (+0.3%) (CME)",
+    "Feb ~220 (-0.1%) (CME)",
     "Packers face softer holiday market (AgroLatam)",
-    "Producers cautious on herd expansion (Brownfield)"
+    "Cautious herd expansion (Brownfield)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "feeders": {
-   "fundamental": "Jan is flat near 321.8, still below the 323.2 trigger. The reopened Texas port to Mexican cattle and higher diesel costs weigh on feeder demand.",
+   "fundamental": "Jan is down about 0.7% near 319.5, below S1 at 320.7. The reopened Texas port for Mexican feeders and weaker corn give mixed signals; higher fuel costs and the S1 break tilt it lower near term.",
    "events": [
-    "Jan ~321.8, flat, below 323.2 trigger (CME)",
+    "Jan ~319.5 (-0.7%), below S1 320.7 (CME)",
     "Texas port reopening to Mexican cattle (USDA)",
-    "Diesel spike lifts producer costs (Brownfield)"
+    "Corn new contract low cheapens feed (Successful Farming)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "class3": {
-   "date": "2026-12-15",
-   "by": "bot",
-   "time": "07:46 CT",
-   "claude_date": "2026-12-14",
-   "fundamental": "1 headline in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+   "fundamental": "Spot CME cheese blocks and barrels both eased Tuesday, a negative for Class III value. Fewer, larger dairy farms are lifting milk output, which keeps supply comfortable.",
    "events": [
-    "Golden Era or Tightrope? What CoBank's 2027 Dairy Outlook Really Means for Your Operation (Dairy Herd, 2026-12-14)"
-   ]
-  },
-  "class4": {
-   "date": "2026-12-15",
-   "by": "bot",
-   "time": "07:46 CT",
-   "claude_date": "2026-12-10",
-   "fundamental": "1 headline in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), price reports mixed (1 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
-   "events": [
-    "Golden Era or Tightrope? What CoBank's 2027 Dairy Outlook Really Means for Your Operation (Dairy Herd, 2026-12-14)"
-   ]
-  },
-  "palm": {
-   "date": "2026-12-15",
-   "by": "bot",
-   "time": "07:46 CT",
-   "claude_date": "2026-12-07",
-   "fundamental": "No new headlines for this market in the last 30 hours.",
-   "events": [
-    "Bursa Jan ~4,077, down about 2% on the week (Bursa Malaysia)",
-    "MPOC sees CPO holding above RM4,100 in December (NST)",
-    "Saudi Arabia cuts January oil prices to Asia (Bloomberg)"
-   ]
-  },
-  "natgas": {
-   "fundamental": "Jan is flat near 3.90. Rising US LNG output has pushed European gas to a two-month low even as Europe heads for record LNG imports; a reported LNG tanker hit in Hormuz has not moved US prices, and the December cold snap is fading.",
-   "events": [
-    "Jan ~3.90, flat (NYMEX)",
-    "European gas 2-month low on US LNG supply (NGI)",
-    "LNG tanker reported hit in Hormuz (Reuters)"
+    "CME cheese blocks and barrels lower (Brownfield)",
+    "Fewer farms producing more milk (Successful Farming)",
+    "CoBank 2027 dairy outlook (Dairy Herd)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
+  },
+  "class4": {
+   "fundamental": "Spot nonfat dry milk declined Tuesday at the CME, a soft signal for Class IV after its recent firmness. Rising milk output per farm points to ample powder and butter supply.",
+   "events": [
+    "CME nonfat dry milk lower (Brownfield)",
+    "Fewer farms producing more milk (Successful Farming)",
+    "CoBank 2027 dairy outlook (Dairy Herd)"
+   ],
+   "date": "2026-12-15",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "palm": {
+   "fundamental": "No palm-specific news today. Soyoil's 2% drop and crude at a four-month low weaken palm's biodiesel and substitution support.",
+   "events": [
+    "Soyoil Jan -2.2% (CBOT)",
+    "Crude at 4-month low (Reuters)",
+    "MPOC December price view (NST)"
+   ],
+   "date": "2026-12-15",
+   "by": "claude",
+   "time": "14:45 CT"
+  },
+  "natgas": {
+   "fundamental": "Jan is down about 1.8% near 3.84, below S1 at 3.863. Spot prices are spiking in SoCal and the Southeast but easing in the Northeast, and strong US LNG supply keeps global gas soft; a new China deal with Venture Global is longer-term demand, not a near-term driver.",
+   "events": [
+    "Jan ~3.84 (-1.8%), below S1 3.863 (NYMEX)",
+    "SoCal/Southeast spot spikes, Northeast softens (NGI)",
+    "China signs Venture Global LNG deal (NGI)"
+   ],
+   "date": "2026-12-15",
+   "by": "claude",
+   "time": "14:45 CT"
   },
   "crude": {
-   "fundamental": "WTI Jan is down about 2% near 75.8, extending the slide on 2027 oversupply worries. Saudi output cuts, BP trimming production and repeated Hormuz mine reports are not offsetting the surplus narrative.",
+   "fundamental": "WTI Jan is down about 1.2% near 76.2 after Reuters reported prices at a four-month low. Demand worries outweigh shipping threats in Hormuz, and the 2027 surplus narrative still dominates Saudi and BP supply restraint.",
    "events": [
-    "WTI ~75.8 (-2.2%) (NYMEX)",
-    "Surplus fears outweigh Saudi cut (Reuters)",
+    "WTI ~76.2 (-1.2%) (NYMEX)",
+    "Oil at 4-month low as demand worries outweigh shipping risk (Reuters)",
     "BP shrinks output plan (Financial Times)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "ulsd": {
-   "fundamental": "Jan is down about 1.6% near 3.13 with crude. A Russian diesel cargo diverted from the US to Brazil eases nearby Atlantic Basin tightness, though farm-level diesel prices have spiked.",
+   "fundamental": "Jan is down about 1.2% near 3.14 with crude, recovering above S1 at 3.126 after testing below it. The redirected Russian cargo to Brazil eases Atlantic Basin tightness.",
    "events": [
-    "Jan ~3.13 (-1.6%) (NYMEX)",
-    "Russian diesel cargo redirected to Brazil (Reuters)",
-    "Diesel price spike for producers (Brownfield)"
+    "Jan ~3.14 (-1.2%), back above S1 3.126 (NYMEX)",
+    "Crude at 4-month low (Reuters)",
+    "Russian diesel cargo redirected to Brazil (Reuters)"
    ],
    "date": "2026-12-15",
    "by": "claude",
-   "time": "11:50 CT"
+   "time": "14:45 CT"
   },
   "rbob": {
-   "date": "2026-12-15",
-   "by": "bot",
-   "time": "07:46 CT",
-   "claude_date": "2026-12-14",
-   "fundamental": "No new headlines for this market in the last 30 hours.",
+   "fundamental": "No gasoline-specific news; crude's slide to a four-month low on demand worries is the main pressure, with winter gasoline demand seasonally soft.",
    "events": [
-    "RBOB Jan ~2.35 (-0.3%) (NYMEX)",
-    "Crude modestly higher (NYMEX)"
-   ]
+    "Crude at 4-month low (Reuters)",
+    "No new gasoline-specific headlines (NYMEX)"
+   ],
+   "date": "2026-12-15",
+   "by": "claude",
+   "time": "14:45 CT"
   },
   "gold": {
    "date": "2026-12-15",

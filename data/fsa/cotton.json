@@ -1,7 +1,7 @@
 {
  "crop": "cotton",
  "crop_year": 2026,
- "built": "2026-12-12",
+ "built": "2026-12-15",
  "fsa_release": "2026-12-10",
  "inputs_through": {
   "fsa": "2026-12-10",
@@ -371,46 +371,46 @@
   }
  ],
  "texas": {
-  "asof_monday": "2026-12-07",
+  "asof_monday": "2026-12-14",
   "abandonment_drought_ratings": {
    "central": 0.517,
    "lo95": 0.348,
    "hi95": 0.686
   },
   "conditional_view": {
-   "ab": 0.4262,
-   "lo": 0.298,
-   "hi": 0.5543,
-   "sd_pts": 0.0559,
+   "ab": 0.452,
+   "lo": 0.3235,
+   "hi": 0.5804,
+   "sd_pts": 0.0561,
    "n": 12,
    "ab_drought_ratings": 0.5167,
-   "ab_ratings_fsa": 0.3356
+   "ab_ratings_fsa": 0.3872
   },
   "conditional": {
    "tx_abandonment": {
-    "central": 0.426,
-    "lo95": 0.303,
-    "hi95": 0.606
+    "central": 0.452,
+    "lo95": 0.329,
+    "hi95": 0.632
    },
    "tx_harvested_acres": {
-    "central": 3.386,
-    "lo95": 2.322,
-    "hi95": 4.114
+    "central": 3.233,
+    "lo95": 2.17,
+    "hi95": 3.961
    },
    "tx_planted_acres": 5.9,
    "tx_yield": {
-    "central": 505,
-    "lo95": 414,
-    "hi95": 618
+    "central": 455,
+    "lo95": 369,
+    "hi95": 622
    },
    "texas": {
-    "central": 3.562,
-    "lo68": 2.582,
-    "hi68": 3.926,
-    "lo95": 2.334,
-    "hi95": 4.51,
-    "lo99": 2.215,
-    "hi99": 4.735
+    "central": 3.065,
+    "lo68": 2.2,
+    "hi68": 3.45,
+    "lo95": 1.909,
+    "hi95": 4.071,
+    "lo99": 1.779,
+    "hi99": 4.274
    },
    "analog": {
     "min": 0.415385,
@@ -506,14 +506,14 @@
    },
    {
     "year": 2025,
-    "fsa_fail_share": 0.1366,
+    "fsa_fail_share": 0.1716,
     "pvp": 23.0,
     "d2": 2.3,
     "final_ab": 0.2453
    },
    {
     "year": 2026,
-    "fsa_fail_share": 0.1465,
+    "fsa_fail_share": 0.19,
     "pvp": 52.0,
     "d2": 51.5,
     "final_ab": null

@@ -1,14 +1,9 @@
 {
- "checked": "2026-12-14",
- "ok": false,
- "failures": [
-  "cotton Texas tx_abandonment: {'central': 0.452, 'lo95': 0.329, 'hi95': 0.632} vs crop_projection.json {'central': 0.426, 'lo95': 0.303, 'hi95': 0.606}",
-  "cotton Texas tx_harvested_acres: {'central': 3.233, 'lo95': 2.17, 'hi95': 3.961} vs crop_projection.json {'central': 3.386, 'lo95': 2.322, 'hi95': 4.114}",
-  "cotton Texas tx_yield: {'central': 455, 'lo95': 369, 'hi95': 622} vs crop_projection.json {'central': 505, 'lo95': 414, 'hi95': 618}",
-  "cotton Texas texas: {'central': 3.065, 'lo68': 2.2, 'hi68': 3.45, 'lo95': 1.909, 'hi95': 4.071, 'lo99': 1.779, 'hi99': 4.274} vs crop_projection.json {'central': 3.562, 'lo68': 2.582, 'hi68': 3.926, 'lo95': 2.334, 'hi95': 4.51, 'lo99': 2.215, 'hi99': 4.735}"
- ],
+ "checked": "2026-12-15",
+ "ok": true,
+ "failures": [],
  "notes": [
-  "cotton: Texas conditional block matches crop_projection.json (2026-12-12)",
+  "cotton: Texas conditional block matches crop_projection.json (2026-12-15)",
   "cotton: 17 states compared with crop.json estimate"
  ],
  "pending": []

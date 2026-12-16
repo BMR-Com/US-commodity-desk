@@ -1,34 +1,18 @@
 {
- "generated": "2026-12-15 15:12 UTC",
- "generated_et": "Tue Dec 15, 2026 10:12 AM ET",
- "date": "2026-12-15",
- "prices_from": "2026-12-15 15:12 UTC",
+ "generated": "2026-12-16 11:43 UTC",
+ "generated_et": "Wed Dec 16, 2026 06:43 AM ET",
+ "date": "2026-12-16",
+ "prices_from": "2026-12-16 11:43 UTC",
  "cme_oi_date": "20261214",
  "headlines": [
-  "Biggest moves vs prior settle: Soybean meal -3.2 (-0.9%); Soybeans -9.25 (-0.7%); Chicago wheat -4.00 (-0.7%).",
-  "Today: API weekly crude & product inventories (industry) 4:30 PM ET.",
+  "Biggest moves vs prior settle: Lean hogs -1.450 (-2.4%); Chicago wheat -8.50 (-1.5%); KC HRW wheat -8.50 (-1.4%).",
+  "Today: EIA Weekly Petroleum Status Report (crude, gasoline, distillate stocks) 10:30 AM ET; USDA NDPSR dairy product prices (weekly) 12:00 PM ET.",
   "Strongest desk views: Corn strongly bearish; Chicago wheat strongly bearish; Cotton strongly bullish.",
-  "Macro releases today: Core PPI m/m 8:30 AM ET (f'cast 0.2%, prev 0.3%); PPI m/m 8:30 AM ET (f'cast -0.1%, prev 0.3%).",
+  "Through a trend-follower trigger: Class III milk below 17.00.",
+  "Macro releases today: Core Retail Sales m/m 8:30 AM ET (f'cast -0.1%, prev 0.6%); Retail Sales m/m 8:30 AM ET (f'cast 0.0%, prev 0.2%).",
   "Macro backdrop for ags: headwind (-6)."
  ],
  "events_today": [
-  {
-   "date": "2026-12-15",
-   "time": "3:30 PM CT",
-   "event": "API weekly crude & product inventories (industry)",
-   "cat": "Energy",
-   "markets": [
-    "CL",
-    "HO",
-    "RB"
-   ],
-   "importance": 1,
-   "link": null,
-   "estimated": false,
-   "time_et": "4:30 PM ET"
-  }
- ],
- "events_ahead": [
   {
    "date": "2026-12-16",
    "time": "9:30 AM CT",
@@ -61,7 +45,9 @@
    "link": null,
    "estimated": false,
    "time_et": "12:00 PM ET"
-  },
+  }
+ ],
+ "events_ahead": [
   {
    "date": "2026-12-17",
    "time": "7:30 AM CT",
@@ -147,27 +133,27 @@
    "contract": "Mar 27",
    "unit": "\u00a2/bu",
    "dp": 2,
-   "last": 446.0,
-   "chg": 1.0,
-   "chg_pct": 0.2247191011235955,
-   "r1w": -1.6538,
-   "r1m": -2.3536,
+   "last": 438.75,
+   "chg": -5.0,
+   "chg_pct": -1.1267605633802817,
+   "r1w": -3.6773,
+   "r1m": -4.4118,
    "rating": "Strong sell",
    "trend": "down",
-   "rsi": 37.3859,
-   "sup": 441.0,
+   "rsi": 31.7489,
+   "sup": null,
    "res": 462.75,
-   "cta_up": 461.8512,
+   "cta_up": 460.039,
    "cta_dn": null,
    "hi52": 564.0,
-   "lo52": 441.0,
-   "atr": 7.5266,
+   "lo52": 438.75,
+   "atr": 7.5986,
    "mm_net": -127241.0,
    "mm_chg": -18871.0,
    "mm_pct3": 34.9,
    "driver": "long liquidation",
    "spread": "Mar 27 / May 27",
-   "spread_v": -8.75,
+   "spread_v": -9.0,
    "spread_read": "moderate carry",
    "esr_pace": 0.43789,
    "esr_norm": 0.52726,
@@ -176,8 +162,8 @@
    "esr_unit": "m bu",
    "view": "strongly bearish",
    "conviction": "high",
-   "technical": "Mar 27 trades at 446.00 \u00a2/bu (-1.7% on the week, -2.4% on the month), in a down trend: the daily rating is strong sell and the weekly strong sell. RSI is 37 and ADX 26 (trending). Nearest support 441.00, resistance 462.75; 52-week range 441.00\u2013564.00.",
-   "levels": "Levels to watch: a close above 461.85 (120-day momentum flip) would bring trend-follower buying; the 441.00\u2013462.75 band is the immediate range. Next catalysts: CONAB Brazil crop survey (date estimated) Dec 17; USDA weekly export sales Dec 17; USDA weekly export sales Dec 24.",
+   "technical": "Mar 27 trades at 438.75 \u00a2/bu (-3.7% on the week, -4.4% on the month), in a down trend: the daily rating is strong sell and the weekly strong sell. RSI is 32 and ADX 26 (trending). Against the same point of past seasons, Mar 27 sits at the 57th percentile (mid-range vs a 21-year history).",
+   "levels": "Levels to watch: a close above 460.04 (120-day momentum flip) would bring trend-follower buying. Next catalysts: CONAB Brazil crop survey (date estimated) Dec 17; USDA weekly export sales Dec 17; USDA weekly export sales Dec 24.",
    "flags": [
     {
      "tilt": "bear",
@@ -185,7 +171,7 @@
     },
     {
      "tilt": "neutral",
-     "text": "Weather watch: Sorriso, Mato Grosso"
+     "text": "Weather watch: Rio Verde, Goi\u00e1s; Rafaela, Santa Fe"
     }
    ],
    "event": "CONAB Brazil crop survey (date estimated)",
@@ -198,22 +184,22 @@
    },
    "news": [
     {
-     "title": "Where do corn and soybean markets stand?",
-     "source": "Farm Progress",
-     "time": "2026-12-15T08:01Z",
-     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPY2FZdUFpdnpPWmx0X052dFczZUZGVFVqS1NhXzRMbFNXX2dFT2dBTmJ6cWJ2YjhoQXF5UXdhZmdCWkw3amtDeUtzVmd4bVA1bG9vZ2lvQW55UDFjYUtMZmlOQm9mcFFQMVF5dl9IMjB3emtjTnBvSGJHaHlGNzZkaHV6dWh6Zw?oc=5"
+     "title": "Corn Post Tuesday Weakness, as CONAB Trims Brazil Production",
+     "source": "Nasdaq",
+     "time": "2026-12-16T00:54Z",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSl9GU2U5dm40VHp2dlpBOHhlVkxmWEo0THZFb0dJTEc1Ym93eHVZVFhvaU5xTGZ2ZExnck8wandLRlhjaTQxQ2gwaTZFLUdPdUJwVVRIVUxSbERSRE5fOFFYRDQtOVdpdkhVNTdUbjNaSHhxa29Gd2wxSHNISjd4Y1NWY0lndFBtX3RLS2w2bEpOZw?oc=5"
     },
     {
-     "title": "Get higher yields, more standability with short-stature corn",
-     "source": "Farm Progress",
-     "time": "2026-12-15T08:01Z",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSWhYelk1TEZmbnFUWENDVll1bmFJVnhLai1Hd19CcHNsUnJiUTRIZ0JfdmRLcWVDV09vRW9QbkxGY21PLXlfQU1CYXM4aUFkV0xWWDdXcS1zY212MnExdy16SDVhTGlYNTlSUjVWc0JxdTNqX18yOU1qbEkzSktWUmQzakZzUEtpWGNZMkc5OTMzS25oOWJ3cw?oc=5"
+     "title": "Corn Hits a Contract Low and Soybeans Extend Losses as Wheat Recovers in Chicago",
+     "source": "AgroLatam",
+     "time": "2026-12-15T23:41Z",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQnBFeF9LQTd0QjhTM3NnbGpHVTNLaktpWmNPUVA1Y05mTDRqNGw4Umdlb0VzWFF5Qlc0MlBsc1ZCLVJvd28tVUtZS3RQX0JNVUpaVi1yc0xfTVpuRnNXWmQzTXVDN1BlRVczMm0xdjlUbWhPUk9pcGh4ZnBYVDNKUGx5ZnNIWFRfZGRBZEJrYVdDRWQyc1NjSXp5RFpnMTk5T2l0dC1jQ2hRQUtpTDlvLXlBUnNXWk0?oc=5"
     },
     {
-     "title": "Grains Lower Except Corn on Dollar, G20 and Farm Bill: Cattle Bounce",
-     "source": "AgWeb",
-     "time": "2026-12-14T23:34Z",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZGZCRzJfNDhTbTBZMTZFdkp3bHlfZHU5dmQtLVA4aXp1c0RkTk1mcGZ1YU5WR00xZ2w5aWc3M296RmF3NkN2a1dVZThXcmk4Q3RjUEp3bTl2T01Wc1h6Y1R1STRES1p6YktwQnJSTElqemwwNFFpYkVVNmJjeEdKRmFIckZjV1NqYkQ0ZDh1OTFCRkR4X0p0ag?oc=5"
+     "title": "CONAB cuts Brazil corn outlook, still above a year ago",
+     "source": "Brownfield Ag News",
+     "time": "2026-12-15T21:35Z",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVWdQQ1dMUGdibExzektuZ01GMF9jNm5kQVVVUVZqb0JMRG5FdHozaTZvZ3NVOUFTUG1GMzNVaklzdHZMbGFEeWNSWFNlZzJ4Ykt4b2tqaDN0eGNjUnZqM1QzbXFJNUx4eTNPZGotNkYzZG1qSTV5OHZybFJQamFWazlmaTZCeTk3a2xTY2QtYUlodw?oc=5"
     }
    ]
   },
@@ -224,27 +210,27 @@
    "contract": "Jan 27",
    "unit": "\u00a2/bu",
    "dp": 2,
-   "last": 1244.75,
-   "chg": -9.25,
-   "chg_pct": -0.7376395534290271,
-   "r1w": -1.5619,
-   "r1m": 1.0759,
+   "last": 1240.0,
+   "chg": -0.5,
+   "chg_pct": -0.04030632809351068,
+   "r1w": -2.3237,
+   "r1m": 0.895,
    "rating": "Sell",
    "trend": "mixed",
-   "rsi": 46.7655,
+   "rsi": 44.8862,
    "sup": 1203.25,
-   "res": 1269.5,
-   "cta_up": 1251.145,
-   "cta_dn": 1220.6325,
+   "res": 1240.75,
+   "cta_up": 1251.1,
+   "cta_dn": 1220.6212,
    "hi52": 1350.25,
    "lo52": 1067.25,
-   "atr": 17.7735,
+   "atr": 17.4198,
    "mm_net": 117361.0,
    "mm_chg": -10041.0,
    "mm_pct3": 73.4,
    "driver": "long liquidation",
    "spread": "Jan 27 / Mar 27",
-   "spread_v": 3.5,
+   "spread_v": 5.0,
    "spread_read": "inverted: nearby scarcity, bullish nearby",
    "esr_pace": 0.81035,
    "esr_norm": 0.69486,
@@ -253,8 +239,8 @@
    "esr_unit": "m bu",
    "view": "bullish",
    "conviction": "medium",
-   "technical": "Jan 27 trades at 1244.75 \u00a2/bu (-1.6% on the week, +1.1% on the month), in a mixed trend: the daily rating is sell and the weekly neutral. RSI is 47 and ADX 16 (range-bound). Nearest support 1203.25, resistance 1269.50; 52-week range 1067.25\u20131350.25.",
-   "levels": "Levels to watch: a close above 1251.14 (50-day average) would bring trend-follower buying; below 1220.63 (200-day average) adds selling; the 1203.25\u20131269.50 band is the immediate range. Next catalysts: CONAB Brazil crop survey (date estimated) Dec 17; USDA weekly export sales Dec 17; USDA weekly export sales Dec 24.",
+   "technical": "Jan 27 trades at 1240.00 \u00a2/bu (-2.3% on the week, +0.9% on the month), in a mixed trend: the daily rating is sell and the weekly neutral. RSI is 45 and ADX 16 (range-bound). Nearest support 1203.25, resistance 1240.75; 52-week range 1067.25\u20131350.25.",
+   "levels": "Levels to watch: a close above 1251.10 (50-day average) would bring trend-follower buying; below 1220.62 (200-day average) adds selling; the 1203.25\u20131240.75 band is the immediate range. Next catalysts: CONAB Brazil crop survey (date estimated) Dec 17; USDA weekly export sales Dec 17; USDA weekly export sales Dec 24.",
    "flags": [
     {
      "tilt": "bull",
@@ -266,11 +252,7 @@
     },
     {
      "tilt": "neutral",
-     "text": "Realized vol low (12%, 13th pct): cheap to own optionality into catalysts"
-    },
-    {
-     "tilt": "neutral",
-     "text": "Weather watch: Sorriso, Mato Grosso; LEM, western Bahia"
+     "text": "Weather watch: Rio Verde, Goi\u00e1s; LEM, western Bahia"
     }
    ],
    "event": "CONAB Brazil crop survey (date estimated)",
@@ -283,22 +265,22 @@
    },
    "news": [
     {
-     "title": "Soybeans were down overnight | Morning Market Minute",
-     "source": "Brownfield Ag News",
-     "time": "2026-12-15T14:06Z",
-     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMjZCUGlEcmFqQkN3dHpzeXFLbUV2dEltTkFocFhTM3BkZDgtdXNYM0NNLV9mdnl6LVNEWmt6blp2SHVudlUwTmk2MkJSeWFYdmZJMWp1dy1UWFE3NTdrZGtJTlFqNzdrTklzUEpVS0JQZWRkMFdHMnBxYWw1SnNBMUVwVmc4Qlo3b1ZESllCVUc?oc=5"
+     "title": "Trump and Xi End G20 Talks Without New Soybean Purchases or a Trade Truce Extension",
+     "source": "AgroLatam",
+     "time": "2026-12-16T11:13Z",
+     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeldWYnNzbzhZSmRWR21ZcV9ESHNydVN4YVlCeHlvSlR6WG9kNTl6UU1xQXJGZVM0QkFQY3hmNE1hNkM3dmhLRFJKZzBfd0hyeVRCd3VoNXJmenh0aHZDVU9UbEpmUGJsS0JlbF9HdXVmUkhmUXVWQ1QyRUZRN1lQcm5TZUpkYnJKTHdKMTl6bDdkVGtWdXNUMW5PdFo3QloxSzZUQ0lSeDZjRmU0NTZoYXFNeG1hVHZPSDhr?oc=5"
     },
     {
-     "title": "Spec Traders Continue to Shed Soybeans",
-     "source": "ADMIS",
-     "time": "2026-12-15T13:40Z",
-     "link": "https://www.admis.com/spec-traders-continue-to-shed-soybeans/"
+     "title": "From 19 to 119 bushels: Soybean trials tell story of extremes",
+     "source": "Farm Progress",
+     "time": "2026-12-16T08:22Z",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSHcyLVMwUDM2dl9MWEV4TEFWYzhGT3VHMElZRDM1UUt0c2JQU21VYlBOaDNNTTBDaEtMUnF0d3luM3VtbnNOc25YVmc5TnpuX2Qxb3k1azRWVlhTNmkxS2VHQ0dlc2Zhem9lbjBIam1jMUhNQ3Q1dWVNTFFmZzd2a1g1QURHZ1o0VW8xY2NIY0lfY2Jta0FOU2NLeEsxZw?oc=5"
     },
     {
-     "title": "Brazil Weather Bears Watching as Soybean Crop Develops",
-     "source": "American Ag Network",
-     "time": "2026-12-15T12:31Z",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWXNDV3MxZ1RpdWZNM0lkNEZwY1hBamhPTUFlbmJoLXpTZjhwWG5JYTU3bE9NN1JlNVBoODVEYjRhUnlfZWhORmtzLS13LWlTRXNETTBGVW1MbDFmSEc2b1ZpU1hmeWRiQW9xSnNTeDlHd1ZNRi1PQnlCWThhYmZJM29BQm96b0dvd3IzZXotaXplQV9HVUhISUlDZXhFVXdoVHc?oc=5"
+     "title": "20-bushel jump: How a farmer rewrote his soybean playbook",
+     "source": "Farm Progress",
+     "time": "2026-12-16T08:02Z",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVmNtTGlkV0FSZmpHd1VmTkdXcTRCRUZxUzl0QzZxMW9GeVFiVWljNC00Y0lHODExRTdqTlZZak1VODIwZzFDNE94V3hEcmFQdzBIV0pNVmdTTEgwMko0MUh3M3pLRXNQb05wd3JxZzYyX21CenFRTm5kN1p6U0RSS3pEUDE0UWZCZ01MWXdLVnlrT3RBbEI5Qw?oc=5"
     }
    ]
   },
@@ -309,27 +291,27 @@
    "contract": "Jan 27",
    "unit": "$/st",
    "dp": 1,
-   "last": 339.6,
-   "chg": -3.2,
-   "chg_pct": -0.9334889148191365,
-   "r1w": -3.5501,
-   "r1m": 3.5998,
+   "last": 339.0,
+   "chg": -2.7,
+   "chg_pct": -0.7901668129938543,
+   "r1w": -2.5302,
+   "r1m": 1.9856,
    "rating": "Sell",
    "trend": "mixed",
-   "rsi": 43.5063,
+   "rsi": 42.7505,
    "sup": 318.6,
-   "res": 342.5,
-   "cta_up": 342.811,
-   "cta_dn": 330.7961,
+   "res": 339.4,
+   "cta_up": 342.837,
+   "cta_dn": 333.3287,
    "hi52": 376.1,
    "lo52": 300.6,
-   "atr": 6.7044,
+   "atr": 6.4669,
    "mm_net": 150083.0,
    "mm_chg": -658.0,
    "mm_pct3": 93.3,
    "driver": "long liquidation",
    "spread": "Jan 27 / Mar 27",
-   "spread_v": 1.1,
+   "spread_v": 0.4,
    "spread_read": "normal",
    "esr_pace": 0.41266,
    "esr_norm": 0.47665,
@@ -338,8 +320,8 @@
    "esr_unit": "k short tons",
    "view": "mildly bearish",
    "conviction": "low",
-   "technical": "Jan 27 trades at 339.6 $/st (-3.6% on the week, +3.6% on the month), in a mixed trend: the daily rating is sell and the weekly neutral. RSI is 44 and ADX 22 (weak trend). Nearest support 318.6, resistance 342.5; 52-week range 300.6\u2013376.1.",
-   "levels": "Levels to watch: a close above 342.8 (100-day average) would bring trend-follower buying; below 330.8 (20-day momentum flip) adds selling; the 318.6\u2013342.5 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
+   "technical": "Jan 27 trades at 339.0 $/st (-2.5% on the week, +2.0% on the month), in a mixed trend: the daily rating is sell and the weekly neutral. RSI is 43 and ADX 21 (weak trend). Nearest support 318.6, resistance 339.4; 52-week range 300.6\u2013376.1.",
+   "levels": "Levels to watch: a close above 342.8 (100-day average) would bring trend-follower buying; below 333.3 (20-day momentum flip) adds selling; the 318.6\u2013339.4 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
    "flags": [
     {
      "tilt": "bear",
@@ -348,6 +330,10 @@
     {
      "tilt": "bear",
      "text": "Desk export projection -15% vs USDA"
+    },
+    {
+     "tilt": "neutral",
+     "text": "Weather watch: Rafaela, Santa Fe"
     }
    ],
    "event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
@@ -358,7 +344,20 @@
     "vol": 189252,
     "report": "PRELIMINARY"
    },
-   "news": []
+   "news": [
+    {
+     "title": "Soybeans Falls on Tuesday Despite Strong NOPA Crush, as Traders Await Trump/Xi Meeting",
+     "source": "Nasdaq",
+     "time": "2026-12-16T00:58Z",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTjd1X0hkdDFjNG5SMG1mZWlLaHdhS05Ydi1OZmI1OU9WNlVkVnIzOTBIaEhLRjFLSHhSWTREODV2U2cydlBteXdULUFmbGYwOElCMGdpUWJaOU1mUkVhSlpjLVdxY1V6MnBsSE5yTFB5MkR5TW1YcEZ6LWUwWmkxbzItSmdHTmlUcndhWHZ0NzZGM2NnODBobDV6YUx1YUFQVHN4TktILWxiek5nd19QNA?oc=5"
+    },
+    {
+     "title": "Soybeans Posting Tuesday Weakness Despite Strong NOPA Crush",
+     "source": "Nasdaq",
+     "time": "2026-12-15T20:01Z",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQN1hQZElrejhRZkFwaEtra2hPZGEtTGpDclRjR3BNQms5QzMtV2ZER0hUbUU0bXdEak9hMnZHSkxJWWI0N3dPTGUtU04xeXVVV0lUOTFxSG1uNzBkSy1haEV6SWRrcHZPT1oxeU5mYVMyVFNncS1RNm4xXzAzcExjMXRNckhONlQtblZQQ1drT3YtQjIxbEE?oc=5"
+    }
+   ]
   },
   {
    "sym": "ZL",
@@ -367,27 +366,27 @@
    "contract": "Jan 27",
    "unit": "\u00a2/lb",
    "dp": 2,
-   "last": 55.67,
-   "chg": 0.0,
-   "chg_pct": 0.0,
-   "r1w": -4.0172,
-   "r1m": -13.0835,
-   "rating": "Strong sell",
+   "last": 54.74,
+   "chg": 0.37,
+   "chg_pct": 0.6805223468824719,
+   "r1w": -5.2613,
+   "r1m": -12.388,
+   "rating": "Sell",
    "trend": "down",
-   "rsi": 28.0042,
+   "rsi": 27.3534,
    "sup": 52.64,
    "res": 60.94,
-   "cta_up": 62.398,
-   "cta_dn": 47.9518,
+   "cta_up": 61.0529,
+   "cta_dn": 46.9182,
    "hi52": 73.95,
    "lo52": 48.64,
-   "atr": 1.3946,
+   "atr": 1.4334,
    "mm_net": -772.0,
    "mm_chg": 3396.0,
    "mm_pct3": 40.1,
    "driver": "new buying",
    "spread": "Jan 27 / Mar 27",
-   "spread_v": -0.54,
+   "spread_v": -0.61,
    "spread_read": "wide vs history",
    "esr_pace": 0.28791,
    "esr_norm": 0.36538,
@@ -396,16 +395,20 @@
    "esr_unit": "m lb",
    "view": "bearish",
    "conviction": "high",
-   "technical": "Jan 27 trades at 55.67 \u00a2/lb (-4.0% on the week, -13.1% on the month), in a down trend: the daily rating is strong sell and the weekly strong sell. RSI is 28 (oversold) and ADX 39 (trending). Nearest support 52.64, resistance 60.94; 52-week range 48.64\u201373.95.",
-   "levels": "Levels to watch: a close above 62.40 (20-day momentum flip) would bring trend-follower buying; below 47.95 (250-day momentum flip) adds selling; the 52.64\u201360.94 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
+   "technical": "Jan 27 trades at 54.74 \u00a2/lb (-5.3% on the week, -12.4% on the month), in a down trend: the daily rating is sell and the weekly strong sell. RSI is 27 (oversold) and ADX 40 (trending). Nearest support 52.64, resistance 60.94; 52-week range 48.64\u201373.95.",
+   "levels": "Levels to watch: a close above 61.05 (20-day momentum flip) would bring trend-follower buying; below 46.92 (250-day momentum flip) adds selling; the 52.64\u201360.94 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
    "flags": [
     {
      "tilt": "bull",
-     "text": "RSI 28: oversold"
+     "text": "RSI 27: oversold"
     },
     {
      "tilt": "bear",
      "text": "Desk export projection -21% vs USDA"
+    },
+    {
+     "tilt": "neutral",
+     "text": "Weather watch: Rafaela, Santa Fe"
     }
    ],
    "event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
@@ -418,10 +421,10 @@
    },
    "news": [
     {
-     "title": "Palm Oil Swings as Traders Weigh Supply Glut, Demand Outlook",
-     "source": "Bloomberg",
-     "time": "2026-12-14T06:38Z",
-     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbGxwVnhLRkdCeFU2Ui0xb1BCQThMSlVBMUY5X1V4elQ3YUFyVUdlQUg5LTBDVVQ5ZU84T2hGbl9pbkphVVRCa1BWMG9KLWNEdGlTa25qcHNrWFlWeGlHdkxVUGtqSFJORkZiRV9BSGU1NkJZczhYOTBidWJXUFFLZ0VIMG1rWFQ5VkFQOWxwRDNsTWtZOGZTUEVxZ0tMOVdad1BfMWlaLTY3U0Y0T01Z?oc=5"
+     "title": "Opinion: Wheat dinged by US biofuels rule",
+     "source": "World Grain",
+     "time": "2026-12-15T15:09Z",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaHE1dkxoWXJGVlllVVZ1bVlOUjJZMDJ2SDRpNEticVZRQjRPazRubElYaXhQTUFDQndSQjRRNXg4X0V0WTlhbmRQTkxVdlhWb0xGSkh0cTRHVnZSWktyVV8wbGJIQTl0X0FrZTBFT1pYbXRhbTdJWnZCbmhaTzZIUkxSR2c0dnBrZWFN?oc=5"
     }
    ]
   },
@@ -432,27 +435,27 @@
    "contract": "Mar 27",
    "unit": "\u00a2/bu",
    "dp": 2,
-   "last": 552.5,
-   "chg": -4.0,
-   "chg_pct": -0.7187780772686433,
-   "r1w": -4.7003,
-   "r1m": -8.9411,
+   "last": 554.25,
+   "chg": -8.5,
+   "chg_pct": -1.5104398045313194,
+   "r1w": -1.9894,
+   "r1m": -7.7787,
    "rating": "Strong sell",
    "trend": "down",
-   "rsi": 22.7921,
+   "rsi": 27.072,
    "sup": null,
    "res": 592.5,
-   "cta_up": 558.286,
+   "cta_up": 568.6433,
    "cta_dn": null,
    "hi52": 810.5,
    "lo52": 550.25,
-   "atr": 12.7843,
+   "atr": 12.9489,
    "mm_net": -79245.0,
    "mm_chg": 5758.0,
    "mm_pct3": 35.6,
    "driver": "new buying",
    "spread": "Mar 27 / May 27",
-   "spread_v": -7.0,
+   "spread_v": -6.0,
    "spread_read": "weak carry: commercials want grain now",
    "esr_pace": 0.75368,
    "esr_norm": 0.76416,
@@ -461,12 +464,12 @@
    "esr_unit": "m bu",
    "view": "strongly bearish",
    "conviction": "high",
-   "technical": "Mar 27 trades at 552.50 \u00a2/bu (-4.7% on the week, -8.9% on the month), in a down trend: the daily rating is strong sell and the weekly strong sell. RSI is 23 (oversold) and ADX 47 (trending). Against the same point of past seasons, Mar 27 sits at the 48th percentile (mid-range vs a 21-year history).",
-   "levels": "Levels to watch: a close above 558.29 (250-day momentum flip) would bring trend-follower buying. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
+   "technical": "Mar 27 trades at 554.25 \u00a2/bu (-2.0% on the week, -7.8% on the month), in a down trend: the daily rating is strong sell and the weekly strong sell. RSI is 27 (oversold) and ADX 47 (trending). Against the same point of past seasons, Mar 27 sits at the 48th percentile (mid-range vs a 21-year history).",
+   "levels": "Levels to watch: a close above 568.64 (250-day momentum flip) would bring trend-follower buying. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
    "flags": [
     {
      "tilt": "bull",
-     "text": "RSI 23: oversold"
+     "text": "RSI 27: oversold"
     }
    ],
    "event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
@@ -479,22 +482,22 @@
    },
    "news": [
     {
-     "title": "Wheat Falls on Monday, as Dollar Adds Pressure",
-     "source": "Barchart.com",
-     "time": "2026-12-14T23:11Z",
-     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUmg2bEVPMTJrQVkyVzROUm1kWUdJdExHc0R2UUU2cmZJZ0xWRW8xLXZPeXY2NmpfaXRTcjVjZnNOb3dtTHpKS2R6VHVoTXg2SFZraEdBX2Fid01DMzBsZWM3czlBMWNFZ0FST1d6MWZZWFBlTkdfRUJvWnlmTFNSNHQ2LXJhU3F5X1VnbnplZlJwY00?oc=5"
+     "title": "Black Sea Wheat Outlook 2027-28: Diverging Prospects",
+     "source": "Argus Media",
+     "time": "2026-12-16T08:59Z",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYUEtNDBXZGR6WUxsTXhiNTQzcTFPbkJiVlBscW85elBVYW1WY0ZrVFFpa01ILVRwWU1yNFNpZHAtdDlNR1Z2NUxKeEtFellPNXQ0d2hJZTBycmFMNjJrMFpiaEdyUnlaR1F0OGRMUWZRRE9VTHZscjRZTE13MWY0cHlmOFoxS1ZfMlNCNEtkenFHc09fRW1IZTVlN015U2lTcEpyeDlXQQ?oc=5"
     },
     {
-     "title": "Chicago Wheat Hits New Contract Lows as Soybeans Slide and Corn Struggles to Recover",
+     "title": "Grain and Livestock End Lower Except for Wheat: What Drove the Risk Off Selling?",
+     "source": "AgWeb",
+     "time": "2026-12-15T23:47Z",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTVZjcGZqODBXd1g5eG1raFBvemxpM2hUMVRENDlUOWdXQXZ0Z3V0Y1cxVGQ2UXk1N0xJaFA1VDlIS053Y1ZOT0hIUmRvbE10RWtJa0h2VmtWNjZ2YncxV3ZBZlNycFh3ZHpfX3NzVkY5TUhzNU14QU5kVHJjNmt6TnpwdjVGLXVGa2hjNW9oX2hDWEswSXRERmhRVTk?oc=5"
+    },
+    {
+     "title": "Corn Hits a Contract Low and Soybeans Extend Losses as Wheat Recovers in Chicago",
      "source": "AgroLatam",
-     "time": "2026-12-14T21:14Z",
-     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQlRiNHpHQWdQQVQwUXFjSkNRMExqZXlzRF9oYWNaSUsyVGdCWFNpZVZSTXh1bVprVUQ2TURVMVN0U2J1bWp3b0xaNlc0SG9wZkhqaEpKOVVJTnBrTERxYXc2MVRNR08zTldyMmVsLTJkWkhvV2dqbnl3MVdEenJpdUtOU0ZiX0NLQUg4RWhDTVJncXA1MFBMQjVGMm1HVWxmTVhPV0Q2dGotckNWdEFEZ01zNjBqOUFtem9BQw?oc=5"
-    },
-    {
-     "title": "Soybeans Slide as Wheat Makes Fresh Lows While Corn Holds | Monday, Dec. 14, 2026",
-     "source": "Successful Farming",
-     "time": "2026-12-14T20:48Z",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX090Nm9nN082MG5pMHZ2Y2ZUamYtOE1DMWd4VFlBeDRZSTdzWEtEQWxYTDJiTHlhUlpaeXM0R1JJLWdlWjl2UVhEYWF4RExyY09ueXVzZzBHUGF4OG9ONElEUlBCeldBUHpHejJGU19zQndvcUFJZTlqT251dU45d3h4bHBwSFRzZ2dyb3RrQzlFTHBHNkVRVHRDS3NpZG5rSlQ5ZEtpR0IxV2tERWJNMGxpb0kxV00?oc=5"
+     "time": "2026-12-15T23:41Z",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQnBFeF9LQTd0QjhTM3NnbGpHVTNLaktpWmNPUVA1Y05mTDRqNGw4Umdlb0VzWFF5Qlc0MlBsc1ZCLVJvd28tVUtZS3RQX0JNVUpaVi1yc0xfTVpuRnNXWmQzTXVDN1BlRVczMm0xdjlUbWhPUk9pcGh4ZnBYVDNKUGx5ZnNIWFRfZGRBZEJrYVdDRWQyc1NjSXp5RFpnMTk5T2l0dC1jQ2hRQUtpTDlvLXlBUnNXWk0?oc=5"
     }
    ]
   },
@@ -505,43 +508,38 @@
    "contract": "Mar 27",
    "unit": "\u00a2/bu",
    "dp": 2,
-   "last": 597.75,
-   "chg": -4.25,
-   "chg_pct": -0.7059800664451827,
-   "r1w": -4.4365,
-   "r1m": -6.1985,
+   "last": 599.0,
+   "chg": -8.5,
+   "chg_pct": -1.3991769547325104,
+   "r1w": -2.2838,
+   "r1m": -4.8073,
    "rating": "Strong sell",
    "trend": "down",
-   "rsi": 27.8349,
+   "rsi": 30.5525,
    "sup": 596.5,
    "res": 608.5,
-   "cta_up": 630.1311,
-   "cta_dn": 551.7352,
+   "cta_up": 641.1999,
+   "cta_dn": 561.4269,
    "hi52": 870.5,
    "lo52": 582.25,
-   "atr": 14.7889,
+   "atr": 14.7772,
    "mm_net": -37504.0,
    "mm_chg": -4767.0,
    "mm_pct3": 35.6,
    "driver": "fresh shorting",
    "spread": "Mar 27 / May 27",
-   "spread_v": -5.75,
+   "spread_v": -5.25,
    "spread_read": "weak carry: commercials want grain now",
    "esr_pace": 0.77033,
    "esr_norm": 0.75601,
    "esr_proj": 177.7496,
    "esr_usda": 165.0,
    "esr_unit": "m bu",
-   "view": "bearish",
-   "conviction": "medium",
-   "technical": "Mar 27 trades at 597.75 \u00a2/bu (-4.4% on the week, -6.2% on the month), in a down trend: the daily rating is strong sell and the weekly strong sell. RSI is 28 (oversold) and ADX 41 (trending). Nearest support 596.50, resistance 608.50; 52-week range 582.25\u2013870.50.",
-   "levels": "Levels to watch: a close above 630.13 (20-day momentum flip) would bring trend-follower buying; below 551.74 (250-day momentum flip) adds selling; the 596.50\u2013608.50 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
-   "flags": [
-    {
-     "tilt": "bull",
-     "text": "RSI 28: oversold"
-    }
-   ],
+   "view": "mildly bearish",
+   "conviction": "low",
+   "technical": "Mar 27 trades at 599.00 \u00a2/bu (-2.3% on the week, -4.8% on the month), in a down trend: the daily rating is strong sell and the weekly strong sell. RSI is 31 and ADX 41 (trending). Nearest support 596.50, resistance 608.50; 52-week range 582.25\u2013870.50.",
+   "levels": "Levels to watch: a close above 641.20 (20-day momentum flip) would bring trend-follower buying; below 561.43 (250-day momentum flip) adds selling; the 596.50\u2013608.50 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
+   "flags": [],
    "event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
    "event_date": "2027-01-11",
    "oi": {
@@ -552,22 +550,22 @@
    },
    "news": [
     {
-     "title": "Wheat Falls on Monday, as Dollar Adds Pressure",
-     "source": "Barchart.com",
-     "time": "2026-12-14T23:11Z",
-     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUmg2bEVPMTJrQVkyVzROUm1kWUdJdExHc0R2UUU2cmZJZ0xWRW8xLXZPeXY2NmpfaXRTcjVjZnNOb3dtTHpKS2R6VHVoTXg2SFZraEdBX2Fid01DMzBsZWM3czlBMWNFZ0FST1d6MWZZWFBlTkdfRUJvWnlmTFNSNHQ2LXJhU3F5X1VnbnplZlJwY00?oc=5"
+     "title": "Black Sea Wheat Outlook 2027-28: Diverging Prospects",
+     "source": "Argus Media",
+     "time": "2026-12-16T08:59Z",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYUEtNDBXZGR6WUxsTXhiNTQzcTFPbkJiVlBscW85elBVYW1WY0ZrVFFpa01ILVRwWU1yNFNpZHAtdDlNR1Z2NUxKeEtFellPNXQ0d2hJZTBycmFMNjJrMFpiaEdyUnlaR1F0OGRMUWZRRE9VTHZscjRZTE13MWY0cHlmOFoxS1ZfMlNCNEtkenFHc09fRW1IZTVlN015U2lTcEpyeDlXQQ?oc=5"
     },
     {
-     "title": "Chicago Wheat Hits New Contract Lows as Soybeans Slide and Corn Struggles to Recover",
+     "title": "Grain and Livestock End Lower Except for Wheat: What Drove the Risk Off Selling?",
+     "source": "AgWeb",
+     "time": "2026-12-15T23:47Z",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTVZjcGZqODBXd1g5eG1raFBvemxpM2hUMVRENDlUOWdXQXZ0Z3V0Y1cxVGQ2UXk1N0xJaFA1VDlIS053Y1ZOT0hIUmRvbE10RWtJa0h2VmtWNjZ2YncxV3ZBZlNycFh3ZHpfX3NzVkY5TUhzNU14QU5kVHJjNmt6TnpwdjVGLXVGa2hjNW9oX2hDWEswSXRERmhRVTk?oc=5"
+    },
+    {
+     "title": "Corn Hits a Contract Low and Soybeans Extend Losses as Wheat Recovers in Chicago",
      "source": "AgroLatam",
-     "time": "2026-12-14T21:14Z",
-     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQlRiNHpHQWdQQVQwUXFjSkNRMExqZXlzRF9oYWNaSUsyVGdCWFNpZVZSTXh1bVprVUQ2TURVMVN0U2J1bWp3b0xaNlc0SG9wZkhqaEpKOVVJTnBrTERxYXc2MVRNR08zTldyMmVsLTJkWkhvV2dqbnl3MVdEenJpdUtOU0ZiX0NLQUg4RWhDTVJncXA1MFBMQjVGMm1HVWxmTVhPV0Q2dGotckNWdEFEZ01zNjBqOUFtem9BQw?oc=5"
-    },
-    {
-     "title": "Soybeans Slide as Wheat Makes Fresh Lows While Corn Holds | Monday, Dec. 14, 2026",
-     "source": "Successful Farming",
-     "time": "2026-12-14T20:48Z",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX090Nm9nN082MG5pMHZ2Y2ZUamYtOE1DMWd4VFlBeDRZSTdzWEtEQWxYTDJiTHlhUlpaeXM0R1JJLWdlWjl2UVhEYWF4RExyY09ueXVzZzBHUGF4OG9ONElEUlBCeldBUHpHejJGU19zQndvcUFJZTlqT251dU45d3h4bHBwSFRzZ2dyb3RrQzlFTHBHNkVRVHRDS3NpZG5rSlQ5ZEtpR0IxV2tERWJNMGxpb0kxV00?oc=5"
+     "time": "2026-12-15T23:41Z",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQnBFeF9LQTd0QjhTM3NnbGpHVTNLaktpWmNPUVA1Y05mTDRqNGw4Umdlb0VzWFF5Qlc0MlBsc1ZCLVJvd28tVUtZS3RQX0JNVUpaVi1yc0xfTVpuRnNXWmQzTXVDN1BlRVczMm0xdjlUbWhPUk9pcGh4ZnBYVDNKUGx5ZnNIWFRfZGRBZEJrYVdDRWQyc1NjSXp5RFpnMTk5T2l0dC1jQ2hRQUtpTDlvLXlBUnNXWk0?oc=5"
     }
    ]
   },
@@ -578,27 +576,27 @@
    "contract": "Mar 27",
    "unit": "\u00a2/lb",
    "dp": 2,
-   "last": 90.91,
-   "chg": -0.08,
-   "chg_pct": -0.0879217496428179,
-   "r1w": 1.53,
-   "r1m": 10.0472,
-   "rating": "Buy",
+   "last": 90.42,
+   "chg": 0.15,
+   "chg_pct": 0.16616816218012628,
+   "r1w": -0.8335,
+   "r1m": 11.74,
+   "rating": "Strong buy",
    "trend": "up",
-   "rsi": 70.1583,
+   "rsi": 66.7421,
    "sup": 83.4,
    "res": 95.59,
    "cta_up": null,
-   "cta_dn": 87.5461,
+   "cta_dn": 86.8431,
    "hi52": 95.59,
    "lo52": 68.03,
-   "atr": 1.9706,
+   "atr": 1.9356,
    "mm_net": 70156.0,
    "mm_chg": 12325.0,
    "mm_pct3": 89.4,
    "driver": "new buying",
    "spread": "Mar 27 / May 27",
-   "spread_v": -0.9,
+   "spread_v": -0.82,
    "spread_read": "normal",
    "esr_pace": 0.6246,
    "esr_norm": 0.66238,
@@ -607,39 +605,18 @@
    "esr_unit": "m bales",
    "view": "strongly bullish",
    "conviction": "high",
-   "technical": "Mar 27 trades at 90.91 \u00a2/lb (+1.5% on the week, +10.0% on the month), in an up trend: the daily rating is buy and the weekly buy. RSI is 70 (overbought) and ADX 29 (trending). Nearest support 83.40, resistance 95.59; 52-week range 68.03\u201395.59.",
-   "levels": "Levels to watch: below 87.55 (60-day momentum flip) adds selling; the 83.40\u201395.59 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
-   "flags": [
-    {
-     "tilt": "bear",
-     "text": "RSI 70: overbought"
-    },
-    {
-     "tilt": "neutral",
-     "text": "Weather watch: Sorriso, Mato Grosso"
-    }
-   ],
+   "technical": "Mar 27 trades at 90.42 \u00a2/lb (-0.8% on the week, +11.7% on the month), in an up trend: the daily rating is strong buy and the weekly buy. RSI is 67 and ADX 28 (trending). Nearest support 83.40, resistance 95.59; 52-week range 68.03\u201395.59.",
+   "levels": "Levels to watch: below 86.84 (60-day momentum flip) adds selling; the 83.40\u201395.59 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
+   "flags": [],
    "event": "USDA weekly export sales",
    "event_date": "2026-12-17",
    "oi": null,
    "news": [
     {
-     "title": "Ramkumar, Inventor of Cotton-Based FiberTect, Named a National Academy of Inventors Fellow",
-     "source": "Cotton Grower",
-     "time": "2026-12-14T20:49Z",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNbHBhVno0VksxVk5STnlfdGxuVGFiQkxRNzR2bWgxSWtEeFdTS1ZpaVp0WDBrU0xmUklBcUxnaWh0ODlrckhpZ1BNUENQeUV5aWFKMmNvREIzVnhhYzdHY2M3UXRsbGZFZ2FJYmFQZl9XMG9seWYzcTdVc0lWeU5WMjBZcFdwalZPWWludDBwR0tndnZpRHlqcGstcC1oUEhaRmN0NEp6TTZnMUFkalFlNHZoZnBrTFAweHNLeWdwc25KWklyY1Fsenl3?oc=5"
-    },
-    {
-     "title": "Cotton Stands Out as Prices Rally: Why Wheat, Corn, and Soybean Prices Are Lagging This Week",
-     "source": "Barchart.com",
-     "time": "2026-12-14T20:00Z",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVktkeTk2Y2p3VjNLNld2ZWM2Nk0yUEJaLUN0bUZIclNLM2F5OVZYOGo5QXJOalB5REhRNFd4c0NscU90R2pEQ2lrM2RHb0ZqSmRXQ1hYTEhBZThuM0s2LXVfRmNzZ3JzQVVoTDJRRWctMXFsQjJ3TXRpMjg5WlRKanRDTGpWTndGXzk2NGNxNTFmNzNBUDVJbkFPNjYtSWZCMDBGUDNWdjB5NkxNZGtvRlhYMk5ibmJaakVRajI2UkxoU2UyMlNmelZ4X3J4UQ?oc=5"
-    },
-    {
-     "title": "USDA Raises Cotton Price Forecast As Supplies Tighten",
-     "source": "RFD-TV",
-     "time": "2026-12-14T18:02Z",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTFBqN25qbGVnTTZsTnBTRUl3aHY3S2lBanpQWFRvUnRXcGhudUpWcUFGekJ2WkgwRy10d1F0SjdDb1BaNFhnWllidWNuQVh6aG53SlF5U3BhSWVON1lQYXppbDNsNjVxSzBjSlRvNjFsWW8zbnpmYVRDUEU2RF9IaA?oc=5"
+     "title": "Cotton Heading into Tuesday with Steady Trade",
+     "source": "Nasdaq",
+     "time": "2026-12-15T15:38Z",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5MbGNzSDFGN3pFalVRbnJQWlV0bG9RRW1vUkVMZUhGQ2VSY2tOdWMwMEZPY283OUxnVG5ZQ2xWT0hIQTFUeW9PY05JZ1B4bV9zanR2VTh2YVM1b0ptRUJlbmRXSmthMXVTQkZRR3lJbDU5dlcyS1E?oc=5"
     }
    ]
   },
@@ -650,37 +627,37 @@
    "contract": "Feb 27",
    "unit": "\u00a2/lb",
    "dp": 3,
-   "last": 61.15,
-   "chg": -0.275,
-   "chg_pct": -0.44770044770044776,
-   "r1w": 3.3812,
-   "r1m": 0.2459,
-   "rating": "Buy",
+   "last": 59.7,
+   "chg": -1.45,
+   "chg_pct": -2.3712183156173343,
+   "r1w": 2.5773,
+   "r1m": -2.7291,
+   "rating": "Sell",
    "trend": "down",
-   "rsi": 53.4095,
+   "rsi": 48.3417,
    "sup": 58.55,
-   "res": 62.525,
+   "res": 60.775,
    "cta_up": 61.875,
-   "cta_dn": 60.875,
+   "cta_dn": 59.5062,
    "hi52": 87.425,
    "lo52": 54.925,
-   "atr": 1.8611,
+   "atr": 1.846,
    "mm_net": -49280.0,
    "mm_chg": -417.0,
    "mm_pct3": 2.9,
    "driver": "long liquidation",
    "spread": "Feb 27 / Apr 27",
-   "spread_v": -9.575,
+   "spread_v": -9.8,
    "spread_read": "wide vs history",
    "esr_pace": null,
    "esr_norm": null,
    "esr_proj": null,
    "esr_usda": null,
    "esr_unit": null,
-   "view": "neutral",
+   "view": "mildly bearish",
    "conviction": "low",
-   "technical": "Feb 27 trades at 61.150 \u00a2/lb (+3.4% on the week, +0.2% on the month), in a down trend: the daily rating is buy and the weekly sell. RSI is 53 and ADX 25 (weak trend). Nearest support 58.550, resistance 62.525; 52-week range 54.925\u201387.425.",
-   "levels": "Levels to watch: a close above 61.875 (20-day breakout high) would bring trend-follower buying; below 60.875 (20-day momentum flip) adds selling; the 58.550\u201362.525 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
+   "technical": "Feb 27 trades at 59.700 \u00a2/lb (+2.6% on the week, -2.7% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 48 and ADX 24 (weak trend). Nearest support 58.550, resistance 60.775; 52-week range 54.925\u201387.425.",
+   "levels": "Levels to watch: a close above 61.875 (20-day breakout high) would bring trend-follower buying; below 59.506 (20-day momentum flip) adds selling; the 58.550\u201360.775 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
    "flags": [
     {
      "tilt": "bull",
@@ -688,7 +665,7 @@
     },
     {
      "tilt": "neutral",
-     "text": "Realized vol high (40%, 90th pct)"
+     "text": "Realized vol high (41%, 90th pct)"
     }
    ],
    "event": "USDA weekly export sales",
@@ -701,22 +678,22 @@
    },
    "news": [
     {
+     "title": "Hogs Falls Back on Tuesday with Pork Pressure",
+     "source": "Nasdaq",
+     "time": "2026-12-16T00:54Z",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ISlE0el84MTFkaUhHZ25JX2kxd19mS0ktVkVCRVlLZE1fZ2xiREFCYlMxSVdpMFMyM0NLRTVkS3RNRmF5R284THByNXQzT0w5WTZSdGpCNFF3dkZ0UDlnaVFIeEdiUzl4VV9POVFVVDBHUDNuazhrMw?oc=5"
+    },
+    {
+     "title": "Live Cattle futures held near $220 as feeders and hogs fell.",
+     "source": "CME Group",
+     "time": "2026-12-15T23:42Z",
+     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNRkJBTlBTMmV0aWdzVGhZMmV4cHB1NHdGUGhwbVBmVkhSZ1R4Vm9zU1pNRnFSMy0wOTBQbUNycXUzMXlzMFEwZklFYWtIaTliNTU1NjJNN0ZZdFRQSHdLRFMxcjE4dmIxdXU1bndfRWg4M05VNFZjMHg2X2FIaEhneGdOdHRUVUpyNk9JU1pOR2JFXzltanlaT0lralJ2NjdWTWM4eXNoRnBLajBOUDBvaEVZbkFpb3RwN2NQNDRnbHlncjVBcUJweHdsbWNXeFd4bExhc3JZYmlzelhmcFJqVzl0UXcxdnBEaTlWY09zbTA2SmlLZ3dCcDFnVVZkUW90?oc=5"
+    },
+    {
      "title": "Pork productivity raises the stakes for demand",
      "source": "National Hog Farmer",
-     "time": "2026-12-15T13:54Z",
+     "time": "2026-12-15T13:57Z",
      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUFRRY2s3VXpPa2w4cldnY2o1V0JDRDdMamxCakVLUHZ1TTlrX3BSTmc3YUo2SXlKWUM2Ry1Dc0dhNVNUZ1RBUVcwcXByZjAzQjdxQ29TYk5BN3pkclg3VjBfV2pOYVQweWVhVzc4b0pReTRZZXVUQzhHWWxnTEd1MUs4eTJnMzZYR3hRc3ZYc2I5U2pMUlJn?oc=5"
-    },
-    {
-     "title": "Hogs Posting Mostly Lower Monday Trade",
-     "source": "Nasdaq",
-     "time": "2026-12-14T19:35Z",
-     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE54Njd1aVl1LS1YZnFlT0pSc1VWTDFNOWlKT0FRWm5ZYl9mamJDV3VfMkROaXRoekVxUzJVSHBJcGc3c01RZTIzcmt0cFdidU9tbE5LUm5UdzE3UFlYeWtBcTV2ZkwtVGlUMTAxQ0JjMkZVa0FGNV8xa3BR?oc=5"
-    },
-    {
-     "title": "Hogs Look to New Week Following Gains",
-     "source": "Nasdaq",
-     "time": "2026-12-14T15:03Z",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE11UjJrMnFyMERHNTZFZHJwU2FWMnhoNVZMcEZpa0VEMEhha01PY1N4V0NPNENXbWVzazNMbi1TVWlxd1hkc2RZRVQ3V09ISmptd2RIYVBNUGRtOG8xWDRTR3Z0RF94M1IyUENCVHZmNGNMTmRo?oc=5"
     }
    ]
   },
@@ -727,27 +704,27 @@
    "contract": "Feb 27",
    "unit": "\u00a2/lb",
    "dp": 3,
-   "last": 220.25,
-   "chg": 0.875,
-   "chg_pct": 0.39886039886039887,
-   "r1w": -0.8776,
-   "r1m": -1.211,
-   "rating": "Sell",
+   "last": 220.1,
+   "chg": -0.15,
+   "chg_pct": -0.0681044267877412,
+   "r1w": 0.1137,
+   "r1m": -2.0907,
+   "rating": "Strong sell",
    "trend": "down",
-   "rsi": 41.643,
+   "rsi": 41.3368,
    "sup": 217.8,
    "res": 226.6,
-   "cta_up": 223.5573,
+   "cta_up": 223.5245,
    "cta_dn": 214.0,
    "hi52": 245.9,
    "lo52": 212.75,
-   "atr": 3.1999,
+   "atr": 3.1981,
    "mm_net": 36702.0,
    "mm_chg": -9281.0,
    "mm_pct3": 8.0,
    "driver": "fresh shorting",
    "spread": "Dec 26 / Feb 27",
-   "spread_v": -3.25,
+   "spread_v": -3.425,
    "spread_read": "normal",
    "esr_pace": null,
    "esr_norm": null,
@@ -756,8 +733,8 @@
    "esr_unit": null,
    "view": "mildly bearish",
    "conviction": "low",
-   "technical": "Feb 27 trades at 220.250 \u00a2/lb (-0.9% on the week, -1.2% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 42 and ADX 22 (weak trend). Nearest support 217.800, resistance 226.600; 52-week range 212.750\u2013245.900.",
-   "levels": "Levels to watch: a close above 223.557 (100-day average) would bring trend-follower buying; below 214.000 (55-day breakout low) adds selling; the 217.800\u2013226.600 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
+   "technical": "Feb 27 trades at 220.100 \u00a2/lb (+0.1% on the week, -2.1% on the month), in a down trend: the daily rating is strong sell and the weekly sell. RSI is 41 and ADX 23 (weak trend). Nearest support 217.800, resistance 226.600; 52-week range 212.750\u2013245.900.",
+   "levels": "Levels to watch: a close above 223.524 (100-day average) would bring trend-follower buying; below 214.000 (55-day breakout low) adds selling; the 217.800\u2013226.600 band is the immediate range. Next catalysts: USDA weekly export sales Dec 17; USDA weekly export sales Dec 24; USDA weekly export sales Dec 31.",
    "flags": [],
    "event": "USDA weekly export sales",
    "event_date": "2026-12-17",
@@ -769,22 +746,22 @@
    },
    "news": [
     {
-     "title": "Cattle Hold onto Monday Gains but Pulls Back from Highs",
-     "source": "Nasdaq",
-     "time": "2026-12-15T00:45Z",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ELVpNWm5LdEtJbUJQQVlOeXBvQW5PUm5oWS1KWTlaSjFJMERCY2RSZ1NFalhKU3VVM2Z3aGI5LU5remgyLXZmSV82bVlmYzYzQ0xxcGV0VWFFaVAzRDVObnd4VkdIWVdkcFRmNEU1QXJWZmxjdjdfMFZYTEN0UQ?oc=5"
+     "title": "Live Cattle futures held near $220 as feeders and hogs fell.",
+     "source": "CME Group",
+     "time": "2026-12-15T23:42Z",
+     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNRkJBTlBTMmV0aWdzVGhZMmV4cHB1NHdGUGhwbVBmVkhSZ1R4Vm9zU1pNRnFSMy0wOTBQbUNycXUzMXlzMFEwZklFYWtIaTliNTU1NjJNN0ZZdFRQSHdLRFMxcjE4dmIxdXU1bndfRWg4M05VNFZjMHg2X2FIaEhneGdOdHRUVUpyNk9JU1pOR2JFXzltanlaT0lralJ2NjdWTWM4eXNoRnBLajBOUDBvaEVZbkFpb3RwN2NQNDRnbHlncjVBcUJweHdsbWNXeFd4bExhc3JZYmlzelhmcFJqVzl0UXcxdnBEaTlWY09zbTA2SmlLZ3dCcDFnVVZkUW90?oc=5"
     },
     {
-     "title": "Grains Lower Except Corn on Dollar, G20 and Farm Bill: Cattle Bounce",
-     "source": "AgWeb",
-     "time": "2026-12-14T23:34Z",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZGZCRzJfNDhTbTBZMTZFdkp3bHlfZHU5dmQtLVA4aXp1c0RkTk1mcGZ1YU5WR00xZ2w5aWc3M296RmF3NkN2a1dVZThXcmk4Q3RjUEp3bTl2T01Wc1h6Y1R1STRES1p6YktwQnJSTElqemwwNFFpYkVVNmJjeEdKRmFIckZjV1NqYkQ0ZDh1OTFCRkR4X0p0ag?oc=5"
+     "title": "Dollar Tops 106 as Grain and Cattle Markets Search for a Story",
+     "source": "American Ag Network",
+     "time": "2026-12-15T20:26Z",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN3FibGhCS1hrLWsyUWpXSFk1TXdwZkthNmxhRHdiWlNYSS10OXZwWWJYNURnTnRGSEJWT254YXFROVJQcnFGM2toMW5wSG9qa3V6MmEyVEstdlFnT3hleElXU1NkYkRwM0ljR3k4b1Qtc3VfZG4yNE1vY3ZsWlNvLTdkNXl2OU83eDIwVkJtTGlZNFNEaWxkcmFka191UzQ5cmhfaHMwOHd5TXU5?oc=5"
     },
     {
-     "title": "Cattle futures mixed to start the week",
+     "title": "Diesel price spike adds to Iowa cattle producer\u2019s expenses",
      "source": "Brownfield Ag News",
-     "time": "2026-12-14T22:52Z",
-     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQS03Y29JeTlRX1AxdGVpdG94MnR5S3NyZ2xCWWdXTzRHSVptQkwwTGNGa1ZUZC05X2JmTFJXM1lnbTQxX01kYmhUU25iV2IyOTk0RHRQZlp1MDZsWlR5MG1IWlRKeUlTb21vWnh6UkxzUEpyQ2JHUWJhU3BMYnBtelR3?oc=5"
+     "time": "2026-12-15T16:04Z",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTi1rYjFSckc4TnQ4SHM0bVowaC0wazVXeUlVUkJ0aUtRNnNQNlV5RUFLc2xkTUFvQ3VLOGZvc2hRWkpnOHBaeW55ZFlVaTlRWXJZcWpTSmZkdjlRaGs4U2g5OVJQQktsclVrOUREeXZzMTlueVZrZDFETUF3d0dFM2lkN05pV2xGaVVoanVUT3o5dkx3WkJJ?oc=5"
     }
    ]
   },
@@ -795,27 +772,27 @@
    "contract": "Jan 27",
    "unit": "\u00a2/lb",
    "dp": 3,
-   "last": 321.7,
-   "chg": 0.725,
-   "chg_pct": 0.22587428927486566,
-   "r1w": -1.5154,
-   "r1m": -3.0075,
-   "rating": "Sell",
+   "last": 319.975,
+   "chg": -1.725,
+   "chg_pct": -0.5362138638483058,
+   "r1w": -1.4931,
+   "r1m": -4.5848,
+   "rating": "Strong sell",
    "trend": "down",
-   "rsi": 42.4034,
-   "sup": 320.7,
+   "rsi": 40.6683,
+   "sup": 313.6,
    "res": 325.1,
-   "cta_up": 323.2033,
+   "cta_up": 323.1428,
    "cta_dn": 312.05,
    "hi52": 366.425,
    "lo52": 296.7,
-   "atr": 6.0205,
+   "atr": 5.9869,
    "mm_net": 3669.0,
    "mm_chg": -3887.0,
    "mm_pct3": 13.8,
    "driver": "fresh shorting",
    "spread": "Jan 27 / Mar 27",
-   "spread_v": 4.25,
+   "spread_v": 4.4,
    "spread_read": "tight (inverted vs history)",
    "esr_pace": null,
    "esr_norm": null,
@@ -824,8 +801,8 @@
    "esr_unit": null,
    "view": "neutral",
    "conviction": "low",
-   "technical": "Jan 27 trades at 321.700 \u00a2/lb (-1.5% on the week, -3.0% on the month), in a down trend: the daily rating is sell and the weekly neutral. RSI is 42 and ADX 18 (range-bound). Nearest support 320.700, resistance 325.100; 52-week range 296.700\u2013366.425.",
-   "levels": "Levels to watch: a close above 323.203 (100-day average) would bring trend-follower buying; below 312.050 (55-day breakout low) adds selling; the 320.700\u2013325.100 band is the immediate range. Next catalysts: Feeder cattle Jan 27: last trading day (settles to CME Feeder Index) Jan 28.",
+   "technical": "Jan 27 trades at 319.975 \u00a2/lb (-1.5% on the week, -4.6% on the month), in a down trend: the daily rating is strong sell and the weekly neutral. RSI is 41 and ADX 18 (range-bound). Nearest support 313.600, resistance 325.100; 52-week range 296.700\u2013366.425.",
+   "levels": "Levels to watch: a close above 323.143 (100-day average) would bring trend-follower buying; below 312.050 (55-day breakout low) adds selling; the 313.600\u2013325.100 band is the immediate range. Next catalysts: Feeder cattle Jan 27: last trading day (settles to CME Feeder Index) Jan 28.",
    "flags": [],
    "event": "Feeder cattle Jan 27: last trading day (settles to CME Feeder Index)",
    "event_date": "2027-01-28",
@@ -837,22 +814,22 @@
    },
    "news": [
     {
-     "title": "Cattle Hold onto Monday Gains but Pulls Back from Highs",
-     "source": "Nasdaq",
-     "time": "2026-12-15T00:45Z",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ELVpNWm5LdEtJbUJQQVlOeXBvQW5PUm5oWS1KWTlaSjFJMERCY2RSZ1NFalhKU3VVM2Z3aGI5LU5remgyLXZmSV82bVlmYzYzQ0xxcGV0VWFFaVAzRDVObnd4VkdIWVdkcFRmNEU1QXJWZmxjdjdfMFZYTEN0UQ?oc=5"
+     "title": "Live Cattle futures held near $220 as feeders and hogs fell.",
+     "source": "CME Group",
+     "time": "2026-12-15T23:42Z",
+     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNRkJBTlBTMmV0aWdzVGhZMmV4cHB1NHdGUGhwbVBmVkhSZ1R4Vm9zU1pNRnFSMy0wOTBQbUNycXUzMXlzMFEwZklFYWtIaTliNTU1NjJNN0ZZdFRQSHdLRFMxcjE4dmIxdXU1bndfRWg4M05VNFZjMHg2X2FIaEhneGdOdHRUVUpyNk9JU1pOR2JFXzltanlaT0lralJ2NjdWTWM4eXNoRnBLajBOUDBvaEVZbkFpb3RwN2NQNDRnbHlncjVBcUJweHdsbWNXeFd4bExhc3JZYmlzelhmcFJqVzl0UXcxdnBEaTlWY09zbTA2SmlLZ3dCcDFnVVZkUW90?oc=5"
     },
     {
-     "title": "Grains Lower Except Corn on Dollar, G20 and Farm Bill: Cattle Bounce",
-     "source": "AgWeb",
-     "time": "2026-12-14T23:34Z",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZGZCRzJfNDhTbTBZMTZFdkp3bHlfZHU5dmQtLVA4aXp1c0RkTk1mcGZ1YU5WR00xZ2w5aWc3M296RmF3NkN2a1dVZThXcmk4Q3RjUEp3bTl2T01Wc1h6Y1R1STRES1p6YktwQnJSTElqemwwNFFpYkVVNmJjeEdKRmFIckZjV1NqYkQ0ZDh1OTFCRkR4X0p0ag?oc=5"
+     "title": "Dollar Tops 106 as Grain and Cattle Markets Search for a Story",
+     "source": "American Ag Network",
+     "time": "2026-12-15T20:26Z",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN3FibGhCS1hrLWsyUWpXSFk1TXdwZkthNmxhRHdiWlNYSS10OXZwWWJYNURnTnRGSEJWT254YXFROVJQcnFGM2toMW5wSG9qa3V6MmEyVEstdlFnT3hleElXU1NkYkRwM0ljR3k4b1Qtc3VfZG4yNE1vY3ZsWlNvLTdkNXl2OU83eDIwVkJtTGlZNFNEaWxkcmFka191UzQ5cmhfaHMwOHd5TXU5?oc=5"
     },
     {
-     "title": "Cattle futures mixed to start the week",
+     "title": "Diesel price spike adds to Iowa cattle producer\u2019s expenses",
      "source": "Brownfield Ag News",
-     "time": "2026-12-14T22:52Z",
-     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQS03Y29JeTlRX1AxdGVpdG94MnR5S3NyZ2xCWWdXTzRHSVptQkwwTGNGa1ZUZC05X2JmTFJXM1lnbTQxX01kYmhUU25iV2IyOTk0RHRQZlp1MDZsWlR5MG1IWlRKeUlTb21vWnh6UkxzUEpyQ2JHUWJhU3BMYnBtelR3?oc=5"
+     "time": "2026-12-15T16:04Z",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTi1rYjFSckc4TnQ4SHM0bVowaC0wazVXeUlVUkJ0aUtRNnNQNlV5RUFLc2xkTUFvQ3VLOGZvc2hRWkpnOHBaeW55ZFlVaTlRWXJZcWpTSmZkdjlRaGs4U2g5OVJQQktsclVrOUREeXZzMTlueVZrZDFETUF3d0dFM2lkN05pV2xGaVVoanVUT3o5dkx3WkJJ?oc=5"
     }
    ]
   },
@@ -860,24 +837,24 @@
    "sym": "DC",
    "name": "Class III milk",
    "group": "dairy",
-   "contract": "Dec 26",
+   "contract": "Jan 27",
    "unit": "$/cwt",
    "dp": 2,
-   "last": 17.21,
-   "chg": -0.03,
-   "chg_pct": -0.17401392111368907,
-   "r1w": 0.7022,
-   "r1m": 0.0581,
-   "rating": "Buy",
-   "trend": "mixed",
-   "rsi": 54.0565,
-   "sup": 17.2,
-   "res": 17.3,
+   "last": 16.83,
+   "chg": -0.06,
+   "chg_pct": -0.35523978685612795,
+   "r1w": 1.2026,
+   "r1m": 0.8993,
+   "rating": "Neutral",
+   "trend": "down",
+   "rsi": 50.2385,
+   "sup": 16.68,
+   "res": 16.9,
    "cta_up": 17.4629,
    "cta_dn": 17.001,
-   "hi52": 18.42,
-   "lo52": 15.56,
-   "atr": 0.2315,
+   "hi52": 17.9,
+   "lo52": 15.92,
+   "atr": 0.2699,
    "mm_net": -4369.0,
    "mm_chg": -47.0,
    "mm_pct3": 20.8,
@@ -892,8 +869,8 @@
    "esr_unit": null,
    "view": "bearish",
    "conviction": "medium",
-   "technical": "Dec 26 trades at 17.21 $/cwt (+0.7% on the week, +0.1% on the month), in a mixed trend: the daily rating is buy and the weekly neutral. RSI is 54 and ADX 8 (range-bound). Nearest support 17.20, resistance 17.30; 52-week range 15.56\u201318.42.",
-   "levels": "Levels to watch: a close above 17.46 (200-day average) would bring trend-follower buying; below 17.00 (50-day average) adds selling; the 17.20\u201317.30 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Jan 6; USDA class & component milk prices (DC/GDK settle) Feb 3; USDA class & component milk prices (DC/GDK settle) Mar 3.",
+   "technical": "Jan 27 trades at 16.83 $/cwt (+1.2% on the week, +0.9% on the month), in a down trend: the daily rating is neutral and the weekly sell. RSI is 50 and ADX 9 (range-bound). Nearest support 16.68, resistance 16.90; 52-week range 15.92\u201317.90.",
+   "levels": "Levels to watch: a close above 17.46 (200-day average) would bring trend-follower buying; below 17.00 (50-day average) adds selling; the 16.68\u201316.90 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Jan 6; USDA class & component milk prices (DC/GDK settle) Feb 3; USDA class & component milk prices (DC/GDK settle) Mar 3.",
    "flags": [],
    "event": "USDA class & component milk prices (DC/GDK settle)",
    "event_date": "2027-01-06",
@@ -905,10 +882,16 @@
    },
    "news": [
     {
-     "title": "Golden Era or Tightrope? What CoBank's 2027 Dairy Outlook Really Means for Your Operation",
-     "source": "Dairy Herd",
-     "time": "2026-12-14T14:37Z",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjZWVUJFdUlpR1k3TW1FR2lwZGxia1cxYi1xRzU0ZGVfN3ctTGtEOHRPV1B6UDliQkhvTVZweVBERXJmeHlSWHBrMmh2RGxhcXY3aTZ6ekRLNHR0TW1UcGFuYU5FQmNtZ0c5MWk1aGdGbXBwdG1aVG8wUlhQb0RsUHpXOWlKbDBhbWc4cUlnT0tHckZ2R3RqSkt3VktuM2JSMTEtTzhFdjRHMzJYTk5iSmNiazE?oc=5"
+     "title": "Cheese blocks, barrels and nonfat dry milk decline Tuesday at CME",
+     "source": "Brownfield Ag News",
+     "time": "2026-12-15T18:46Z",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaFNwMGtZZ2JSeGxaRTBGZlFuelhMTXR6Q1hQazFDa2c1MnhPdlYxbF94ckx2c3kxY3VXODNvUzJ4aG1pcEctdkprbGdXR0lPaC1sUjMwZEFwZ2pCU1A0S0xGRHJqOGs4T21Ub1ZDU0RwZlZxNmM2eDcxeDlkOGh4OTlCX3gteEM5SHBtYTdtWXlvb3FZTzUwdWEzTUdzVGY0?oc=5"
+    },
+    {
+     "title": "Fewer U.S. Dairy Farms Are Producing More Milk. Is Your Milk Marketing Plan Keeping Up?",
+     "source": "Successful Farming",
+     "time": "2026-12-15T17:52Z",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRmdvMHdXbElTS2tBTUpjZW91dm92R080TGM0TjhIU1ZLVlduZVMtMFN2T3gxUXFYSHhVZVVaYkpGanJqNWNMTFVZcTI2U0VveGJwWEtOaWJNVmplUnVZYzJGUHVIOURZZVdKQ2thMzFwM25EUVNLd1RkRFBqWk1WSTNQdzF5QVNJekd6RTlUYUd4cXpLbjJXX0xQUFBkakdPVEFMT0dScnN2UXNCRU4wTlVhSzQwbHhodUlPSHhn?oc=5"
     }
    ]
   },
@@ -919,21 +902,21 @@
    "contract": "Dec 26",
    "unit": "$/cwt",
    "dp": 2,
-   "last": 20.15,
-   "chg": 0.0,
-   "chg_pct": 0.0,
-   "r1w": 1.4092,
-   "r1m": -0.4938,
+   "last": 20.1,
+   "chg": -0.05,
+   "chg_pct": -0.24813895781637715,
+   "r1w": 0.6006,
+   "r1m": -0.0994,
    "rating": "Buy",
    "trend": "up",
-   "rsi": 58.9891,
+   "rsi": 56.4574,
    "sup": 19.87,
    "res": 20.41,
    "cta_up": 20.15,
-   "cta_dn": 20.036,
+   "cta_dn": 20.0346,
    "hi52": 20.75,
    "lo52": 16.05,
-   "atr": 0.0938,
+   "atr": 0.0907,
    "mm_net": 1649.0,
    "mm_chg": -188.0,
    "mm_pct3": 93.9,
@@ -948,8 +931,8 @@
    "esr_unit": null,
    "view": "bullish",
    "conviction": "medium",
-   "technical": "Dec 26 trades at 20.15 $/cwt (+1.4% on the week, -0.5% on the month), in an up trend: the daily rating is buy and the weekly strong buy. RSI is 59 and ADX 11 (range-bound). Nearest support 19.87, resistance 20.41; 52-week range 16.05\u201320.75.",
-   "levels": "Levels to watch: a close above 20.15 (20-day breakout high) would bring trend-follower buying; below 20.04 (50-day average) adds selling; the 19.87\u201320.41 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Jan 6; USDA class & component milk prices (DC/GDK settle) Feb 3; USDA class & component milk prices (DC/GDK settle) Mar 3.",
+   "technical": "Dec 26 trades at 20.10 $/cwt (+0.6% on the week, -0.1% on the month), in an up trend: the daily rating is buy and the weekly strong buy. RSI is 56 and ADX 11 (range-bound). Nearest support 19.87, resistance 20.41; 52-week range 16.05\u201320.75.",
+   "levels": "Levels to watch: a close above 20.15 (20-day breakout high) would bring trend-follower buying; below 20.03 (50-day average) adds selling; the 19.87\u201320.41 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Jan 6; USDA class & component milk prices (DC/GDK settle) Feb 3; USDA class & component milk prices (DC/GDK settle) Mar 3.",
    "flags": [
     {
      "tilt": "bear",
@@ -966,19 +949,25 @@
    },
    "news": [
     {
-     "title": "Golden Era or Tightrope? What CoBank's 2027 Dairy Outlook Really Means for Your Operation",
-     "source": "Dairy Herd",
-     "time": "2026-12-14T14:37Z",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjZWVUJFdUlpR1k3TW1FR2lwZGxia1cxYi1xRzU0ZGVfN3ctTGtEOHRPV1B6UDliQkhvTVZweVBERXJmeHlSWHBrMmh2RGxhcXY3aTZ6ekRLNHR0TW1UcGFuYU5FQmNtZ0c5MWk1aGdGbXBwdG1aVG8wUlhQb0RsUHpXOWlKbDBhbWc4cUlnT0tHckZ2R3RqSkt3VktuM2JSMTEtTzhFdjRHMzJYTk5iSmNiazE?oc=5"
+     "title": "Cheese blocks, barrels and nonfat dry milk decline Tuesday at CME",
+     "source": "Brownfield Ag News",
+     "time": "2026-12-15T18:46Z",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaFNwMGtZZ2JSeGxaRTBGZlFuelhMTXR6Q1hQazFDa2c1MnhPdlYxbF94ckx2c3kxY3VXODNvUzJ4aG1pcEctdkprbGdXR0lPaC1sUjMwZEFwZ2pCU1A0S0xGRHJqOGs4T21Ub1ZDU0RwZlZxNmM2eDcxeDlkOGh4OTlCX3gteEM5SHBtYTdtWXlvb3FZTzUwdWEzTUdzVGY0?oc=5"
+    },
+    {
+     "title": "Fewer U.S. Dairy Farms Are Producing More Milk. Is Your Milk Marketing Plan Keeping Up?",
+     "source": "Successful Farming",
+     "time": "2026-12-15T17:52Z",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRmdvMHdXbElTS2tBTUpjZW91dm92R080TGM0TjhIU1ZLVlduZVMtMFN2T3gxUXFYSHhVZVVaYkpGanJqNWNMTFVZcTI2U0VveGJwWEtOaWJNVmplUnVZYzJGUHVIOURZZVdKQ2thMzFwM25EUVNLd1RkRFBqWk1WSTNQdzF5QVNJekd6RTlUYUd4cXpLbjJXX0xQUFBkakdPVEFMT0dScnN2UXNCRU4wTlVhSzQwbHhodUlPSHhn?oc=5"
     }
    ]
   }
  ],
  "crush": {
-  "crush": 1.125,
-  "oil_share": 44.8,
-  "crush_pct10": 45.12922465208747,
-  "share_pct10": 75.82504970178925,
+  "crush": 1.093,
+  "oil_share": 44.3,
+  "crush_pct10": 43.30019880715706,
+  "share_pct10": 73.08151093439363,
   "crush_med10": 1.204,
   "share_med10": 38.6,
   "seasonal": [
@@ -1000,87 +989,87 @@
   {
    "name": "Soybean / corn price ratio",
    "unit": "ratio",
-   "now": 2.818,
-   "pct10": 93.99602385685884,
+   "now": 2.795,
+   "pct10": 91.72962226640159,
    "med10": 2.489,
-   "chg_20d": 0.054
+   "chg_20d": 0.057
   },
   {
    "name": "Chicago wheat \u2212 corn",
    "unit": "\u00a2/bu",
-   "now": 111.5,
-   "pct10": 41.6699801192843,
+   "now": 119.0,
+   "pct10": 45.12922465208747,
    "med10": 131.75,
-   "chg_20d": -36.25
+   "chg_20d": -19.25
   },
   {
    "name": "KC HRW \u2212 Chicago SRW",
    "unit": "\u00a2/bu",
-   "now": 45.5,
-   "pct10": 79.32405566600397,
+   "now": 44.75,
+   "pct10": 79.20477137176938,
    "med10": 5.5,
-   "chg_20d": 10.0
+   "chg_20d": 12.75
   },
   {
    "name": "Soybean oil / meal value",
    "unit": "ratio",
-   "now": 0.812,
-   "pct10": 75.82504970178925,
+   "now": 0.796,
+   "pct10": 73.08151093439363,
    "med10": 0.63,
-   "chg_20d": -0.155
+   "chg_20d": -0.134
   },
   {
    "name": "Feeder \u2212 live cattle",
    "unit": "\u00a2/lb",
-   "now": 104.7,
-   "pct10": 86.99801192842942,
+   "now": 103.3,
+   "pct10": 86.52087475149105,
    "med10": 35.825,
-   "chg_20d": -13.675
+   "chg_20d": -13.75
   },
   {
    "name": "Live cattle \u2212 lean hogs",
    "unit": "\u00a2/lb",
-   "now": 155.85,
-   "pct10": 97.29622266401591,
-   "med10": 56.825,
-   "chg_20d": -9.35
+   "now": 156.975,
+   "pct10": 97.61431411530815,
+   "med10": 56.85,
+   "chg_20d": -8.0
   }
  ],
  "general_news": [],
  "macro": {
   "view": "headwind",
   "score": -6,
-  "summary": "Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates +; dollar \u2212; brl \u2212; mxn \u2212; risk \u2212; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +10.1%; weakest: Orange juice -13.9%. Key releases ahead: US Core PPI m/m (12-15 8:30 AM ET); US PPI m/m (12-15 8:30 AM ET); US Core Retail Sales m/m (12-16 8:30 AM ET); US Retail Sales m/m (12-16 8:30 AM ET).",
+  "summary": "Macro backdrop for ags: headwind (score -6 across rates, dollar, Brazil real, risk, energy, China, breadth). rates +; dollar \u2212; brl \u2212; mxn \u2212; risk \u2212; energy \u2212; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +11.7%; weakest: Orange juice -14.5%. Key releases ahead: US Core Retail Sales m/m (12-16 8:30 AM ET); US Retail Sales m/m (12-16 8:30 AM ET).",
   "sections": [
    {
     "title": "Rates",
     "score": 1,
-    "text": "US 10-year 4.86% (-29 bp in a month), 2-year 4.72% (-16 bp); 2s10s curve +14 bp (-13 bp in a month). Falling yields ease funding costs and support commodity investment flows. T-bill yield 4.28% sets the cost of carrying inventory."
+    "text": "US 10-year 4.84% (-31 bp in a month), 2-year 4.67% (-21 bp); 2s10s curve +17 bp (-10 bp in a month). Falling yields ease funding costs and support commodity investment flows. T-bill yield 4.27% sets the cost of carrying inventory."
    },
    {
     "title": "Dollar & farm currencies",
     "score": -2,
-    "text": "Dollar index 106.02 (+2.5% in a month, +7.9% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.807 (+2.9% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.688 (+0.3%); USD/MXN 19.85 (+6.8%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
+    "text": "Dollar index 106.33 (+2.7% in a month, +8.2% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.788 (+2.2% in a month): a weaker real encourages Brazilian farmer selling of soybeans, corn, sugar, coffee and cotton, pressuring world prices. USD/CNY 6.701 (+0.4%); USD/MXN 19.90 (+7.4%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
    },
    {
     "title": "Risk appetite",
     "score": -1,
-    "text": "S&P 500 -7.6% in a month (+2.0% YTD); VIX 23.5. Risk-off: funds tend to cut commodity length along with equities. "
+    "text": "S&P 500 -8.8% in a month (+0.7% YTD); VIX 24.6. Risk-off: funds tend to cut commodity length along with equities. "
    },
    {
     "title": "Energy",
     "score": -1,
-    "text": "WTI 76.64 $/bbl (-12.2% in a month), Brent 82.46, ULSD 3.165 $/gal (-24.0%), natural gas 3.91 (+8.5%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. "
+    "text": "WTI 77.03 $/bbl (-8.8% in a month), Brent 82.79, ULSD 3.124 $/gal (-21.9%), natural gas 3.94 (+12.4%). Lower crude weighs on soybean oil and corn through biofuel margins and on cotton via cheaper polyester. Natural gas drives nitrogen fertilizer costs for next year's corn. "
    },
    {
     "title": "China & industrial demand",
     "score": -1,
-    "text": "Copper -15.0% in a month, Shanghai Composite -0.2%, Hang Seng -6.4%, yuan -0.3% vs USD. Soft China/industrial signals point to weaker import demand. "
+    "text": "Copper -12.9% in a month, Shanghai Composite +0.5%, Hang Seng -7.6%, yuan -0.4% vs USD. Soft China/industrial signals point to weaker import demand. "
    },
    {
     "title": "Commodity breadth",
     "score": -1,
-    "text": "6 of 33 commodities trade above their 50-day average (18%); S&P GSCI -10.2% in a month; gold -5.7%. "
+    "text": "5 of 33 commodities trade above their 50-day average (15%); S&P GSCI -9.0% in a month; gold -5.4%. "
    }
   ],
   "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context."
@@ -1088,130 +1077,110 @@
  "macro_numbers": [
   {
    "name": "S&P 500 futures",
-   "last": 7027.75,
-   "d1": 0.5148925519362191,
-   "m1": -7.322299881313466,
+   "last": 6938.25,
+   "d1": 0.5689230323235206,
+   "m1": -6.731415512837746,
    "kind": "price",
-   "time": "2026-12-15 14:00 UTC"
+   "time": "2026-12-16 11:31 UTC"
   },
   {
    "name": "S&P 500",
-   "last": 6984.58,
-   "d1": -1.1546555315973817,
-   "m1": -7.631778798034395,
+   "last": 6893.46,
+   "d1": -1.3045892108872637,
+   "m1": -8.8368036264311,
    "kind": "price",
-   "time": "2026-12-14 21:53 UTC"
+   "time": "2026-12-15 21:34 UTC"
   },
   {
    "name": "VIX",
-   "last": 23.46,
-   "d1": -4.672899560465038,
-   "m1": 21.55440895018934,
+   "last": 24.57,
+   "d1": -0.16253803071721862,
+   "m1": 7.245744930790132,
    "kind": "price",
-   "time": "2026-12-15 13:55 UTC"
+   "time": "2026-12-16 11:26 UTC"
   },
   {
    "name": "US 10-year",
-   "last": 4.869,
-   "d1": 0.9999794006347429,
-   "m1": -28.499980545043968,
+   "last": 4.839,
+   "d1": -2.000020599365193,
+   "m1": -31.499980545043904,
    "kind": "yield",
-   "time": "2026-12-15 13:56 UTC"
+   "time": "2026-12-15 19:59 UTC"
   },
   {
    "name": "US dollar index",
-   "last": 106.019,
-   "d1": 0.09346849770217602,
-   "m1": 2.5229632003645364,
+   "last": 106.335,
+   "d1": 0.3918068714396483,
+   "m1": 2.689518943664493,
    "kind": "price",
-   "time": "2026-12-15 14:01 UTC"
+   "time": "2026-12-16 11:31 UTC"
   },
   {
    "name": "EUR/USD",
-   "last": 1.0742,
-   "d1": -0.39803333085369763,
-   "m1": -2.7891987283148456,
+   "last": 1.0705,
+   "d1": -0.3557247214095116,
+   "m1": -2.9013675870018907,
    "kind": "price",
-   "time": "2026-12-15 14:10 UTC"
+   "time": "2026-12-16 11:40 UTC"
   },
   {
    "name": "USD/BRL",
-   "last": 5.8069,
-   "d1": 1.096818881154804,
-   "m1": 2.946445309802126,
+   "last": 5.788,
+   "d1": 0.3223884603658078,
+   "m1": 2.17483104933045,
    "kind": "price",
-   "time": "2026-12-15 14:11 UTC"
+   "time": "2026-12-16 11:39 UTC"
   },
   {
    "name": "USD/CNY",
-   "last": 6.6884,
-   "d1": 0.1542338499182172,
-   "m1": 0.26984674000558595,
+   "last": 6.7009,
+   "d1": 0.34141283489579344,
+   "m1": 0.44820860692855735,
    "kind": "price",
-   "time": "2026-12-15 14:08 UTC"
+   "time": "2026-12-16 11:36 UTC"
   },
   {
    "name": "WTI crude",
-   "last": 76.64,
-   "d1": -1.135186637221186,
-   "m1": -12.200711196960123,
+   "last": 77.03,
+   "d1": 1.2486831573097268,
+   "m1": -8.807862096821683,
    "kind": "price",
-   "time": "2026-12-15 14:00 UTC"
+   "time": "2026-12-16 11:30 UTC"
   },
   {
    "name": "Natural gas",
-   "last": 3.912,
-   "d1": -0.6854504195567879,
-   "m1": 8.515949495207353,
+   "last": 3.935,
+   "d1": 2.154724868858948,
+   "m1": 12.39646048169407,
    "kind": "price",
-   "time": "2026-12-15 14:00 UTC"
+   "time": "2026-12-16 11:30 UTC"
   },
   {
    "name": "Gold",
-   "last": 3696.5,
-   "d1": 0.18700949049013094,
-   "m1": -5.660619300823077,
+   "last": 3676.7,
+   "d1": -1.6425482478317655,
+   "m1": -5.354337626748473,
    "kind": "price",
-   "time": "2026-12-15 14:00 UTC"
+   "time": "2026-12-16 11:30 UTC"
   },
   {
    "name": "Copper",
-   "last": 5.2575,
-   "d1": -0.9607198808630146,
-   "m1": -14.989088606125112,
+   "last": 5.316,
+   "d1": 0.009410543847354624,
+   "m1": -12.888160045382557,
    "kind": "price",
-   "time": "2026-12-15 14:00 UTC"
+   "time": "2026-12-16 11:30 UTC"
   },
   {
    "name": "S&P GSCI",
-   "last": 616.966,
-   "d1": -0.0006435812622274106,
-   "m1": -10.158866287027447,
+   "last": 611.7527,
+   "d1": -0.845627980431396,
+   "m1": -8.970787452899243,
    "kind": "price",
-   "time": "2026-12-15 14:10 UTC"
+   "time": "2026-12-16 11:41 UTC"
   }
  ],
  "econ": [
-  {
-   "date": "2026-12-15",
-   "time": "8:30 AM ET",
-   "country": "US",
-   "title": "Core PPI m/m",
-   "impact": "High",
-   "forecast": "0.2%",
-   "previous": "0.3%",
-   "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
-  },
-  {
-   "date": "2026-12-15",
-   "time": "8:30 AM ET",
-   "country": "US",
-   "title": "PPI m/m",
-   "impact": "High",
-   "forecast": "-0.1%",
-   "previous": "0.3%",
-   "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
-  },
   {
    "date": "2026-12-16",
    "time": "8:30 AM ET",
@@ -1231,46 +1200,56 @@
    "forecast": "0.0%",
    "previous": "0.2%",
    "why": "Growth and demand"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "Philly Fed Manufacturing Index",
+   "impact": "Medium",
+   "forecast": "12.3",
+   "previous": "6.3",
+   "why": "Manufacturing/services cycle: industrial and energy demand"
   }
  ],
- "us_econ": "Inflation: CPI 3.7% y/y (2026-11), core 2.9%; core 3-month annualized 3.6%; core PCE 3.3%. Jobs: payrolls -6k in 2026-11 (3-month average +47k), unemployment 4.0% (-0.1), wages 3.0% y/y. Growth: real GDP 4.3% annualized in 2026-Q3, consumer spending 4.2%. Policy: fed funds target 4.0-4.25% (effective 4.14%); 2-year Treasury 4.72% (+0.58 vs fed funds: market pricing hikes); 10-year breakeven inflation 2.08%, real 10-year 2.78%. Farm prices (PPI farm products) +0.2% y/y; food-at-home CPI +3.1% y/y. For ags: high real yields and a firm dollar weigh on fund demand for commodities; sticky inflation keeps rates high (carry and storage costs up); a weak job market or falling real incomes hits meat and dairy demand first.",
+ "us_econ": "Inflation: CPI 3.7% y/y (2026-11), core 2.9%; core 3-month annualized 3.6%; core PCE 3.3%. Jobs: payrolls -6k in 2026-11 (3-month average +47k), unemployment 4.0% (-0.1), wages 3.0% y/y. Growth: real GDP 4.3% annualized in 2026-Q3, consumer spending 4.2%. Policy: fed funds target 4.0-4.25% (effective 4.14%); 2-year Treasury 4.67% (+0.53 vs fed funds: market pricing hikes); 10-year breakeven inflation 2.07%, real 10-year 2.77%. Farm prices (PPI farm products) +0.2% y/y; food-at-home CPI +3.1% y/y. For ags: high real yields and a firm dollar weigh on fund demand for commodities; sticky inflation keeps rates high (carry and storage costs up); a weak job market or falling real incomes hits meat and dairy demand first.",
  "energy": {
-  "read": "Gas storage 3,811 Bcf (week to 2026-12-04), -23 Bcf vs a 5-year average -112 for the week; +216 Bcf (+6.0%) vs the 5-year average, +76 vs last year. Crude stocks 424.6 mb (+2.4 mb on the week, -0.8% vs 5-yr avg); gasoline +4.4 mb, distillate +5.9 mb; refinery utilization 97.7%. 3-2-1 crack $32.30/bbl (ULSD $54.93, gasoline $20.98). NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). back end of the 15-day window (last 5 days) +1.1 HDD/day vs normal. No colder forecast trend; trade the fundamentals and the curve. Options: NG IV 79% vs RV 61%; CL IV 33% vs RV 39%; HO IV 33% vs RV 34%; RB IV 31% vs RV 33%. For ags: diesel and natural gas set farm fuel, drying and nitrogen fertilizer costs; crude and gasoline drive ethanol and biodiesel margins (corn, soybean oil).",
+  "read": "Gas storage 3,811 Bcf (week to 2026-12-04), -23 Bcf vs a 5-year average -112 for the week; +216 Bcf (+6.0%) vs the 5-year average, +76 vs last year. Crude stocks 424.6 mb (+2.4 mb on the week, -0.8% vs 5-yr avg); gasoline +4.4 mb, distillate +5.9 mb; refinery utilization 97.7%. 3-2-1 crack $32.92/bbl (ULSD $55.80, gasoline $21.47). NG weather/positioning: squeeze risk LOW (2 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). back end of the 15-day window (last 5 days) +0.8 HDD/day vs normal; GEFS PNA week 2 +0.66 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve. Options: NG IV 94% vs RV 62%; CL IV 33% vs RV 39%; HO IV 33% vs RV 33%; RB IV 31% vs RV 34%. For ags: diesel and natural gas set farm fuel, drying and nitrogen fertilizer costs; crude and gasoline drive ethanol and biodiesel margins (corn, soybean oil).",
   "prices": {
    "NG": {
-    "date": "2026-12-14",
-    "last": 3.904,
-    "d1": -1.6872324351548729,
-    "w1": 12.280701754385959,
-    "m1": 16.88622754491018
+    "date": "2026-12-15",
+    "last": 3.875,
+    "d1": -1.6247778624016274,
+    "w1": 7.429997227612972,
+    "m1": 19.969040247678027
    },
    "CL": {
-    "date": "2026-12-14",
-    "last": 77.260002,
-    "d1": 0.07772668695829044,
-    "w1": -5.307015825812766,
-    "m1": -12.936664704454914
+    "date": "2026-12-15",
+    "last": 75.889999,
+    "d1": -2.1026806799283038,
+    "w1": -7.777375042199841,
+    "m1": -14.306683927431873
    },
    "HO": {
-    "date": "2026-12-14",
-    "last": 3.1475,
-    "d1": -2.230298512098905,
-    "w1": -6.488606316289847,
-    "m1": -26.571795170885338
+    "date": "2026-12-15",
+    "last": 3.1355,
+    "d1": -0.7156201513568328,
+    "w1": -7.904012218762846,
+    "m1": -26.370787836092514
    },
    "RB": {
-    "date": "2026-12-14",
-    "last": 2.3391,
-    "d1": -0.729957984976437,
-    "w1": -4.0762763994258595,
-    "m1": -12.419499775348196
+    "date": "2026-12-15",
+    "last": 2.3182,
+    "d1": -0.8171822187994615,
+    "w1": -6.809776491397335,
+    "m1": -11.56633859769588
    },
    "BZ": {
-    "date": "2026-12-14",
-    "last": 84.5,
-    "d1": -0.31850537873677753,
-    "w1": -5.996216553523381,
-    "m1": -11.813817574619067
+    "date": "2026-12-15",
+    "last": 81.779999,
+    "d1": -3.5385704592895806,
+    "w1": -9.884298622589526,
+    "m1": -14.67028128840906
    }
   },
   "inventories": {
@@ -1342,67 +1321,67 @@
   },
   "vol": {
    "NG": {
-    "atm": 78.69,
+    "atm": 93.99,
     "label": "Jan 2027",
-    "rr25": 18.86,
-    "rv20": 61.1
+    "rr25": 18.09,
+    "rv20": 61.7
    },
    "CL": {
     "atm": 32.98,
     "label": "Jan 2027",
     "rr25": -0.01,
-    "rv20": 38.6
+    "rv20": 39.3
    },
    "HO": {
     "atm": 33.36,
     "label": "Jan 2027",
     "rr25": 0.01,
-    "rv20": 33.5
+    "rv20": 33.4
    },
    "RB": {
     "atm": 30.59,
     "label": "Jan 2027",
     "rr25": 0.89,
-    "rv20": 32.9
+    "rv20": 33.6
    }
   },
   "cracks": {
-   "321": 32.29979799999999,
-   "ho": 54.93499799999999,
-   "rb": 20.98219800000001
+   "321": 32.91660099999999,
+   "ho": 55.801001,
+   "rb": 21.474401
   }
  },
  "research": {
   "ZC": {
-   "line": "trend short 2.0x for 40% vol (12m excess -13%); carry -11.8%/yr (36th percentile for the month); IV-RV +1.3",
+   "line": "trend short 2.0x for 40% vol (12m excess -13%); carry -12.2%/yr (33rd percentile for the month); IV-RV +1.4",
    "flags": []
   },
   "ZS": {
-   "line": "trend long 2.5x for 40% vol (12m excess +7%); carry -1.3%/yr (83rd percentile for the month); IV-RV -0.1",
+   "line": "trend long 2.5x for 40% vol (12m excess +7%); carry -1.6%/yr (82nd percentile for the month); IV-RV -0.3",
    "flags": [
     "Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka)."
    ]
   },
   "ZM": {
-   "line": "trend long 1.9x for 40% vol (12m excess +10%); carry -1.1%/yr (58th percentile for the month); IV-RV +0.2",
+   "line": "trend long 1.9x for 40% vol (12m excess +11%); carry -1.8%/yr (55th percentile for the month); IV-RV +0.5",
    "flags": [
     "Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka).",
     "Crowded: managed money at the 94th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR)."
    ]
   },
   "ZL": {
-   "line": "trend long 1.7x for 40% vol (12m excess +10%); carry -5.7%/yr (24th percentile for the month); IV-RV -1.6",
+   "line": "trend long 1.6x for 40% vol (12m excess +9%); carry -6.0%/yr (13th percentile for the month); IV-RV -2.2",
    "flags": []
   },
   "ZW": {
-   "line": "trend short 1.6x for 40% vol (12m excess -6%); carry -7.5%/yr (59th percentile for the month); IV-RV +4.7",
+   "line": "trend short 1.6x for 40% vol (12m excess -4%); carry -6.4%/yr (66th percentile for the month); IV-RV +4.0",
    "flags": [
-    "Choppy: 3-month variance ratio 0.70 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
+    "Choppy: 3-month variance ratio 0.71 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
     "Fat right tail: options price a 24% rally 2.0x as likely as a lognormal at ATM vol."
    ]
   },
   "KE": {
-   "line": "trend long 1.6x for 40% vol (12m excess +5%); carry -5.7%/yr (59th percentile for the month); IV-RV +1.9",
+   "line": "trend long 1.6x for 40% vol (12m excess +7%); carry -5.2%/yr (61st percentile for the month); IV-RV +1.5",
    "flags": [
     "Choppy: 3-month variance ratio 0.83 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
     "Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka).",
@@ -1410,26 +1389,26 @@
    ]
   },
   "CT": {
-   "line": "trend long 1.8x for 40% vol (12m excess +23%); carry -5.9%/yr (51st percentile for the month)",
+   "line": "trend long 1.8x for 40% vol (12m excess +22%); carry -5.5%/yr (54th percentile for the month)",
    "flags": [
     "Crowded: managed money at the 86th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR)."
    ]
   },
   "LE": {
-   "line": "trend short 2.7x for 40% vol (12m excess -3%); carry -7.5%/yr (61st percentile for the month); IV-RV +2.4",
+   "line": "trend short 2.7x for 40% vol (12m excess -2%); carry -7.4%/yr (61st percentile for the month); IV-RV +2.4",
    "flags": [
     "Choppy: 3-month variance ratio 0.81 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
     "Crowded: managed money at the 10th 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR)."
    ]
   },
   "GF": {
-   "line": "trend long 2.2x for 40% vol (12m excess +2%); carry +7.9%/yr (74th percentile for the month); IV-RV -1.9",
+   "line": "trend long 2.2x for 40% vol (12m excess +2%); carry +8.2%/yr (75th percentile for the month); IV-RV -1.9",
    "flags": [
     "Choppy: 3-month variance ratio 0.75 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud)."
    ]
   },
   "HE": {
-   "line": "trend short 1.3x for 40% vol (12m excess -36%); carry -93.9%/yr (0th percentile for the month); IV-RV -12.0",
+   "line": "trend short 1.3x for 40% vol (12m excess -38%); carry -98.4%/yr (0th percentile for the month); IV-RV -12.7",
    "flags": [
     "Rebound risk: trend is short a beaten-down market in high vol, the setting where momentum shorts crash (Daniel-Moskowitz).",
     "Crowded: managed money at the 2nd 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR).",
@@ -1437,38 +1416,38 @@
    ]
   },
   "DC": {
-   "line": "trend short 1.9x for 40% vol (12m excess -19%); carry +10.6%/yr (72nd percentile for the month); IV-RV +2.3",
+   "line": "trend short 1.9x for 40% vol (12m excess -19%); carry +9.9%/yr (71st percentile for the month); IV-RV +2.2",
    "flags": []
   },
   "GDK": {
-   "line": "trend long 1.9x for 40% vol (12m excess +43%); carry +16.8%/yr (83rd percentile for the month); IV-RV -1.2",
+   "line": "trend long 1.9x for 40% vol (12m excess +43%); carry +25.7%/yr (86th percentile for the month); IV-RV -0.9",
    "flags": [
     "Crowded: managed money at the 96th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR).",
     "Fat left tail: options price a 18% drop 2.6x as likely as a lognormal at ATM vol."
    ]
   },
   "CSC": {
-   "line": "trend short 2.0x for 40% vol (12m excess -20%); carry +6.1%/yr (73rd percentile for the month); IV-RV +4.1",
+   "line": "trend short 2.0x for 40% vol (12m excess -20%); carry +3.9%/yr (72nd percentile for the month); IV-RV +3.6",
    "flags": []
   },
   "CB": {
-   "line": "trend short 1.8x for 40% vol (12m excess -40%); carry -24.7%/yr (6th percentile for the month); IV-RV +1.1",
+   "line": "trend short 1.8x for 40% vol (12m excess -41%); carry -22.5%/yr (7th percentile for the month); IV-RV +2.4",
    "flags": [
     "Crowded: managed money at the 3rd 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR)."
    ]
   },
   "GNF": {
-   "line": "trend long 1.7x for 40% vol (12m excess +95%); carry +1.8%/yr (61st percentile for the month); IV-RV -5.0",
+   "line": "trend long 1.7x for 40% vol (12m excess +96%); carry +33.9%/yr (95th percentile for the month); IV-RV -5.2",
    "flags": []
   },
   "DY": {
-   "line": "trend long 2.3x for 40% vol (12m excess +0%); carry +12.1%/yr (53rd percentile for the month); IV-RV +2.0",
+   "line": "trend long 2.3x for 40% vol (12m excess +4%); carry +14.7%/yr (54th percentile for the month); IV-RV +0.8",
    "flags": [
     "Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka)."
    ]
   },
   "NG": {
-   "line": "trend short 0.9x for 40% vol (12m excess -20%); carry +319.9%/yr (100th percentile for the month); IV-RV +37.7",
+   "line": "trend short 0.9x for 40% vol (12m excess -18%); carry +313.5%/yr (100th percentile for the month); IV-RV +37.2",
    "flags": [
     "Choppy: 3-month variance ratio 0.89 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
     "Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka).",
@@ -1478,17 +1457,17 @@
    ]
   },
   "CL": {
-   "line": "trend long 0.9x for 40% vol (12m excess +79%); carry +10.0%/yr (98th percentile for the month); IV-RV -4.5",
+   "line": "trend long 0.9x for 40% vol (12m excess +79%); carry +7.9%/yr (94th percentile for the month); IV-RV -4.8",
    "flags": [
     "Fat left tail: options price a 24% drop 2.2x as likely as a lognormal at ATM vol."
    ]
   },
   "HO": {
-   "line": "trend long 0.9x for 40% vol (12m excess +114%); carry +12.4%/yr (77th percentile for the month); IV-RV -3.1",
+   "line": "trend long 0.9x for 40% vol (12m excess +115%); carry +11.8%/yr (76th percentile for the month); IV-RV -2.5",
    "flags": []
   },
   "RB": {
-   "line": "trend long 1.0x for 40% vol (12m excess +78%); carry -7.2%/yr (72nd percentile for the month); IV-RV -3.1",
+   "line": "trend long 1.0x for 40% vol (12m excess +78%); carry -7.7%/yr (69th percentile for the month); IV-RV -3.0",
    "flags": [
     "Crowded: managed money at the 87th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR).",
     "Fat left tail: options price a 14% drop 2.2x as likely as a lognormal at ATM vol.",
@@ -1496,13 +1475,13 @@
    ]
   },
   "GC": {
-   "line": "trend short 1.5x for 40% vol (12m excess -18%); carry -4.9%/yr (12th percentile for the month)",
+   "line": "trend short 1.5x for 40% vol (12m excess -17%); carry -4.9%/yr (12th percentile for the month)",
    "flags": [
     "Choppy: 3-month variance ratio 0.78 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud)."
    ]
   },
   "SI": {
-   "line": "trend short 0.8x for 40% vol (12m excess -38%); carry -5.2%/yr (7th percentile for the month)",
+   "line": "trend short 0.8x for 40% vol (12m excess -33%); carry -5.2%/yr (7th percentile for the month)",
    "flags": [
     "Rebound risk: trend is short a beaten-down market in high vol, the setting where momentum shorts crash (Daniel-Moskowitz).",
     "Choppy: 3-month variance ratio 0.78 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
@@ -1511,14 +1490,14 @@
    ]
   },
   "HG": {
-   "line": "trend short 1.4x for 40% vol (12m excess -9%); carry -6.0%/yr (0th percentile for the month)",
+   "line": "trend short 1.4x for 40% vol (12m excess -6%); carry -5.9%/yr (1st percentile for the month)",
    "flags": [
     "Choppy: 3-month variance ratio 0.70 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
     "Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka)."
    ]
   },
   "PL": {
-   "line": "trend short 1.0x for 40% vol (12m excess -29%); carry -4.1%/yr (12th percentile for the month)",
+   "line": "trend short 1.0x for 40% vol (12m excess -28%); carry -2.5%/yr (29th percentile for the month)",
    "flags": [
     "Rebound risk: trend is short a beaten-down market in high vol, the setting where momentum shorts crash (Daniel-Moskowitz).",
     "Choppy: 3-month variance ratio 0.64 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
@@ -1526,9 +1505,9 @@
    ]
   },
   "PA": {
-   "line": "trend short 0.9x for 40% vol (12m excess -46%); carry -3.7%/yr (7th percentile for the month)",
+   "line": "trend short 0.9x for 40% vol (12m excess -45%); carry -3.6%/yr (7th percentile for the month)",
    "flags": [
-    "Choppy: 3-month variance ratio 0.63 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
+    "Choppy: 3-month variance ratio 0.64 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud).",
     "Crowded: managed money at the 1st 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR)."
    ]
   }

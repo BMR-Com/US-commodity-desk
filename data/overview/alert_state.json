@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 17:45 UTC",
+ "updated": "2026-12-16 20:50 UTC",
  "by": "claude",
  "views": {
   "corn": {
@@ -10,7 +10,7 @@
   "soybeans": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.21
+   "score": 0.33
   },
   "meal": {
    "view": "mildly bearish",
@@ -119,23 +119,27 @@
   }
  },
  "alerts": {
-  "corn": [],
-  "soybeans": [
-   "Broke above the fund buy trigger (50-day average) 1,249.50"
+  "corn": [
+   "Broke below the 52-wk low 438.75"
   ],
+  "soybeans": [],
   "meal": [],
   "oil": [],
-  "wheat": [],
-  "kc": [],
+  "wheat": [
+   "Broke below the 52-wk low 550.25",
+   "Broke below the fund sell trigger (250-day momentum flip) 551.29"
+  ],
+  "kc": [
+   "Broke below S1 596.50",
+   "Broke below S2 592.50"
+  ],
   "cotton": [],
   "hogs": [
    "Broke below S1 58.550"
   ],
   "cattle": [],
   "feeders": [],
-  "class3": [
-   "Broke above the fund buy trigger (50-day average) 16.84"
-  ],
+  "class3": [],
   "class4": [],
   "palm": [],
   "natgas": [],
@@ -144,9 +148,7 @@
   "rbob": [],
   "gold": [],
   "silver": [],
-  "copper": [
-   "Broke below S1 5.3075"
-  ],
+  "copper": [],
   "aluminum": [],
   "platinum": [],
   "palladium": []
@@ -191,6 +193,7 @@
   "2026-12-16 07:55 CT: Trump-Xi G20 talks end with no soybean purchase pledge or truce extension (AgroLatam/Feedstuffs); beans Jan ~1,242 flat",
   "2026-12-16 07:55 CT: corn Mar ~440 new contract low; wheat Mar ~555 back below 558.3 trigger; ULSD Jan dips below S1 3.1256; crude +2% on surprise US draw; natgas ~3.94 at resistance",
   "2026-12-16 07:55 CT: views hogs/feeders -> mildly bearish, crude -> neutral, palm -> bearish, gold/palladium -> bearish, aluminum -> neutral",
-  "2026-12-16 11:45 CT: crude +2.5% (~78) on Middle East tanker attacks (Reuters); ULSD +2.6% back above S1; soybeans Jan ~1,252.5 above 1,249.5 trigger; hogs Feb ~58.5 below S1 58.55; Class III above 16.84 trigger"
+  "2026-12-16 11:45 CT: crude +2.5% (~78) on Middle East tanker attacks (Reuters); ULSD +2.6% back above S1; soybeans Jan ~1,252.5 above 1,249.5 trigger; hogs Feb ~58.5 below S1 58.55; Class III above 16.84 trigger",
+  "2026-12-16 Close: wheat Mar ~546 (-2.9%) new 52-wk low, below 551.3 sell trigger; KC Mar ~591.5 below 596.5/592.5; corn Mar ~437.75 new contract low; crude WTI ~78.8 (+3.6%) on Gulf tanker attacks; coffee Mar ~273.5 view to mildly bearish"
  ]
 }

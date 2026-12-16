@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T09:45",
+ "generated": "2026-12-16T15:51",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 2,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -6.8 HDD on matched dates (\u2248+11 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -3.9 HDD on matched dates (\u2248+6 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -8.4 HDD",
+   "text": "\u2026and over ~24h: -3.6 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": true,
-   "text": "back end of the 15-day window (last 5 days) +0.8 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) +1.3 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -48,16 +48,16 @@
   }
  ],
  "trend_24h": {
-  "avg_hdd": -8.4,
-  "bcf": -13,
+  "avg_hdd": -3.6,
+  "bcf": -6,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -4.9,
+    "hdd": -1.9,
     "days": 9,
     "vs_run": "2026-12-15T12:12"
    },
    "ECMWF ENS": {
-    "hdd": -14.8,
+    "hdd": -3.5,
     "days": 14,
     "vs_run": "2026-12-15T12:12"
    },
@@ -69,16 +69,16 @@
   }
  },
  "trend_72h": {
-  "avg_hdd": -6.8,
-  "bcf": -11,
+  "avg_hdd": -3.9,
+  "bcf": -6,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -1.8,
+    "hdd": -0.2,
     "days": 8,
     "vs_run": "2026-12-14T05:52"
    },
    "ECMWF ENS": {
-    "hdd": -12.1,
+    "hdd": -4.9,
     "days": 12,
     "vs_run": "2026-12-14T05:52"
    },
@@ -90,10 +90,10 @@
   }
  },
  "back_end": {
-  "avg_per_day": 0.84,
+  "avg_per_day": 1.28,
   "by_model": {
-   "GEFS (GFS ensemble)": -5.36,
-   "ECMWF ENS": 4.58,
+   "GEFS (GFS ensemble)": -4.56,
+   "ECMWF ENS": 5.1,
    "ECMWF AIFS ENS": 3.3
   }
  },
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (2 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). back end of the 15-day window (last 5 days) +0.8 HDD/day vs normal; GEFS PNA week 2 +0.66 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (2 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). back end of the 15-day window (last 5 days) +1.3 HDD/day vs normal; GEFS PNA week 2 +0.66 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve."
 }

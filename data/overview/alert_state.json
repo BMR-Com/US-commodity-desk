@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 20:45 UTC",
+ "updated": "2026-12-16 13:55 UTC",
  "by": "claude",
  "views": {
   "corn": {
@@ -10,7 +10,7 @@
   "soybeans": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.34
+   "score": 0.21
   },
   "meal": {
    "view": "mildly bearish",
@@ -20,12 +20,12 @@
   "oil": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.55
+   "score": -0.49
   },
   "wheat": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.71
+   "score": -0.65
   },
   "kc": {
    "view": "bearish",
@@ -38,24 +38,24 @@
    "score": 0.72
   },
   "hogs": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.01
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.14
   },
   "cattle": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.08
+   "score": -0.14
   },
   "feeders": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.03
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.15
   },
   "class3": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.24
+   "score": -0.43
   },
   "class4": {
    "view": "bullish",
@@ -63,9 +63,9 @@
    "score": 0.36
   },
   "palm": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.59
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.45
   },
   "natgas": {
    "view": "mildly bearish",
@@ -73,24 +73,24 @@
    "score": -0.19
   },
   "crude": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.11
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.04
   },
   "ulsd": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.09
+   "score": 0.15
   },
   "rbob": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.08
+   "score": -0.14
   },
   "gold": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.18
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.36
   },
   "silver": {
    "view": "bearish",
@@ -100,22 +100,22 @@
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.7
+   "score": -0.64
   },
   "aluminum": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.13
+   "view": "neutral",
+   "shade": "neutral",
+   "score": 0.04
   },
   "platinum": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.15
+   "score": 0.1
   },
   "palladium": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.07
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.37
   }
  },
  "alerts": {
@@ -123,44 +123,29 @@
   "soybeans": [],
   "meal": [],
   "oil": [],
-  "wheat": [
-   "Broke above the fund buy trigger (250-day momentum flip) 558.29"
-  ],
+  "wheat": [],
   "kc": [],
   "cotton": [],
-  "hogs": [
-   "Broke below the fund sell trigger (20-day momentum flip) 60.875"
-  ],
+  "hogs": [],
   "cattle": [],
-  "feeders": [
-   "Broke below S1 320.700"
-  ],
+  "feeders": [],
   "class3": [],
   "class4": [],
   "palm": [],
-  "natgas": [
-   "Broke below S1 3.863"
-  ],
+  "natgas": [],
   "crude": [],
-  "ulsd": [],
+  "ulsd": [
+   "Broke below S1 3.1256"
+  ],
   "rbob": [],
   "gold": [],
   "silver": [],
   "copper": [],
-  "aluminum": [
-   "Broke above R1 2,761.8",
-   "Broke above R2 2,783.2"
-  ],
+  "aluminum": [],
   "platinum": [],
   "palladium": []
  },
  "news": [
-  "2026-11-25 Soybeans Jan ~1,239 through 1,235 fund buy trigger; hogs new 52-wk low ~50.6; cattle/feeders break support with equities",
-  "2026-11-25 Risk-off: Nasdaq -2.9%, VIX ~34; gold, silver, platinum, palladium at 52-wk lows; views: natgas to bearish, aluminum to mildly bearish",
-  "2026-11-25 US proposes surprise new tariffs on Brazil imports (Reuters)",
-  "2026-11-25 Late: views soybeans to strongly bullish, feeders to neutral, class3 to mildly bearish, class4 to bullish, crude to mildly bullish; gold above R1 3,561",
-  "2026-11-25 Bullish EIA storage print lifts Jan natgas; LNG feedgas near record 21.5 Bcf/d (NGI)",
-  "2026-11-26 Views: cotton to strongly bullish, class3 to neutral, rbob/palladium to mildly bearish, silver to strongly bearish, aluminum to neutral; aluminum above R1 2,761.8",
   "2026-11-26 Holiday trade: WTI Jan ~84.7 (+1.2%), natgas Jan ~3.62 (-1.2%) on mild weather; record October NOPA crush",
   "2026-11-26 Midday: views ulsd to bullish, silver/palladium to bearish; fresh Hormuz tanker attacks, OPEC+ seen rolling over Q1 targets; WTI Jan ~84.8",
   "2026-11-27 Real +5.5% on Trabuco finance-minister pick (supports soy/meal via Brazil farmer selling); WTI Jan ~85.1 (+1.7%) on Iraq loading delays and Jazan refinery attack; natgas Jan ~3.52 (-3.9%); silver +9%; views copper to bearish, platinum to neutral",
@@ -217,6 +202,9 @@
   "2026-12-15 11:50 CT: hogs Feb ~60.5 below 60.875 fund sell trigger, view to neutral; feeders view to neutral; aluminum above R1/R2 2,783; gold, palladium views lift; WTI ~75.8 (-2%) on glut fears",
   "2026-12-15 Late: corn Mar new contract low (~444); wheat Mar ~563 back above 558.3 trigger; KC through 605.75",
   "2026-12-15 Late: feeders Jan ~319.5 below S1 320.7; natgas Jan ~3.84 below S1 3.863; hogs Feb ~59.8",
-  "2026-12-15 Crude at 4-month low on demand worries (Reuters); soybeans lower despite strong NOPA crush"
+  "2026-12-15 Crude at 4-month low on demand worries (Reuters); soybeans lower despite strong NOPA crush",
+  "2026-12-16 07:55 CT: Trump-Xi G20 talks end with no soybean purchase pledge or truce extension (AgroLatam/Feedstuffs); beans Jan ~1,242 flat",
+  "2026-12-16 07:55 CT: corn Mar ~440 new contract low; wheat Mar ~555 back below 558.3 trigger; ULSD Jan dips below S1 3.1256; crude +2% on surprise US draw; natgas ~3.94 at resistance",
+  "2026-12-16 07:55 CT: views hogs/feeders -> mildly bearish, crude -> neutral, palm -> bearish, gold/palladium -> bearish, aluminum -> neutral"
  ]
 }

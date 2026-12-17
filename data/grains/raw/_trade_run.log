@@ -1,25 +1,24 @@
 inspections 2026 3983 weekly rows
-  HTTP 500 https://api.fas.usda.gov/api/esr/countries {"message":"An error has occurred."}
-  HTTP 403 https://api.fas.usda.gov/api/esr/countries {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
 ESR corn 2027 561
 ESR corn 2026 2542
-ESR corn 2025 2518
+  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/401/allCountries/marketYear/2025 {"message":"An error has occurred."}
+  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/401/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
 ESR soybeans 2027 549
 ESR soybeans 2026 2303
-ESR soybeans 2025 2637
+  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/801/allCountries/marketYear/2025 {"message":"An error has occurred."}
+  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/801/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
 ESR soybean_meal 2027 436
 ESR soybean_meal 2026 2823
-ESR soybean_meal 2025 2910
-  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/902/allCountries/marketYear/2027 {"message":"An error has occurred."}
-  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/902/allCountries/marketYear/2027 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
+  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/901/allCountries/marketYear/2025 {"message":"An error has occurred."}
+  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/901/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
+ESR soybean_oil 2027 112
 ESR soybean_oil 2026 1299
 ESR soybean_oil 2025 1622
 ESR wheat_all 2027 1165
 ESR wheat_all 2026 2869
 ESR wheat_all 2025 2471
 ESR wheat_hrw 2027 628
-  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/101/allCountries/marketYear/2026 {"message":"An error has occurred."}
-  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/101/allCountries/marketYear/2026 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
+ESR wheat_hrw 2026 2169
 ESR wheat_hrw 2025 1451
 ESR wheat_srw 2027 756
 ESR wheat_srw 2026 1594
@@ -45,7 +44,8 @@ ESR cotton_pima 2025 1492
 ESR beef 2026 3624
 ESR beef 2025 3600
 ESR pork 2026 2687
-ESR pork 2025 2870
+  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/1702/allCountries/marketYear/2025 {"message":"An error has occurred."}
+  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/1702/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
   HTTP 404 https://apps.fas.usda.gov/export-sales/dailyrep.htm 
   HTTP 403 https://www.fas.usda.gov/programs/export-sales-reporting-program/daily-export-sales <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
   HTTP 404 https://apps.fas.usda.gov/export-sales/DailyReports.aspx <!DOCTYPE html> <html>     <head>         <title>The resource cannot be found.</title>         <meta name="viewport"

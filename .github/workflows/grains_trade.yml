@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
     paths: ['pipelines/grains_trade.py', 'models/grains_esr_brief.py', 'models/balance_sheets.py', 'models/outlook_brief.py', 'models/grains_wasde_brief.py', '.github/workflows/grains_trade.yml']
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 concurrency: {group: grains-trade, cancel-in-progress: false}
 env:
   EVT: ${{ (github.event_name == 'schedule' || inputs.schedule) && 'schedule' || github.event_name }}   # clock runs count as scheduled
@@ -50,6 +50,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "data: grains trade $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }
+          gh workflow run pages.yml --ref main || echo "::warning::could not start the site deploy"   # bot pushes do not trigger pages; publish the new export sales now
+        env: {GH_TOKEN: '${{ github.token }}'}
       - name: report failed models (their data above is committed either way; this only turns the run red)
         if: always()
         run: |

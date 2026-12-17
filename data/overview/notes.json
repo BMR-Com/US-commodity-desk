@@ -1,83 +1,83 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
  "markets": {
   "corn": {
-   "fundamental": "Mar fell about 1.4% to near 437.75, below the 438.75 contract low, as dollar strength and the G20 disappointment outweighed record ethanol output and steady export business. Demand is solid, but it is not enough to offset the heavy US carryout.",
+   "fundamental": "Mar is up about 0.4% overnight near 439.5, a small bounce off Wednesday's contract low as the dollar slips. Nothing new on supply; record ethanol grind and exports remain the support against a heavy carryout.",
    "events": [
-    "Mar ~437.75 (-1.4%), new contract low (CBOT)",
-    "Record ethanol output and export sales fail to lift corn (Nasdaq)",
-    "G20 ends with no Chinese buying pledge (AgWeb)"
+    "Mar ~439.5 (+0.4%), just above contract low (CBOT)",
+    "Dollar eases from 22-month high (Barchart, ICE)",
+    "Record ethanol output fails to lift corn (Barchart)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "soybeans": {
-   "fundamental": "Jan closed nearly flat near 1,241.75, giving back the morning gain and slipping under the 1,249.5 fund buy trigger again. Soyoil strength helped, but the lack of a Chinese purchase pledge at the G20 and meal weakness held beans back; Brazil weather remains the main upside risk.",
+   "fundamental": "Jan is up about 0.5% overnight near 1,248.75, just below the 1,249.5 fund buy trigger, helped by soyoil following crude higher. No China buying news; Brazil weather remains the swing factor.",
    "events": [
-    "Jan ~1,241.75 (+0.1%), back under 1,249.5 trigger (CBOT)",
-    "No China buying pledge at G20 (AgWeb)",
-    "Brazil crop holding up despite regional drought and floods (news feed)"
+    "Jan ~1,248.75 (+0.5%), under 1,249.5 trigger (CBOT)",
+    "Soyoil +2.3% with crude (CBOT)",
+    "Record US meal exports pace (American Ag Network)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "meal": {
-   "fundamental": "Jan fell about 2.4% to near 333.4, well below the 342.7 trigger, as the crush margin shifted to oil on crude's rally. Strong NOPA crush keeps meal supply heavy.",
+   "fundamental": "Jan is slightly lower overnight near 332.6 as crush share keeps shifting to oil. Record meal exports help, but heavy NOPA crush keeps supply ample.",
    "events": [
-    "Jan ~333.4 (-2.4%) (CBOT)",
-    "Soyoil +3% takes crush share (CBOT)",
-    "Strong NOPA crush adds meal supply (Barchart)"
+    "Jan ~332.6 (-0.3%) (CBOT)",
+    "US meal exports at record pace (American Ag Network)",
+    "Soyoil rally takes crush share (CBOT)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "oil": {
-   "fundamental": "Jan rose about 3% to near 56, tracking crude's 3.5% jump on Middle East tanker attacks. The move is energy-led; heavy NOPA crush still adds oil supply, so the rally depends on crude holding its risk premium.",
+   "fundamental": "Jan is up about 2.3% overnight near 57.3, extending the crude-led rally as Gulf shipping attacks continue. The driver is still energy risk premium, not a change in US soyoil supply.",
    "events": [
-    "Jan ~56.0 (+3%) (CBOT)",
-    "Crude +3.5% on Gulf tanker attacks (Reuters)",
-    "USDA's $8bn farm diesel aid due in February (Reuters)"
+    "Jan ~57.3 (+2.3%) (CBOT)",
+    "Oil extends gains on tanker attacks (Reuters)",
+    "USDA $8bn diesel aid due in February (Reuters)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "wheat": {
-   "fundamental": "Mar fell about 2.9% to near 546, below the 550.25 52-week low and the 551.3 fund sell trigger, as the dollar rose to around 106.6. No supply news drove it; ample world supplies and slow US exports leave little to stop funds adding to shorts.",
+   "fundamental": "Mar is up about 0.4% overnight near 548.25, a modest bounce after Wednesday's 52-week low as the dollar eases. It remains below the 551.3 fund sell trigger; ample world supplies are unchanged.",
    "events": [
-    "Mar ~546.25 (-2.9%), new 52-week low (CBOT)",
-    "Wheat falls on dollar pressure (Barchart)",
-    "World wheat supplies grow, pressuring US prices (American Ag Network)"
+    "Mar ~548.25 (+0.4%), under 551.3 trigger (CBOT)",
+    "Dollar strength at 22-month high pressured wheat (Barchart)",
+    "World supplies keep growing (American Ag Network)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "kc": {
-   "fundamental": "Mar fell about 2.6% to near 591.5, through the 596.5 and 592.5 supports, following Chicago lower on the stronger dollar. No new Plains crop or export news.",
+   "fundamental": "Mar is up about 0.6% overnight near 595, back above the 592.5 support but still under 596.5. No new Plains crop or export news; it follows Chicago and the dollar.",
    "events": [
-    "Mar ~591.5 (-2.6%), below 596.5/592.5 (KC)",
-    "Chicago wheat at new lows (CBOT)",
-    "Dollar index up ~0.9% (ICE)"
+    "Mar ~595 (+0.6%), between 592.5 and 596.5 (KC)",
+    "Chicago wheat bounces off lows (CBOT)",
+    "Dollar index ~106.1 (-0.5%) (ICE)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "cotton": {
-   "fundamental": "Mar settled about 0.9% lower near 89.4, still under the 90.52 fund buy trigger, as a stronger dollar (index up ~0.9% to 106.6) weighed. There is no fresh crop or export news; for old-crop Mar/May the high-grade certificated stock that can be delivered keeps the long case dependent on a rebound above 90.52.",
+   "fundamental": "Mar is up about 0.9% overnight near 90.2 as the dollar eases back from its 22-month high and crude extends gains, but it is still just under the 90.52 fund buy trigger. No new crop or export data; for old-crop Mar/May the deliverable high-grade certificated stock means a close above 90.52 is still needed before leaning long.",
    "events": [
-    "Mar ~89.4 (-0.9%), below 90.52 trigger (ICE)",
-    "Dollar pressure cited for the drop (Barchart)",
-    "No new US crop or export data (news feed)"
+    "Mar ~90.2 (+0.9%), under 90.52 trigger (ICE)",
+    "Dollar index ~106.1 (-0.5%) off its high (ICE)",
+    "Growers recount a volatile 2026 season (Farm Progress)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "hogs": {
    "fundamental": "Feb fell about 2.5% to near 58.2, below the 58.55 support, as weak pork values kept pressure on. No disease or trade news; supply remains ample into the holidays.",
@@ -146,48 +146,48 @@
    "time": "14:50 CT"
   },
   "natgas": {
-   "fundamental": "Jan is up about 1.7% near 3.92, just under 3.94 resistance. Record LNG feedgas into year-end and the New England cold threat support demand.",
+   "fundamental": "Jan is down about 3.8% near 3.75, through the 3.863 support, as forecasts turn milder and output stays near record with ample storage. Record LNG feedgas is the main offset, and the next support is 3.70.",
    "events": [
-    "Jan ~3.92 (+1.7%), under 3.94 (NYMEX)",
-    "US LNG feedgas set to end 2026 at record (NGI)",
-    "Cold threat jolts New England gas (NGI)"
+    "Jan ~3.75 (-3.8%), below 3.863 (NYMEX)",
+    "Mild weather and near-record output pressure gas (Reuters via P&GJ)",
+    "US LNG draws more Japanese buyers (OilPrice.com)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "crude": {
-   "fundamental": "WTI Jan is up about 3.6% near 78.8, testing 78.97 resistance, as repeated attacks on Gulf shipping add a supply-risk premium on top of the surprise US crude draw. Recovering Gulf exports and weak Indian imports still point to a 2027 surplus, so the premium can fade if shipping calms.",
+   "fundamental": "WTI Jan is up about 2.9% near 80.6, extending gains as attacks on Gulf tankers continue, and is approaching 81.18 resistance. Forecasters still see supplies growing into 2027, so the premium rests on the shipping risk persisting.",
    "events": [
-    "WTI ~78.8 (+3.6%), testing 78.97 (NYMEX)",
-    "Attacks on Gulf shipping raise supply concerns (Khaleej Times, Reuters)",
-    "Surprise US crude draw (ADMIS, OilPrice.com)"
+    "WTI ~80.6 (+2.9%), under 81.18 (NYMEX)",
+    "Tanker attacks fan supply fears (Reuters)",
+    "Supply growth seen pulling prices lower over time (WSJ)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "ulsd": {
-   "fundamental": "Jan is up about 4% near 3.26, just under 3.268 resistance and outpacing crude, as tanker attacks raise freight costs and Middle East product supply risk. USDA's $8bn farm diesel aid in February is a small demand support.",
+   "fundamental": "Jan is up about 3.3% near 3.35, back between 3.292 and 3.376 as tanker attacks raise Middle East product supply and freight risk. Distillate remains the strongest part of the barrel.",
    "events": [
-    "Jan ~3.26 (+4.1%), under 3.268 (NYMEX)",
-    "Crude +3.5% on tanker attacks (Reuters)",
-    "USDA's $8bn diesel aid to farmers in Feb (Reuters, AgroLatam)"
+    "Jan ~3.35 (+3.3%) (NYMEX)",
+    "Tanker attacks extend oil rally (Reuters)",
+    "USDA $8bn diesel aid to farmers in Feb (Reuters)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "rbob": {
-   "fundamental": "Gasoline is up about 4.5% with crude on the tanker attacks, though lower pump prices are already showing up as weaker US retail sales and winter demand is seasonally soft.",
+   "fundamental": "Gasoline is up about 1.8% near 2.45, lagging crude and distillate; seasonally soft winter demand keeps it the weakest part of the barrel.",
    "events": [
-    "RBOB ~2.416 (+4.5%) (NYMEX)",
-    "Lower gasoline prices curb US retail sales (Reuters)",
-    "Crude +3.5% on tanker attacks (Reuters)"
+    "RBOB ~2.45 (+1.8%) (NYMEX)",
+    "Crude +2.9% on tanker attacks (Reuters)",
+    "Low pump prices weighing on retail sales (Reuters)"
    ],
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "by": "claude",
-   "time": "14:50 CT"
+   "time": "07:50 CT"
   },
   "gold": {
    "date": "2026-12-15",

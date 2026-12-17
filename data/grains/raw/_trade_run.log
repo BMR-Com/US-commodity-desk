@@ -45,16 +45,14 @@ ESR cotton_upland 2026 1587
   HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/1404/allCountries/marketYear/2025 {"message":"An error has occurred."}
   HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/1404/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
 ESR cotton_pima 2027 427
-  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/1301/allCountries/marketYear/2026 {"message":"An error has occurred."}
-  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/1301/allCountries/marketYear/2026 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
-  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/1301/allCountries/marketYear/2025 {"message":"An error has occurred."}
-  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/1301/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
-  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/1701/allCountries/marketYear/2026 {"message":"An error has occurred."}
-  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/1701/allCountries/marketYear/2026 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
+ESR cotton_pima 2026 1363
+ESR cotton_pima 2025 1492
+ESR beef 2026 3706
   HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/1701/allCountries/marketYear/2025 {"message":"An error has occurred."}
   HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/1701/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
 ESR pork 2026 2749
-ESR pork 2025 2870
+  HTTP 500 https://api.fas.usda.gov/api/esr/exports/commodityCode/1702/allCountries/marketYear/2025 {"message":"An error has occurred."}
+  HTTP 403 https://api.fas.usda.gov/api/esr/exports/commodityCode/1702/allCountries/marketYear/2025 {   "error": {     "code": "API_KEY_MISSING",     "message": "No api_key was supplied. Get one at https://api.fas.usda.g
   HTTP 404 https://apps.fas.usda.gov/export-sales/dailyrep.htm 
   HTTP 403 https://www.fas.usda.gov/programs/export-sales-reporting-program/daily-export-sales <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
   HTTP 404 https://apps.fas.usda.gov/export-sales/DailyReports.aspx <!DOCTYPE html> <html>     <head>         <title>The resource cannot be found.</title>         <meta name="viewport"

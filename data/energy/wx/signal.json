@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T22:09",
+ "generated": "2026-12-18T01:14",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 1,
@@ -31,19 +31,19 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 +0.63 (now +1.36)",
+   "text": "GEFS AO week 2 +0.61 (now +1.36)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": true,
-   "text": "GEFS PNA week 2 +0.62 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.60 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +31.0 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +29.9 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
@@ -183,20 +183,20 @@
  "teleconnections": {
   "ao": {
    "now": 1.36,
-   "wk2_mean": 0.63,
+   "wk2_mean": 0.61,
    "min": -1.03
   },
   "nao": {
    "now": 1.34,
-   "wk2_mean": 0.41,
+   "wk2_mean": 0.52,
    "min": -0.26
   },
   "pna": {
    "now": 0.65,
-   "wk2_mean": 0.62,
+   "wk2_mean": 0.6,
    "min": 0.19
   },
-  "u10_min": 31.0,
+  "u10_min": 29.9,
   "ssw": false
  },
  "positioning": {
@@ -209,9 +209,9 @@
  },
  "price": {
   "date": "2026-12-17",
-  "last": 3.642,
-  "chg_5d_pct": -8.4,
-  "rsi14": 55.1
+  "last": 3.644,
+  "chg_5d_pct": -8.3,
+  "rsi14": 55.2
  },
  "exit_when": [
   "Two consecutive model cycles not colder on matched dates (24h trend \u2264 0) AND weeks 3-4 no longer colder than normal",
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). GEFS PNA week 2 +0.62 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). GEFS PNA week 2 +0.60 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve."
 }

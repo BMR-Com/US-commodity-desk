@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 19:46 UTC",
+ "updated": "2026-12-18 22:47 UTC",
  "by": "bot",
  "views": {
   "corn": {
@@ -15,12 +15,12 @@
   "meal": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.35
+   "score": -0.3
   },
   "oil": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.44
+   "score": -0.38
   },
   "wheat": {
    "view": "strongly bearish",
@@ -38,19 +38,19 @@
    "score": 0.77
   },
   "hogs": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.24
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.18
   },
   "cattle": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.12
+   "score": -0.08
   },
   "feeders": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.15
+   "score": -0.09
   },
   "class3": {
    "view": "bearish",
@@ -60,7 +60,7 @@
   "class4": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.1
+   "score": 0.16
   },
   "palm": {
    "view": "bearish",
@@ -70,7 +70,7 @@
   "natgas": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.73
+   "score": -0.67
   },
   "crude": {
    "view": "neutral",
@@ -85,12 +85,12 @@
   "rbob": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.02
+   "score": 0.04
   },
   "gold": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.36
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.48
   },
   "silver": {
    "view": "strongly bearish",
@@ -103,9 +103,9 @@
    "score": -0.59
   },
   "aluminum": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.02
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.1
   },
   "platinum": {
    "view": "mildly bullish",
@@ -115,33 +115,25 @@
   "palladium": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.07
+   "score": -0.16
   }
  },
  "alerts": {
   "corn": [],
-  "soybeans": [
-   "Broke above R1 1,269.50"
-  ],
-  "meal": [
-   "Broke above R1 336.9"
-  ],
+  "soybeans": [],
+  "meal": [],
   "oil": [],
   "wheat": [],
   "kc": [],
   "cotton": [],
   "hogs": [],
   "cattle": [],
-  "feeders": [
-   "Broke above R1 319.500"
-  ],
+  "feeders": [],
   "class3": [],
   "class4": [],
   "palm": [],
   "natgas": [],
-  "crude": [
-   "Broke above R1 81.18"
-  ],
+  "crude": [],
   "ulsd": [],
   "rbob": [],
   "gold": [
@@ -150,9 +142,7 @@
   ],
   "silver": [],
   "copper": [],
-  "aluminum": [
-   "Broke above R1 2,890.8"
-  ],
+  "aluminum": [],
   "platinum": [],
   "palladium": []
  },

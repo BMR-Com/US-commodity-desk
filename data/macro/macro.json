@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 22:12 UTC",
+ "generated": "2026-12-20 22:25 UTC",
  "view": "headwind",
  "score": -3,
  "components": {
@@ -12,7 +12,7 @@
   "china": -1,
   "breadth": -1
  },
- "summary": "Macro backdrop for ags: headwind (score -3 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl +; mxn \u2212; risk 0; energy 0; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +16.4%; weakest: Chicago wheat -5.8%. ",
+ "summary": "Macro backdrop for ags: headwind (score -3 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl +; mxn \u2212; risk 0; energy 0; china \u2212; breadth \u2212. Strongest ag/soft over the month: Cotton +16.4%; weakest: Chicago wheat -6.1%. Key releases ahead: US Core PCE Price Index m/m (12-23 8:30 AM ET); US Final GDP q/q (12-23 8:30 AM ET).",
  "sections": [
   {
    "title": "Rates",
@@ -22,7 +22,7 @@
   {
    "title": "Dollar & farm currencies",
    "score": 0,
-   "text": "Dollar index 106.44 (+2.5% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.652 (-2.2% in a month): a firmer real slows Brazilian farmer selling and supports world prices. USD/CNY 6.695 (+0.4%); USD/MXN 20.11 (+9.2%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
+   "text": "Dollar index 106.44 (+2.5% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.652 (-4.7% in a month): a firmer real slows Brazilian farmer selling and supports world prices. USD/CNY 6.695 (+0.4%); USD/MXN 20.10 (+5.3%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four)."
   },
   {
    "title": "Risk appetite",
@@ -32,19 +32,40 @@
   {
    "title": "Energy",
    "score": 0,
-   "text": "WTI 81.60 $/bbl (-0.9% in a month), Brent 88.23, ULSD 3.352 $/gal (-13.8%), natural gas 3.57 (-5.2%). Crude little changed on the month. "
+   "text": "WTI 80.69 $/bbl (-0.7% in a month), Brent 87.80, ULSD 3.335 $/gal (-12.6%), natural gas 3.57 (-5.2%). Crude little changed on the month. "
   },
   {
    "title": "China & industrial demand",
    "score": -1,
-   "text": "Copper -5.0% in a month, Shanghai Composite +0.9%, Hang Seng -5.5%, yuan -0.4% vs USD. Soft China/industrial signals point to weaker import demand. "
+   "text": "Copper -5.3% in a month, Shanghai Composite +0.9%, Hang Seng -5.5%, yuan -0.4% vs USD. Soft China/industrial signals point to weaker import demand. "
   },
   {
    "title": "Commodity breadth",
    "score": -1,
-   "text": "6 of 33 commodities trade above their 50-day average (18%); S&P GSCI -3.4% in a month; gold -2.6%. "
+   "text": "6 of 33 commodities trade above their 50-day average (18%); S&P GSCI -3.4% in a month; gold -2.5%. "
   }
  ],
  "caveat": "Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context.",
- "events_ahead": []
+ "events_ahead": [
+  {
+   "date": "2026-12-23",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "Core PCE Price Index m/m",
+   "impact": "High",
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "why": "Inflation sets rates and real yields; commodities as an inflation hedge"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "8:30 AM ET",
+   "country": "US",
+   "title": "Final GDP q/q",
+   "impact": "High",
+   "forecast": "4.3%",
+   "previous": "4.3%",
+   "why": "Growth and demand"
+  }
+ ]
 }

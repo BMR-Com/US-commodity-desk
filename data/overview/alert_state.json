@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 19:47 UTC",
+ "updated": "2026-12-21 22:48 UTC",
  "by": "bot",
  "views": {
   "corn": {
@@ -15,7 +15,7 @@
   "meal": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.08
+   "score": 0.12
   },
   "oil": {
    "view": "bearish",
@@ -35,17 +35,17 @@
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.79
+   "score": 0.77
   },
   "hogs": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.18
+   "score": -0.12
   },
   "cattle": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.08
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.14
   },
   "feeders": {
    "view": "mildly bearish",
@@ -73,9 +73,9 @@
    "score": -0.72
   },
   "crude": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.07
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.13
   },
   "ulsd": {
    "view": "mildly bullish",
@@ -85,12 +85,12 @@
   "rbob": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.02
+   "score": 0.04
   },
   "gold": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.2
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.24
   },
   "silver": {
    "view": "strongly bearish",
@@ -105,7 +105,7 @@
   "aluminum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.02
+   "score": 0.04
   },
   "platinum": {
    "view": "bullish",
@@ -119,27 +119,17 @@
   }
  },
  "alerts": {
-  "corn": [
-   "Broke below S1 448.50"
-  ],
+  "corn": [],
   "soybeans": [],
   "meal": [],
   "oil": [],
   "wheat": [],
-  "kc": [
-   "Broke below S1 605.75"
-  ],
+  "kc": [],
   "cotton": [],
   "hogs": [],
-  "cattle": [
-   "Broke above the fund buy trigger (100-day average) 223.485"
-  ],
+  "cattle": [],
   "feeders": [],
-  "class3": [
-   "Broke below S1 16.54",
-   "Broke below S2 16.50",
-   "Broke below the fund sell trigger (20-day breakout low) 16.50"
-  ],
+  "class3": [],
   "class4": [],
   "palm": [],
   "natgas": [],

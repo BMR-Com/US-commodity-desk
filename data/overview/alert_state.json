@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 13:49 UTC",
+ "updated": "2026-12-21 16:46 UTC",
  "by": "bot",
  "views": {
   "corn": {
@@ -88,9 +88,9 @@
    "score": -0.02
   },
   "gold": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.26
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.2
   },
   "silver": {
    "view": "strongly bearish",
@@ -98,9 +98,9 @@
    "score": -0.46
   },
   "copper": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.6
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.45
   },
   "aluminum": {
    "view": "neutral",
@@ -113,9 +113,9 @@
    "score": 0.21
   },
   "palladium": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.01
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.25
   }
  },
  "alerts": {
@@ -129,7 +129,9 @@
   "kc": [],
   "cotton": [],
   "hogs": [],
-  "cattle": [],
+  "cattle": [
+   "Broke above the fund buy trigger (100-day average) 223.485"
+  ],
   "feeders": [],
   "class3": [],
   "class4": [],

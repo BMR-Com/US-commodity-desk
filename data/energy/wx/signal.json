@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-21T15:49",
+ "generated": "2026-12-21T22:07",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
- "cold_checks_on": 1,
+ "cold_checks_on": 0,
  "cold_checks": [
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: +3.2 HDD on matched dates (\u2248-5 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: +1.8 HDD on matched dates (\u2248-3 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: +2.2 HDD",
+   "text": "\u2026and over ~24h: -0.2 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -2.5 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -3.6 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -31,82 +31,82 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.19 (now +0.93)",
+   "text": "GEFS AO week 2 -0.46 (now +0.77)",
    "role": "pattern"
   },
   {
    "key": "pna",
-   "on": true,
-   "text": "GEFS PNA week 2 +0.56 (western ridge / eastern trough)",
+   "on": false,
+   "text": "GEFS PNA week 2 +0.48 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +27.7 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +29.9 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
  "trend_24h": {
-  "avg_hdd": 2.2,
-  "bcf": 3,
+  "avg_hdd": -0.2,
+  "bcf": 0,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": 2.0,
+    "hdd": 3.6,
     "days": 9,
-    "vs_run": "2026-12-20T05:41"
+    "vs_run": "2026-12-21T00:51"
    },
    "ECMWF ENS": {
-    "hdd": 6.6,
-    "days": 13,
-    "vs_run": "2026-12-20T05:41"
+    "hdd": -6.3,
+    "days": 14,
+    "vs_run": "2026-12-21T00:51"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -2.1,
-    "days": 13,
-    "vs_run": "2026-12-20T05:41"
+    "hdd": 2.0,
+    "days": 14,
+    "vs_run": "2026-12-21T00:51"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": 3.2,
-  "bcf": 5,
+  "avg_hdd": 1.8,
+  "bcf": 3,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -4.6,
+    "hdd": -2.9,
     "days": 8,
-    "vs_run": "2026-12-19T05:53"
+    "vs_run": "2026-12-19T19:11"
    },
    "ECMWF ENS": {
-    "hdd": 11.2,
-    "days": 12,
-    "vs_run": "2026-12-19T05:53"
+    "hdd": 14.2,
+    "days": 13,
+    "vs_run": "2026-12-19T19:11"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 2.9,
-    "days": 12,
-    "vs_run": "2026-12-19T05:53"
+    "hdd": -5.9,
+    "days": 13,
+    "vs_run": "2026-12-19T19:11"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -2.53,
+  "avg_per_day": -3.6,
   "by_model": {
-   "GEFS (GFS ensemble)": -2.52,
-   "ECMWF ENS": 0.29,
-   "ECMWF AIFS ENS": -5.37
+   "GEFS (GFS ensemble)": -1.5,
+   "ECMWF ENS": -1.01,
+   "ECMWF AIFS ENS": -8.3
   }
  },
  "extended": {
-  "wk34_avg": -28.9,
+  "wk34_avg": -29.2,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2027-01-04",
      "to": "2027-01-10",
-     "mean": -53.3,
-     "p10": -84.7,
-     "p90": -20.2,
+     "mean": -54.8,
+     "p10": -84.0,
+     "p90": -25.5,
      "share_cold": 0.032,
      "chg_24h": null
     },
@@ -182,21 +182,21 @@
  },
  "teleconnections": {
   "ao": {
-   "now": 0.93,
-   "wk2_mean": -0.19,
-   "min": -0.88
+   "now": 0.77,
+   "wk2_mean": -0.46,
+   "min": -1.38
   },
   "nao": {
-   "now": 0.48,
-   "wk2_mean": 0.52,
-   "min": -0.1
+   "now": 0.7,
+   "wk2_mean": 0.44,
+   "min": 0.14
   },
   "pna": {
-   "now": 0.42,
-   "wk2_mean": 0.56,
-   "min": 0.18
+   "now": 0.32,
+   "wk2_mean": 0.48,
+   "min": 0.1
   },
-  "u10_min": 27.7,
+  "u10_min": 29.9,
   "ssw": false
  },
  "positioning": {
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk LOW (1 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). GEFS PNA week 2 +0.56 (western ridge / eastern trough). No colder forecast trend; trade the fundamentals and the curve."
+ "read": "NG weather/positioning: squeeze risk LOW (0 of 7 cold-risk checks on; managed money net -257,219 (1st pct of 3 yrs, -32,893 in 4 wks)). . No colder forecast trend; trade the fundamentals and the curve."
 }

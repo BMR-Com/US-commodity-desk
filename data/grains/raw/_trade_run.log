@@ -1,4 +1,7 @@
-inspections 2026 4089 weekly rows
+  err HTTPSConnectionPool(host='fgisonline.ams.usda.gov', port=443): Max retries exceeded with url: /ExportGrainReport/CY2026.csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='fgisonline.ams.usda.gov', port=443) at 0x7ff75f3d9a50>, 'Connection to fgisonline.ams.usda.gov timed out. (connect timeout=180)')) https://fgisonline.ams.usda.gov/ExportGrainReport/CY2026.csv
+  err HTTPSConnectionPool(host='fgisonline.ams.usda.gov', port=443): Max retries exceeded with url: /ExportGrainReport/CY2026.csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='fgisonline.ams.usda.gov', port=443) at 0x7ff751697350>, 'Connection to fgisonline.ams.usda.gov timed out. (connect timeout=180)')) https://fgisonline.ams.usda.gov/ExportGrainReport/CY2026.csv
+  err HTTPSConnectionPool(host='fgisonline.ams.usda.gov', port=443): Max retries exceeded with url: /ExportGrainReport/CY2026.csv (Caused by ConnectTimeoutError(<HTTPSConnection(host='fgisonline.ams.usda.gov', port=443) at 0x7ff7516a4c10>, 'Connection to fgisonline.ams.usda.gov timed out. (connect timeout=180)')) https://fgisonline.ams.usda.gov/ExportGrainReport/CY2026.csv
+inspections 2026 not found
 ESR corn 2027 604
 ESR corn 2026 2542
 ESR corn 2025 2518
@@ -42,6 +45,10 @@ ESR beef 2026 3706
 ESR beef 2025 3600
 ESR pork 2026 2749
 ESR pork 2025 2870
-  HTTP 404 https://apps.fas.usda.gov/export-sales/dailyrep.htm 
+  err HTTPSConnectionPool(host='apps.fas.usda.gov', port=443): Max retries exceeded with url: /export-sales/dailyrep.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='apps.fas.usda.gov', port=443) at 0x7ff75139b5d0>, 'Connection to apps.fas.usda.gov timed out. (connect timeout=180)')) https://apps.fas.usda.gov/export-sales/dailyrep.htm
+  err HTTPSConnectionPool(host='apps.fas.usda.gov', port=443): Max retries exceeded with url: /export-sales/dailyrep.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='apps.fas.usda.gov', port=443) at 0x7ff751399f50>, 'Connection to apps.fas.usda.gov timed out. (connect timeout=180)')) https://apps.fas.usda.gov/export-sales/dailyrep.htm
+  err HTTPSConnectionPool(host='apps.fas.usda.gov', port=443): Max retries exceeded with url: /export-sales/dailyrep.htm (Caused by ConnectTimeoutError(<HTTPSConnection(host='apps.fas.usda.gov', port=443) at 0x7ff75139ba90>, 'Connection to apps.fas.usda.gov timed out. (connect timeout=180)')) https://apps.fas.usda.gov/export-sales/dailyrep.htm
   HTTP 403 https://www.fas.usda.gov/programs/export-sales-reporting-program/daily-export-sales <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
-  HTTP 404 https://apps.fas.usda.gov/export-sales/DailyReports.aspx <!DOCTYPE html> <html>     <head>         <title>The resource cannot be found.</title>         <meta name="viewport"
+  err HTTPSConnectionPool(host='apps.fas.usda.gov', port=443): Max retries exceeded with url: /export-sales/DailyReports.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='apps.fas.usda.gov', port=443) at 0x7ff7512bef10>, 'Connection to apps.fas.usda.gov timed out. (connect timeout=180)')) https://apps.fas.usda.gov/export-sales/DailyReports.aspx
+  err HTTPSConnectionPool(host='apps.fas.usda.gov', port=443): Max retries exceeded with url: /export-sales/DailyReports.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='apps.fas.usda.gov', port=443) at 0x7ff7512bc3d0>, 'Connection to apps.fas.usda.gov timed out. (connect timeout=180)')) https://apps.fas.usda.gov/export-sales/DailyReports.aspx
+  err HTTPSConnectionPool(host='apps.fas.usda.gov', port=443): Max retries exceeded with url: /export-sales/DailyReports.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='apps.fas.usda.gov', port=443) at 0x7ff75170b050>, 'Connection to apps.fas.usda.gov timed out. (connect timeout=180)')) https://apps.fas.usda.gov/export-sales/DailyReports.aspx

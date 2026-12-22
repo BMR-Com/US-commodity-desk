@@ -24,7 +24,7 @@ const CropEst = (() => {
     const u = c.usda.production;
     if (c.final) return `NASS put the ${c.crop_year} crop at <b>${fmt(c.final, 0)} mil bu</b> (${pct(c.final, c.last.production)} on ${c.last.year}). The desk's last estimate before that was ${fmt(P.central, 0)}, a miss of ${pct(P.central, c.final)}.`;
     if (wheat && !u) return `First read on the ${c.crop_year} crop: <b>${fmt(P.central, 0)} mil bu</b>, ${pct(P.central, c.last.production, 0)} on ${c.last.year} and ${pct(P.central, c.avg5, 0)} against the five-season average. The range is wide (95% ${fmt(P.lo95, 0)}–${fmt(P.hi95, 0)}): autumn ratings say little about the final crop, and planted area is ${c.planted.assumed ? `assumed at ${fmt(c.planted.assumed, 1)}m acres in the main states` : 'not yet known'} until USDA's seedings report in January.`;
-    return `The ${c.crop_year} crop is estimated at <b>${fmt(P.central, 0)} mil bu</b> (95% ${fmt(P.lo95, 0)}–${fmt(P.hi95, 0)})${y ? `, a yield of <b>${fmt(y.central, 1)} bu/ac</b> (${fmt(y.lo95, 1)}–${fmt(y.hi95, 1)}) on ${fmt(c.usda.harvested, 1)}m harvested acres` : ''}. USDA has ${fmt(u, 0)}${y ? ` and ${fmt(c.usda.yield_, 1)} bu/ac` : ''}, ${Math.abs(P.central / u - 1) < 0.0005 ? 'so the two agree: USDA\'s field surveys now carry almost all the weight' : `so the gap is ${pct(P.central, u)}`}. The crop is ${pct(P.central, c.last.production)} on ${c.last.year}.`;
+    return `The ${c.crop_year} crop is estimated at <b>${fmt(P.central, 0)} mil bu</b> (95% ${fmt(P.lo95, 0)}–${fmt(P.hi95, 0)})${y ? `, a yield of <b>${fmt(y.central, 1)} bu/ac</b> (${fmt(y.lo95, 1)}–${fmt(y.hi95, 1)}) on ${fmt(c.usda.harvested, 1)}m harvested acres` : ''}. USDA has ${fmt(u, 0)}${y ? ` and ${fmt(c.usda.yield_, 1)} bu/ac` : ''}, ${Math.abs(P.central / u - 1) < 0.0005 ? 'so the two agree' : `so the gap is ${pct(P.central, u)}`}. The crop is ${pct(P.central, c.last.production)} on ${c.last.year}.`;
   }
 
   const MIDX = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -39,9 +39,9 @@ const CropEst = (() => {
         <p class="note">Production, million bushels. Dark band: two seasons in three; light band: 19 in 20.</p></div>
       <div class="grid g2" style="margin-bottom:12px">
         <div class="card"><h2>How the estimate moved</h2>${c.path.length > 1 ? `<div class="chart"><canvas id="${id}Path"></canvas></div>` : '<p class="note">The path starts with the autumn ratings; the next step is April, when spring ratings resume, then USDA\'s first forecast in May.</p>'}
-          <div class="tbl"><table><tr><th class="l">As of</th><th>Ratings only</th><th>USDA</th><th>Estimate</th><th>Typical miss</th><th>USDA miss</th><th>Over / under</th></tr>
-          ${c.path.map(s => `<tr><td class="l">${dmy(s.asof)}</td><td>${share(s.model)}</td><td>${share(s.usda)}</td><td><b>${share(s.est)}</b></td><td>${fmt(s.median_miss, 1)}% <span class="note">(worst ${fmt(s.worst, 0)}%)</span></td><td>${s.rmse_usda == null ? '–' : fmt(s.rmse_usda, 1) + '%'}</td><td>${s.over} / ${s.n - s.over}</td></tr>`).join('')}</table></div>
-          <p class="note">${unit}. Typical miss: median distance from the final crop at that date in ${p.n} past seasons, each left out of its own test; USDA miss is its root-mean-square error at the same date. Over / under: seasons the estimate finished too high or too low.</p></div>
+          <div class="tbl"><table><tr><th class="l">As of</th><th>Ratings only</th><th>USDA</th><th>Estimate</th><th>95% range</th></tr>
+          ${c.path.map(s => `<tr><td class="l">${dmy(s.asof)}</td><td>${share(s.model)}</td><td>${share(s.usda)}</td><td><b>${share(s.est)}</b></td><td>${fmt(s.est * Math.exp(-2.09 * s.sd), dp)}–${fmt(s.est * Math.exp(2.09 * s.sd), dp)}</td></tr>`).join('')}</table></div>
+          <p class="note">${unit === 'bu/ac' ? 'Yield, bushels per acre.' : 'Production, million bushels.'}</p></div>
         <div class="card"><h2>Crop ratings</h2><div class="chart"><canvas id="${id}Rate"></canvas></div><p class="note">Rating index, 0 (all very poor) to 100 (all excellent), weighted by planted acres${c.planted.states ? ` in ${c.planted.states.map(s => ST[s] || s).join(', ')}` : ' in the 18 largest states'}. Grey: the previous five seasons.</p></div>
       </div>
       <div class="grid g2" style="margin-bottom:12px">
@@ -49,8 +49,7 @@ const CropEst = (() => {
           <div class="tbl"><table><tr><th class="l">Stage</th><th>Last report</th><th>Now</th><th>Last season</th><th>5-yr avg</th></tr>${c.progress.map(s => `<tr><td class="l">${s.stage}</td><td>${dmy(s.date)}</td><td><b>${fmt(s.now, 0)}%</b></td><td>${s.last == null ? '–' : fmt(s.last, 0) + '%'}</td><td>${s.avg5 == null ? '–' : fmt(s.avg5, 0) + '%'}</td></tr>`).join('')}</table></div>` : '<p class="note">Progress reports for this crop start with planting.</p>'}</div>
         <div class="card"><h2>Ratings by state</h2><div class="tbl"><table><tr><th class="l">State</th><th>Planted, m ac</th><th>Index</th><th>vs last season</th><th>vs 5-yr avg</th></tr>
           ${c.states.slice(0, 12).map(s => { const g = v => v == null ? '<td>–</td>' : `<td style="background:${v >= 0 ? `rgba(46,139,62,${Math.min(.6, v / 35)})` : `rgba(192,57,43,${Math.min(.6, -v / 35)})`}">${sgn(v, 0)}</td>`; return `<tr><td class="l">${ST[s.state] || s.state}</td><td>${fmt(s.planted, 1)}</td><td><b>${fmt(s.idx, 0)}</b></td>${g(s.last == null ? null : s.idx - s.last)}${g(s.avg5 == null ? null : s.idx - s.avg5)}</tr>`; }).join('')}</table></div>
-          <p class="note">Same time of season. ${c.planted.year !== c.crop_year ? `Acres are ${c.planted.year} plantings.` : ''}</p>
-          <h3>Past seasons at this date (${unit})</h3><div class="tbl"><table><tr><th class="l">Crop</th>${c.history.slice(-8).map(h => `<th>${h.year}</th>`).join('')}</tr><tr><td class="l">Estimate</td>${c.history.slice(-8).map(h => `<td>${share(h.est)}</td>`).join('')}</tr><tr><td class="l">Final</td>${c.history.slice(-8).map(h => `<td>${share(h.final)}</td>`).join('')}</tr><tr><td class="l">Miss</td>${c.history.slice(-8).map(h => `<td>${sgn(h.miss, 1)}%</td>`).join('')}</tr></table></div></div>
+          <p class="note">Same time of season. ${c.planted.year !== c.crop_year ? `Acres are ${c.planted.year} plantings.` : ''}</p></div>
       </div>`;
   }
 
@@ -73,7 +72,7 @@ const CropEst = (() => {
     el.innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
     const d = await load(); if (!d) { el.innerHTML = '<div class="card"><p class="note">Crop estimate not built yet.</p></div>'; return; }
     const cs = (MAP[com] || []).map(k => [k, d.crops[k]]).filter(x => x[1]);
-    el.innerHTML = cs.map(([k, c]) => block(c, 'ce_' + k)).join('') + `<p class="note" style="margin:4px 2px">Inputs: USDA NASS weekly crop condition and progress by state, planted acreage, yield and production; USDA's own forecasts from August (corn, soybeans) and May or July (wheat). Each estimate starts from the trend, moves with ratings, then blends in USDA according to how close each has come in the past. Updated ${d.generated}.</p>`;
+    el.innerHTML = cs.map(([k, c]) => block(c, 'ce_' + k)).join('') + `<p class="note" style="margin:4px 2px">Inputs: USDA NASS weekly crop condition and progress by state, planted acreage, yield and production; USDA's own forecasts from August (corn, soybeans) and May or July (wheat). Updated ${d.generated}.</p>`;
     cs.forEach(([k, c]) => draw(c, 'ce_' + k));
   }
   // one line for the Outlook readout

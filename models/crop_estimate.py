@@ -401,7 +401,7 @@ def crop(key, S, today):
     lw = Rs[Rs.year == cy].we.max()
     def near(yr, stt):
         d = lw - pd.DateOffset(years=cy - yr)
-        q = Rs[(Rs.year == yr) & (Rs.state_alpha == stt) & ((Rs.we - d).abs() <= pd.Timedelta(days=15))]
+        q = Rs[(Rs.year == yr) & (Rs.state_alpha == stt) & ((Rs.we - d).abs() <= pd.Timedelta(days=45))]
         return float(q.loc[(q.we - d).abs().idxmin(), "idx"]) if len(q) else np.nan
     states = []
     for q in sorted(R["st"], key=lambda z: -planted.get(z, 0)):
@@ -429,10 +429,16 @@ def crop(key, S, today):
             hist.append(dict(year=int(yr), est=f(r.est), usda=f(r.usda), final=f(r.act), miss=round(float(np.exp(r.est - r.act) - 1) * 100, 1)))
     clean = lambda o: None if isinstance(o, float) and not np.isfinite(o) else round(o, 4) if isinstance(o, float) else {k: clean(v) for k, v in o.items()} if isinstance(o, dict) else [clean(v) for v in o] if isinstance(o, list) else o
     basis = "yield" if S["mode"] == "yield" else "production"
+    keep = ('step', 'asof', 'trend', 'model', 'usda', 'est', 'sd')      # the published file carries outputs only; test results go to .cache
+    DIAG[key] = dict(path=path, history=hist)
+    path = [{k: v for k, v in q.items() if k in keep} for q in path]
     return clean(dict(name=S["name"], crop_year=cy, asof=today.isoformat(), ratings_to=lw.strftime("%Y-%m-%d"), step=P["step"], basis=basis, final=final,
                       planted=dict(total=float(planted.sum() / 1e6) if S["mode"] == "class" else float(annual(S, S["planted"], "NATIONAL").iloc[:, 0].get(cy, np.nan) / 1e6), year=pyr, assumed=pre, states=R["st"] if S["mode"] == "class" else None),
                       yield_=y, production=prod, usda=usda, last=last, avg5=float(usyr.loc[cy - 5:cy - 1].mean()), path=path, states=states,
-                      rating=dict(cur=curve(cy), prev=curve(cy - 1), avg=[curve(v) for v in range(cy - 5, cy)]), progress=stage_table(S, cy, R["st"], planted), history=hist))
+                      rating=dict(cur=curve(cy), prev=curve(cy - 1), avg=[curve(v) for v in range(cy - 5, cy)]), progress=stage_table(S, cy, R["st"], planted)))
+
+
+DIAG = {}
 
 
 def main():
@@ -446,9 +452,11 @@ def main():
             raise
         if c:
             out["crops"][key] = c
-            P = c["path"][-1]
+            P = DIAG[key]["path"][-1]
             print(f"{c['name']} {c['crop_year']} at {c['step']}: production {c['production']['central']:.0f} m bu (95% {c['production']['lo95']:.0f}-{c['production']['hi95']:.0f}); USDA {c['usda'].get('production')}; "
                   f"yield {(c['yield_'] or {}).get('central')}; weights model {P['w_model']}; miss rmse {P['rmse']} trend {P['rmse_trend']} USDA {P['rmse_usda']}")
+    (ROOT / ".cache").mkdir(exist_ok=True)
+    (ROOT / ".cache" / "crop_estimate_diag.json").write_text(json.dumps(DIAG, default=float))
     OUT.write_text(json.dumps(out, separators=(",", ":")))
 
 

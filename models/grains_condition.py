@@ -178,8 +178,7 @@ if __name__ == "__main__":
             P = c["path"][-1]
             old = out[key].get("model") or {}
             out[key]["model"] = {"basis": "refined", "year": c["crop_year"], "week": old.get("week"), "asof": P["asof"], "estimate": round(c["yield_"]["central"], 1), "trend": round(P["trend"], 1), "usda": c["usda"]["yield_"],
-                                 "lo68": c["yield_"]["lo68"], "hi68": c["yield_"]["hi68"], "lo95": c["yield_"]["lo95"], "hi95": c["yield_"]["hi95"],
-                                 "test": {"n": P["n"], "mae_model": round(P["median_miss"] / 100 * c["yield_"]["central"], 1), "mae_trend": round(P["rmse_trend"] / 100 * c["yield_"]["central"], 1)}}
+                                 "lo68": c["yield_"]["lo68"], "hi68": c["yield_"]["hi68"], "lo95": c["yield_"]["lo95"], "hi95": c["yield_"]["hi95"]}
     for key in ("wheat", "spring_wheat"):
         out.get(key, {}).pop("model", None)      # wheat runs by class in crop_estimate.json
     (OUT / "condition.json").write_text(json.dumps(out, separators=(",", ":")))

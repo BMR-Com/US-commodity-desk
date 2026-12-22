@@ -494,7 +494,7 @@ def text(cfg, df, rd, prev, my, ch, hist, rep, now, F, label, is_latest):
         if c:
             t += (f"US {'winter wheat' if cfg.get('cond') == 'wheat' else 'crop'} rated {c['GE']:.0f}% good/excellent (week {c['week']})" + (f", vs {c['GE_last_year']:.0f}% a year ago" if c.get("GE_last_year") is not None else "") + ". ")
         if im:
-            t += (f"The desk's ratings model points to {im['yield']:.1f} bu/acre (trend {fmt(im.get('trend'), 1)}; average miss ±{fmt(im.get('mae'), 1)}) vs USDA's {im['usda']:.1f}. ")
+            t += (f"The desk crop estimate is {im['yield']:.1f} bu/acre (trend {fmt(im.get('trend'), 1)}) vs USDA's {im['usda']:.1f}. ")
             if yld and yp and abs(yld - yp) >= 0.1:
                 agree = (yld - yp > 0) == (im["yield"] > yp)
                 t += (f"USDA's {'increase' if yld > yp else 'cut'} is in the direction ratings point." if agree else

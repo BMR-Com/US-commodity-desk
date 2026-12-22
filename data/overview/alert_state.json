@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-22 19:47 UTC",
+ "updated": "2026-12-22 22:48 UTC",
  "by": "bot",
  "views": {
   "corn": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.57
+   "score": -0.63
   },
   "soybeans": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.63
+   "score": 0.59
   },
   "meal": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.07
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.2
   },
   "oil": {
    "view": "bearish",
@@ -25,12 +25,12 @@
   "wheat": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.46
+   "score": -0.52
   },
   "kc": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.26
+   "score": -0.32
   },
   "cotton": {
    "view": "strongly bullish",
@@ -38,24 +38,24 @@
    "score": 0.71
   },
   "hogs": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.12
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.24
   },
   "cattle": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.14
+   "score": 0.09
   },
   "feeders": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.09
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.03
   },
   "class3": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.3
+   "score": -0.36
   },
   "class4": {
    "view": "bullish",
@@ -63,9 +63,9 @@
    "score": 0.27
   },
   "palm": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.18
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.25
   },
   "natgas": {
    "view": "strongly bearish",
@@ -80,7 +80,7 @@
   "ulsd": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.17
+   "score": 0.13
   },
   "rbob": {
    "view": "mildly bullish",
@@ -100,7 +100,7 @@
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.66
+   "score": -0.6
   },
   "aluminum": {
    "view": "neutral",
@@ -119,29 +119,17 @@
   }
  },
  "alerts": {
-  "corn": [
-   "Broke below S1 441.00"
-  ],
+  "corn": [],
   "soybeans": [],
   "meal": [],
   "oil": [],
   "wheat": [],
-  "kc": [
-   "Broke below S1 601.00",
-   "Broke below S2 596.50"
-  ],
+  "kc": [],
   "cotton": [],
-  "hogs": [
-   "Broke below S1 58.550"
-  ],
-  "cattle": [
-   "Broke below S1 224.875"
-  ],
+  "hogs": [],
+  "cattle": [],
   "feeders": [],
-  "class3": [
-   "Broke below S1 16.42",
-   "Broke below S2 16.40"
-  ],
+  "class3": [],
   "class4": [],
   "palm": [],
   "natgas": [],

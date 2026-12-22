@@ -269,6 +269,7 @@ const EnergyOil = (() => {
     await part($('#eoilCvB', el), 'Front spread history', () => curveSpread($('#eoilCvB', el), mk));
     await part($('#eoilCvC', el), 'Price history', () => curvePrice($('#eoilCvC', el), mk));
   }
+  const CME_FIRST = '2026-10-15';   // first day of the CME settlement archive (data/cme)
   async function curveNow(host, mk) {
     const today = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));
     let now = await probe(mk, today, 12, 0);
@@ -279,9 +280,7 @@ const EnergyOil = (() => {
       wk = await probe(mk, new Date(t0 - 7 * DAY), 5, 3, now.date);
       mo = await probe(mk, new Date(t0 - 30 * DAY), 8, 14, wk ? wk.date : now.date);
       if (mo && wk && mo.date === wk.date) mo = null;
-      // only look a year back if the archive reaches back at least a month (avoids pointless 404 probes)
-      const oldest = mo || wk;
-      if (oldest && toD(oldest.date) <= new Date(t0 - 30 * DAY)) yr = await probe(mk, new Date(t0 - 365 * DAY), 6, 6);
+      if (t0 - 365 * DAY >= toD(CME_FIRST) - 6 * DAY) yr = await probe(mk, new Date(t0 - 365 * DAY), 6, 6);
     } else {
       // fallback: option underlyings from the CME options file
       const o = await J(`data/options/${mk}.json`);
@@ -301,7 +300,7 @@ const EnergyOil = (() => {
     const pairs = [[0, 1, 'M1 – M2'], [1, 2, 'M2 – M3'], [0, 3, 'M1 – M4'], [0, 5, 'M1 – M6'], [0, 11, 'M1 – M12']].filter(p => pos(now, p[1]) != null);
     const dp = DEC[mk];
     const struct = (v) => v == null ? '' : v > 0 ? 'backwardation' : v < 0 ? 'contango' : 'flat';
-    const yrFrom = yr ? `${yr.date}` : null, yrNote = yr ? '' : `The 1-year comparison fills in as the CME settlement archive grows (it starts ${mo ? mo.date : wk ? wk.date : now.date}).`;
+    const yrFrom = yr ? `${yr.date}` : null, yrNote = yr ? '' : `The 1-year comparison fills in as the CME settlement archive grows (it starts ${CME_FIRST}).`;
     host.innerHTML = card(`${NAME[mk]} futures curve <span class="note">${UNIT[mk]}, settlements by contract month; source: ${src}</span>`,
       kpis([['Front month', `${cur[0].m}: ${n0(cur[0].F, dp)} ${UNIT[mk]}`, now.date], ['M1 – M2', `${sgn(sp(now, 0, 1), dp)}`, struct(sp(now, 0, 1))],
         pos(now, 11) != null && ['M1 – M12', `${sgn(sp(now, 0, 11), dp)}`, struct(sp(now, 0, 11))],

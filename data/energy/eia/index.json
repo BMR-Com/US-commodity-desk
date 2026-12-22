@@ -1,1 +1,381 @@
-{"series": {"storL48": {"label": "Gas \u2014 Lower 48 working gas", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SWO_R48_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "storEast": {"label": "Gas \u2014 East region", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SWO_R31_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "storMw": {"label": "Gas \u2014 Midwest region", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SWO_R32_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "storSc": {"label": "Gas \u2014 South Central", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SWO_R33_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "storScSalt": {"label": "Gas \u2014 South Central salt", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SSO_R33_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "storScNon": {"label": "Gas \u2014 South Central non-salt", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SNO_R33_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "storMtn": {"label": "Gas \u2014 Mountain region", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SWO_R34_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "storPac": {"label": "Gas \u2014 Pacific region", "route": "natural-gas/stor/wkly", "id": "NW2_EPG0_SWO_R35_BCF", "how": "id found", "rows": 885, "last": "2026-12-11"}, "prodDry": {"label": "Gas \u2014 dry production", "route": "natural-gas/prod/sum", "id": "N9070US2", "how": "id found", "rows": 357, "last": "2026-09"}, "consTot": {"label": "Gas \u2014 total consumption", "route": "natural-gas/cons/sum", "id": "N9140US2", "how": "id found", "rows": 309, "last": "2026-09"}, "consRes": {"label": "Gas \u2014 residential", "route": "natural-gas/cons/sum", "id": "N3010US2", "how": "id found", "rows": 645, "last": "2026-09"}, "consCom": {"label": "Gas \u2014 commercial", "route": "natural-gas/cons/sum", "id": "N3020US2", "how": "id found", "rows": 645, "last": "2026-09"}, "consInd": {"label": "Gas \u2014 industrial", "route": "natural-gas/cons/sum", "id": "N3035US2", "how": "id found", "rows": 309, "last": "2026-09"}, "consPow": {"label": "Gas \u2014 electric power", "route": "natural-gas/cons/sum", "id": "N3045US2", "how": "id found", "rows": 309, "last": "2026-09"}, "expLng": {"label": "Gas \u2014 LNG exports", "route": "natural-gas/move/expc", "id": "N9133US2", "how": "id found", "rows": 357, "last": "2026-09"}, "expTot": {"label": "Gas \u2014 total exports", "route": "natural-gas/move/expc", "id": "N9130US2", "how": "id found", "rows": 645, "last": "2026-09"}, "impTot": {"label": "Gas \u2014 total imports", "route": "natural-gas/move/impc", "id": "N9100US2", "how": "id found", "rows": 645, "last": "2026-09"}, "hhSpot": {"label": "Henry Hub spot", "route": "natural-gas/pri/fut", "id": "RNGWHHD", "how": "id found", "rows": 2244, "last": "2026-12-15"}, "crude": {"label": "Crude stocks, ex-SPR", "route": "petroleum/stoc/wstk", "id": "WCESTUS1", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "spr": {"label": "SPR crude stocks", "route": "petroleum/stoc/wstk", "id": "WCSSTUS1", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "cushing": {"label": "Cushing crude stocks", "route": "petroleum/stoc/wstk", "id": "W_EPC0_SAX_YCUOK_MBBL", "how": "id found", "rows": 1184, "last": "2026-12-11"}, "gaso": {"label": "Gasoline stocks", "route": "petroleum/stoc/wstk", "id": "WGTSTUS1", "how": "id found", "rows": 1928, "last": "2026-12-11"}, "dist": {"label": "Distillate stocks", "route": "petroleum/stoc/wstk", "id": "WDISTUS1", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "jet": {"label": "Jet fuel stocks", "route": "petroleum/stoc/wstk", "id": "WKJSTUS1", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "prod": {"label": "Crude production", "route": "petroleum/sum/sndw", "id": "WCRFPUS2", "how": "id found", "rows": 2290, "last": "2026-12-11"}, "imp": {"label": "Crude imports", "route": "petroleum/sum/sndw", "id": "WCEIMUS2", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "exp": {"label": "Crude exports", "route": "petroleum/sum/sndw", "id": "WCREXUS2", "how": "id found", "rows": 1871, "last": "2026-12-11"}, "runs": {"label": "Refiner net crude input", "route": "petroleum/pnp/wiup", "id": "WCRRIUS2", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "util": {"label": "Refinery utilization", "route": "petroleum/pnp/wiup", "id": "WPULEUS3", "how": "id found", "rows": 1885, "last": "2026-12-11"}, "demGaso": {"label": "Gasoline supplied", "route": "petroleum/cons/wpsup", "id": "WGFUPUS2", "how": "id found", "rows": 1871, "last": "2026-12-11"}, "demDist": {"label": "Distillate supplied", "route": "petroleum/cons/wpsup", "id": "WDIUPUS2", "how": "id found", "rows": 1871, "last": "2026-12-11"}, "demJet": {"label": "Jet fuel supplied", "route": "petroleum/cons/wpsup", "id": "WKJUPUS2", "how": "id found", "rows": 1871, "last": "2026-12-11"}, "wti": {"label": "WTI Cushing spot", "route": "petroleum/pri/spt", "id": "RWTC", "how": "id found", "rows": 2244, "last": "2026-12-15"}, "brent": {"label": "Brent spot", "route": "petroleum/pri/spt", "id": "RBRTE", "how": "id found", "rows": 2270, "last": "2026-12-15"}, "spotDist": {"label": "ULSD Gulf Coast spot", "route": "petroleum/pri/spt", "id": "EER_EPD2DXL0_PF4_RGC_DPG", "how": "id found", "rows": 2246, "last": "2026-12-15"}, "spotGaso": {"label": "Gasoline Gulf Coast spot", "route": "petroleum/pri/spt", "id": "EER_EPMRU_PF4_RGC_DPG", "how": "id found", "rows": 2246, "last": "2026-12-15"}, "steoProd": {"label": "STEO dry gas production", "route": "steo", "id": "NGPRPUS", "how": "id found", "rows": 456, "last": "2027-12"}, "steoCons": {"label": "STEO gas consumption", "route": "steo", "id": "NGTCPUS", "how": "id found", "rows": 348, "last": "2027-12"}, "steoLng": {"label": "STEO LNG exports", "route": "steo", "id": "NGEXPUS_LNG", "how": "name matched", "rows": 348, "last": "2027-12"}, "steoHdd": {"label": "STEO heating degree days", "route": "steo", "id": "ZWHDPUS", "how": "name matched", "rows": 456, "last": "2027-12"}, "steoCdd": {"label": "STEO cooling degree days", "route": "steo", "id": "ZWCDPUS", "how": "name matched", "rows": 456, "last": "2027-12"}, "distProd": {"label": "Distillate production", "route": "petroleum/sum/sndw", "id": "WDIRPUS2", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "gasoProd": {"label": "Gasoline production", "route": "petroleum/sum/sndw", "id": "WGFRPUS2", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "distExp": {"label": "Distillate exports", "route": "petroleum/sum/sndw", "id": "WDIEXUS2", "how": "id found", "rows": 863, "last": "2026-12-11"}, "gasoExp": {"label": "Gasoline exports", "route": "petroleum/sum/sndw", "id": "W_EPM0F_EEX_NUS-Z00_MBBLD", "how": "name matched", "rows": 863, "last": "2026-12-11"}, "distImp": {"label": "Distillate imports", "route": "petroleum/sum/sndw", "id": "WDIIMUS2", "how": "id found", "rows": 2307, "last": "2026-12-11"}, "gasoImp": {"label": "Gasoline imports", "route": "petroleum/sum/sndw", "id": "WGTIMUS2", "how": "id found", "rows": 2307, "last": "2026-12-11"}}, "generated": "2026-12-21 23:45 UTC"}
+{
+"series": {
+"storL48": {
+"label": "Gas \u2014 Lower 48 working gas",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SWO_R48_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"storEast": {
+"label": "Gas \u2014 East region",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SWO_R31_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"storMw": {
+"label": "Gas \u2014 Midwest region",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SWO_R32_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"storSc": {
+"label": "Gas \u2014 South Central",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SWO_R33_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"storScSalt": {
+"label": "Gas \u2014 South Central salt",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SSO_R33_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"storScNon": {
+"label": "Gas \u2014 South Central non-salt",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SNO_R33_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"storMtn": {
+"label": "Gas \u2014 Mountain region",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SWO_R34_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"storPac": {
+"label": "Gas \u2014 Pacific region",
+"route": "natural-gas/stor/wkly",
+"id": "NW2_EPG0_SWO_R35_BCF",
+"how": "id found",
+"rows": 885,
+"last": "2026-12-11"
+},
+"prodDry": {
+"label": "Gas \u2014 dry production",
+"route": "natural-gas/prod/sum",
+"id": "N9070US2",
+"how": "id found",
+"rows": 357,
+"last": "2026-09"
+},
+"consTot": {
+"label": "Gas \u2014 total consumption",
+"route": "natural-gas/cons/sum",
+"id": "N9140US2",
+"how": "id found",
+"rows": 309,
+"last": "2026-09"
+},
+"consRes": {
+"label": "Gas \u2014 residential",
+"route": "natural-gas/cons/sum",
+"id": "N3010US2",
+"how": "id found",
+"rows": 645,
+"last": "2026-09"
+},
+"consCom": {
+"label": "Gas \u2014 commercial",
+"route": "natural-gas/cons/sum",
+"id": "N3020US2",
+"how": "id found",
+"rows": 645,
+"last": "2026-09"
+},
+"consInd": {
+"label": "Gas \u2014 industrial",
+"route": "natural-gas/cons/sum",
+"id": "N3035US2",
+"how": "id found",
+"rows": 309,
+"last": "2026-09"
+},
+"consPow": {
+"label": "Gas \u2014 electric power",
+"route": "natural-gas/cons/sum",
+"id": "N3045US2",
+"how": "id found",
+"rows": 309,
+"last": "2026-09"
+},
+"expLng": {
+"label": "Gas \u2014 LNG exports",
+"route": "natural-gas/move/expc",
+"id": "N9133US2",
+"how": "id found",
+"rows": 357,
+"last": "2026-09"
+},
+"expTot": {
+"label": "Gas \u2014 total exports",
+"route": "natural-gas/move/expc",
+"id": "N9130US2",
+"how": "id found",
+"rows": 645,
+"last": "2026-09"
+},
+"impTot": {
+"label": "Gas \u2014 total imports",
+"route": "natural-gas/move/impc",
+"id": "N9100US2",
+"how": "id found",
+"rows": 645,
+"last": "2026-09"
+},
+"hhSpot": {
+"label": "Henry Hub spot",
+"route": "natural-gas/pri/fut",
+"id": "RNGWHHD",
+"how": "id found",
+"rows": 2244,
+"last": "2026-12-15"
+},
+"crude": {
+"label": "Crude stocks, ex-SPR",
+"route": "petroleum/stoc/wstk",
+"id": "WCESTUS1",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"spr": {
+"label": "SPR crude stocks",
+"route": "petroleum/stoc/wstk",
+"id": "WCSSTUS1",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"cushing": {
+"label": "Cushing crude stocks",
+"route": "petroleum/stoc/wstk",
+"id": "W_EPC0_SAX_YCUOK_MBBL",
+"how": "id found",
+"rows": 1184,
+"last": "2026-12-11"
+},
+"gaso": {
+"label": "Gasoline stocks",
+"route": "petroleum/stoc/wstk",
+"id": "WGTSTUS1",
+"how": "id found",
+"rows": 1928,
+"last": "2026-12-11"
+},
+"dist": {
+"label": "Distillate stocks",
+"route": "petroleum/stoc/wstk",
+"id": "WDISTUS1",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"jet": {
+"label": "Jet fuel stocks",
+"route": "petroleum/stoc/wstk",
+"id": "WKJSTUS1",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"prod": {
+"label": "Crude production",
+"route": "petroleum/sum/sndw",
+"id": "WCRFPUS2",
+"how": "id found",
+"rows": 2290,
+"last": "2026-12-11"
+},
+"imp": {
+"label": "Crude imports",
+"route": "petroleum/sum/sndw",
+"id": "WCEIMUS2",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"exp": {
+"label": "Crude exports",
+"route": "petroleum/sum/sndw",
+"id": "WCREXUS2",
+"how": "id found",
+"rows": 1871,
+"last": "2026-12-11"
+},
+"runs": {
+"label": "Refiner net crude input",
+"route": "petroleum/pnp/wiup",
+"id": "WCRRIUS2",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"util": {
+"label": "Refinery utilization",
+"route": "petroleum/pnp/wiup",
+"id": "WPULEUS3",
+"how": "id found",
+"rows": 1885,
+"last": "2026-12-11"
+},
+"demGaso": {
+"label": "Gasoline supplied",
+"route": "petroleum/cons/wpsup",
+"id": "WGFUPUS2",
+"how": "id found",
+"rows": 1871,
+"last": "2026-12-11"
+},
+"demDist": {
+"label": "Distillate supplied",
+"route": "petroleum/cons/wpsup",
+"id": "WDIUPUS2",
+"how": "id found",
+"rows": 1871,
+"last": "2026-12-11"
+},
+"demJet": {
+"label": "Jet fuel supplied",
+"route": "petroleum/cons/wpsup",
+"id": "WKJUPUS2",
+"how": "id found",
+"rows": 1871,
+"last": "2026-12-11"
+},
+"wti": {
+"label": "WTI Cushing spot",
+"route": "petroleum/pri/spt",
+"id": "RWTC",
+"how": "id found",
+"rows": 2244,
+"last": "2026-12-15"
+},
+"brent": {
+"label": "Brent spot",
+"route": "petroleum/pri/spt",
+"id": "RBRTE",
+"how": "id found",
+"rows": 2270,
+"last": "2026-12-15"
+},
+"spotDist": {
+"label": "ULSD Gulf Coast spot",
+"route": "petroleum/pri/spt",
+"id": "EER_EPD2DXL0_PF4_RGC_DPG",
+"how": "id found",
+"rows": 2246,
+"last": "2026-12-15"
+},
+"spotGaso": {
+"label": "Gasoline Gulf Coast spot",
+"route": "petroleum/pri/spt",
+"id": "EER_EPMRU_PF4_RGC_DPG",
+"how": "id found",
+"rows": 2246,
+"last": "2026-12-15"
+},
+"steoProd": {
+"label": "STEO dry gas production",
+"route": "steo",
+"id": "NGPRPUS",
+"how": "id found",
+"rows": 456,
+"last": "2027-12"
+},
+"steoCons": {
+"label": "STEO gas consumption",
+"route": "steo",
+"id": "NGTCPUS",
+"how": "id found",
+"rows": 348,
+"last": "2027-12"
+},
+"steoLng": {
+"label": "STEO LNG exports",
+"route": "steo",
+"id": "NGEXPUS_LNG",
+"how": "name matched",
+"rows": 348,
+"last": "2027-12"
+},
+"steoHdd": {
+"label": "STEO heating degree days",
+"route": "steo",
+"id": "ZWHDPUS",
+"how": "name matched",
+"rows": 456,
+"last": "2027-12"
+},
+"steoCdd": {
+"label": "STEO cooling degree days",
+"route": "steo",
+"id": "ZWCDPUS",
+"how": "name matched",
+"rows": 456,
+"last": "2027-12"
+},
+"distProd": {
+"label": "Distillate production",
+"route": "petroleum/sum/sndw",
+"id": "WDIRPUS2",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"gasoProd": {
+"label": "Gasoline production",
+"route": "petroleum/sum/sndw",
+"id": "WGFRPUS2",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"distExp": {
+"label": "Distillate exports",
+"route": "petroleum/sum/sndw",
+"id": "WDIEXUS2",
+"how": "id found",
+"rows": 863,
+"last": "2026-12-11"
+},
+"gasoExp": {
+"label": "Gasoline exports",
+"route": "petroleum/sum/sndw",
+"id": "W_EPM0F_EEX_NUS-Z00_MBBLD",
+"how": "name matched",
+"rows": 863,
+"last": "2026-12-11"
+},
+"distImp": {
+"label": "Distillate imports",
+"route": "petroleum/sum/sndw",
+"id": "WDIIMUS2",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+},
+"gasoImp": {
+"label": "Gasoline imports",
+"route": "petroleum/sum/sndw",
+"id": "WGTIMUS2",
+"how": "id found",
+"rows": 2307,
+"last": "2026-12-11"
+}
+},
+"generated": "2026-12-22 04:13 UTC"
+}

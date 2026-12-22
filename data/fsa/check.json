@@ -1,9 +1,11 @@
 {
- "checked": "2026-12-21",
- "ok": true,
- "failures": [],
+ "checked": "2026-12-22",
+ "ok": false,
+ "failures": [
+  "cotton FSA note differs from crop_projection.json"
+ ],
  "notes": [
-  "cotton: Texas conditional block matches crop_projection.json (2026-12-18)",
+  "cotton: Texas conditional block matches crop_projection.json (2026-12-22)",
   "cotton: 17 states compared with crop.json estimate"
  ],
  "pending": []

@@ -257,14 +257,14 @@
 <section id="metals" style="display:none"></section>
 <footer>Data: USDA AMS (mandatory reporting datamart), USDA ERS, USDA WASDE, CFTC, CME Group. Prices and positions as of the dates shown. Research use only; not investment advice.</footer>
 <script>
-const VER = '20261222g';
+const VER = '20261222h';
 const CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', LWC = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
 // each section loads only the scripts it uses; the rest follow when the browser is idle
 const DESK = [CHART, LWC, 'specs', 'tech', 'cotdesk', 'intel', 'optsig', 'seasonal', 'geo', 'balance', 'enso', 'rv'];
 const PARTS = {
   overview: ['overview'], summary: [CHART, 'intel', 'rv', 'balance', 'summary'], optsig: ['options', 'optsig'], markets: [CHART, 'markets'], options: [CHART, 'options'], primer: [], cotfull: [],
   signals: [CHART, 'signals'], seasonal: [CHART, LWC, 'optsig', 'tech', 'seasonal'], enso: [CHART, 'enso'], basis: [CHART, 'basis'], backtest: [CHART, 'backtest'],
-  dairy: [...DESK, 'dairylab', 'playbook', 'dairy'], grains: [...DESK, 'esr', 'wasde', 'fsa_acres', 'grains_pack', 'crop_est', 'grains'],
+  dairy: [...DESK, 'dairylab', 'playbook', 'dairy'], grains: [...DESK, 'esr', 'wasde', 'fsa_acres', 'grains_pack', 'crop_est', 'india_wheat', 'grains'],
   cotton: [...DESK, 'esr', 'wasde', 'fsa_acres', 'china', 'price_outlook', 'india', 'australia', 'cotton_loan', 'ams_review', 'cotton'],
   hogs: [...DESK, 'playbook', 'hogs'], cattle: [...DESK, 'playbook', 'cattle'], palm: [...DESK, 'palm'], metals: [...DESK, 'metals'],
   energy: [...DESK, 'options', 'energy_geo', 'energy_infra', 'energy_ng', 'energy_oil', 'energy_hedge', 'energy_desk']

@@ -83,7 +83,7 @@ const Grains = (() => {
       <nav class="tabs" id="gCom" style="background:#f0f6f1"><button data-com="sum" class="${com === 'sum' ? 'on' : ''}"><b>Grain summary</b></button>${Object.entries(GC).map(([k, v]) => `<button data-com="${k}" class="${k === com ? 'on' : ''}">${v.name}</button>`).join('')}<button data-com="sa" class="${com === 'sa' ? 'on' : ''}">Brazil &amp; Argentina</button></nav>
       <nav class="tabs" id="gTabs">
         <button data-t="g-primer" class="on">1 · Primer</button><button data-t="g-geo">Where it's grown, trade &amp; weather</button><button data-t="g-sd">2 · Supply &amp; demand</button>
-        <button data-t="g-crop">Crop progress &amp; estimate</button><button data-t="g-esr">3 · Export sales</button><button data-t="g-wasde">4 · WASDE</button>
+        <button data-t="g-crop">Crop progress &amp; estimate</button><button data-t="g-india" style="display:none">India</button><button data-t="g-esr">3 · Export sales</button><button data-t="g-wasde">4 · WASDE</button>
         <button data-t="g-flows">5 · Futures, options &amp; COT</button><button data-t="g-rv">6 · Spreads, crush &amp; vol</button><button data-t="g-outlook">7 · Outlook</button><button data-t="g-seas">8 · Seasonality &amp; technicals</button></nav>
       <main><div id="gBody"></div></main>`;
     $$('#gCom button').forEach(b => b.onclick = () => { com = b.dataset.com; $$('#gCom button').forEach(x => x.classList.toggle('on', x === b)); render(); });
@@ -99,7 +99,7 @@ const Grains = (() => {
   }
   function fromHash() {
     const h = location.hash.slice(1).split('/');
-    if (h[0] === 'g') { if (GC[h[1]] || h[1] === 'sa') com = h[1]; if (h[1] === 'summary') com = 'sum'; if (['g-primer', 'g-geo', 'g-sd', 'g-crop', 'g-esr', 'g-wasde', 'g-flows', 'g-rv', 'g-outlook', 'g-seas'].includes(h[2])) tab = h[2]; }
+    if (h[0] === 'g') { if (GC[h[1]] || h[1] === 'sa') com = h[1]; if (h[1] === 'summary') com = 'sum'; if (['g-primer', 'g-geo', 'g-sd', 'g-crop', 'g-esr', 'g-wasde', 'g-flows', 'g-rv', 'g-outlook', 'g-seas', 'g-india'].includes(h[2])) tab = h[2]; }
     $$('#gCom button').forEach(x => x.classList.toggle('on', x.dataset.com === com)); $$('#gTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab));
   }
   async function show() {
@@ -108,6 +108,9 @@ const Grains = (() => {
   }
   window.addEventListener('hashchange', () => { if (built && location.hash.startsWith('#g/') && location.hash !== (com === 'sum' ? '#g/summary' : `#g/${com}/${tab}`)) { fromHash(); render(); } });
   async function render() {
+    const wheat = com === 'wheat' || com === 'kc';                     // India is a wheat-only tab
+    el('#gTabs button[data-t="g-india"]').style.display = wheat ? '' : 'none';
+    if (tab === 'g-india' && !wheat) { tab = 'g-primer'; $$('#gTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab)); }
     const want = com + tab;
     if (com !== 'sum' && com !== 'sa' && ['g-sd', 'g-flows', 'g-outlook'].includes(tab) && F === undefined) { el('#gBody').innerHTML = '<div class="card"><p class="note">Loading…</p></div>'; await heavy(tab); if (com + tab !== want) return; }
     el('#gTabs').style.display = com === 'sa' || com === 'sum' ? 'none' : '';
@@ -116,7 +119,7 @@ const Grains = (() => {
     if (typeof Enso !== 'undefined' && ['g-geo', 'g-sd', 'g-outlook', 'g-primer'].includes(tab)) Enso.strip(el('#gBody'), ({ corn: 'enso-corn', soybeans: 'enso-soy', wheat: 'enso-wheat', kc: 'enso-wheat', meal: 'enso-meal', oil: 'enso-palm' })[com]);
     history.replaceState(null, '', `#g/${com}/${tab}`);
     const c = GC[com];
-    ({ 'g-primer': primer, 'g-geo': () => Geo.mount(el('#gBody'), ({ corn: 'corn', soybeans: 'soybeans', meal: 'meal', oil: 'oil', wheat: 'wheat', kc: 'wheat' })[com]), 'g-sd': sd, 'g-crop': () => CropEst.mount(el('#gBody'), com), 'g-esr': esrTab, 'g-wasde': wasdeTab, 'g-flows': flows, 'g-rv': c => RVView.mount(el('#gBody'), c.sym), 'g-outlook': outlook, 'g-seas': c => MktStudy.mount(el('#gBody'), [c.sym]) })[tab](c);
+    ({ 'g-primer': primer, 'g-geo': () => Geo.mount(el('#gBody'), ({ corn: 'corn', soybeans: 'soybeans', meal: 'meal', oil: 'oil', wheat: 'wheat', kc: 'wheat' })[com]), 'g-sd': sd, 'g-crop': () => CropEst.mount(el('#gBody'), com), 'g-india': () => IndiaWheat.mount(el('#gBody')), 'g-esr': esrTab, 'g-wasde': wasdeTab, 'g-flows': flows, 'g-rv': c => RVView.mount(el('#gBody'), c.sym), 'g-outlook': outlook, 'g-seas': c => MktStudy.mount(el('#gBody'), [c.sym]) })[tab](c);
   }
   // ── EXPORT SALES (tab 3) and WASDE (tab 4) ──
   async function esrTab(c) {

@@ -1,5 +1,5 @@
 name: india
-# India cotton: CAI / COCPC balance sheets, state area and production, trade, USDA PSD, cotton-district rainfall, crop model.
+# India cotton: CAI / COCPC balance sheets, trade, USDA PSD, rainfall, crop model. India wheat: weather over wheat districts, crop estimate.
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +12,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +29,12 @@ jobs:
         run: python pipelines/india_cai.py
       - name: India crop model and page data
         run: '[ -f models/india_cotton.py ] && python -W ignore models/india_cotton.py || true'
+      - name: Wheat districts weather (NASA POWER)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python -u pipelines/india_wheat.py
+      - name: India wheat page data
+        run: '[ -f models/india_wheat.py ] && python -W ignore models/india_wheat.py || true'
       - name: commit
         if: always()
         run: |

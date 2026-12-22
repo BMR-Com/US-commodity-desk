@@ -102,7 +102,7 @@ def steo(url, want):
         if s in ("Dates", "Contents"):
             continue
         for r in rows(wb[s]):
-            k = r[0] if r else None
+            k = r[0].strip().upper() if r and isinstance(r[0], str) else None   # world tables use lower-case ids
             if k in w and (k not in data):
                 v = [x if isinstance(x, (int, float)) else None for x in (r[2:2 + n] + [None] * n)[:n]]
                 if sum(x is not None for x in v) > n // 3:
@@ -118,6 +118,7 @@ def do_steo():
         save("steo.json", cur)
     p = OUT / "vintages.json"
     V = json.loads(p.read_text()) if p.exists() else {}
+    V = {k: v for k, v in V.items() if v.get("v") == 2}        # layout version
     y, m = FIRST
     t = date.today()
     new = 0
@@ -129,7 +130,7 @@ def do_steo():
                 d = cur
             if d and d["issue"] == k:
                 i0 = max(0, d["months"].index(k) - 4) if k in d["months"] else 0   # four months back: the latest estimates of history
-                V[k] = {"start": d["months"][i0], "hist": d["hist"], "s": {s: d["data"][s][i0:] for s in HEAD if s in d["data"]}}
+                V[k] = {"v": 2, "start": d["months"][i0], "hist": d["hist"], "s": {s: d["data"][s][i0:] for s in HEAD if s in d["data"]}}
                 new += 1
             else:
                 print("  no vintage", k, d and d["issue"])
@@ -171,9 +172,10 @@ def do_lng():
         return print("  LNG capacity not read")
     num = lambda x: x if isinstance(x, (int, float)) else None
     hd, R = table(sheet(wb, "existing"), "Project name", 2)
-    op = next((i for i, c in enumerate(hd) if re.search("operator", c, re.I)), None)
-    ex = [{"project": r[0], "train": r[1], "base": num(r[2]), "peak": num(r[4]), "status": r[6], "in_service": r[7], "commercial": r[8], "state": r[9],
-           "operator": r[op] if op is not None else None} for r in R if r[0] and num(r[2])]
+    col = lambda k: next((i for i, c in enumerate(hd) if re.search(k, c, re.I)), None)      # columns move between quarters
+    cs = {n: col(k) for n, k in dict(base="baseload", peak="peak name", status="project status", in_service="in-service", commercial="commercial service", state="location", operator="operator").items()}
+    print("  columns", cs)
+    ex = [{"project": r[0], "train": r[1], **{n: (num(r[i]) if n in ("base", "peak") else r[i]) if i is not None else None for n, i in cs.items()}} for r in R if r[0] and num(r[2])]
     hd2, R2 = table(sheet(wb, "approved"), "Project name", 2)
     ap = [{"project": r[0], "operator": r[1], "trains": num(r[4]), "bcfd": num(r[5]), "status": r[7], "state": r[8]} for r in R2 if r[0] and num(r[5])]
     notes = [r[0] for r in rows(sheet(wb, "existing")) if r and isinstance(r[0], str) and not num(r[2] if len(r) > 2 else None)][:20]

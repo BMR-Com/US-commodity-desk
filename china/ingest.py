@@ -33,6 +33,26 @@ def load(p, default):
     return json.loads(p.read_text()) if p.exists() else default
 
 
+def dedupe(A):
+    """The site hands out a new article id on every click, so the same survey comes back under many links.
+    Keep one copy per title and text (the first link stored)."""
+    seen, art, keep = {}, {}, {}
+    for u, a in A["art"].items():
+        k = (a.get("t"), a.get("body"))
+        if k in seen:
+            keep[u] = seen[k]
+        else:
+            seen[k] = keep[u] = u
+            art[u] = a
+    lst, done = [], set()
+    for t, d, u in A["list"]:
+        u = keep.get(u)
+        if u and (t, u) not in done:
+            done.add((t, u))
+            lst.append([t, d, u])
+    return {"list": lst, "art": art}
+
+
 def known():
     T, A = load(TAB, {}), load(ART, {"list": [], "art": {}})
     cc = sorted(r[0] for r in T.get("ccindex", []) if r and re.match(r"\d{4}-\d\d-\d\d", r[0]))
@@ -41,7 +61,8 @@ def known():
     if GACC.exists():
         with GACC.open() as f:
             have = sorted({f"{r['flow']}|{r['year']}|{r['mon']}" for r in csv.DictReader(f)})
-    print(json.dumps({"cca": {"cc_last": cc[-1] if cc else None, "cl_last": cl[-1] if cl else None, "urls": list(A["art"].keys())},
+    print(json.dumps({"cca": {"cc_last": cc[-1] if cc else None, "cl_last": cl[-1] if cl else None, "urls": list(A["art"].keys()),
+                              "titles": sorted({x[0] for x in A["list"]})},
                       "gacc": {"have": have}}, ensure_ascii=False))
 
 
@@ -125,16 +146,17 @@ def ingest_cca(p):
         T["cotton_imports_yearly"] = [old[k] for k in sorted(old, reverse=True)]
     T["collected"] = D.get("collected_at", "")[:10]
     safe_write(TAB, json.dumps(T, ensure_ascii=False), n0, len(T.get("ccindex", [])) + len(T.get("cotlook", [])), "cca_tables")
-    A = load(ART, {"list": [], "art": {}})
-    a0 = len(A["art"])
-    new = 0
-    for u, a in (D.get("art") or {}).items():
-        if u not in A["art"]:
-            new += 1
-        A["art"][u] = a
+    A = dedupe(load(ART, {"list": [], "art": {}}))
+    a0, old = len(A["art"]), set(A["art"])
+    A["art"].update({u: a for u, a in (D.get("art") or {}).items() if u not in A["art"]})
     seen = {x[2] for x in A["list"]}
-    A["list"] = [x for x in (D.get("list") or []) if x[2] not in seen] + A["list"]
-    safe_write(ART, json.dumps(A, ensure_ascii=False), a0, len(A["art"]), "articles")
+    A["list"] = A["list"] + [x for x in (D.get("list") or []) if x[2] not in seen]
+    A = dedupe(A)
+    A["list"].sort(key=lambda x: x[2] in old)          # new ones first; the order is otherwise unchanged
+    new = len(A["art"]) - a0
+    t = json.dumps(A, ensure_ascii=False, indent=0)
+    if not ART.exists() or ART.read_text() != t:       # rewrite only when there is something new
+        safe_write(ART, t, a0, len(A["art"]), "articles")
     print(f"cca: {len(D.get('ccindex') or [])} CCIndex rows read, {len(D.get('cotlook') or [])} Cotlook rows, {new} new articles; quotes {q.get('cc3128')}; errors {D.get('errors')}")
 
 

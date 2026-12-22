@@ -29,8 +29,14 @@ def J(p):
 def web(url, local=None):
     try:
         import requests
-        return requests.get(url, timeout=60).json()
+        r = requests.get(url, timeout=60); r.raise_for_status()
+        return r.json()
     except Exception:
+        try:                                    # the site can lag or fail: the same file from the repo
+            r = requests.get("https://raw.githubusercontent.com/BMR-Com/" + url.split("github.io/")[1].replace("/", "/main/docs/", 1), timeout=60); r.raise_for_status()
+            return r.json()
+        except Exception:
+            pass
         try:
             return json.loads(Path(local).read_text()) if local else None
         except Exception:
@@ -55,8 +61,10 @@ def crop_line(key, B, cond, cp):
         ab, abu = ((cp.get("texas") or {}).get("abandonment") or {}).get("central"), u.get("tx_abandonment")
         b = (m or {}).get("bounds") or {}
         cut = a["central"] / u["us_all"] - 1 if u.get("us_all") else None
-        t = (f"Crop model {a['central']:.2f}m bales vs USDA {u.get('us_all', 0):.2f}m ({cut:+.0%})"
-             + (f", driven by Texas abandonment of {ab:.0%} vs USDA's {abu:.0%} on drought and poor ratings" if ab is not None and abu is not None else "") + ". ")
+        tx = (cp.get("texas") or {}).get("central")
+        t = (f"Crop estimate {a['central']:.2f}m bales (95% {a['lo95']:.1f}–{a['hi95']:.1f}) vs USDA {u.get('us_all', 0):.2f}m ({cut:+.0%})"
+             + (f"; Texas {tx:.2f}m vs USDA {u['tx']:.2f}m on ginnings and classing by office" if tx and u.get("tx") else "")
+             + (f", about {ab:.0%} abandonment at USDA's yield against USDA's {abu:.0%}" if ab is not None and abu is not None else "") + ". ")
         if b.get("dP_min") is not None and cut is not None and cut <= 0.8 * b["dP_min"]:
             t += f"A cut that size after the {b['month']} report has happened once since {b['first']} ({b['dP_min_my']}, {b['dP_min']:+.0%}), so the model sits near the edge of history. "
         return t, (-1 if cut is not None and cut > 0.03 else 1 if cut is not None and cut < -0.03 else 0)
@@ -243,6 +251,7 @@ def build():
                     items.insert(next((i for i, x in enumerate(items) if x["h"] == "Balance sheet"), len(items) - 1) + 1,
                                  {"h": "Price and spreads", "t": f"May is {po['prices']['K']:.2f}. Simulating every combination of crop, exports, India's duty path and historical fit, May averages {M['may_feb_mar']['50']:.0f} in February–March "
                                   f"({M['may_feb_mar']['10']:.0f}–{M['may_feb_mar']['90']:.0f}, 10th–90th percentile), with a {M['p_above']['90']:.0f}% chance it trades 90 or higher by mid-March and {M['p_below']['78']:.0f}% that it trades 78 or lower first. "
+                                  + (f"{M['p_su_below_floor']:.0f}% of those outcomes have stocks tighter than any season outside 2010/11, so the upper half is extrapolation; read on past seasons only, the desk base is worth about {Sb['may']:.0f}. " if M.get("p_su_below_floor", 0) > 40 and Sb.get("may") else "") +
                                   f"Merchants' shorts are {Hd['pct']:.0f}% of world exports, the most at this time of year since 2010/11; in heavily hedged seasons May rose {Hd['high_mean']:.0f}% on average. "
                                   + (f"Fair value in February–March, when USDA's numbers settle: if USDA's March US stocks/use reaches the desk base ({po['fair']['scen']['base']['su']:.0f}%), May is worth {po['fair']['scen']['base']['px']['ex_short']:.0f}–{po['fair']['scen']['base']['px']['ex_2010']:.0f}, May/Jul {po['fair']['scen']['base']['kn']['ex_short']:+.1f} to {po['fair']['scen']['base']['kn']['ex_2010']:+.1f} and Jul/Dec {po['fair']['scen']['base']['nz']['ex_short']:+.0f} to {po['fair']['scen']['base']['nz']['ex_2010']:+.0f}; "
                                      f"on USDA's {po['usda_su']:.1f}% they are about {po['fair']['scen']['usda']['px']['ex_2010']:.0f}, {po['fair']['scen']['usda']['kn']['ex_2010']:+.1f} and {po['fair']['scen']['usda']['nz']['ex_2010']:+.0f}. Today's prices imply a March number near {po['fair']['implied_su']['px']['ex_2010']:.0f}% (May) and {po['fair']['implied_su']['nz']['ex_2010']:.0f}% (Jul/Dec). " if po.get("fair") else "")

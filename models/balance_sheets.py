@@ -79,8 +79,15 @@ def latest(w, attr, my):
 def crop_cotton():
     try:
         import requests
-        return requests.get(CROP_URL, timeout=60).json()
+        r = requests.get(CROP_URL, timeout=60); r.raise_for_status()
+        return r.json()
     except Exception:
+        try:
+            r = requests.get("https://raw.githubusercontent.com/BMR-Com/cotton-crop-progress/main/docs/data/crop_projection.json", timeout=60)
+            r.raise_for_status()
+            return r.json()
+        except Exception:
+            pass
         p = ROOT.parent / "bmr-com" / "cotton-crop-progress" / "docs" / "data" / "crop_projection.json"
         return json.loads(p.read_text()) if p.exists() else None
 
@@ -444,13 +451,15 @@ def build():
             cp = crop_cotton()
             if cp and cp.get("us_all"):
                 a = cp["us_all"]; up = u["Production"]
-                prod = {"base": (a["central"] + up) / 2, "bear": max(up, a["hi68"]), "bull": min(up, a["lo68"])}
+                refined = cp.get("basis") == "refined"      # the refined estimate already weighs USDA's number in: use it as it is
+                prod = ({"base": a["central"], "bear": max(up, a["hi68"]), "bull": min(up, a["lo68"])} if refined
+                        else {"base": (a["central"] + up) / 2, "bear": max(up, a["hi68"]), "bull": min(up, a["lo68"])})
                 # harvested area from Texas abandonment (where the crop model's difference comes from); yield = production / area
                 ab_u = (cp.get("usda") or {}).get("tx_abandonment"); ab = (cp.get("texas") or {}).get("abandonment") or {}
                 txp = ((cp.get("conditional") or {}).get("tx_planted_acres"))
                 if ab_u is not None and ab.get("central") is not None and txp and u.get("Harvested area (m ac)"):
                     sd = lambda side: (ab[side] - ab["central"]) / 1.96
-                    abd = {"base": (ab_u + ab["central"]) / 2,
+                    abd = {"base": ab["central"] if refined else (ab_u + ab["central"]) / 2,
                            "bear": ab_u if prod["bear"] == up else ab["central"] + sd("lo95"),
                            "bull": ab["central"] + sd("hi95") if prod["bull"] != up else ab_u}
                     area = {k_: u["Harvested area (m ac)"] - txp * (v - ab_u) for k_, v in abd.items()}
@@ -465,8 +474,9 @@ def build():
                         bounds = rb
                     cot_ay = {k_: {"Harvested area (m ac)": area[k_], "Yield (lb/ac)": prod[k_] * 480 / area[k_],
                                    "tx_ab": ab_u + (u["Harvested area (m ac)"] - area[k_]) / txp} for k_ in area}
-                psrc = (f"base = midway between the BMR-Com crop model ({a['central']:.2f}, {cp['asof']}) and USDA ({up:.2f}); "
-                        f"bearish = the larger of USDA and the model's upper band ({a['hi68']:.2f}); bullish = the model's lower band ({a['lo68']:.2f})")
+                psrc = ((f"base = the BMR-Com crop estimate ({a['central']:.2f}, {cp['asof']}; USDA's {up:.2f} is one of its inputs); " if refined else
+                         f"base = midway between the BMR-Com crop model ({a['central']:.2f}, {cp['asof']}) and USDA ({up:.2f}); ")
+                        + f"bearish = the larger of USDA and the model's upper band ({a['hi68']:.2f}); bullish = the model's lower band ({a['lo68']:.2f})")
         elif key in ("corn", "soybeans"):
             m = (cond.get(key) or {}).get("model") or {}
             ha = u.get("Harvested area (m ac)")

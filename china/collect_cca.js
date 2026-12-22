@@ -3,7 +3,7 @@
 // Cotlook A tables (newest pages until it reaches KNOWN dates), the latest quotes and balance sheet, the national
 // production table and NBS table, yearly cotton imports, and new production-monitoring survey articles
 // (sowing, growth, output, picking and selling progress). Nothing is posted to the site.
-// Evaluate as: window.__cca = <this file without the trailing semicolon>(KNOWN); KNOWN = {cc_last, cl_last, urls:[...]}
+// Evaluate as: window.__cca = <this file without the trailing semicolon>(KNOWN); KNOWN = {cc_last, cl_last, urls:[...], titles:[...]}
 // It resolves to a gzip+base64 JSON string for `python china/ingest.py <file>`.
 (async (KNOWN = {}) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -61,8 +61,10 @@
     } catch (e) { out.errors.push('list ' + url + ' ' + e); }
   }
   const known = new Set(KNOWN.urls || []);
+  // the site gives a new article id on every click, so a survey already stored is recognised by its dated title
+  const have = new Set((KNOWN.titles || []).filter(t => /20\d\d年/.test(t)));
   for (const [t, , u] of out.list) {
-    if (known.has(u)) continue;
+    if (known.has(u) || have.has(t)) continue;
     try {
       const a = await load(u, d => { const s = d.querySelector('main')?.innerText || ''; return s.includes('出处') && s.length > 300; });
       if (!a) { out.errors.push('article ' + u); continue; }

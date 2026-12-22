@@ -91,8 +91,9 @@ def cotton(fails, notes):
             for k in ("tx_abandonment", "tx_harvested_acres", "tx_planted_acres", "tx_yield", "texas", "n_seasons"):
                 if not close((tx.get("conditional") or {}).get(k), (b.get("conditional") or {}).get(k), 1e-6):
                     fails.append(f"cotton Texas {k}: {(tx.get('conditional') or {}).get(k)} vs crop_projection.json {(b.get('conditional') or {}).get(k)}")
-            if not close(tx["abandonment_drought_ratings"], b["texas"]["abandonment"], 1e-6):
-                fails.append(f"cotton Texas abandonment {tx['abandonment_drought_ratings']} vs {b['texas']['abandonment']}")
+            ab_src = b["texas"].get("abandonment_drought") or b["texas"]["abandonment"]     # drought + ratings model (abandonment = implied by the refined estimate)
+            if not close(tx["abandonment_drought_ratings"], ab_src, 1e-6):
+                fails.append(f"cotton Texas abandonment {tx['abandonment_drought_ratings']} vs {ab_src}")
             if (tx.get("fsa_note") or {}).get("text") not in (b.get("notes") or []):
                 fails.append("cotton FSA note differs from crop_projection.json")
             notes.append(f"cotton: Texas conditional block matches crop_projection.json ({b['asof']})")

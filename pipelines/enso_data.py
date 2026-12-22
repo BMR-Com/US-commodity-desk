@@ -55,6 +55,25 @@ def weekly():
     pd.DataFrame(rows, columns=["week", "nino12", "nino3", "nino34", "nino4"]).to_csv(OUT / "nino_weekly.csv", index=False); ST["weekly"] = rows[-1]
 
 
+SEAS = "NDJ|DJF|JFM|FMA|MAM|AMJ|MJJ|JJA|JAS|ASO|SON|OND"
+
+
+def cpc_table(url, ncol):
+    """Rows [season, n1..n_ncol] of a CPC probability page; empty unless every row adds to about 100."""
+    r = get(url)
+    if not r:
+        return []
+    t = re.sub(r"&[a-z]+;|&#\d+;", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", r.text, flags=re.S)))
+    out = {}
+    for m in re.finditer(r"\b(%s)\b\s*((?:\(?[A-Z][a-z]{2}\)?[\s\-–]*){0,4})((?:\s*~?\d{1,3}\s*%%?){%d})(?![\d.])" % (SEAS, ncol), t):
+        v = [int(x) for x in re.findall(r"\d+", m[3])]
+        if 96 <= sum(v) <= 104 and m[1] not in out:
+            out[m[1]] = v
+    rows = [[k] + v for k, v in out.items()]
+    print("  CPC table", url.rsplit("/roni/", 1)[-1], len(rows), "rows", rows[:2])
+    return rows if len(rows) >= 7 else []
+
+
 def cpc_probs():
     r = get("https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml")
     out = {}
@@ -64,6 +83,14 @@ def cpc_probs():
         m = re.search(r"Synopsis:\s*(.{0,400}?\.)", t); out["synopsis"] = m.group(1).strip() if m else None
         out["issued"] = (re.search(r"issued by\s*CLIMATE PREDICTION CENTER[^0-9]*(\d{1,2} [A-Z][a-z]+ \d{4})", t) or [None, None])[1]
         out["text"] = t[t.find("Synopsis"):t.find("Synopsis") + 4000] if "Synopsis" in t else t[:3000]
+        m = re.search(r"next ENSO Diagnostics? Discussion is scheduled for (\d{1,2} [A-Z][a-z]+ \d{4})", t); out["next"] = m.group(1) if m else None
+    base = "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/"
+    old = json.loads((OUT / "cpc_probs.json").read_text()) if (OUT / "cpc_probs.json").exists() else {}
+    # official probabilities (La Nina, neutral, El Nino) and strength bands (<=-2 ... >=2 degrees C); a failed read keeps the last good table with its date
+    for k, u, n in (("table", "probabilities.php", 3), ("strength", "strengths.php", 9)):
+        rows = cpc_table(base + u, n)
+        out[k] = rows or old.get(k)
+        out[k + "_issued"] = out.get("issued") if rows else old.get(k + "_issued")
     r = get("https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/")
     if r:
         t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", r.text))

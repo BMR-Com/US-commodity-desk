@@ -185,12 +185,60 @@ def winter(ev):
     return {"rows": rows, "summary": summ}
 
 
+def outlook(cpc, notes):
+    """NOAA's official probabilities as read from its pages, replacing the hand-kept copy in notes.json when present."""
+    f = dict(notes.get("forecast") or {})
+    T = cpc.get("table") or []
+    if not T:
+        return f
+    iss = datetime.strptime(cpc.get("table_issued") or cpc["issued"], "%d %B %Y")
+    y, rows, prev = iss.year, [], None
+    order = "DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ".split()
+    # label each season by the year of its middle month
+    mid = {k: i + 1 for i, k in enumerate(order)}                       # DJF -> January ... NDJ -> December
+    for r in T:
+        m = mid[r[0]]
+        if prev is None:
+            yy = y + (1 if m < iss.month - 6 else 0)
+        elif m < prev:
+            yy += 1
+        prev = m
+        rows.append([f"{r[0]} {yy}" if r[0] not in ("NDJ", "DJF") else (f"NDJ {yy}-{str(yy + 1)[2:]}" if r[0] == "NDJ" else f"DJF {yy - 1}-{str(yy)[2:]}"), r[3], r[2], r[1]])
+    S = {r[0]: r[1:] for r in cpc.get("strength") or []}
+    prob = {a[0]: b for a, b in zip(T, rows)}
+    f.update(cpc_probs=rows, cpc_issued=iss.strftime("%d %b %Y"), next_cpc=cpc.get("next"), auto=True,
+             strength=[[prob[k][0], v] for k, v in S.items() if k in prob])
+    full = {"NDJ": "November–January", "DJF": "December–February", "JFM": "January–March", "FMA": "February–April", "MAM": "March–May", "AMJ": "April–June",
+            "MJJ": "May–July", "JJA": "June–August", "JAS": "July–September", "ASO": "August–October", "SON": "September–November", "OND": "October–December"}
+    say = []
+    vs = [(k, v[-1]) for k, v in S.items()]
+    if vs and max(x for _, x in vs) >= 20:
+        say.append("Chance of a very strong El Niño (2°C or more on NOAA's relative index): " + ", ".join(f"{full[k]} {x}%" for k, x in vs[:4]) + ".")
+    top = lambda r: max(((r[3], "El Niño"), (r[2], "neutral"), (r[1], "La Niña")))
+    cur = top(T[0])[1]
+    for r in T[1:]:
+        p, n = top(r)
+        if n != cur:
+            say.append(f"{'Neutral' if n == 'neutral' else n} becomes the most likely state in {full[r[0]]} ({p}%).")
+            cur = n
+    if cur == "neutral":
+        k = max(T, key=lambda r: r[1])
+        say.append(f"La Niña odds reach {k[1]}% by {full[k[0]]}.")
+    f["read"] = " ".join(say)
+    f["as_of"] = iss.strftime("%Y-%m-%d")
+    return f
+
+
 def main():
     o = load_oni(); ev = events(o)
     wk = pd.read_csv(D / "nino_weekly.csv") if (D / "nino_weekly.csv").exists() else None
     roni = pd.read_csv(D / "roni.csv") if (D / "roni.csv").exists() else None
     cpc = json.loads((D / "cpc_probs.json").read_text()) if (D / "cpc_probs.json").exists() else {}
     notes = json.loads((D / "notes.json").read_text()) if (D / "notes.json").exists() else {}
+    try:
+        notes["forecast"] = outlook(cpc, notes)
+    except Exception as e:
+        print("CPC table not used:", type(e).__name__, e)
     y, yd = yields(ev); p, paths = prices(ev); ng = winter(ev)
     cur = ev[-1]
     analog = [e for e in ev if e["phase"] == "El Niño" and e["strength"] == "very strong" and e["year"] != cur["year"]]

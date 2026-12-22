@@ -1,6 +1,35 @@
 {
-"generated": "2026-12-22 02:05 UTC",
+"generated": "2026-12-22 02:26 UTC",
 "events": [
+{
+"date": "2026-12-14",
+"time": "",
+"event": "IEA Oil Market Report (date estimated)",
+"cat": "Energy",
+"markets": [
+"CL",
+"HO",
+"RB"
+],
+"importance": 2,
+"link": null,
+"estimated": true
+},
+{
+"date": "2026-12-14",
+"time": "10:00 AM CT",
+"event": "USDA export inspections",
+"cat": "USDA",
+"markets": [
+"ZC",
+"ZS",
+"ZW",
+"KE"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
 {
 "date": "2026-12-15",
 "time": "3:30 PM CT",
@@ -195,6 +224,31 @@
 },
 {
 "date": "2026-12-22",
+"time": "2:00 PM CT",
+"event": "NASS Milk Production",
+"cat": "USDA",
+"markets": [
+"DC",
+"GDK"
+],
+"importance": 2,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
+"estimated": false
+},
+{
+"date": "2026-12-22",
+"time": "11:00 AM CT",
+"event": "NASS Cotton Ginnings",
+"cat": "USDA",
+"markets": [
+"CT"
+],
+"importance": 2,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
+"estimated": false
+},
+{
+"date": "2026-12-22",
 "time": "",
 "event": "ICSG copper market press release (monthly) (date estimated)",
 "cat": "Metals",
@@ -221,6 +275,18 @@
 },
 {
 "date": "2026-12-23",
+"time": "2:00 PM CT",
+"event": "NASS Hogs and Pigs",
+"cat": "USDA",
+"markets": [
+"HE"
+],
+"importance": 3,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
+"estimated": false
+},
+{
+"date": "2026-12-23",
 "time": "9:30 AM CT",
 "event": "EIA Weekly Petroleum Status Report (crude, gasoline, distillate stocks)",
 "cat": "Energy",
@@ -231,6 +297,21 @@
 ],
 "importance": 3,
 "link": "https://www.eia.gov/petroleum/supply/weekly/",
+"estimated": false
+},
+{
+"date": "2026-12-23",
+"time": "2:00 PM CT",
+"event": "NASS Cold Storage",
+"cat": "USDA",
+"markets": [
+"HE",
+"LE",
+"CB",
+"CSC"
+],
+"importance": 2,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
 "estimated": false
 },
 {
@@ -920,6 +1001,37 @@
 {
 "date": "2027-01-12",
 "time": "11:00 AM CT",
+"event": "NASS Crop Production",
+"cat": "USDA",
+"markets": [
+"ZC",
+"ZS",
+"ZW",
+"KE",
+"CT"
+],
+"importance": 3,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
+"estimated": false
+},
+{
+"date": "2027-01-12",
+"time": "11:00 AM CT",
+"event": "NASS Grain Stocks",
+"cat": "USDA",
+"markets": [
+"ZC",
+"ZS",
+"ZW",
+"KE"
+],
+"importance": 3,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
+"estimated": false
+},
+{
+"date": "2027-01-12",
+"time": "11:00 AM CT",
 "event": "USDA WASDE",
 "cat": "USDA",
 "markets": [
@@ -941,16 +1053,14 @@
 {
 "date": "2027-01-12",
 "time": "11:00 AM CT",
-"event": "Final 2026 corn and soybean crops, December 1 grain stocks and winter wheat seedings (NASS, with WASDE)",
+"event": "Winter wheat seedings (NASS)",
 "cat": "Desk",
 "markets": [
-"ZC",
-"ZS",
 "ZW",
 "KE"
 ],
 "importance": 3,
-"link": "https://usda.gov/WASDE",
+"link": null,
 "estimated": true
 },
 {
@@ -1323,6 +1433,19 @@
 ],
 "importance": 1,
 "link": null,
+"estimated": false
+},
+{
+"date": "2027-01-22",
+"time": "2:00 PM CT",
+"event": "NASS Cattle on Feed",
+"cat": "USDA",
+"markets": [
+"LE",
+"GF"
+],
+"importance": 3,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
 "estimated": false
 },
 {
@@ -2218,6 +2341,19 @@
 ],
 "importance": 1,
 "link": null,
+"estimated": false
+},
+{
+"date": "2027-02-19",
+"time": "2:00 PM CT",
+"event": "NASS Cattle on Feed",
+"cat": "USDA",
+"markets": [
+"LE",
+"GF"
+],
+"importance": 3,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
 "estimated": false
 },
 {
@@ -3281,6 +3417,19 @@
 },
 {
 "date": "2027-03-19",
+"time": "2:00 PM CT",
+"event": "NASS Cattle on Feed",
+"cat": "USDA",
+"markets": [
+"LE",
+"GF"
+],
+"importance": 3,
+"link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports",
+"estimated": false
+},
+{
+"date": "2027-03-19",
 "time": "12:00 PM CT",
 "event": "Baker Hughes rig count",
 "cat": "Energy",
@@ -3303,57 +3452,6 @@
 "importance": 1,
 "link": null,
 "estimated": false
-},
-{
-"date": "2027-03-22",
-"time": "",
-"event": "IAI primary aluminium production (monthly) (date estimated)",
-"cat": "Metals",
-"markets": [
-"ALI"
-],
-"importance": 2,
-"link": "https://international-aluminium.org/statistics/primary-aluminium-production/",
-"estimated": true
-},
-{
-"date": "2027-03-22",
-"time": "",
-"event": "ICSG copper market press release (monthly) (date estimated)",
-"cat": "Metals",
-"markets": [
-"HG"
-],
-"importance": 2,
-"link": "https://icsg.org/press-releases/",
-"estimated": true
-},
-{
-"date": "2027-03-22",
-"time": "10:00 AM CT",
-"event": "USDA export inspections",
-"cat": "USDA",
-"markets": [
-"ZC",
-"ZS",
-"ZW",
-"KE"
-],
-"importance": 1,
-"link": null,
-"estimated": false
-},
-{
-"date": "2027-03-22",
-"time": "",
-"event": "WTI crude Apr 27: last trading day",
-"cat": "NYMEX contract",
-"markets": [
-"CL"
-],
-"importance": 1,
-"link": null,
-"estimated": true
 }
 ]
 }

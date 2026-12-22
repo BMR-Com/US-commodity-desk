@@ -38,40 +38,20 @@ def bday(d):
     return d.weekday() < 5 and str(d.date()) not in HOLIDAYS
 
 
+NASS_DATES = {  # official 2027 schedule of principal federal indicators, and usda.gov agency reports for December 2026
+    "Crop Production": ["2027-01-12", "2027-08-12", "2027-09-10", "2027-05-12", "2027-06-11", "2027-07-09"],
+    "Grain Stocks": ["2027-01-12", "2027-03-31", "2027-06-30", "2027-09-30"], "Prospective Plantings": ["2027-03-31"], "Acreage": ["2027-06-30"],
+    "Hogs and Pigs": ["2026-12-23", "2027-03-25", "2027-06-24", "2027-09-23"],
+    "Cattle on Feed": ["2027-01-22", "2027-02-19", "2027-03-19", "2027-04-23", "2027-05-21", "2027-06-17", "2027-07-23", "2027-08-20", "2027-09-17"],
+    "Cold Storage": ["2026-12-23"], "Milk Production": ["2026-12-22"], "Cotton Ginnings": ["2026-12-22"],
+}
+
+
 def nass_events():
-    ev = []
-    seen_months = set()
-    today = pd.Timestamp.now()
-    urls = ["https://www.nass.usda.gov/Publications/Calendar/reports_by_date.php"]
-    for k in range(0, 4):
-        m = (today + pd.DateOffset(months=k))
-        urls += [f"https://www.nass.usda.gov/Publications/Calendar/reports_by_date.php?month={m.month}&year={m.year}",
-                 f"https://www.nass.usda.gov/Publications/Calendar/reports_by_date.php?month={m.month:02d}&year={m.year % 100:02d}"]
-    for u in urls:
-        try:
-            t = requests.get(u, headers=H, timeout=60).text
-        except Exception:
-            continue
-        for cell in re.findall(r'<td class="calendar[^"]*"\s*>(.*?)</td>', t, re.S):
-            cur_time = None
-            for tok in re.finditer(r'<span class="boldThis"><br>([^<]+)</span>|<a href="\./calendar-landing\.php\?source=n&amp;year=(\d+)&amp;month=(\d+)&amp;day=(\d+)&amp;report_id=(\d+)">([^<]+)</a>', cell):
-                if tok.group(1):
-                    cur_time = tok.group(1).strip()
-                    continue
-                y, mo, dd, rid, title = tok.group(2), tok.group(3), tok.group(4), tok.group(5), tok.group(6).strip()
-                seen_months.add((y, mo))
-                if title not in NASS:
-                    continue
-                mk, imp = NASS[title]
-                tct = None
-                if cur_time and "ET" in cur_time:
-                    hh = pd.to_datetime(cur_time.replace(" ET", ""), format="%I:%M %p")
-                    tct = (hh - pd.Timedelta(hours=1)).strftime("%-I:%M %p") + " CT"
-                ev.append({"date": f"20{int(y):02d}-{int(mo):02d}-{int(dd):02d}", "time": tct, "event": f"NASS {title}", "cat": "USDA", "markets": mk, "importance": imp,
-                           "link": f"https://www.nass.usda.gov/Publications/Calendar/calendar-landing.php?source=n&year={y}&month={mo}&day={dd}&report_id={rid}"})
-        time.sleep(1)
-    print("NASS months parsed:", sorted(seen_months))
-    return ev
+    """NASS release dates, kept by hand once a year (the NASS calendar page does not allow automated reading)."""
+    noon = {"Crop Production", "Grain Stocks", "Prospective Plantings", "Acreage", "Cotton Ginnings"}
+    return [{"date": d, "time": "11:00 AM CT" if t in noon else "2:00 PM CT", "event": f"NASS {t}", "cat": "USDA", "markets": NASS[t][0], "importance": NASS[t][1],
+             "link": "https://www.usda.gov/about-usda/reports-and-data/agency-reports"} for t, ds in NASS_DATES.items() for d in ds]
 
 
 def rules(start, end):

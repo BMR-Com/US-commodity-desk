@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-21 22:48 UTC",
+ "updated": "2026-12-22 13:46 UTC",
  "by": "bot",
  "views": {
   "corn": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.6
+   "score": -0.57
   },
   "soybeans": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.69
+   "score": 0.63
   },
   "meal": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.12
+   "score": 0.07
   },
   "oil": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.38
+   "score": -0.44
   },
   "wheat": {
    "view": "strongly bearish",
@@ -35,7 +35,7 @@
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.77
+   "score": 0.76
   },
   "hogs": {
    "view": "mildly bearish",
@@ -55,12 +55,12 @@
   "class3": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.36
+   "score": -0.3
   },
   "class4": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.16
+   "view": "bullish",
+   "shade": "bull2",
+   "score": 0.27
   },
   "palm": {
    "view": "bearish",
@@ -70,7 +70,7 @@
   "natgas": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.72
+   "score": -0.77
   },
   "crude": {
    "view": "mildly bullish",
@@ -83,14 +83,14 @@
    "score": 0.17
   },
   "rbob": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.04
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.1
   },
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.24
+   "score": -0.3
   },
   "silver": {
    "view": "strongly bearish",
@@ -98,28 +98,30 @@
    "score": -0.46
   },
   "copper": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.45
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.51
   },
   "aluminum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": 0.04
+   "score": -0.02
   },
   "platinum": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.21
+   "score": 0.22
   },
   "palladium": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.25
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.11
   }
  },
  "alerts": {
-  "corn": [],
+  "corn": [
+   "Broke above the fund buy trigger (20-day momentum flip) 445.99"
+  ],
   "soybeans": [],
   "meal": [],
   "oil": [],

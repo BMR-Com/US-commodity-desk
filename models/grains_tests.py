@@ -143,12 +143,16 @@ def html(com, mom, cond, exp, react, sal=None):
         parts.append("<h3>WASDE revision momentum</h3><div class='tbl'><table><tr><th>Item</th><th>Next revision same direction</th><th>n</th></tr>" +
                      "".join(f"<tr><td>{k.replace('_', ' ')}</td><td>{100 * v['same_direction']:.0f}%</td><td>{v['n']}</td></tr>" for k, v in mom.items()) +
                      "</table></div><p class='note'>After USDA revises an item for a marketing year, how often its next revision of that item goes the same way. Well above 50% means revisions trend: USDA moves toward the final number in steps.</p>")
-    if cond:
-        m = cond.get("model")
-        if m:
-            t = m['test']
-            usda = f" On the {t['n_usda']} years where USDA had a yield forecast out by that date: model {t['mae_model_same_years']} vs USDA {t['mae_usda_same_date']} bu/ac." if t.get('mae_usda_same_date') is not None else ""
-            parts.append(f"<h3>Condition yield model</h3><p>Leave-one-year-out over {t['n']} years, condition at week {m['week']}: mean abs error {t['mae_model']} bu/ac vs {t['mae_trend']} for trend alone; direction vs trend right {100 * t['hit_direction']:.0f}% of years.{usda}</p>")
+    try:
+        crops = json.loads((OUT / "crop_estimate.json").read_text())["crops"]
+    except Exception:
+        crops = {}
+    for k in {"corn": ["corn"], "soybeans": ["soybeans"], "wheat": ["srw", "hrw"]}.get(com, []):
+        c = crops.get(k)
+        if c:
+            P = c["path"][-1]
+            u = f", USDA {P['rmse_usda']}%" if P.get("rmse_usda") is not None else ""
+            parts.append(f"<h3>{c['name']} crop estimate</h3><p>At this date in {P['n']} past seasons, each left out of its own test: median miss {P['median_miss']}% of the final crop, worst {P['worst']:.0f}%; too high in {P['over']}, too low in {P['n'] - P['over']}. Root-mean-square miss {P['rmse']}% against {P['rmse_trend']}% for the trend alone{u}.</p>")
     if exp and exp.get("test"):
         t = exp["test"]
         parts.append(f"<h3>Export pace</h3><p>Pace-implied exports at this point of the season: mean abs error {t['mae_pct']}% of final vs {t['mae_usda_pct']}% for USDA's same-month forecast; called the direction of USDA's next export revision {100 * t['revision_hit']:.0f}% of the time (n={t['n']}).</p>")

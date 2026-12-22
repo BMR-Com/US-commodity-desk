@@ -7,7 +7,7 @@ const OptSig = (() => {
   const sg = (v, d = 1) => v == null ? '–' : `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${v > 0 ? '+' : ''}${n(v, d)}</span>`;
   const ord = v => v == null ? '–' : `${v}${v % 100 >= 10 && v % 100 <= 20 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[v % 10] || 'th')}`;
   const bar = p => p == null ? '' : `<span style="display:inline-block;width:64px;height:7px;background:#e6e6e0;border-radius:4px;vertical-align:middle;position:relative"><i style="position:absolute;left:0;top:0;height:7px;border-radius:4px;width:${Math.max(3, p)}%;background:${p >= 80 ? '#c0392b' : p <= 20 ? '#2e8b3e' : '#b59a2a'}"></i></span> <span class="note">${ord(p)}</span>`;
-  const load = () => D ? Promise.resolve(D) : fetch('data/optsig/optsig.json?v=' + Date.now().toString().slice(0, 8)).then(r => r.json()).then(d => (D = d)).catch(() => null);
+  const load = () => D ? Promise.resolve(D) : fetch('data/optsig/optsig.json?v=' + Date.now().toString().slice(0, 8)).then(r => r.json()).then(d => { for (const k of Object.keys(d.markets)) if (optStale(d.markets[k].asof)) delete d.markets[k]; return (D = d); }).catch(() => null);
   const LEAN = { bullish: ['#d7efd5', '#2e8b3e'], bearish: ['#fbe1dc', '#c0392b'], neutral: ['#fff7d1', '#d4ac0d'] };
 
   function block(sym, m) {

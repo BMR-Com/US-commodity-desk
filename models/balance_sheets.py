@@ -59,9 +59,9 @@ VARS = {   # shown on the public page (variables only; rules live in the private
     "cotton": ["BMR-Com crop model (crop ratings, drought, ginnings, classing by office, FSA acreage)", "USDA crop estimate", "Texas abandonment (and its largest post-October rise on record)", "India import demand by duty status and origin (Cotton > India)",
                "weekly export sales (commitments, shipments, net sales)", "USDA export forecast", "price response of exports to crop size",
                "US share of world trade", "rival exporters' stocks (Brazil, Australia, Africa, Central Asia)", "pipeline minimum stocks", "USDA October-to-final crop revision history", "export-sales projection error at this week of the season"],
-    "corn": ["desk crop-condition yield model", "USDA yield and harvested area", "weekly export sales", "USDA export forecast", "price response of exports to crop size",
+    "corn": ["desk crop estimate", "USDA yield and harvested area", "weekly export sales", "USDA export forecast", "price response of exports to crop size",
              "US share of world trade", "rival exporters' stocks", "pipeline minimum stocks", "USDA October-to-final crop revision history"],
-    "soybeans": ["desk crop-condition yield model", "USDA yield and harvested area", "weekly export sales", "USDA export forecast", "price response of exports to crop size",
+    "soybeans": ["desk crop estimate", "USDA yield and harvested area", "weekly export sales", "USDA export forecast", "price response of exports to crop size",
                  "US share of world trade", "rival exporters' stocks", "pipeline minimum stocks", "USDA October-to-final crop revision history"],
     "wheat": ["USDA production (harvest complete)", "weekly export sales", "USDA export forecast", "US share of world trade", "rival exporters' stocks"],
     "kc": ["USDA production (harvest complete)", "weekly export sales (HRW)", "USDA export forecast"],
@@ -374,7 +374,12 @@ def simulate(u, prod, base_ex, theta, foreign, exp_miss_pct, bounds, tc, pipe, k
     crop = rng.normal(mu, sd, n)
     if bounds:
         up = u["Production"]
-        crop = np.clip(crop, up * (1 + bounds["dP_min"]), up * (1 + bounds["dP_max"]))
+        lo_, hi_ = up * (1 + bounds["dP_min"]), up * (1 + bounds["dP_max"])
+        if key in ("corn", "soybeans") and lo_ < mu < hi_:
+            # each side narrowed to USDA's revision record, so draws do not pile up at the limit and the middle stays on the estimate
+            z = (crop - mu) / sd
+            crop = mu + np.where(z < 0, z * min(sd, (mu - lo_) / 2), z * min(sd, (hi_ - mu) / 2))
+        crop = np.clip(crop, lo_, hi_)
     em = (exp_miss_pct or 6.0) / 100
     ex = base_ex + theta * (crop - mu) + rng.normal(0, em * base_ex, n)
     if foreign:
@@ -489,6 +494,8 @@ def build():
                     wm = (1 / e_ ** 2) / (1 / e_ ** 2 + 1 / eu ** 2); ec = (1 / (1 / e_ ** 2 + 1 / eu ** 2)) ** 0.5
                 else:
                     wm, ec = 0.5, e_
+                if m.get("basis") == "refined":   # the refined estimate already blends USDA with the ratings
+                    wm, ec = 1.0, (m["hi68"] - m["lo68"]) / 2
                 yb = uy + wm * (m["estimate"] - uy)
                 yld = {"base": yb, "bear": max(uy, yb + ec), "bull": min(uy, yb - ec)}
                 yw = {"w_model": wm, "mae_model": e_, "mae_usda": eu, "usda_month": eu_m, "mae_combined": ec, "model": m["estimate"], "usda": uy, "week": m.get("week")}
@@ -503,6 +510,8 @@ def build():
                          f"({m['estimate']:.1f}, week {m['week']}) = {yb:.1f}: each is weighted by how close it has come to the final yield — USDA's {eu_m} estimate "
                          f"has missed by {eu:.2f} bu/ac on average, the model by {e_:.2f}. ") if eu else
                         f"yield × USDA harvested area. Base = midway between the desk crop-condition model ({m['estimate']:.1f} bu/ac, week {m['week']}) and USDA ({uy:.1f}). ")
+                if m.get("basis") == "refined":
+                    psrc = f"yield × USDA harvested area. Base = the desk crop estimate ({yb:.1f} bu/ac, {m['asof']}), which blends ratings with USDA's {uy:.1f}. "
                 psrc += f"Bearish = the higher of USDA and the base plus the combined typical miss ({ec:.1f}); bullish = the lower of USDA and the base minus it"
         # ---- export scenarios ----
         b = esr.get(key)

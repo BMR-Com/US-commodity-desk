@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21 23:25 UTC",
+"generated": "2026-12-22 02:10 UTC",
 "events": [
 {
 "date": "2026-12-14",
@@ -72,6 +72,18 @@
 "DY"
 ],
 "importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2026-12-16",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
 "link": null,
 "estimated": false
 },
@@ -162,7 +174,7 @@
 {
 "date": "2026-12-18",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -268,6 +280,18 @@
 "estimated": false
 },
 {
+"date": "2026-12-23",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
 "date": "2026-12-24",
 "time": "9:30 AM CT",
 "event": "EIA Weekly Natural Gas Storage Report",
@@ -334,18 +358,6 @@
 "ALL"
 ],
 "importance": 2,
-"link": null,
-"estimated": false
-},
-{
-"date": "2026-12-28",
-"time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
-"cat": "CFTC",
-"markets": [
-"ALL"
-],
-"importance": 1,
 "link": null,
 "estimated": false
 },
@@ -482,6 +494,18 @@
 "estimated": false
 },
 {
+"date": "2026-12-30",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
 "date": "2026-12-31",
 "time": "9:30 AM CT",
 "event": "EIA Weekly Natural Gas Storage Report",
@@ -491,6 +515,18 @@
 ],
 "importance": 3,
 "link": "https://ir.eia.gov/ngs/ngs.html",
+"estimated": false
+},
+{
+"date": "2026-12-31",
+"time": "",
+"event": "India cotton duty waiver ends (11% duty returns on 1 January unless extended)",
+"cat": "Desk",
+"markets": [
+"CT"
+],
+"importance": 3,
+"link": "https://taxguru.in/custom-duty/government-extends-customs-duty-exemption-cotton-imports-31-december-2026.html",
 "estimated": false
 },
 {
@@ -649,18 +685,6 @@
 },
 {
 "date": "2027-01-04",
-"time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
-"cat": "CFTC",
-"markets": [
-"ALL"
-],
-"importance": 1,
-"link": null,
-"estimated": false
-},
-{
-"date": "2027-01-04",
 "time": "10:00 AM CT",
 "event": "USDA export inspections",
 "cat": "USDA",
@@ -669,6 +693,18 @@
 "ZS",
 "ZW",
 "KE"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-01-04",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
 ],
 "importance": 1,
 "link": null,
@@ -733,6 +769,18 @@
 "estimated": false
 },
 {
+"date": "2027-01-06",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
 "date": "2027-01-07",
 "time": "9:30 AM CT",
 "event": "EIA Weekly Natural Gas Storage Report",
@@ -779,6 +827,33 @@
 {
 "date": "2027-01-07",
 "time": "",
+"event": "BCOM weights fixed (at that day's settlements, for the 2027 rebalance)",
+"cat": "Desk",
+"markets": [
+"ZC",
+"ZS",
+"ZM",
+"ZL",
+"ZW",
+"KE",
+"CT",
+"LE",
+"HE",
+"CL",
+"HO",
+"RB",
+"NG",
+"GC",
+"SI",
+"HG"
+],
+"importance": 2,
+"link": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+"estimated": false
+},
+{
+"date": "2027-01-07",
+"time": "",
 "event": "Buenos Aires Grain Exchange crop progress (weekly)",
 "cat": "South America",
 "markets": [
@@ -806,7 +881,7 @@
 {
 "date": "2027-01-08",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -814,23 +889,6 @@
 "importance": 1,
 "link": null,
 "estimated": false
-},
-{
-"date": "2027-01-11",
-"time": "11:00 AM CT",
-"event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
-"cat": "USDA",
-"markets": [
-"ZC",
-"ZS",
-"ZM",
-"ZL",
-"ZW",
-"KE"
-],
-"importance": 3,
-"link": null,
-"estimated": true
 },
 {
 "date": "2027-01-11",
@@ -848,6 +906,33 @@
 },
 {
 "date": "2027-01-11",
+"time": "",
+"event": "BCOM rebalance to 2027 weights (11-15 January; 20% a day)",
+"cat": "Desk",
+"markets": [
+"ZC",
+"ZS",
+"ZM",
+"ZL",
+"ZW",
+"KE",
+"CT",
+"LE",
+"HE",
+"CL",
+"HO",
+"RB",
+"NG",
+"GC",
+"SI",
+"HG"
+],
+"importance": 2,
+"link": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+"estimated": false
+},
+{
+"date": "2027-01-11",
 "time": "10:00 AM CT",
 "event": "USDA export inspections",
 "cat": "USDA",
@@ -860,6 +945,42 @@
 "importance": 1,
 "link": null,
 "estimated": false
+},
+{
+"date": "2027-01-12",
+"time": "11:00 AM CT",
+"event": "USDA WASDE",
+"cat": "USDA",
+"markets": [
+"ZC",
+"ZS",
+"ZM",
+"ZL",
+"ZW",
+"KE",
+"HE",
+"LE",
+"DC",
+"CT"
+],
+"importance": 3,
+"link": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
+"estimated": false
+},
+{
+"date": "2027-01-12",
+"time": "11:00 AM CT",
+"event": "Final 2026 corn and soybean crops, December 1 grain stocks and winter wheat seedings (NASS, with WASDE)",
+"cat": "Desk",
+"markets": [
+"ZC",
+"ZS",
+"ZW",
+"KE"
+],
+"importance": 3,
+"link": "https://usda.gov/WASDE",
+"estimated": true
 },
 {
 "date": "2027-01-12",
@@ -934,6 +1055,18 @@
 "importance": 2,
 "link": null,
 "estimated": true
+},
+{
+"date": "2027-01-13",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-14",
@@ -1058,7 +1191,7 @@
 {
 "date": "2027-01-15",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -1136,6 +1269,18 @@
 "importance": 2,
 "link": "https://international-aluminium.org/statistics/primary-aluminium-production/",
 "estimated": true
+},
+{
+"date": "2027-01-20",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-01-20",
@@ -1249,7 +1394,7 @@
 {
 "date": "2027-01-22",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -1315,6 +1460,18 @@
 "DY"
 ],
 "importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-01-27",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
 "link": null,
 "estimated": false
 },
@@ -1477,7 +1634,7 @@
 {
 "date": "2027-01-29",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -1611,6 +1768,18 @@
 "estimated": false
 },
 {
+"date": "2027-02-03",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
 "date": "2027-02-04",
 "time": "9:30 AM CT",
 "event": "EIA Weekly Natural Gas Storage Report",
@@ -1684,7 +1853,7 @@
 {
 "date": "2027-02-05",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -1719,23 +1888,6 @@
 ],
 "importance": 1,
 "link": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001460235&type=10-&dateb=&owner=include&count=40",
-"estimated": true
-},
-{
-"date": "2027-02-09",
-"time": "11:00 AM CT",
-"event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
-"cat": "USDA",
-"markets": [
-"ZC",
-"ZS",
-"ZM",
-"ZL",
-"ZW",
-"KE"
-],
-"importance": 3,
-"link": null,
 "estimated": true
 },
 {
@@ -1784,6 +1936,27 @@
 {
 "date": "2027-02-10",
 "time": "11:00 AM CT",
+"event": "USDA WASDE",
+"cat": "USDA",
+"markets": [
+"ZC",
+"ZS",
+"ZM",
+"ZL",
+"ZW",
+"KE",
+"HE",
+"LE",
+"DC",
+"CT"
+],
+"importance": 3,
+"link": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
+"estimated": false
+},
+{
+"date": "2027-02-10",
+"time": "11:00 AM CT",
 "event": "USDA NDPSR dairy product prices (weekly)",
 "cat": "Dairy",
 "markets": [
@@ -1795,6 +1968,18 @@
 "DY"
 ],
 "importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-02-10",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
 "link": null,
 "estimated": false
 },
@@ -1898,7 +2083,7 @@
 {
 "date": "2027-02-12",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -1976,6 +2161,18 @@
 "DY"
 ],
 "importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-02-17",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
 "link": null,
 "estimated": false
 },
@@ -2080,7 +2277,7 @@
 {
 "date": "2027-02-19",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -2194,6 +2391,18 @@
 "DY"
 ],
 "importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-02-24",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
 "link": null,
 "estimated": false
 },
@@ -2427,7 +2636,7 @@
 {
 "date": "2027-02-26",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -2546,6 +2755,18 @@
 "estimated": false
 },
 {
+"date": "2027-03-03",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
 "date": "2027-03-04",
 "time": "9:30 AM CT",
 "event": "EIA Weekly Natural Gas Storage Report",
@@ -2619,7 +2840,7 @@
 {
 "date": "2027-03-05",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -2652,23 +2873,6 @@
 "CT"
 ],
 "importance": 1,
-"link": null,
-"estimated": true
-},
-{
-"date": "2027-03-09",
-"time": "11:00 AM CT",
-"event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)",
-"cat": "USDA",
-"markets": [
-"ZC",
-"ZS",
-"ZM",
-"ZL",
-"ZW",
-"KE"
-],
-"importance": 3,
 "link": null,
 "estimated": true
 },
@@ -2718,6 +2922,27 @@
 {
 "date": "2027-03-10",
 "time": "11:00 AM CT",
+"event": "USDA WASDE",
+"cat": "USDA",
+"markets": [
+"ZC",
+"ZS",
+"ZM",
+"ZL",
+"ZW",
+"KE",
+"HE",
+"LE",
+"DC",
+"CT"
+],
+"importance": 3,
+"link": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
+"estimated": false
+},
+{
+"date": "2027-03-10",
+"time": "11:00 AM CT",
 "event": "USDA NDPSR dairy product prices (weekly)",
 "cat": "Dairy",
 "markets": [
@@ -2744,6 +2969,18 @@
 "importance": 2,
 "link": "https://platinuminvestment.com/supply-and-demand/platinum-quarterly",
 "estimated": true
+},
+{
+"date": "2027-03-10",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
 },
 {
 "date": "2027-03-11",
@@ -2833,7 +3070,7 @@
 {
 "date": "2027-03-12",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"
@@ -2989,6 +3226,18 @@
 "estimated": false
 },
 {
+"date": "2027-03-17",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Monday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
+},
+{
 "date": "2027-03-18",
 "time": "9:30 AM CT",
 "event": "EIA Weekly Natural Gas Storage Report",
@@ -3075,7 +3324,7 @@
 {
 "date": "2027-03-19",
 "time": "2:30 PM CT",
-"event": "CFTC Commitments of Traders",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
 "cat": "CFTC",
 "markets": [
 "ALL"

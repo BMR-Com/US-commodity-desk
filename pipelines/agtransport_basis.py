@@ -23,7 +23,7 @@ def main():
     d["date"] = pd.to_datetime(d.date).dt.date
     d = d[["date", "market_name", "market_type", "commodity", "bid", "contract_month", "futures_price", "basis"]].sort_values(["date", "commodity", "market_name"])
     OUT.mkdir(parents=True, exist_ok=True)
-    d.to_csv(OUT / "grain_basis.csv.gz", index=False)
+    d.to_csv(OUT / "grain_basis.csv.gz", index=False, compression={"method": "gzip", "mtime": 1})
     print("agtransport basis", len(d), d.date.min(), d.date.max())
 
 

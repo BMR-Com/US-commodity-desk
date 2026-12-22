@@ -84,7 +84,7 @@ def psd():
     z = zipfile.ZipFile(io.BytesIO(r.content))
     d = pd.read_csv(z.open(z.namelist()[0]), usecols=["Commodity_Description", "Country_Name", "Market_Year", "Attribute_Description", "Unit_Description", "Value"])
     d = d[d.Commodity_Description.isin(CROPS) & d.Attribute_Description.isin(["Production", "Yield", "Area Harvested", "Imports", "Exports", "Ending Stocks", "Domestic Consumption", "Arabica Production", "Robusta Production", "Total Distribution"])]
-    d.to_csv(OUT / "psd_enso.csv.gz", index=False, compression="gzip"); ST["psd"] = [int(d.Market_Year.max()), len(d)]
+    d.to_csv(OUT / "psd_enso.csv.gz", index=False, compression={"method": "gzip", "mtime": 1}); ST["psd"] = [int(d.Market_Year.max()), len(d)]
 
 
 def worldbank():

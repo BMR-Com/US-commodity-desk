@@ -196,3 +196,4 @@ nav.comm a.navlink{color:#cfe3d2;padding:.55rem .9rem;font-size:13px;text-decora
 .warn{color:var(--warn);font-weight:600}
 #mtBody .seg{display:inline-flex;gap:4px;flex-wrap:wrap}#mtBody .seg button{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#444;cursor:pointer}
 #mtBody .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:700px){nav.comm{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav.comm button,nav.comm a.navlink{white-space:nowrap;flex:0 0 auto}}

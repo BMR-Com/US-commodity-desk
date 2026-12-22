@@ -72,9 +72,17 @@ def crop_line(key, B, cond, cp):
         md = (cond.get(key) or {}).get("model") or {}
         if md.get("estimate"):
             gap = md["estimate"] - md["usda"]
-            return (f"Condition yield model {md['estimate']:.1f} bu/ac vs USDA {md['usda']:.1f} ({gap:+.1f}; the model's average miss is ±{(md.get('test') or {}).get('mae_model', 0):.1f}). "
-                    + ("Harvest is well advanced, so the crop number is mostly settled. " if (md.get("week") or 0) >= 34 else "")), (-1 if gap > 1 else 1 if gap < -1 else 0)
+            return (f"Crop estimate {md['estimate']:.1f} bu/ac (95% {md['lo95']:.0f}–{md['hi95']:.0f}) vs USDA {md['usda']:.1f} ({gap:+.1f}). " if md.get("lo95") else
+                    f"Yield estimate {md['estimate']:.1f} bu/ac vs USDA {md['usda']:.1f} ({gap:+.1f}). "), (-1 if gap > 1 else 1 if gap < -1 else 0)
     if key in ("wheat", "kc"):
+        c = (J("grains/derived/crop_estimate.json") or {}).get("crops", {}).get("hrw" if key == "kc" else "srw")
+        if c and c["path"][-1]["step"] == "Dec":
+            P = c["production"]
+            return (f"The {c['crop_year'] - 1} crop is final. First read on {c['name'].lower()} for {c['crop_year']}: {P['central']:.0f}m bu ({P['central'] / c['last']['production'] - 1:+.0%} on the year), "
+                    f"with a wide 95% range of {P['lo95']:.0f}–{P['hi95']:.0f} until spring ratings. "), 0
+        if c and not c.get("final"):
+            P, U = c["production"], c["usda"].get("production")
+            return f"{c['name']} {c['crop_year']}: {P['central']:.0f}m bu (95% {P['lo95']:.0f}–{P['hi95']:.0f})" + (f" vs USDA {U:.0f}m" if U else "") + ". ", 0
         return "Harvest is complete; USDA's production number stands. ", 0
     if key in ("meal", "oil"):
         return "Supply follows the soybean crush (see soybeans). ", 0

@@ -28,7 +28,7 @@ NASS = {  # report title -> (markets, importance 1-3)
     "Dairy Products": (["DC", "GDK", "CSC", "CB", "GNF", "DY"], 2), "Agricultural Prices": (["ZC", "ZS", "DC"], 1), "Crop Values": (["ZC", "ZS"], 1),
 }
 WASDE_2026 = ["2026-01-12", "2026-02-10", "2026-03-10", "2026-04-09", "2026-05-12", "2026-06-11", "2026-07-10", "2026-08-12",
-              "2026-09-11", "2026-10-09", "2026-11-10", "2026-12-10"]
+              "2026-09-11", "2026-10-09", "2026-11-10", "2026-12-10"] + ["2027-01-12", "2027-02-10", "2027-03-10", "2027-04-09", "2027-05-12", "2027-06-11", "2027-07-09", "2027-08-12", "2027-09-10", "2027-10-08", "2027-11-10", "2027-12-10"]   # usda.gov/WASDE
 HOLIDAYS = ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05",
             "2027-09-06", "2027-11-25", "2027-12-24"]
 CODES = "FGHJKMNQUVXZ"
@@ -88,9 +88,6 @@ def rules(start, end):
             ev.append({"date": str(dd.date()), "time": "7:30 AM CT", "event": "USDA weekly export sales", "cat": "USDA", "markets": ["ZC", "ZS", "ZM", "ZL", "ZW", "KE", "HE", "LE", "CT"], "importance": 2})
             ev.append({"date": str(dd.date()), "time": "2:30 PM CT", "event": "CFTC cotton on-call report", "cat": "CFTC", "markets": ["CT"], "importance": 2})
             ev.append({"date": ds, "time": "", "event": "Buenos Aires Grain Exchange crop progress (weekly)", "cat": "South America", "markets": ["ZS", "ZC", "ZW"], "importance": 1})
-        if wd == 4:
-            dd = d if bday(d) else d + pd.Timedelta(days=3)
-            ev.append({"date": str(dd.date()), "time": "2:30 PM CT", "event": "CFTC Commitments of Traders", "cat": "CFTC", "markets": ["ALL"], "importance": 1})
         # energy (EIA weekly reports shift a day after a Monday holiday)
         late = not bday(d - pd.Timedelta(days=wd))   # Monday holiday this week
         if wd == 1 and bday(d):
@@ -112,13 +109,6 @@ def rules(start, end):
         if start <= pd.Timestamp(w) <= end:
             ev.append({"date": w, "time": "11:00 AM CT", "event": "USDA WASDE", "cat": "USDA", "markets": ["ZC", "ZS", "ZM", "ZL", "ZW", "KE", "HE", "LE", "DC", "CT"], "importance": 3,
                        "link": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates"})
-    for m in pd.date_range(pd.Timestamp("2027-01-01"), end, freq="MS"):
-        d = m + pd.Timedelta(days=8)
-        while not bday(d):
-            d += pd.Timedelta(days=1)
-        if d >= start:
-            ev.append({"date": str(d.date()), "time": "11:00 AM CT", "event": "USDA WASDE (date estimated; USDA has not published the 2027 schedule here)", "cat": "USDA",
-                       "markets": ["ZC", "ZS", "ZM", "ZL", "ZW", "KE"], "importance": 3, "estimated": True})
     # CONAB (Brazil) monthly grain survey: usually mid-month (estimated)
     for m in pd.date_range(start - pd.Timedelta(days=31), end, freq="MS"):
         d = m + pd.Timedelta(days=11)
@@ -150,6 +140,17 @@ def rules(start, end):
             if start <= d <= end:
                 ev.append({"date": str(d.date()), "time": "", "event": what, "cat": "Energy", "markets": ["CL", "HO", "RB"], "importance": 2, "estimated": True})
     ev += metals_events(start, end)
+    try:   # CFTC publishes twice a week since 16 Dec 2026
+        from cot_schedule import RELEASES
+        for d in RELEASES:
+            if start <= pd.Timestamp(d) <= end:
+                ev.append({"date": str(d), "time": "2:30 PM CT", "event": "CFTC Commitments of Traders (positions as of " + ("Monday" if d.weekday() == 2 else "Wednesday") + ")", "cat": "CFTC", "markets": ["ALL"], "importance": 1})
+    except Exception as e:
+        print("cot schedule skipped:", e)
+    f = OUT / "desk_events.csv"   # hand-kept one-off dates
+    if f.exists():
+        for r in pd.read_csv(f).fillna("").itertuples():
+            ev.append({"date": r.date, "time": r.time, "event": r.event, "cat": "Desk", "markets": r.markets.split(), "importance": int(r.importance), "estimated": bool(int(r.estimated)), "link": r.link or None})
     return ev
 
 

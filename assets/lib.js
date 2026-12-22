@@ -51,3 +51,8 @@ function tabs(root, onShow) {
     history.replaceState(null, '', '#' + b.dataset.tab); onShow && onShow(b.dataset.tab);
   });
 }
+// business days since a date; option-derived reads are hidden once settlements are more than 5 business days old
+function bdAge(d) { if (!d) return 999; let n = 0; const t = new Date(d + 'T12:00:00Z'), now = new Date(); while (n < 999) { t.setUTCDate(t.getUTCDate() + 1); if (t > now) break; if (t.getUTCDay() % 6) n++; } return n; }
+const optStale = d => bdAge(d) > 5;
+const optNote = (d, what) => `<p class="note" style="border-left:4px solid #d4ac0d;padding-left:8px"><b>${what} paused.</b> The latest options settlements on the desk are from ${d || 'an unknown date'} (${bdAge(d)} business days old); implied vols, strikes and premiums that old are not tradable. They return with the next settlement files.</p>`;
+

@@ -80,9 +80,39 @@ const Overview = (() => {
       ${sec('Technicals & key levels', (m.technical ? esc(m.technical.text) : '<span class="note">No price data.</span>') + levels(m))}
       ${sec(m.vol && m.vol.kind === 'realized' ? 'Volatility (realized)' : 'Implied volatility', m.vol ? esc(m.vol.text) : '<span class="note">Not available.</span>')}
       ${sec('Seasonality', m.seasonal ? esc(m.seasonal.text) : '<span class="note">Not available.</span>')}
-      ${m.optsig ? sec('Options & open interest idea', `<b class="${m.optsig.lean === 'bullish' ? 'up' : m.optsig.lean === 'bearish' ? 'dn' : ''}">${esc(m.optsig.lean)}</b>: ${esc(m.optsig.structure)}${m.optsig.signals && m.optsig.signals.length ? ` <span class="note">(${m.optsig.signals.map(esc).join('; ')})</span>` : ''} <span class="note">data to ${esc(m.optsig.asof)}</span>`) : ''}
+      ${m.optsig && !optStale(m.optsig.asof) ? sec('Options & open interest idea', `<b class="${m.optsig.lean === 'bullish' ? 'up' : m.optsig.lean === 'bearish' ? 'dn' : ''}">${esc(m.optsig.lean)}</b>: ${esc(m.optsig.structure)}${m.optsig.signals && m.optsig.signals.length ? ` <span class="note">(${m.optsig.signals.map(esc).join('; ')})</span>` : ''} <span class="note">data to ${esc(m.optsig.asof)}</span>`) : ''}
       ${sec('COT', m.cot ? esc(m.cot.text) + (m.cot.date ? ` <span class="note">(${esc(m.cot.date)})</span>` : '') : '<span class="note">Not available.</span>')}
     </div>`;
+  }
+
+  // At a glance: one row per market with the four scores as a heat strip, then the catalysts of the next five weeks
+  const heat = v => v == null ? '#ececea' : v >= 0 ? `rgba(46,139,62,${(0.12 + 0.6 * Math.min(1, v)).toFixed(2)})` : `rgba(192,57,43,${(0.12 + 0.6 * Math.min(1, -v)).toFixed(2)})`;
+  function glance(ms, C, R) {
+    const today = new Date().toISOString().slice(0, 10), DAYS = 35, t0 = new Date(today + 'T00:00:00Z'), end = new Date(+t0 + DAYS * 864e5).toISOString().slice(0, 10);
+    const ev = ((C && C.events) || []).filter(e => e.date >= today && e.date <= end && e.importance >= 2 && e.cat !== 'Holiday' && !/weekly export sales|on-call/.test(e.event));
+    const short = e => e.event.replace(/\s*\(.*$/, '').replace(/:.*$/, m => /notice|trading/.test(m) ? m : '');
+    const next = s => ev.find(e => e.importance >= 3 && e.markets.includes(s));
+    const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const cell = v => `<td style="background:${heat(v)};text-align:center;min-width:52px">${v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2)}</td>`;
+    const rows = ms.filter(m => m.price).map(m => { const p = m.price, L = m.levels || {}, x = L.hi52 > L.lo52 ? Math.max(0, Math.min(100, 100 * (p.last - L.lo52) / (L.hi52 - L.lo52))) : null, n = next(m.sym);
+      return `<tr><td class="l"><a href="#ov-${m.key}" data-ov="${m.key}"><b>${esc(m.name)}</b></a> <span class="note">${esc(p.contract)}</span></td><td><b>${f(p.last, p.dp)}</b></td><td>${pc(p.chg_1w)}</td><td>${pc(p.chg_1m)}</td>
+        <td>${x == null ? '' : `<span class="ov-rng" style="display:inline-block;width:80px;margin:0" title="52-week range ${f(L.lo52, p.dp)}–${f(L.hi52, p.dp)}"><i style="left:calc(${x}% - 1px)"></i></span>`}</td>
+        ${['fundamental', 'technical', 'cot', 'seasonal'].map(k => cell((m.parts || {})[k])).join('')}<td style="background:${heat(m.score)};text-align:center"><b>${esc(m.view)}</b></td>
+        <td class="l">${n ? `${day(n.date)}: ${esc(short(n))}` : '–'}</td></tr>`; }).join('');
+    // timeline: one lane per market
+    const W = 1000, X0 = 96, X = d => X0 + (W - X0 - 12) * ((new Date(d + 'T00:00:00Z') - t0) / 864e5) / DAYS, lanes = [...new Set(ms.map(m => m.group))], COL = { 3: '#c0392b', 2: '#2c5a8a' };
+    let y = 24; const parts = [], ticks = [];
+    for (let i = 0; i <= DAYS; i += 7) { const d = new Date(+t0 + i * 864e5).toISOString().slice(0, 10); ticks.push([X(d), day(d)]); }
+    lanes.forEach(s => { const syms = ms.filter(m => m.group === s).map(m => m.sym), es = ev.filter(e => e.importance >= 3 && e.markets.some(x => syms.includes(x)) && !/Weekly|weekly/.test(e.event)), used = [], top = y; let maxr = 0;
+      const marks = es.map(e => { const t = short(e).slice(0, 44), w = t.length * 5.6 + 14, x = X(e.date), left = x + w > W ? x - w : x; let r = 0; while (used[r] != null && used[r] > left) r++; used[r] = left + w; maxr = Math.max(maxr, r); return { e, t, x, r, flip: left !== x }; });
+      parts.push(`<text x="4" y="${top + 14}" font-size="12.5" font-weight="700" fill="currentColor">${esc(s.replace('Grains & oilseeds', 'Grains').replace('Vegetable oils', 'Palm oil'))}</text>` + marks.map(k => `<g><title>${esc(k.e.date)} · ${esc(k.e.event)}${k.e.estimated ? ' (estimated date)' : ''}</title><circle cx="${k.x}" cy="${top + 10 + k.r * 16}" r="${k.e.importance >= 3 ? 5 : 3.5}" fill="${k.e.estimated ? '#fff' : COL[k.e.importance]}" stroke="${COL[k.e.importance]}" stroke-width="2"/><text x="${k.x + (k.flip ? -8 : 8)}" y="${top + 14 + k.r * 16}" font-size="11" text-anchor="${k.flip ? 'end' : 'start'}" fill="currentColor">${esc(k.t)}</text></g>`).join(''));
+      y = top + 16 * (maxr + 1) + 12; parts.push(`<line x1="0" x2="${W}" y1="${y - 5}" y2="${y - 5}" stroke="#e2e2dc"/>`); });
+    const tl = ev.length ? `<h3 style="margin:12px 0 2px">Catalysts, next five weeks</h3><div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${y}" style="width:100%;min-width:760px;height:auto;display:block" role="img" aria-label="Catalyst timeline">${ticks.map(([x, l]) => `<line x1="${x}" x2="${x}" y1="18" y2="${y - 5}" stroke="#eceae4"/><text x="${x}" y="12" font-size="11" text-anchor="middle" fill="#777">${l}</text>`).join('')}${parts.join('')}</svg></div>
+      <p class="note">Red: market-moving; blue: worth watching; hollow: estimated date. Weekly export sales, on-call and COT are left out.</p>` : '';
+    const rb = R && R.rows && today <= R.window[1] ? `<h3 style="margin:12px 0 2px">Index rebalance, ${day(R.window[0])}–${day(R.window[1])}</h3><div class="tbl"><table><tr><th class="l">Market</th><th>Weight now (est.)</th><th>2027 target</th><th>Lots per $10bn tracking the index</th><th>% of open interest</th></tr>
+      ${R.rows.map(r => `<tr><td class="l">${esc(r.name)}</td><td>${f(r.weight_now, 2)}%</td><td>${f(r.target, 2)}%</td><td class="${r.lots_per_10bn > 0 ? 'up' : 'dn'}"><b>${r.lots_per_10bn > 0 ? 'buy' : 'sell'} ${f(Math.abs(r.lots_per_10bn), 0)}</b></td><td>${r.pct_oi > 0 ? '+' : ''}${f(r.pct_oi, 2)}%</td></tr>`).join('')}</table></div>
+      <p class="note">Funds tracking the ${esc(R.index)} reset to the 2027 weights over five days, after contract weights are fixed on 7 January. Weights now are estimated from prices to ${esc(R.rows[0].asof)}; the size scales with how much money tracks the index. <a href="${esc(R.source)}" target="_blank" rel="noopener">Target weights</a>.</p>` : '';
+    return `<div class="card" id="ov-glance"><h2>At a glance</h2><div class="tbl"><table><tr><th class="l">Market</th><th>Price</th><th>1 week</th><th>1 month</th><th>52-week range</th><th>Fundamental</th><th>Technical</th><th>COT</th><th>Seasonal</th><th>Read</th><th class="l">Next big date</th></tr>${rows}</table></div>${tl}${rb}</div>`;
   }
 
   async function show() {
@@ -94,13 +124,16 @@ const Overview = (() => {
       D = await fetch('data/overview/overview.json?v=' + Date.now().toString().slice(0, 8)).then(r => r.json()).catch(() => null);
     }
     if (!D) { el.innerHTML = '<div class="card"><p class="note">Overview not built yet.</p></div>'; return; }
+    const [C, R] = await Promise.all([getJSON('data/calendar/calendar.json').catch(() => null), getJSON('data/overview/index_rebal.json').catch(() => null)]);
     const big = D.desk === 'softs';
     const W = D.weights || {};
     el.innerHTML = `<div style="max-width:1400px;margin:0 auto;padding:12px 16px">
       <div class="card"><b>Overview</b> — one tile per market. Colour = overall read, a weighted blend of fundamentals (${(100 * (W.fundamental || 0)).toFixed(0)}%), technicals (${(100 * (W.technical || 0)).toFixed(0)}%), COT positioning (${(100 * (W.cot || 0)).toFixed(0)}%) and seasonality (${(100 * (W.seasonal || 0)).toFixed(0)}%), each scored −1 to +1 by the desk's own models; missing parts are left out of the blend.
         ${legend()}<p class="note">Rule-based read built ${esc(D.generated)} from the desk's data; recent events from the whole news feed (major outlets, trade press, broker and bank research); intraday quotes and key-level alerts refresh hourly in trading hours. Research only, not investment advice.</p></div>
+      ${glance(D.markets, C, R)}
       ${D.groups.map(g => { const ms = D.markets.filter(m => m.group === g); return ms.length ? `${D.groups.length > 1 ? `<div class="ov-grp">${esc(g)}</div>` : ''}<div class="ov-grid ${big ? 'big' : ''}">${ms.map(tile).join('')}</div>` : ''; }).join('')}
     </div>`;
+    el.querySelectorAll('[data-ov]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('ov-' + a.dataset.ov)?.scrollIntoView({ behavior: 'smooth' }); });
     el.querySelectorAll('.ov-more').forEach(b => b.onclick = () => { b.previousElementSibling.textContent = b.dataset.full; b.remove(); });
   }
   function tileInto(el, m) {

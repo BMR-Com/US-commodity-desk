@@ -166,4 +166,20 @@ if __name__ == "__main__":
                                   "history": {k: m[k] for k in ("years", "pred", "actual")}}
                 print(key, json.dumps({k: v for k, v in entry["model"].items() if k != "history"}))
         out[key] = entry
+    # one crop number on the desk: the refined estimate (models/crop_estimate.py) replaces the single-week yield model
+    try:
+        ce = json.loads((OUT / "crop_estimate.json").read_text())["crops"]
+    except Exception as e:
+        ce = {}
+        print("crop estimate missing:", e)
+    for key in ("corn", "soybeans"):
+        c = ce.get(key)
+        if c and key in out:
+            P = c["path"][-1]
+            old = out[key].get("model") or {}
+            out[key]["model"] = {"basis": "refined", "year": c["crop_year"], "week": old.get("week"), "asof": P["asof"], "estimate": round(c["yield_"]["central"], 1), "trend": round(P["trend"], 1), "usda": c["usda"]["yield_"],
+                                 "lo68": c["yield_"]["lo68"], "hi68": c["yield_"]["hi68"], "lo95": c["yield_"]["lo95"], "hi95": c["yield_"]["hi95"],
+                                 "test": {"n": P["n"], "mae_model": round(P["median_miss"] / 100 * c["yield_"]["central"], 1), "mae_trend": round(P["rmse_trend"] / 100 * c["yield_"]["central"], 1)}}
+    for key in ("wheat", "spring_wheat"):
+        out.get(key, {}).pop("model", None)      # wheat runs by class in crop_estimate.json
     (OUT / "condition.json").write_text(json.dumps(out, separators=(",", ":")))

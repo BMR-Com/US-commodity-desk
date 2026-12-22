@@ -53,6 +53,7 @@ jobs:
           python -W ignore models/grains_sales.py || echo grains_sales >> "$RUNNER_TEMP/failed"
           python -W ignore models/grains_flash.py || echo grains_flash >> "$RUNNER_TEMP/failed"
           python -W ignore models/grains_basis.py || echo grains_basis >> "$RUNNER_TEMP/failed"
+          python -W ignore models/crop_estimate.py || echo crop_estimate >> "$RUNNER_TEMP/failed"
           python models/grains_condition.py || echo grains_condition >> "$RUNNER_TEMP/failed"
           python -W ignore models/grains_tests.py || echo grains_tests >> "$RUNNER_TEMP/failed"
           python -W ignore models/grains_pack.py || echo "::warning::grains_pack failed"

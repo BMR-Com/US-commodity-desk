@@ -89,11 +89,11 @@ def history():
 def load_daily(name, key):
     f = RAW / name
     out = {}
-    if not f.exists():
-        return out
-    with gzip.open(f, "rt") as g:
-        for r in csv.DictReader(g):
-            out.setdefault(r[key], {})[r["date"]] = float(r["mm" if "mm" in r else "ml"])
+    for q in (f, f.with_name(name.replace(".csv.gz", "_current.csv"))):   # closed years, current year
+        if q.exists():
+            with (gzip.open(q, "rt") if q.suffix == ".gz" else open(q)) as g:
+                for r in csv.DictReader(g):
+                    out.setdefault(r[key], {})[r["date"]] = float(r["mm" if "mm" in r else "ml"])
     return out
 
 

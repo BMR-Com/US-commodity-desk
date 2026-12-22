@@ -170,6 +170,34 @@ def exports(_s=None):
     print("ABS exports SITC 263 rows", len(rows) - 1, "columns", hdr)
 
 
+# Daily histories: closed years sit in <name>.csv.gz (rewritten once a year), the current year in <name>_current.csv.
+# Rewriting the whole compressed history every day added about 1.5 MB a day to the repository.
+def daily_read(f, key, val):
+    have = {}
+    for q in (f, f.with_name(f.name.replace(".csv.gz", "_current.csv"))):
+        if q.exists():
+            with (gzip.open(q, "rt") if q.suffix == ".gz" else open(q)) as g:
+                for row in csv.DictReader(g):
+                    have.setdefault(row[key], {})[row["date"]] = float(row[val])
+    return have
+
+
+def daily_write(f, key, val, have):
+    def text(keep):
+        b = io.StringIO()
+        w = csv.writer(b, lineterminator="\n"); w.writerow([key, "date", val])
+        for k in sorted(have):
+            for d in sorted(have[k]):
+                if keep(d):
+                    w.writerow([k, d, have[k][d]])
+        return b.getvalue()
+    cut = f"{TODAY.year if TODAY.month > 2 else TODAY.year - 1}-01-01"   # late revisions still reach the last weeks of a year
+    old = text(lambda d: d < cut)
+    if not f.exists() or gzip.open(f, "rt", newline="").read() != old:
+        f.write_bytes(gzip.compress(old.encode(), mtime=0))
+    f.with_name(f.name.replace(".csv.gz", "_current.csv")).write_text(text(lambda d: d >= cut))
+
+
 # ---------------------------------------------------------------- BOM storages
 def _kiwis(params):
     p = {"service": "kisters", "type": "queryServices", "datasource": 0, "format": "json", **params}
@@ -179,11 +207,7 @@ def _kiwis(params):
 def storage(_s=None):
     meta = jload("storage_meta", {})
     f = RAW / "storage_daily.csv.gz"
-    have = {}
-    if f.exists():
-        with gzip.open(f, "rt") as g:
-            for row in csv.DictReader(g):
-                have.setdefault(row["dam"], {})[row["date"]] = float(row["ml"])
+    have = daily_read(f, "dam", "ml")
     for pat, valley, state in DAMS:
         try:
             st = _kiwis({"request": "getStationList", "station_name": pat})[1:]
@@ -218,24 +242,14 @@ def storage(_s=None):
     if not have:
         raise RuntimeError("no storage data")
     RAW.mkdir(parents=True, exist_ok=True)
-    tmp = RAW / ".storage_daily.csv.gz.tmp"
-    with gzip.open(tmp, "wt", newline="") as g:
-        w = csv.writer(g); w.writerow(["dam", "date", "ml"])
-        for dam in sorted(have):
-            for d in sorted(have[dam]):
-                w.writerow([dam, d, have[dam][d]])
-    tmp.replace(f)
+    daily_write(f, "dam", "ml", have)
     jsave("storage_meta", meta)
 
 
 # ---------------------------------------------------------------- rain (Open-Meteo)
 def rain(_s=None):
     f = RAW / "rain_daily.csv.gz"
-    have = {}
-    if f.exists():
-        with gzip.open(f, "rt") as g:
-            for row in csv.DictReader(g):
-                have.setdefault(row["site"], {})[row["date"]] = float(row["mm"])
+    have = daily_read(f, "site", "mm")
     fc = {}
     for sid, lbl, st, valley, lat, lon in SITES:
         try:
@@ -257,13 +271,7 @@ def rain(_s=None):
         time.sleep(1.5)
     if not have:
         raise RuntimeError("no rain data")
-    tmp = RAW / ".rain_daily.csv.gz.tmp"
-    with gzip.open(tmp, "wt", newline="") as g:
-        w = csv.writer(g); w.writerow(["site", "date", "mm"])
-        for s in sorted(have):
-            for d in sorted(have[s]):
-                w.writerow([s, d, have[s][d]])
-    tmp.replace(f)
+    daily_write(f, "site", "mm", have)
     jsave("rain_forecast", {"fetched": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "sites": fc})
     jsave("sites", [dict(zip(["id", "label", "state", "valley", "lat", "lon"], s)) for s in SITES])
 

@@ -156,8 +156,8 @@ def grains_fund(key, wkey, sym):
     if cond and cond.get("model") and key != "kc":
         m = cond["model"]
         d = m["estimate"] - m["usda"] if m.get("usda") else None
-        parts.append(f"The crop-condition yield model gives {f(m['estimate'])} bu/ac vs USDA {f(m['usda'])}"
-                     + (f" ({sg(d)}); it beat trend in back-tests but not USDA's own same-date forecast, so treat small gaps as noise." if d is not None else "."))
+        parts.append(f"The desk crop estimate is {f(m['estimate'])} bu/ac vs USDA {f(m['usda'])}"
+                     + (f" ({sg(d)}); ratings add little once USDA's autumn surveys are in, so treat small gaps as noise." if d is not None else "."))
         if d is not None and abs(d) >= 1.0 and key in ("corn", "soybeans"):
             votes.append(-np.sign(d) * 0.3)
     proj = None

@@ -72,6 +72,7 @@ jobs:
         continue-on-error: true
         run: |
           pip install -q numpy
+          python -W ignore models/crop_estimate.py || echo crop_estimate >> "$RUNNER_TEMP/failed"
           python models/grains_condition.py || echo grains_condition >> "$RUNNER_TEMP/failed"
           python -W ignore models/grains_wasde_brief.py || echo grains_wasde_brief >> "$RUNNER_TEMP/failed"
           git add data/grains

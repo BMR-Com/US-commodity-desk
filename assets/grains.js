@@ -83,20 +83,23 @@ const Grains = (() => {
       <nav class="tabs" id="gCom" style="background:#f0f6f1"><button data-com="sum" class="${com === 'sum' ? 'on' : ''}"><b>Grain summary</b></button>${Object.entries(GC).map(([k, v]) => `<button data-com="${k}" class="${k === com ? 'on' : ''}">${v.name}</button>`).join('')}<button data-com="sa" class="${com === 'sa' ? 'on' : ''}">Brazil &amp; Argentina</button></nav>
       <nav class="tabs" id="gTabs">
         <button data-t="g-primer" class="on">1 · Primer</button><button data-t="g-geo">Where it's grown, trade &amp; weather</button><button data-t="g-sd">2 · Supply &amp; demand</button>
-        <button data-t="g-esr">3 · Export sales</button><button data-t="g-wasde">4 · WASDE</button>
+        <button data-t="g-crop">Crop progress &amp; estimate</button><button data-t="g-esr">3 · Export sales</button><button data-t="g-wasde">4 · WASDE</button>
         <button data-t="g-flows">5 · Futures, options &amp; COT</button><button data-t="g-rv">6 · Spreads, crush &amp; vol</button><button data-t="g-outlook">7 · Outlook</button><button data-t="g-seas">8 · Seasonality &amp; technicals</button></nav>
       <main><div id="gBody"></div></main>`;
     $$('#gCom button').forEach(b => b.onclick = () => { com = b.dataset.com; $$('#gCom button').forEach(x => x.classList.toggle('on', x === b)); render(); });
     $$('#gTabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; $$('#gTabs button').forEach(x => x.classList.toggle('on', x === b)); render(); });
   }
   async function load() {
-    [W, F, COND, EXP, TESTS, SAL, FL, BAS, ESRB] = await Promise.all([getJSON(G + 'wasde.json'), getJSON(G + 'flows.json').catch(() => null),
-      getJSON(G + 'condition.json').catch(() => null), getJSON(G + 'exports.json').catch(() => null), getJSON(G + 'tests.json').catch(() => null), getJSON(G + 'sales.json').catch(() => null), getJSON(G + 'flash.json').catch(() => null), getJSON(G + 'basis.json').catch(() => null),
-      getJSON(G + 'esr_brief.json').catch(() => null)]);
+    [W, COND, EXP, TESTS, SAL, FL, BAS] = await Promise.all([getJSON(G + 'wasde.json'),
+      getJSON(G + 'condition.json').catch(() => null), getJSON(G + 'exports.json').catch(() => null), getJSON(G + 'tests.json').catch(() => null), getJSON(G + 'sales.json').catch(() => null), getJSON(G + 'flash.json').catch(() => null), getJSON(G + 'basis.json').catch(() => null)]);
+  }
+  // the two big files (futures/COT history, export-sales brief) load with the first tab that reads them
+  async function heavy(t) {
+    if (['g-sd', 'g-flows', 'g-outlook'].includes(t) && F === undefined) [F, ESRB] = await Promise.all([getJSON(G + 'flows.json').catch(() => null), getJSON(G + 'esr_brief.json').catch(() => null)]);
   }
   function fromHash() {
     const h = location.hash.slice(1).split('/');
-    if (h[0] === 'g') { if (GC[h[1]] || h[1] === 'sa') com = h[1]; if (h[1] === 'summary') com = 'sum'; if (['g-primer', 'g-geo', 'g-sd', 'g-esr', 'g-wasde', 'g-flows', 'g-rv', 'g-outlook', 'g-seas'].includes(h[2])) tab = h[2]; }
+    if (h[0] === 'g') { if (GC[h[1]] || h[1] === 'sa') com = h[1]; if (h[1] === 'summary') com = 'sum'; if (['g-primer', 'g-geo', 'g-sd', 'g-crop', 'g-esr', 'g-wasde', 'g-flows', 'g-rv', 'g-outlook', 'g-seas'].includes(h[2])) tab = h[2]; }
     $$('#gCom button').forEach(x => x.classList.toggle('on', x.dataset.com === com)); $$('#gTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab));
   }
   async function show() {
@@ -104,14 +107,16 @@ const Grains = (() => {
     fromHash(); render();
   }
   window.addEventListener('hashchange', () => { if (built && location.hash.startsWith('#g/') && location.hash !== (com === 'sum' ? '#g/summary' : `#g/${com}/${tab}`)) { fromHash(); render(); } });
-  function render() {
+  async function render() {
+    const want = com + tab;
+    if (com !== 'sum' && com !== 'sa' && ['g-sd', 'g-flows', 'g-outlook'].includes(tab) && F === undefined) { el('#gBody').innerHTML = '<div class="card"><p class="note">Loading…</p></div>'; await heavy(tab); if (com + tab !== want) return; }
     el('#gTabs').style.display = com === 'sa' || com === 'sum' ? 'none' : '';
     if (com === 'sum') { history.replaceState(null, '', '#g/summary'); GrainPack.mount(el('#gBody')); return; }
     if (com === 'sa') { history.replaceState(null, '', '#g/sa'); saPage(); if (typeof Enso !== 'undefined') Enso.strip(el('#gBody'), 'enso-soy'); return; }
     if (typeof Enso !== 'undefined' && ['g-geo', 'g-sd', 'g-outlook', 'g-primer'].includes(tab)) Enso.strip(el('#gBody'), ({ corn: 'enso-corn', soybeans: 'enso-soy', wheat: 'enso-wheat', kc: 'enso-wheat', meal: 'enso-meal', oil: 'enso-palm' })[com]);
     history.replaceState(null, '', `#g/${com}/${tab}`);
     const c = GC[com];
-    ({ 'g-primer': primer, 'g-geo': () => Geo.mount(el('#gBody'), ({ corn: 'corn', soybeans: 'soybeans', meal: 'meal', oil: 'oil', wheat: 'wheat', kc: 'wheat' })[com]), 'g-sd': sd, 'g-esr': esrTab, 'g-wasde': wasdeTab, 'g-flows': flows, 'g-rv': c => RVView.mount(el('#gBody'), c.sym), 'g-outlook': outlook, 'g-seas': c => MktStudy.mount(el('#gBody'), [c.sym]) })[tab](c);
+    ({ 'g-primer': primer, 'g-geo': () => Geo.mount(el('#gBody'), ({ corn: 'corn', soybeans: 'soybeans', meal: 'meal', oil: 'oil', wheat: 'wheat', kc: 'wheat' })[com]), 'g-sd': sd, 'g-crop': () => CropEst.mount(el('#gBody'), com), 'g-esr': esrTab, 'g-wasde': wasdeTab, 'g-flows': flows, 'g-rv': c => RVView.mount(el('#gBody'), c.sym), 'g-outlook': outlook, 'g-seas': c => MktStudy.mount(el('#gBody'), [c.sym]) })[tab](c);
   }
   // ── EXPORT SALES (tab 3) and WASDE (tab 4) ──
   async function esrTab(c) {
@@ -295,7 +300,7 @@ const Grains = (() => {
       </div>
       ${world ? `<div class="card" style="margin-top:12px"><h2>World: key countries (latest two marketing years)</h2><div class="tbl"><table id="tWorld"></table></div><p class="note">USDA estimates, million metric tons. Change vs last month's WASDE.</p></div>` : ''}
       <div class="grid g2" style="margin-top:12px">
-        <div class="card" id="gCond"><h2>Crop condition and yield model</h2><p class="note">Loading…</p></div>
+        <div class="card" id="gCond"><h2>Crop condition</h2><p class="note">Loading…</p></div>
         <div class="card" id="gExp"><h2>Export pace</h2><p class="note">Loading…</p></div>
       </div>
       <div class="grid g2" style="margin-top:12px">
@@ -381,17 +386,12 @@ const Grains = (() => {
   function condCard(c) {
     const box = el('#gCond'), d = COND?.[c.wasde];
     if (c.wasde === 'meal' || c.wasde === 'oil') { box.innerHTML = '<h2>Crop condition</h2><p class="note">Meal and oil supply follows the soybean crop and crush: see the Soybeans tab for condition and the yield model.</p>'; return; }
-    if (!d) { box.innerHTML = '<h2>Crop condition and yield model</h2><p class="note">Crop condition history is still downloading from NASS in batches; this panel fills in automatically when it lands.</p>'; return; }
+    if (!d) { box.innerHTML = '<h2>Crop condition</h2><p class="note">Crop condition history is still downloading from NASS in batches; this panel fills in automatically when it lands.</p>'; return; }
     box.innerHTML = `<h2>Crop condition: good/excellent % (national)</h2><div class="chart"><canvas id="cCond"></canvas></div>
       <div id="gYield"></div>`;
     const ds = Object.keys(d.ge).sort().slice(-6).map((y, i, a) => ({ label: y, data: d.ge[y].map(p => ({ x: p[0], y: p[1] })), borderColor: i === a.length - 1 ? '#c0392b' : PAL[(i + 2) % PAL.length], borderWidth: i === a.length - 1 ? 2.5 : 1.2, pointRadius: 0 }));
     chart('cCond', { type: 'line', data: { datasets: ds }, options: { scales: { x: { type: 'linear', title: { display: true, text: 'week of year' } }, y: { title: { display: true, text: 'G/E %' } } } } });
-    const m = d.model;
-    if (m) $('#gYield').innerHTML = `<h3>Condition-based yield model</h3><p>${m.year} yield estimate from condition in week ${m.week}: <b>${fmt(m.estimate, 1)} bu/ac</b> vs USDA ${fmt(m.usda, 1)} (trend ${fmt(m.trend, 1)}).</p>
-      <p class="note">Backtest (leave-one-year-out, ${m.test.n} years): mean abs error ${fmt(m.test.mae_model, 2)} bu/ac vs ${fmt(m.test.mae_trend, 2)} for trend alone${m.test.mae_usda_same_date != null ? `; on the ${m.test.n_usda} years with a USDA yield forecast at the same date, model ${fmt(m.test.mae_model_same_years, 2)} vs USDA ${fmt(m.test.mae_usda_same_date, 2)}` : ''}. Direction vs trend right ${fmt(100 * m.test.hit_direction, 0)}% of years.</p>`;
-    const sw = c.wasde === 'wheat' ? COND?.spring_wheat?.model : null;
-    if (sw) $('#gYield').innerHTML += `<h3>Spring wheat (HRS)</h3><p>${sw.year} estimate from condition in week ${sw.week}: <b>${fmt(sw.estimate, 1)} bu/ac</b> vs USDA ${fmt(sw.usda, 1)} (trend ${fmt(sw.trend, 1)}).</p>
-      <p class="note">Backtest (${sw.test.n} years): mean abs error ${fmt(sw.test.mae_model, 2)} vs ${fmt(sw.test.mae_trend, 2)} for trend alone; direction right ${fmt(100 * sw.test.hit_direction, 0)}%.</p>`;
+    CropEst.line(com).then(t => $('#gYield')?.insertAdjacentHTML('beforeend', `<p>${t} <a href="#g/${com}/g-crop">Crop progress &amp; estimate</a></p>`));
     if (c.wasde === 'wheat') $('#gYield').insertAdjacentHTML('afterbegin', '<p class="note">Winter wheat; negative weeks are the previous autumn\'s ratings (crop year).</p>');
   }
   function expCard(c) {
@@ -479,7 +479,7 @@ const Grains = (() => {
       L.push(`<b>Stocks/use model:</b> ${su.toFixed(1)}% stocks/use maps to about $${fair.toFixed(2)} on the historical fit vs USDA's $${fmt(it.price.value, 2)} season-average forecast.`); }
     const rv = Object.entries(it).filter(([k, x]) => x.change && Math.abs(x.change) > 0 && ['production', 'yield', 'exports', 'end_stocks', 'feed_residual', 'ethanol', 'crush'].includes(k));
     if (rv.length) L.push(`<b>This month's revisions:</b> ${rv.map(([k, x]) => `${k.replace('_', ' ')} ${sgn(x.change, k === 'yield' ? 1 : 0)}`).join(', ')}.`);
-    const d = COND?.[c.wasde]?.model; if (d) L.push(`<b>Condition yield model:</b> ${fmt(d.estimate, 1)} bu/ac vs USDA ${fmt(d.usda, 1)} (${sgn(d.estimate - d.usda, 1)}).`);
+    L.push('<span id="gCropLine"></span>');
     const sa = SAL?.[c.wasde]; if (sa) L.push(`<b>Export sales:</b> commitments ${fmt(sa.pct_of_usda, 1)}% of USDA vs ${fmt(sa.avg_pct, 1)}% usually by week ${sa.week}; ${(p => p ? `desk export projection ${fmt(p.v, 0)} vs USDA ${fmt(p.usda, 0)} (${sgn(p.v - p.usda, 0)}); commitment pace ${fmt(sa.implied, 0)} (${sgn(sa.implied - sa.usda, 0)})` : `commitment pace implies ${fmt(sa.implied, 0)} vs USDA ${fmt(sa.usda, 0)} (${sgn(sa.implied - sa.usda, 0)})`)(deskProj(c))}. Net sales ${fmt(sa.net_4wk, 1)}/wk (4-wk avg) vs ${fmt(sa.need_weekly, 1)} needed.${sa.test ? ` The commitment-pace gap has called the direction of USDA's next export revision ${fmt(100 * sa.test.revision_hit, 0)}% of the time: the best-tested signal on the grains desk.` : ''}`);
     const bs = BAS?.[c.sym === 'KE' ? 'kc' : c.wasde]; if (bs) L.push(`<b>Cash basis:</b> ${bs.map(x => `${x.label} ${sgn(x.basis, 0)} vs usual ${sgn(x.usual, 0)}`).join('; ')} (¢/bu). ${bs.filter(x => x.usual != null).every(x => x.basis < x.usual) ? 'Cash is weak against futures everywhere: nearby supply is ample.' : bs.filter(x => x.usual != null).every(x => x.basis > x.usual) ? 'Cash is firm against futures: nearby demand is pulling grain.' : 'Mixed signals across locations.'}`);
     const fl = FL?.[c.wasde]; if (fl?.since && fl.since.n) L.push(`<b>Flash sales since the last weekly report:</b> ${fmt(fl.since.kt, 0)} kt in ${fl.since.n} announcement${fl.since.n === 1 ? '' : 's'}${fl.since.in_unit != null ? ` (${fmt(fl.since.in_unit, 1)} mil bu)` : ''}, to be added to commitments in the next report.`);
@@ -490,6 +490,7 @@ const Grains = (() => {
     el('#gBody').innerHTML = `<div id="gOb" style="margin-bottom:12px"></div><div id="gBal" style="margin-bottom:12px"></div><div id="gTech" style="margin-bottom:12px"></div><div class="grid g2"><div class="card"><h2>${c.name} desk readout</h2><ul class="read">${L.map(l => `<li>${l}</li>`).join('')}</ul>
       <p class="note">Built from tabs 2 and 3 each time the data update; what the numbers say, not a trade recommendation.</p></div>
       <div class="card"><h2>What the models have been tested to do</h2><div id="gTests">${t ? t.html : '<p class="note">Backtests run once the crop condition, export and contract histories finish downloading.</p>'}</div></div></div><div id="gSzUp" style="margin-top:12px"></div>`;
+    CropEst.line(com).then(t => { const x = el('#gCropLine'); if (x) { if (t) x.innerHTML = t + ' <a href="#g/' + com + '/g-crop">Crop progress &amp; estimate</a>'; else x.closest('li').remove(); } });
     OutlookBrief.mount(el('#gOb'), com); BalanceSheet.mount(el('#gBal'), com);
     Tech.mount(el('#gTech'), [c.sym]);
     MktStudy.upcoming(el('#gSzUp'), [c.sym], () => el('#gTabs button[data-t="g-seas"]').click());

@@ -1,0 +1,34 @@
+name: india_wheat
+# Grains > Wheat > India: weather over the wheat districts (NASA POWER) and the crop estimate.
+on:
+  workflow_dispatch:
+    inputs:
+      schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
+  push:
+    branches: [main]
+    paths: ['pipelines/india_wheat.py', 'models/india_wheat.py', 'data/india/wheat_notes.json']
+permissions: {contents: write}
+concurrency: {group: india_wheat, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests pandas numpy
+      - name: Wheat districts weather (NASA POWER)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python -u pipelines/india_wheat.py
+      - name: page data
+        run: '[ -f models/india_wheat.py ] && python -W ignore models/india_wheat.py || true'
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/india
+          git diff --cached --quiet && exit 0
+          git commit -q -m "data: India wheat $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }

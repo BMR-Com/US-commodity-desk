@@ -148,6 +148,12 @@
    "input": true
   },
   {
+   "wf": "india_wheat.yml",
+   "cron": "20 12 * * 1",
+   "tz": "UTC",
+   "input": true
+  },
+  {
    "wf": "metals_catchup.yml",
    "cron": "43 3 * * *",
    "tz": "UTC",

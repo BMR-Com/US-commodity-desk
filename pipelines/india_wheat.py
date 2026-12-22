@@ -47,7 +47,7 @@ def mean(v):
 
 def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
-    full = "full" in sys.argv or not old.get("seasons")
+    full = "full" in sys.argv or not old.get("seasons") or "harv" not in old["seasons"].get("2020", {}).get("Punjab", {})
     a = date(1990, 6, 1) if full else date(CUR - 2, 6, 1)
     W = defaultdict(dict)
     for s, (_, D) in ST.items():
@@ -76,7 +76,7 @@ def main():
             v = sel(2, 15, 3, 31)
             if len(v) >= 40:
                 f["hot"] = round(sum(max(0, x[0] - 32) for x in v), 1)          # degree-days above 32C while grain fills
-            for n, r, need in (("mon", (6, 1, 9, 30), 110), ("win", (11, 1, 2, 28), 110)):
+            for n, r, need in (("mon", (6, 1, 9, 30), 110), ("win", (11, 1, 2, 28), 110), ("harv", (3, 1, 4, 15), 40)):
                 v = sel(*r)
                 if len(v) >= need:
                     f[n] = round(sum(x[2] or 0 for x in v), 1)

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 13:46 UTC",
+ "updated": "2026-12-22 16:47 UTC",
  "by": "bot",
  "views": {
   "corn": {
@@ -35,7 +35,7 @@
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.76
+   "score": 0.71
   },
   "hogs": {
    "view": "mildly bearish",
@@ -63,14 +63,14 @@
    "score": 0.27
   },
   "palm": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.25
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.18
   },
   "natgas": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.77
+   "score": -0.71
   },
   "crude": {
    "view": "mildly bullish",
@@ -90,22 +90,22 @@
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.3
+   "score": -0.42
   },
   "silver": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.46
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.07
   },
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.51
+   "score": -0.66
   },
   "aluminum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.02
+   "score": -0.07
   },
   "platinum": {
    "view": "bullish",
@@ -113,25 +113,30 @@
    "score": 0.22
   },
   "palladium": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.11
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.01
   }
  },
  "alerts": {
-  "corn": [
-   "Broke above the fund buy trigger (20-day momentum flip) 445.99"
-  ],
+  "corn": [],
   "soybeans": [],
   "meal": [],
   "oil": [],
   "wheat": [],
-  "kc": [],
+  "kc": [
+   "Broke below S1 601.00"
+  ],
   "cotton": [],
   "hogs": [],
-  "cattle": [],
+  "cattle": [
+   "Broke below S1 224.875"
+  ],
   "feeders": [],
-  "class3": [],
+  "class3": [
+   "Broke below S1 16.42",
+   "Broke below S2 16.40"
+  ],
   "class4": [],
   "palm": [],
   "natgas": [],
@@ -139,10 +144,15 @@
   "ulsd": [],
   "rbob": [],
   "gold": [],
-  "silver": [],
+  "silver": [
+   "Broke above R1 41.335",
+   "Broke above R2 41.390"
+  ],
   "copper": [],
   "aluminum": [],
-  "platinum": [],
+  "platinum": [
+   "Broke above the fund buy trigger (20-day momentum flip) 1,309.4"
+  ],
   "palladium": []
  },
  "news": [

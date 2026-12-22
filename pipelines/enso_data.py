@@ -229,10 +229,7 @@ def agencies():
     if r:
         t = text(r); m = re.search(r"Relative Nino3\.4 index was (-?\d\.\d)\s*.C for (\w+ 20\d\d)", t)
         put("asmc", day((re.search(r"Updated on (.{8,20}20\d\d)", t) or [None, ""])[1]), f"Relative Niño-3.4 {float(m[1]):+.1f}°C in {m[2]}" if m else None)
-    r = page("https://www.bom.gov.au/climate/enso/")
-    if r:
-        t = text(r); m = re.search(r"relative Ni.o3\.4 index was ([+-]?\d\.\d+)\s*.C for the week ending (\d{1,2} \w+ 20\d\d)", t); q = re.search(r"IOD index is ([+-]?\d\.\d+)", t)
-        put("bom", day(m[2]) if m else None, f"Relative Niño-3.4 {m[1]}°C, week to {m[2]}" + (f"; Indian Ocean Dipole {q[1]}°C" if q else "") if m else None)
+    # Australia's Bureau declines automated reads (403): its row stays hand-kept in notes.json
     r = page("https://ds.data.jma.go.jp/tcc/tcc/products/elnino/outlook.html")
     if r:
         t = text(r); m = re.search(r"In (\w+ 20\d\d),.{0,160}?NINO\.3.{0,120}?deviation of ([+-]\d\.\d)", t)

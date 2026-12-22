@@ -89,8 +89,8 @@ def cpc_probs():
     base = "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/"
     old = json.loads((OUT / "cpc_probs.json").read_text()) if (OUT / "cpc_probs.json").exists() else {}
     # official probabilities (La Nina, neutral, El Nino) and strength bands (<=-2 ... >=2 degrees C); a failed read keeps the last good table with its date
-    for k, u, n in (("table", "probabilities.php", 3), ("strength", "strengths.php", 9)):
-        rows = cpc_table(base + u, n)
+    for k, u, n in (("table", "probabilities", 3), ("strength", "strengths", 9)):
+        rows = next((x for x in (cpc_table(b + u + e, n) for b in (base, base.replace("www.", "")) for e in ("/", "", ".php")) if x), [])
         out[k] = rows or old.get(k)
         out[k + "_issued"] = out.get("issued") if rows else old.get(k + "_issued")
     r = get("https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/")

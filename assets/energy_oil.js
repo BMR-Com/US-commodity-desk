@@ -289,8 +289,6 @@ const EnergyOil = (() => {
       now = { date: o.date, rows: o.expiries.map(e => { const [m, yy] = e.underlying.split(' '); const mi = MABB.indexOf(m); return { m: e.underlying, y: 2000 + +yy, mi, key: (2000 + +yy) * 12 + mi, F: e.F }; }) };
       src = 'option underlyings (data/options)';
     }
-    // EIA 1st–4th month history (ends where EIA stopped publishing futures) for a year-ago curve if nothing else
-    const fk = mk === 'NG' ? 'fut' : mk === 'CL' ? 'ofut' : null;
     const N = mk === 'NG' ? 24 : mk === 'CL' ? 24 : 18;
     const cur = now.rows.slice(0, N), lab = cur.map(r => r.m);
     const onLab = (c) => { if (!c) return null; const m = {}; c.rows.forEach(r => m[r.m] = r.F); return lab.map(x => m[x] ?? null); };
@@ -303,17 +301,7 @@ const EnergyOil = (() => {
     const pairs = [[0, 1, 'M1 – M2'], [1, 2, 'M2 – M3'], [0, 3, 'M1 – M4'], [0, 5, 'M1 – M6'], [0, 11, 'M1 – M12']].filter(p => pos(now, p[1]) != null);
     const dp = DEC[mk];
     const struct = (v) => v == null ? '' : v > 0 ? 'backwardation' : v < 0 ? 'contango' : 'flat';
-    // year-ago: CME archive if present, else EIA monthly-position curve if it reaches that far back
-    let yrNote = '';
-    let yrFrom = yr ? `${yr.date}` : null;
-    if (!yr && fk) {
-      const e = await Promise.all([1, 2, 3, 4].map(i => eia(fk + i).catch(() => null)));
-      const target = iso(new Date(toD(now.date) - 365 * DAY));
-      if (e[0] && lastOf(e[0]).d >= iso(new Date(toD(target) - 10 * DAY))) {
-        const pick = (a) => { const p = [...a].reverse().find(r => r.d <= target); return p ? p.v : null; };
-        yr = { date: target, rows: e.map((a, i) => ({ F: a ? pick(a) : null, m: 'M' + (i + 1) })) }; yrFrom = `${target} (EIA contracts 1–4)`;
-      } else yrNote = `No curve archived near ${target}: the repo's CME settlement files start ${mo ? mo.date : wk ? wk.date : now.date}${fk && e[0] ? `, and EIA's contract 1–4 series end ${lastOf(e[0]).d}` : ''}. The 1-year comparison fills in as the CME archive grows.`;
-    }
+    const yrFrom = yr ? `${yr.date}` : null, yrNote = yr ? '' : `The 1-year comparison fills in as the CME settlement archive grows (it starts ${mo ? mo.date : wk ? wk.date : now.date}).`;
     host.innerHTML = card(`${NAME[mk]} futures curve <span class="note">${UNIT[mk]}, settlements by contract month; source: ${src}</span>`,
       kpis([['Front month', `${cur[0].m}: ${n0(cur[0].F, dp)} ${UNIT[mk]}`, now.date], ['M1 – M2', `${sgn(sp(now, 0, 1), dp)}`, struct(sp(now, 0, 1))],
         pos(now, 11) != null && ['M1 – M12', `${sgn(sp(now, 0, 11), dp)}`, struct(sp(now, 0, 11))],
@@ -332,24 +320,15 @@ const EnergyOil = (() => {
     const codes = Object.keys(ser).sort((a, b) => { const k = (c) => +c.slice(-4) * 12 + MC.indexOf(c.slice(-5, -4)); return k(a) - k(b); });
     let pairLab = null, pair = [];
     if (codes.length >= 2) { const [a, b] = codes; pairLab = `${a} – ${b}`; pair = Object.keys(ser[a]).sort().filter(d => ser[b][d] != null && ser[a][d] != null).map(d => ({ d, v: ser[a][d] - ser[b][d] })); }
-    // (b) EIA rolling contract 1 – contract 2 (the series EIA stopped publishing in 2024)
-    const fk = mk === 'NG' ? 'fut' : mk === 'CL' ? 'ofut' : null;
-    let roll = [];
-    if (fk) { const [f1, f2] = await Promise.all([eia(fk + '1').catch(() => null), eia(fk + '2').catch(() => null)]); if (f1 && f2) { const m = alignMap(f2); roll = f1.filter(r => m[r.d] != null).map(r => ({ d: r.d, v: r.v - m[r.d] })); } }
-    if (!pair.length && !roll.length) throw new Error('no contract or EIA spread history');
-    host.innerHTML = `<div class="grid g2" style="margin-top:12px">
-      ${pair.length ? `<div class="card"><h2>Nearest two contracts: ${pairLab} <span class="note">${UNIT[mk]}, daily closes</span></h2>${kpis([['Latest', sgn(lastOf(pair).v, dp), lastOf(pair).d], ['3 months ago', sgn(pair[Math.max(0, pair.length - 64)].v, dp)], ['1 year ago', sgn(pair[Math.max(0, pair.length - 253)].v, dp)]])}${cv('eoilCvPair', 'chart short')}<p class="note">Same two contracts throughout (no roll), from data/ohlc. Positive = backwardation.</p></div>` : ''}
-      ${roll.length ? `<div class="card"><h2>Rolling 1st – 2nd month spread <span class="note">${UNIT[mk]}, EIA contract 1 − contract 2, ${roll[0].d} to ${lastOf(roll).d}</span></h2>${cv('eoilCvRoll', 'chart short')}<p class="note">History only: EIA stopped publishing futures prices after ${lastOf(roll).d}. Use it for the range of past spreads (e.g. how deep contango got in 2020), not for today's level.</p></div>`
-        : `<div class="card"><h2>Rolling 1st – 2nd month spread</h2><p class="note">EIA never published a 2nd-month ${mk === 'HO' ? 'ULSD' : 'RBOB'} futures series (only contract 1, which ended in 2024); the fixed-pair chart is the spread history available.</p></div>`}</div>`;
-    if (pair.length) lineChart('eoilCvPair', pair.map(r => r.d), [{ label: pairLab, data: pair.map(r => r.v), borderColor: '#2f6b3a' }], UNIT[mk]);
-    if (roll.length) lineChart('eoilCvRoll', roll.map(r => r.d), [{ label: 'M1 − M2', data: roll.map(r => r.v), borderColor: '#2c6fbb', borderWidth: 1.2 }], UNIT[mk]);
+    if (!pair.length) throw new Error('no contract spread history');
+    host.innerHTML = `<div class="card" style="margin-top:12px"><h2>Nearest two contracts: ${pairLab} <span class="note">${UNIT[mk]}, daily closes</span></h2>${kpis([['Latest', sgn(lastOf(pair).v, dp), lastOf(pair).d], ['3 months ago', sgn(pair[Math.max(0, pair.length - 64)].v, dp)], ['1 year ago', sgn(pair[Math.max(0, pair.length - 253)].v, dp)]])}${cv('eoilCvPair', 'chart short')}<p class="note">Same two contracts throughout (no roll). Positive = backwardation.</p></div>`;
+    lineChart('eoilCvPair', pair.map(r => r.d), [{ label: pairLab, data: pair.map(r => r.v), borderColor: '#2f6b3a' }], UNIT[mk]);
   }
   function realVol(v) { const r = []; for (let i = 1; i < v.length; i++) if (v[i] > 0 && v[i - 1] > 0) r.push(Math.log(v[i] / v[i - 1])); const m = avg(r); return r.length > 5 ? Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1) * 252) * 100 : null; }
   async function curvePrice(host, mk) {
     const dp = DEC[mk];
     const spotK = { NG: ['hhSpot', 'Henry Hub spot'], CL: ['wti', 'WTI Cushing spot'], HO: ['spotDist', 'Gulf Coast ULSD spot'], RB: ['spotGaso', 'Gulf Coast conventional gasoline spot'] }[mk];
-    const [f, sp, br, f1] = await Promise.all([front(mk), eia(spotK[0]).catch(() => null), mk === 'CL' ? eia('brent').catch(() => null) : null,
-      eia({ NG: 'fut1', CL: 'ofut1', HO: 'hofut1', RB: 'rbfut1' }[mk]).catch(() => null)]);
+    const [f, sp, br] = await Promise.all([front(mk), eia(spotK[0]).catch(() => null), mk === 'CL' ? eia('brent').catch(() => null) : null]);
     if (!f.length) throw new Error('no front-month prices');
     const since = iso(new Date(Date.now() - 3 * 365 * DAY));
     const t = f.filter(r => r.d >= since), l = lastOf(t), back = (k) => t.length > k ? t[t.length - 1 - k].v : null, win = t.slice(-252).map(r => r.v);
@@ -359,7 +338,7 @@ const EnergyOil = (() => {
       kpis([['Front month', `${n0(l.v, dp)} ${UNIT[mk]}`, l.d], ['1 day', sgn(back(1) ? (l.v / back(1) - 1) * 100 : null, 1, '%')], ['1 month', sgn(back(21) ? (l.v / back(21) - 1) * 100 : null, 1, '%')],
         ['52-week range', `${n0(Math.min(...win), dp)} – ${n0(Math.max(...win), dp)}`, `percentile ${n0(pctl(win, l.v), 0)}`], ['Realized vol', `${n0(realVol(t.slice(-61).map(r => r.v)), 0)}%`, '60-day, annualized'],
         sp && [spotK[1], `${n0(lastOf(sp).v, dp)} ${UNIT[mk]}`, lastOf(sp).d]]) + cv('eoilCvPx') +
-      `<p class="note">Front month: continuous NYMEX front contract (data/ohlc, topped up from data/energy/prices.json). Spot: EIA daily${mk === 'CL' ? '; Brent is FOB Europe' : ''}.${f1 ? ` EIA's own contract-1 futures series ended ${lastOf(f1).d}.` : ''}</p>`);
+      `<p class="note">Front month: continuous NYMEX front contract (data/ohlc, topped up from data/energy/prices.json). Spot: EIA daily${mk === 'CL' ? '; Brent is FOB Europe' : ''}.</p>`);
     const sets = [{ label: 'Front-month futures', data: t.map(r => r.v), borderColor: '#c0392b', borderWidth: 1.8 }];
     if (sp) sets.push({ label: spotK[1], data: lab.map(d => sm[d] ?? null), borderColor: '#2c6fbb', borderWidth: 1.1 });
     if (br) sets.push({ label: 'Brent spot', data: lab.map(d => bm[d] ?? null), borderColor: '#d68910', borderWidth: 1.1 });
@@ -456,7 +435,6 @@ const EnergyOil = (() => {
           else if (freq === 'daily' && bizDays(ld, today) > 4) { stale = true; why = `${bizDays(ld, today)} business days old`; }
           else if (freq === 'monthly' && age > 75) { stale = true; why = `${age} days after month end`; }
         }
-        if (stale && /^(o?fut\d|hofut1|rbfut1)$/.test(k) && lastObs) why += '; EIA stopped publishing futures prices — the desk uses CME settlements instead';
         return { k, label: j?.label || meta.label, freq, lastObs, lastAny, rows: r.length || meta.rows || 0, fetched: j?.fetched || '–', id: j?.id || meta.id, stale, why, fc: lastAny && lastAny !== lastObs };
       }));
       const others = await Promise.all([['data/energy/prices.json', 'Futures and ETF prices (Yahoo)', 'generated'], ['data/energy/summary.json', 'Energy summary (cracks, vol, inventories)', 'generated'],

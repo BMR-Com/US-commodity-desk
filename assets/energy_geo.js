@@ -1,5 +1,5 @@
 // Energy geography: world production map, trade-flow arrows, US production by state, US export destinations,
-// US LNG export terminals (bubble map) and refining capacity. Data: data/energy/geo/<key>.json (models/energy_geo.py).
+// and refining capacity (LNG terminals and pipelines: assets/energy_infra.js). Data: data/energy/geo/<key>.json (models/energy_geo.py).
 const EnergyGeo = (() => {
   const LIB = ['https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js', 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
   const KEYS = [['crude', 'Crude oil'], ['natgas', 'Natural gas & LNG'], ['products', 'Diesel & gasoline']];
@@ -78,10 +78,6 @@ const EnergyGeo = (() => {
       ${G.us_states ? `<div class="card" style="margin-top:12px"><h2>United States: ${G.us_states.what} <span class="note">${G.us_states.source}, ${G.us_states.period}</span></h2>
         <div class="geo-wrap"><svg class="geo-map" id="egU"></svg><div>${tbl(['State', G.us_states.unit, 'Share', 'vs year ago'], G.us_states.states.slice(0, 14).map(s => `<tr><td class="l">${s.state}</td><td>${n0(s.value)}</td><td>${s.share}%</td><td class="${cls(s.value - s.prev)}">${pct(s.value, s.prev)}</td></tr>`))}
         <p class="note">US total ${n0(G.us_states.total)} ${G.us_states.unit}${G.us_states.offshore ? `; Federal offshore Gulf ${n0(G.us_states.offshore)} (not shown on the map)` : ''}.</p></div></div></div>` : ''}
-      ${G.terminals ? `<div class="card" style="margin-top:12px"><h2>US LNG export terminals <span class="note">EIA exports by point of exit, last 12 months to ${G.terminals.through}, Bcf (bubble size)</span></h2>
-        <div class="geo-wrap"><svg class="geo-map" id="egL"></svg><div>${tbl(['Terminal', 'Last 12 m (Bcf)', 'Latest month (Bcf)', 'Share', 'Top buyers (12 m)'], G.terminals.rows.map(t => `<tr><td class="l"><b>${t.name}</b></td><td>${n1(t.value)}</td><td>${n1(t.last)}</td><td>${t.share}%</td><td class="l note">${t.top.join(', ')}</td></tr>`))}
-        <p class="note">Total LNG exports, last 12 months: ${n1(G.terminals.total)} Bcf (≈${n1(G.terminals.total / 365)} Bcf/d). ${G.terminals.note || ''}</p></div></div>
-        ${G.pipeline ? `<h3>Pipeline exports by border crossing (last 12 months, Bcf)</h3>${tbl(['Crossing', 'To', 'Bcf'], G.pipeline.slice(0, 10).map(p => `<tr><td class="l">${p.name}</td><td>${p.to}</td><td>${n1(p.value)}</td></tr>`))}` : ''}</div>` : ''}
       ${G.refining ? `<div class="card" style="margin-top:12px"><h2>US refining capacity by state <span class="note">EIA operable atmospheric crude distillation capacity, Jan 1 ${G.refining.period}, thousand b/d</span></h2>
         <div class="geo-wrap"><svg class="geo-map" id="egR"></svg><div>${tbl(['State', 'Capacity (kb/d)', 'Share'], G.refining.states.slice(0, 14).map(s => `<tr><td class="l">${s.state}</td><td>${n0(s.value)}</td><td>${s.share}%</td></tr>`))}
         <p class="note">US total ${n0(G.refining.total)} kb/d. The Gulf Coast (Texas, Louisiana) holds over half of US capacity, so hurricanes there move diesel and gasoline cracks.</p></div></div></div>` : ''}
@@ -94,7 +90,6 @@ const EnergyGeo = (() => {
         <p class="note">${G.sources || ''} Built ${G.generated}.</p></div>`;
     worldMap(el.querySelector('#egW'), prod);
     if (G.us_states) usMap(el.querySelector('#egU'), G.us_states);
-    if (G.terminals) usMap(el.querySelector('#egL'), null, G.terminals.rows);
     if (G.refining) usMap(el.querySelector('#egR'), G.refining);
     if (G.flows && G.flows.length) el.querySelector('#egFK').innerHTML = flowMap(el.querySelector('#egF'), G.flows);
   }
@@ -105,5 +100,5 @@ const EnergyGeo = (() => {
     el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { key = b.dataset.g; el.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('on', x === b)); render(body); });
     render(body);
   }
-  return { mount };
+  return { mount, ready, us: () => us, shade: t => shade(t) };
 })();

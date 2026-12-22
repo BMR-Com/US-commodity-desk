@@ -56,12 +56,12 @@ const Energy = (() => {
   const DESKS = { NG: 'Natural gas', CL: 'Crude oil (WTI)', HO: 'Heating oil (ULSD)', RB: 'RBOB gasoline' };
   const TABS = {
     NG: [['primer', 'Primer'], ['storage', 'Storage'], ['sd', 'Supply, demand &amp; fair value'], ['weather', 'Weather &amp; models'], ['model', 'Storage model'],
-         ['geo', 'Production, trade &amp; LNG'], ['prodhedge', 'Producer hedging'], ['custhedge', 'Customer hedging'], ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
-    CL: [['primer', 'Primer'], ['stocks', 'Inventories'], ['refining', 'Refining &amp; demand'], ['sd', 'Supply, demand &amp; fair value'], ['geo', 'Production &amp; trade'], ['prodhedge', 'Producer hedging'], ['custhedge', 'Customer hedging'],
+         ['prod', 'Production estimates'], ['lng', 'LNG terminals'], ['pipes', 'Pipelines'], ['geo', 'World map &amp; trade'], ['prodhedge', 'Producer hedging'], ['custhedge', 'Customer hedging'], ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
+    CL: [['primer', 'Primer'], ['stocks', 'Inventories'], ['refining', 'Refining &amp; demand'], ['sd', 'Supply, demand &amp; fair value'], ['prod', 'Production estimates'], ['pipes', 'Pipelines'], ['geo', 'World map &amp; trade'], ['prodhedge', 'Producer hedging'], ['custhedge', 'Customer hedging'],
          ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
-    HO: [['primer', 'Primer'], ['stocks', 'Distillate stocks'], ['refining', 'Refining, demand &amp; cracks'], ['sd', 'Supply, demand &amp; fair value'], ['geo', 'Production &amp; trade'],
+    HO: [['primer', 'Primer'], ['stocks', 'Distillate stocks'], ['refining', 'Refining, demand &amp; cracks'], ['sd', 'Supply, demand &amp; fair value'], ['pipes', 'Pipelines'], ['geo', 'Refining capacity &amp; trade'],
          ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']],
-    RB: [['primer', 'Primer'], ['stocks', 'Gasoline stocks'], ['refining', 'Refining, demand &amp; cracks'], ['sd', 'Supply, demand &amp; fair value'], ['geo', 'Production &amp; trade'],
+    RB: [['primer', 'Primer'], ['stocks', 'Gasoline stocks'], ['refining', 'Refining, demand &amp; cracks'], ['sd', 'Supply, demand &amp; fair value'], ['pipes', 'Pipelines'], ['geo', 'Refining capacity &amp; trade'],
          ['flows', 'Futures, options &amp; COT'], ['rv', 'Curve, spreads &amp; vol'], ['seas', 'Seasonality &amp; technicals'], ['outlook', 'Outlook'], ['news', 'News &amp; calendar']] };
   // old terminal links (#energy/<tab>) land on the matching new tab
   const LEGACY = { desk: ['NG', 'outlook'], cot: ['NG', 'flows'], gstor: ['NG', 'storage'], gsd: ['NG', 'sd'], wx: ['NG', 'weather'], gmodel: ['NG', 'model'],
@@ -169,6 +169,7 @@ const Energy = (() => {
       stocks: () => OILm() ? safe(() => OILm().stocks(body(), mk)) : missing('Inventories'),
       refining: () => OILm() ? safe(() => OILm().refining(body(), mk)) : missing('Refining'),
       geo: () => EnergyGeo.mount(body(), { NG: GEO_KEYS[1], CL: GEO_KEYS[0], HO: GEO_KEYS[2], RB: GEO_KEYS[2] }[mk]),
+      prod: () => safe(() => EnergyInfra.production(body(), mk)), lng: () => safe(() => EnergyInfra.lng(body())), pipes: () => safe(() => EnergyInfra.pipes(body(), mk)),
       prodhedge: () => typeof EnergyHedge !== 'undefined' ? safe(() => EnergyHedge.producers(body(), mk)) : missing('Producer hedging'),
       custhedge: () => typeof EnergyHedge !== 'undefined' ? safe(() => EnergyHedge.customers(body(), mk)) : missing('Customer hedging'),
       flows,

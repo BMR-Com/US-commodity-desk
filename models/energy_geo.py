@@ -34,7 +34,7 @@ LINKS = {
               ("Baker Hughes rig count", "https://rigcount.bakerhughes.com/", "weekly drilling activity"),
               ("NOAA National Hurricane Center", "https://www.nhc.noaa.gov/", "Gulf of Mexico storms (Jun–Nov)")],
     "natgas": [("EIA Weekly Natural Gas Storage Report", "https://ir.eia.gov/ngs/ngs.html", "working gas vs 5-year (Thu)"),
-               ("EIA Natural Gas Weekly Update", "https://www.eia.gov/naturalgas/weekly/", "prices, flows, LNG, rigs"),
+               ("EIA storage report supplement", "https://www.eia.gov/naturalgas/weekly/supplement/", "prices, supply and demand (replaced the Weekly Update in January 2026)"),
                ("EIA LNG exports", "https://www.eia.gov/naturalgas/data.php#imports", "monthly by terminal and destination"),
                ("NOAA CPC 6–10 / 8–14 day outlooks", "https://www.cpc.ncep.noaa.gov/products/predictions/610day/", "heating and cooling demand"),
                ("NOAA National Hurricane Center", "https://www.nhc.noaa.gov/", "Gulf production and LNG terminals"),

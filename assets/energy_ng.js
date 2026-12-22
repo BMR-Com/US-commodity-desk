@@ -182,7 +182,7 @@ const EnergyNG = (() => {
     await new Promise(r => setTimeout(r, 50));
     if (!still(h) || !el.isConnected) return;
     document.getElementById('engSdRoot')?.remove();
-    el.insertAdjacentHTML('beforeend', `<div id="engSdRoot">${card('engSdBal')}<div class="grid g2">${card('engSdCons')}${card('engSdImp')}</div>${card('engSdTbl')}${card('engSdSteo')}<div class="grid g2">${card('engSdDd')}${card('engSdStor')}</div></div>`);
+    el.insertAdjacentHTML('beforeend', `<div id="engSdRoot">${card('engSdBal')}<div class="grid g2">${card('engSdCons')}${card('engSdImp')}</div>${card('engSdTbl')}${card('engSdSteo')}${card('engSdDd')}<p class="note">EIA's storage path, production by basin and revisions are in the Production estimates tab.</p></div>`);
     const S = {}; keys.forEach((k, i) => S[k] = got[i] ? toBcfd(got[i]) : null);
     const ST = {}; steoK.forEach((k, i) => ST[k] = steo[i]);
     await panel('engSdBal', c => sdBalance(c, S, 60));
@@ -250,9 +250,6 @@ const EnergyNG = (() => {
         { label: 'Heating degree days', data: H.map(r => r.v), backgroundColor: hm.map((m, i) => i >= fw2 && fw2 >= 0 ? 'rgba(44,111,187,.35)' : 'rgba(44,111,187,.75)') },
         { type: 'line', label: 'Cooling degree days', data: hm.map(m => dmap[m] ?? null), borderColor: RED, borderWidth: 1.6, pointRadius: 0 }] } });
       cc.insertAdjacentHTML('beforeend', '<p class="note">Lighter bars = forecast months.</p>');
-    });
-    panel('engSdStor', cc => {
-      cc.innerHTML = `<h2>STEO forecast end-of-month storage</h2><p class="note">Not available: the STEO storage series (NGESPUS) is not among the repo's EIA files. The weekly storage model on the Storage model tab projects the near-term path instead.</p>`;
     });
   }
 
@@ -632,7 +629,7 @@ const EnergyNG = (() => {
       t += `<tr><td>${s.lbl}</td><td>$${n(s.p, 3)}</td><td>${lvl !== null ? n(lvl) : '–'}</td><td>${x !== null ? sg(x * 100, 1, '%') : '–'}</td><td>${n(a5)}</td><td>${lvl !== null ? sg(lvl - a5) : '–'}</td></tr>`;
     });
     c.innerHTML = `<h2>What the strip is pricing <span class="note">storage level each contract price implies</span></h2><div class="tbl"><table>${t}</table></div>
-      <p class="note">Contract dated mid delivery month. Negative = the price implies a deficit to the 5-year average. Futures: ${src}. The repo's EIA contract 1–4 series stop in ${(await eia('fut1').catch(() => [{ s: '?' }])).at(-1).s.slice(0, 7)}, so the live strip comes from the CME settlement file instead.</p>`;
+      <p class="note">Contract dated mid delivery month. Negative = the price implies a deficit to the 5-year average. Futures: ${src}.</p>`;
   }
 
   return { storage, sdMonthly, weather, model };

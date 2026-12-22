@@ -92,6 +92,12 @@
    "input": true
   },
   {
+   "wf": "energy_outlook.yml",
+   "cron": "40 17 * * 4",
+   "tz": "UTC",
+   "input": true
+  },
+  {
    "wf": "enso.yml",
    "cron": "17 21 * * 4",
    "tz": "UTC",

@@ -1,0 +1,62 @@
+### Contents (20, 6)
+,,Workbook Contents,,,
+,U.S. liquids pipeline projects,,,,
+,,,,,
+,Click worksheet name or tab at bottom for data,,,,
+,Worksheet Name,Description,Units,,
+,Pipeline_projects,"Liquids pipeline projects from 2010 to present, quarterly basis",Barrels per day (b/d),,
+,Definitions,Data classification definitions,,,
+,Regions,Region definitions,,,
+,,,,,
+,Release date:,2026-08-18 00:00:00,,,
+,Excel file name:,EIA_LiqPipProject.xlsx,,,1/27/2012 10:56:38 AM
+,Available from webpage:,https://www.eia.gov/petroleum/data.php,,,
+,Sources:,"Company websites and presentations, trade press, U.S. Federal Energy Regulatory Commission (FERC), U.S. Department of State, Canadian National Energy Board (NEB)",,,
+,,,,,
+
+### Pipeline_projects (289, 20)
+ID,Project Name,Project Developer(s),Project Type,Status,Start Year,Start Quarter,State(s),Beg_State,End_State,Beg_Region,End_Region,Miles,Pipeline Diameter(s),Product Type,Product Detail,Added Capacity,Interstate,Flow Direction,Notes
+1,Hawthorn Pipeline,Hawthorn Oil Transportation,New,Completed,2010,Q1,OK,OK,OK,PADD 2,PADD 2,18,12,CRD,,90000,F,NW,Carries crude from a rail facility in Stroud to Cushing (both in Oklahoma).
+2,Keystone Pipeline,TC Energy,New,Completed,2010,Q2,"AB, SK, MB, ND, SD, NE, KS, MO, IL",AB,IL,Western Canada,PADD 2,1853,30,CRD,,435000,T,SE,"Goes from Hardisty in Alberta, Canada, down through Steele City, Nebraska, and to Patoka, Illinois."
+3,Keystone Pipeline Cushing extension,TC Energy,Expansion,Completed,2011,Q1,"NE, KS, OK",NE,OK,PADD 2,PADD 2,298,,CRD,,156000,T,S,"Extended existing pipeline from Steele City, Nebraska, to Cushing, Oklahoma, and brought capacity of the entire system up to 591,000 b/d."
+4,Overland Pass Pipeline expansion 1,Williams; OneOK,Expansion,Completed,2011,Q2,"WY, CO, KS",WY,KS,PADD 4,PADD 2,1035,"16, 14",HGL,Y-grade,35200,T,SE,"Pump stations added Q1 2010 and Q2 2011. Capacity increased from 109,800 b/d to 145,000 b/d."
+5,Freedom Pipeline,Energy Transfer Partners,New,Completed,2011,Q3,TX,TX,TX,PADD 3,PADD 3,43,8,HGL,Y-grade,40000,F,S,Connects LaGrange/Chisholm plant complex to West Texas Gateway pipeline.
+6,Liberty Pipeline (NGL),Energy Transfer Partners,New,Completed,2011,Q3,TX,TX,TX,PADD 3,PADD 3,93,12,HGL,Y-grade,90000,F,S,"Provides connectivity between Freedom/Liberty Pipelines and fractionators at Mont Belvieu, Texas, and Sweeny, Texas."
+7,Mesa Pipeline System expansion,Plains All American,Expansion,Completed,2011,Q3,TX,TX,TX,PADD 3,PADD 3,80,,CRD,,420000,F,N,Feeder for West Texas Gulf System and Basin Pipeline.
+8,White Cliffs Pipeline line 1 expansion,SemGroup; Plains All American; Anadarko; Samedan Pipe Line,Expansion,Completed,2011,Q3,"CO, KS, OK",CO,OK,PADD 4,PADD 2,527,12,CRD,,40300,T,SE,"Capacity increased from 29,700 b/d to about 70,000 b/d."
+9,Sterling I expansion,OneOK,Expansion,Completed,2011,Q4,"OK, TX",OK,TX,PADD 2,PADD 3,,,HGL,"Propane, butanes",15000,T,S,Installation of seven additional pump stations along the existing Sterling I natural gas liquids product distribution pipeline.
+10,Roxpat (Roxanna-to-Patoka) conversion,Marathon Pipeline (MPLX),Conversion,Completed,2012,Q1,IL,IL,IL,PADD 2,PADD 2,57,12,CRD,,84000,F,E,Converted from a refined product pipeline. Leased from a third party by MPLX.
+11,Arbuckle I Pipeline expansion,OneOK,Expansion,Completed,2012,Q2,"OK, TX",OK,TX,PADD 2,PADD 3,440,16,HGL,Y-grade,60000,T,S,"Capacity increased from 180,000 b/d to 240,000 b/d of unfractionated natural gas liquids as a result of additional pump stations."
+12,Kinder Morgan Crude and Condensate (KMCC) Pipeline,Kinder Morgan,"Conversion, Expansion",Completed,2012,Q2,TX,TX,TX,PADD 3,PADD 3,264,"24, 12",CRD,,300000,F,E,"Converted 109 miles of natural gas pipeline to flow liquids, and the rest was new pipeline. Initially originated in Dewitt county and went to Houston (both in Texas). The 27-mile (12-inch diameter) Sweeney Lateral came online in January 2014 and created a new endpoint at the Sweeney Refinery in Old Ocean, Texas. The 15-mile (24-inch diameter) Gonzales Extension came online in March 2014 and created a new origin in Gonzales County, Texas. The 30-mile (24-inch diameter) Helena Extension came online in September 2014 and created a new origin in Karnes County, Texas (which w
+### Definitions (40, 3)
+Field,Category,Definition
+ID,,Unique identifier
+Project Name,,Name of the project
+Project Developer(s),,Name of the company or companies that filed for the project's open season
+,JV,Joint venture
+Project Type,Conversion,Pipelines that were converted from transporting one product to another (considered added capacity)
+,Expansion,"Projects that expanded mainline capacity and/or mileage, including pipeline twinning (additional pipes along the same right-of way). For expansions, pipeline route information reflects the route of the expansion"
+,New,New pipeline system
+,Reversal,Reversed pipeline flow (considered added capacity)
+,Other,"Unique or uncommon event, described in the Notes column"
+Status,Announced,When companies have publically announced projects
+,Canceled,When projects have been canceled/abandoned
+,Completed,When projects have been completed or put into service
+,Construction,When projects are under construction
+
+### Regions (67, 3)
+State Name,State,Region
+Alabama,AL,PADD 3
+Alaska,AK,PADD 5
+Arizona,AZ,PADD 5
+Arkansas,AR,PADD 3
+California,CA,PADD 5
+Colorado,CO,PADD 4
+Connecticut,CT,PADD 1
+Delaware,DE,PADD 1
+District of Columbia,DC,PADD 1
+Florida,FL,PADD 1
+Georgia,GA,PADD 1
+Gulf of America,GOA,Offshore
+Hawaii,HI,PADD 5
+

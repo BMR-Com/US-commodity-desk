@@ -1,0 +1,42 @@
+200 120641 application/json https://api.eia.gov/v2/steo/facet/seriesId/
+1469
+200 42288 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet https://www.eia.gov/naturalgas/importsexports/liquefactioncapacity/U.S.liquefactioncapacity.xlsx
+200 1169334 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet https://www.eia.gov/naturalgas/pipelines/EIA-NaturalGasPipelineProjects.xlsx
+200 4115315 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet https://www.eia.gov/naturalgas/pipelines/EIA-StatetoStateCapacity.xlsx
+200 4156296 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet https://www.eia.gov/petroleum/xls/EIA_LiqPipProject.xlsx
+200 108262 text/html; charset=UTF-8 https://www.eia.gov/naturalgas/data.php
+200 105758 text/html; charset=UTF-8 https://www.eia.gov/petroleum/data.php
+200 115456 text/html; charset=UTF-8 https://www.eia.gov/naturalgas/weekly/
+200 1096645 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet https://www.eia.gov/outlooks/steo/archives/nov26_base.xlsx
+200 1072290 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet https://www.eia.gov/outlooks/steo/archives/dec24_base.xlsx
+200 1097176 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx
+200 77679 text/html; charset=UTF-8 https://www.eia.gov/outlooks/steo/data.php
+200 103 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/NaturalGas_InterIntrastate_Pipelines_US_EIA/FeatureServer/0/query
+NaturalGas_InterIntrastate_Pipelines_US_EIA {"error":{"code":499,"message":"Token Required","messageCode":"GWM_0003","details":["Token Required"]}}
+200 103 application/json; charset=utf-8 https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/NaturalGas_InterIntrastate_Pipelines_US_EIA/FeatureServer/0/query
+NaturalGas_InterIntrastate_Pipelines_US_EIA {"error":{"code":499,"message":"Token Required","messageCode":"GWM_0003","details":["Token Required"]}}
+200 72 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/Natural_Gas_Interstate_and_Intrastate_Pipelines/FeatureServer/0/query
+Natural_Gas_Interstate_and_Intrastate_Pipelines {"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}
+200 72 application/json; charset=utf-8 https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Natural_Gas_Interstate_and_Intrastate_Pipelines/FeatureServer/0/query
+Natural_Gas_Interstate_and_Intrastate_Pipelines {"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}
+200 72 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/Crude_Oil_Trunk_Pipelines/FeatureServer/0/query
+Crude_Oil_Trunk_Pipelines {"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}
+200 72 application/json; charset=utf-8 https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Crude_Oil_Trunk_Pipelines/FeatureServer/0/query
+Crude_Oil_Trunk_Pipelines {"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}
+200 103 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/CrudeOil_Pipelines_US_EIA/FeatureServer/0/query
+CrudeOil_Pipelines_US_EIA {"error":{"code":499,"message":"Token Required","messageCode":"GWM_0003","details":["Token Required"]}}
+200 103 application/json; charset=utf-8 https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/CrudeOil_Pipelines_US_EIA/FeatureServer/0/query
+CrudeOil_Pipelines_US_EIA {"error":{"code":499,"message":"Token Required","messageCode":"GWM_0003","details":["Token Required"]}}
+200 72 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/LiquifiedNaturalGas_ImportExportTerminals_US_EIA/FeatureServer/0/query
+LiquifiedNaturalGas_ImportExportTerminals_US_EIA {"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}
+200 72 application/json; charset=utf-8 https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/LiquifiedNaturalGas_ImportExportTerminals_US_EIA/FeatureServer/0/query
+LiquifiedNaturalGas_ImportExportTerminals_US_EIA {"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}
+200 103 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/Natural_Gas_Underground_Storage/FeatureServer/0/query
+Natural_Gas_Underground_Storage {"error":{"code":499,"message":"Token Required","messageCode":"GWM_0003","details":["Token Required"]}}
+200 72 application/json; charset=utf-8 https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Natural_Gas_Underground_Storage/FeatureServer/0/query
+Natural_Gas_Underground_Storage {"error":{"code":400,"message":"Invalid URL","details":["Invalid URL"]}}
+200 103 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/Lng_ImportExportTerminals_US_EIA/FeatureServer/0/query
+Lng_ImportExportTerminals_US_EIA {"error":{"code":499,"message":"Token Required","messageCode":"GWM_0003","details":["Token Required"]}}
+200 103 application/json; charset=utf-8 https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Lng_ImportExportTerminals_US_EIA/FeatureServer/0/query
+Lng_ImportExportTerminals_US_EIA {"error":{"code":499,"message":"Token Required","messageCode":"GWM_0003","details":["Token Required"]}}
+200 11771 application/json; charset=utf-8 https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services?f=json

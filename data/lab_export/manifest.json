@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T00:31Z",
+ "generated": "2026-12-22T00:26Z",
  "source": "https://github.com/BMR-Com/US-commodity-desk",
  "base": "https://bmr-com.github.io/US-commodity-desk/",
  "files": [
@@ -7,10 +7,10 @@
    "path": "data/dairy/derived/dairy_arb.json",
    "kind": "results",
    "desc": "Dairy weekly-survey -> monthly settlement convergence: nowcasts, live gaps, formula arbitrage",
-   "bytes": 74295,
-   "sha256": "4996ed22e000f6e14dee1b7c20a42ed845f61140d5436fef129d51beb960218d",
+   "bytes": 74371,
+   "sha256": "9c8c2231f1ebb5c54f466aa23d20c239a4aeaccd054c103c33351328ebba9c53",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/dairy/derived/dairy_arb.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/dairy/derived/dairy_lab.json",
@@ -19,7 +19,7 @@
    "bytes": 468390,
    "sha256": "3ab24729271060b8fa24cff58439b65520512150f6f99b0816152c17e3c6e73d",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/dairy/derived/dairy_lab.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/dairy/derived/dairy_ideas.json",
@@ -28,106 +28,106 @@
    "bytes": 47267,
    "sha256": "c48e08f1536cd8926f5cc44b2f4e7c2fb0f32a38f61bc6db71671550a2fc2508",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/dairy/derived/dairy_ideas.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/dairy/derived/playbook.json",
    "kind": "results",
    "desc": "Dairy trade playbook: entry, exit, risk, what to track, live positions (nightly)",
-   "bytes": 20679,
-   "sha256": "79edb6858eac7351b51bfe7611f12921686ced7b80b117501becf1face9564ee",
+   "bytes": 19745,
+   "sha256": "f3f33e4d3b460a16c9e316547fe0284eaf55d27aae7358d630193133b498e7b8",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/dairy/derived/playbook.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/livestock/derived/meats_lab.json",
    "kind": "results",
    "desc": "Hogs and cattle strategy lab: convergence, premium, trend, seasonal, breakout, feeding margin",
    "bytes": 162523,
-   "sha256": "a01c88d8b190f5072444f26edf9a91c5c62980b0ee68c94364a928fd9327fd52",
+   "sha256": "d0d56b511012ca5aa736f9097d47e6a9ddf94316c69d90777b925e4ddd053026",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/livestock/derived/meats_lab.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/livestock/derived/playbook_hogs.json",
    "kind": "results",
    "desc": "Lean hogs trade playbook (nightly)",
-   "bytes": 12398,
-   "sha256": "235e66ecced74db1dfafc0bc29b73a0ee4a3c5fdc5720231f03310d2b6200630",
+   "bytes": 12396,
+   "sha256": "71dc4dfbd4d80113548d21742fab54049386bfcbe1b1ef75dbb081dcfeda68cd",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/livestock/derived/playbook_hogs.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/livestock/derived/playbook_cattle.json",
    "kind": "results",
    "desc": "Live and feeder cattle trade playbook (nightly)",
-   "bytes": 17735,
-   "sha256": "f23f5b7cc4dae633aba4a0ed3d5b8f05da6f8b161e2fab226933bfdb874383be",
+   "bytes": 17737,
+   "sha256": "13ceabdff8906c4fd38dc7c3224c11aad8e154002ef2049725e72811ab8332d9",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/livestock/derived/playbook_cattle.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/livestock/derived/hogs_convergence.json",
    "kind": "results",
    "desc": "Lean hog index forecasting tests vs futures",
-   "bytes": 7982,
-   "sha256": "daa594bf06a3459d39ca96df86dc03e84970d3f7f904f0ad762dcbf9c0f8490f",
+   "bytes": 7987,
+   "sha256": "2f6d5cf2efbf95e07cbe658c21a482aee7bd5f5d89fafd0c4d1c784f03c8b315",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/livestock/derived/hogs_convergence.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/backtest/lab.json",
    "kind": "results",
    "desc": "Rule back-tests across markets: trend, COT, carry, fundamentals, seasonal; regime splits",
-   "bytes": 624681,
-   "sha256": "a030f508933df9ab140904204f6c23f8b8f32b078045d7aa194eb2560ec289b4",
+   "bytes": 624727,
+   "sha256": "560fbde3af323fc7e65d737b34cd26163f827810ba2e91bc5bb42692af5d4ac5",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/backtest/lab.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/backtest/tech.json",
    "kind": "results",
    "desc": "Technical pattern combinations (RSI, moving averages, pullbacks, MACD, divergences)",
-   "bytes": 349618,
-   "sha256": "a3082194b3749beb95eada226a14d5976ddd66e97adc5d6b1e1a5973bc24da5e",
+   "bytes": 350553,
+   "sha256": "f5d59ed1467b2077a1ccb2c1a621eb9e1bcc65c8c5e798da6fbc5ff255fb33ba",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/backtest/tech.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/backtest/baskets.json",
    "kind": "results",
    "desc": "Strategy baskets and blends",
-   "bytes": 235812,
-   "sha256": "983d17d3716c899a6f5dba60032503c8cf71dfb33f460518d2c7a6e5bf3e68f6",
+   "bytes": 230189,
+   "sha256": "9f54f0c280b03f72fa93e684e87bc0b50ec4d9633945b212b74b65f2198dc701",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/backtest/baskets.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/backtest/equity.json",
    "kind": "results",
    "desc": "Equity curves for the back-tests",
-   "bytes": 3064562,
-   "sha256": "09211c52e6438a8595e39937471d7c56df5910f0cb9174a9c97e0fa3cde2279f",
+   "bytes": 3075193,
+   "sha256": "653fbaf5fefeda51cf4fcfbb581453cdfc9d48a7c889ae8c9cc3123968aa7107",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/backtest/equity.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/specs/calendar.json",
    "kind": "results",
    "desc": "Contract calendar: first position / notice day, last trading day, roll-by date",
-   "bytes": 40607,
-   "sha256": "78db0fba22f8168abbd6b38f5aa74df11f81711fbedc8a76ae47550b16aa75f8",
+   "bytes": 40609,
+   "sha256": "67ab5fb6e8325373bf60b92240e3b725defe9212742cfca6ed79f4fe577bda9d",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/specs/calendar.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "data/specs/specs.json",
    "kind": "results",
    "desc": "Contract specs, value per contract and margins",
-   "bytes": 28138,
-   "sha256": "73110c6c97c0e1e8e61ea36a7db4e8a377bad92e45330e320e66bf9091877a1f",
+   "bytes": 28154,
+   "sha256": "5332afea9ad3836cf9b22329d10aefc614f4ca9f3d90cd913643d4538cc4022b",
    "url": "https://bmr-com.github.io/US-commodity-desk/data/specs/specs.json",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/dairy_arb.py",
@@ -136,7 +136,7 @@
    "bytes": 29686,
    "sha256": "9bfa9e8f6b1a7af22544a3b3cd3e04708bf372521f08753d14733a655a1f183d",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/dairy_arb.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/dairy_lab.py",
@@ -145,7 +145,7 @@
    "bytes": 38309,
    "sha256": "9aa730067e76c392a59765de7f8df2b8c1dc9c845b4e713a1abd33be8432e7e3",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/dairy_lab.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/dairy_ideas.py",
@@ -154,7 +154,7 @@
    "bytes": 16987,
    "sha256": "7ce28959eefb5ff706ff818929a5b93a289c88fb1861bffa34ac7ac42c5b2d5d",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/dairy_ideas.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/dairy_playbook.py",
@@ -163,7 +163,7 @@
    "bytes": 13274,
    "sha256": "43e04302960750d5c971135cbd9ad039162847e79313850163bd448823256c6b",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/dairy_playbook.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/dairy_class.py",
@@ -172,7 +172,7 @@
    "bytes": 10281,
    "sha256": "413a92bb37bc461aafb90d4c34eee3adff07707f3d247321a99087019a0d10f9",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/dairy_class.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/meats_lab.py",
@@ -181,7 +181,7 @@
    "bytes": 37427,
    "sha256": "7abe82982d7a06cacbc7e3e97a473f8a1955fd8a60c547856b93751d99e5b6c3",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/meats_lab.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/hogs.py",
@@ -190,7 +190,7 @@
    "bytes": 7602,
    "sha256": "7da81b3cec46577b1d35790b816b0f6e5c4c4768fdab19d9c9f9a7a1a8ad4031",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/hogs.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/hogs_convergence.py",
@@ -199,7 +199,7 @@
    "bytes": 10788,
    "sha256": "83fcf4949f9ac71d77b9de59ce348432a3f7b4bc5bc4eb2b6fc1e0ba17088fe9",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/hogs_convergence.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/tech_lab.py",
@@ -208,7 +208,7 @@
    "bytes": 25438,
    "sha256": "af3848ac57ff1701a8dc90d18187515dabcd5c00d9fc8ea37cf100936864f664",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/tech_lab.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/backtest_lab.py",
@@ -217,7 +217,7 @@
    "bytes": 30029,
    "sha256": "f09232806c7de89ae5e9ba65ad991b2a215c5916e3cfdc2664fcf7c7a1c1f4cb",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/backtest_lab.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/basket_lab.py",
@@ -226,7 +226,7 @@
    "bytes": 19323,
    "sha256": "0ca50d5124efd0d7c67c743b96aeaf2af3e7b05d908ffc70280dcc679e0a6175",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/basket_lab.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/contract_calendar.py",
@@ -235,7 +235,7 @@
    "bytes": 14790,
    "sha256": "b72f9e9aee8896a2943bc77cd56e20ca24c3ab77462edbdb26eb31e1161bcad3",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/contract_calendar.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/contract_specs.py",
@@ -244,7 +244,7 @@
    "bytes": 16621,
    "sha256": "7d3c2277b495b755fc51edf07d6ee113ccd9d4aecbb5608b0d2de12fc461232c",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/contract_specs.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "models/futures_io.py",
@@ -253,7 +253,7 @@
    "bytes": 1021,
    "sha256": "9bbd27d5fa8604341f1dfc0a92de7ce79bf74c54055241740c7147357ff994ca",
    "url": "https://bmr-com.github.io/US-commodity-desk/models/futures_io.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "pipelines/tvdates.py",
@@ -262,7 +262,7 @@
    "bytes": 1321,
    "sha256": "def6612dbaa9ffdb81c7728b104d4ab2fd521ff3228a4dc66e678c188f05e024",
    "url": "https://bmr-com.github.io/US-commodity-desk/pipelines/tvdates.py",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   },
   {
    "path": "HANDOFF.md",
@@ -271,7 +271,7 @@
    "bytes": 99620,
    "sha256": "e9a8795d90c60fd316627d7be0efaca044b2203096952cdef13a738c781c26f0",
    "url": "https://bmr-com.github.io/US-commodity-desk/HANDOFF.md",
-   "updated": "2026-12-18T23:45:45Z"
+   "updated": "2026-12-21T23:46:02Z"
   }
  ]
 }

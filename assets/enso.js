@@ -146,7 +146,7 @@ const Enso = (() => {
     'kc-br': ['Coffee', ['Brazil arabica', 'Brazil conilon']], 'kc-wx': ['Coffee', ['Brazil arabica', 'Brazil conilon']], 'kc-orig': ['Coffee', ['Colombia', 'Vietnam', 'Indonesia']], 'kc-col': ['Coffee', ['Colombia', 'Central America / Honduras']],
     'cc-wx': ['Cocoa', ['Côte d\'Ivoire / Ghana', 'Ecuador']],
     // commodity desk tabs
-    'enso-corn': ['Corn', ['United States', 'Argentina', 'South Africa']], 'enso-soy': ['Soybeans', ['Argentina', 'Brazil south', 'Brazil centre-north', 'United States']], 'enso-wheat': ['Wheat', ['Australia', 'Argentina', 'United States (HRW)', 'Canada / Russia / EU']],
+    'enso-corn': ['Corn', ['United States', 'Argentina', 'South Africa']], 'enso-soy': ['Soybeans', ['Argentina', 'Brazil south', 'Brazil centre-north', 'United States']], 'enso-wheat': ['Wheat', ['Australia', 'Argentina', 'United States (HRW)', 'India', 'Canada / Russia / EU']],
     'enso-meal': ['Fishmeal', ['Peru']], 'enso-palm': ['Palm oil', ['Malaysia', 'Indonesia']], 'enso-ng': ['Natural gas', ['United States']]
   };
   function strip(el, tab, link) {

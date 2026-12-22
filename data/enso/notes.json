@@ -550,6 +550,23 @@
    "src": null
   },
   {
+   "crop": "Wheat",
+   "country": "India",
+   "season": "Sow Nov–Dec, harvest Mar–Apr",
+   "window": "Monsoon refill of soil and reservoirs (Jun–Sep), then February–March heat while grain fills",
+   "nino": "Smaller area after a dry monsoon, warmer winter; yields fell in about half of El Niño harvests",
+   "nina": "Good soil water, cooler winter",
+   "nino_sign": -1,
+   "nina_sign": 1,
+   "precedents": "1998 yield −7%, 2015 −13%, but 2016 +5%; 2027 area seen −6%",
+   "conf": "L-M",
+   "psd": [
+    "Wheat",
+    "India"
+   ],
+   "src": "USDA PSD"
+  },
+  {
    "crop": "Rice",
    "country": "India",
    "season": "Kharif Jun–Oct",
@@ -767,19 +784,19 @@
   ],
   "wmo_nino34": [
    [
-    "Dec",
-    3.7
-   ],
-   [
     "Jan",
-    3.8
+    3.7
    ],
    [
     "Feb",
     3.4
+   ],
+   [
+    "Mar",
+    2.8
    ]
   ],
-  "iri": "WMO (2 Dec): close to certain that El Niño lasts through March 2027.",
+  "iri": "WMO (22 Dec): the peak is expected around January, then a gradual fade; January–March average about +3.3°C (±0.6). Warmer than normal over almost all land, with the Indian subcontinent among the warmest areas; dry in southern Africa, Southeast Asia and northern South America including the Amazon; wet in eastern South America, the south-eastern US and parts of East Africa. WMO's index is the traditional one, which reads higher than NOAA's relative index.",
   "read": "The peak is now (December–January) and the event fades through spring; neutral is most likely from April–June and La Niña from July–September 2027."
  },
  "peaks": [
@@ -817,7 +834,7 @@
  "observed_2026": [
   [
    "India",
-   "Monsoon 12.6% below normal, weakest since 2015 (South −24%, East/North-east −26%); ISMA sees 2026-27 sugar at 26.5 Mt"
+   "Monsoon 12.6% below normal, weakest since 2015 (South −24%, East/North-east −26%); wheat area 28.2 m ha on 18 December, −6.7%, heading for the largest drop in 26 years; ISMA sees 2026-27 sugar at 26.5 Mt"
   ],
   [
    "Australia",
@@ -846,6 +863,14 @@
   [
    "Panama",
    "Driest November on record in the canal watershed; draft limit for the largest ships drops to 49 ft from 27 December"
+  ],
+  [
+   "Philippines",
+   "Over 2 m ha of rice affected; about 54 provinces expected in drought by year-end"
+  ],
+  [
+   "Ecuador, Peru, Paraguay",
+   "Floods: national emergency in Ecuador (13 December), health emergency in Peru, Paraguay River near its 1983 record"
   ]
  ],
  "primer": [
@@ -1356,6 +1381,18 @@
     ],
     "link": "reliable"
    },
+   "Wheat|India": {
+    "signal": "Jun–Sep monsoon, then Feb–Mar heat",
+    "lag": "2027 crop (harvest March–April 2027)",
+    "rel": 0.4,
+    "where": "Madhya Pradesh, Rajasthan, Gujarat and Maharashtra short of water; Punjab, Haryana and western Uttar Pradesh irrigated",
+    "fail": "1983, 1992, 2016, 2019 yields rose",
+    "now": "Area 28.2 m ha on 18 December, −6.7%; reservoirs 55.5% full, 22.5% below normal (north 44.5% vs 77.6% a year ago). The weather office expects a warm winter with fewer cold spells, but above-normal December rain in the north-west.",
+    "net": "A smaller crop is locked in through area; yield is still open and depends on February–March heat. Large government stocks limit the need for imports.",
+    "asof": "22 Dec",
+    "k": 1,
+    "link": "weak link"
+   },
    "Wheat|Canada / Russia / EU": {
     "signal": "No robust link",
     "lag": "—",
@@ -1570,7 +1607,7 @@
       "Yield: Australia has the strongest full chain (rain and ENSO each explain about 30% of yield swings). US hard red winter wheat responds through planting-time moisture and abandonment (ENSO explains 16%).",
       "Price: HRW wheat is the one price that tracks the crop signal (direction right 68% of years); world wheat moved against Australian output in about two of five big years."
      ],
-     "fc": "Australia's 2026-27 crop is in: Jun–Oct rain about 14% short, ABARES wheat −11% (model −14%). For US HRW, Sep–Nov rain is about 45% above normal after October's storms, and the model expects a better 2027 yield (+8%, range −2% to +18%)."
+     "fc": "Australia's 2026-27 crop is in: Jun–Oct rain about 14% short, ABARES wheat −11% (model −14%). For US HRW, Sep–Nov rain is about 45% above normal after October's storms, and the model expects a better 2027 yield (+8%, range −2% to +18%). India's 2027 crop starts about 6% smaller on area, with heat in February–March the main risk."
     },
     {
      "c": "Cotton",

@@ -97,12 +97,14 @@ if __name__ == "__main__":
     budget = int(os.environ.get("CP_MAX_BATCHES", "400"))  # cap per run; later runs continue where this stopped
     done = 0
     for c in comms:
-        for y in range(cur, FIRST_YEAR - 1, -1):  # newest first so the current season is always fresh
+        # NASS files autumn winter-wheat ratings and planting under the next year's crop
+        top = cur + 1 if c == "WHEAT" and time.gmtime().tm_mon >= 9 else cur
+        for y in range(top, FIRST_YEAR - 1, -1):  # newest first so the current season is always fresh
             if done >= budget:
                 print("batch budget reached; next run continues")
                 sys.exit(0)
             n = weekly(c, y, cur)
-            m = annual(c, y, cur)
+            m = annual(c, y, cur) if y <= cur else None
             if n is not None or m is not None:
                 done += 1
                 print(c, y, "weekly", n, "annual", m)

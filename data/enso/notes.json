@@ -842,7 +842,7 @@
   ],
   [
    "South-east Asia",
-   "Malaysian palm stocks 3.70 Mt at end-November, 2027 output seen 19.8–20.0 Mt (vs 20.3); Indonesia 51.7 Mt (vs 53.7); worst Indonesian fires since 2015; Thai cane seen at 93 Mt"
+   "Worst Indonesian fires since 2015, but palm output rose: Indonesia +9% in 2026, Malaysian stocks a record 3.70 Mt at end-November. For 2027 GAPKI sees Indonesia −3.1%, Malaysia about 19.8 Mt; Thai cane seen at 93 Mt"
   ],
   [
    "Brazil",
@@ -1197,9 +1197,9 @@
     "rel": 0.6,
     "where": "Sabah, Sarawak more than Peninsular",
     "fail": "—",
-    "now": "Near-daily rain with far fewer sub-100 mm months than in 2015-16; 2027 output seen 19.8–20.0 Mt; Sabah and Sarawak more at risk.",
-    "net": "Steady rain cushions the lagged yield hit; expect a smaller dip than 2016.",
-    "asof": "30 Oct",
+    "now": "Sabah–Sarawak rain was near normal overall from July to November (August −29%, October −19%, other months at or above normal), far from 1997 or 2015. Output peaked at 2.15 Mt in October and fell to 1.88 Mt in November; stocks are a record 3.70 Mt.",
+    "net": "The lagged yield hit should be smaller than after 2015; trade bodies see 2027 output about 19.8 Mt.",
+    "asof": "Dec",
     "k": 1,
     "link": "weak link"
    },
@@ -1209,9 +1209,9 @@
     "rel": 0.7,
     "where": "Sumatra, Kalimantan; peat soils",
     "fail": "—",
-    "now": "Sumatra and Kalimantan rain under 50% of normal since late June; rainy season 20–30 days late across 61% of zones; fires at a decade high; GAPKI sees 2027 output possibly −9%.",
-    "net": "A classic lagged hit, mid-2027 into 2028; history supports the signal here.",
-    "asof": "1 Dec",
+    "now": "Rain over the Sumatra–Kalimantan palm belt was 30% short in August, 13% in September and 18% in October, then above normal in November; 2015 ran 19–52% short over the same months. 2026 output is up 9% to a record; GAPKI sees 2027 down 3.1%.",
+    "net": "A lagged hit from mid-2027, likely milder than after 2015. Biodiesel (B50) and state-run exports from 1 January 2027 cut export supply more than the weather does.",
+    "asof": "Dec",
     "k": 1,
     "fc": [
      {
@@ -1577,7 +1577,7 @@
       "Yield: Malaysia's yields drop with a lag (ENSO explains 28% of yield swings); Indonesia's national data show little.",
       "Price: palm moved against output about half to three-fifths of the time."
      ],
-     "fc": "Sumatra and Kalimantan had a dry Jul–Oct and a late rainy season; GAPKI sees Indonesian output possibly 9% lower in 2027 and the model trims about 6 points off trend growth (net +4%, range −4% to +12%). Malaysia has had steady rain, so expect a smaller dip than in 2016. The yield hit lands mid-2027 into 2028."
+     "fc": "El Niño is a 2027 story, not the reason for today's stocks. 2026 output was a record in Indonesia (+9%) and strong in Malaysia, which is why Malaysian stocks reached 3.70 Mt. The palm belt was 13–30% short of rain in August–October against 19–52% in 2015, so expect a milder yield loss from mid-2027. GAPKI sees Indonesia −3.1% and the Malaysian Palm Oil Council sees the region −2.7%. The December price rise came from crude oil, better exports (+10% for 1–20 December) and Indonesia's export takeover on 1 January."
     },
     {
      "c": "Soybeans",
@@ -9181,5 +9181,70 @@
     ]
    }
   ]
- }
+ },
+ "agencies": [
+  {
+   "k": "noaa_weekly",
+   "name": "NOAA CPC, weekly",
+   "freq": "every Monday",
+   "date": "2026-12-21",
+   "now": "Weekly relative index: Niño-3.4 +2.6°C, Niño-3 +4.1°C",
+   "forecast": "El Niño through March–May; neutral favoured April–June to June–August",
+   "end": "La Niña slightly favoured from July–September"
+  },
+  {
+   "k": "wmo",
+   "name": "WMO",
+   "freq": "as issued",
+   "date": "2026-12-22",
+   "now": "November Niño-3.4 +3.2°C (traditional index)",
+   "forecast": "Peak around January at +3.7°C, then +3.4 in February and +2.8 in March",
+   "end": "80% chance El Niño lasts into March–May; La Niña negligible to May"
+  },
+  {
+   "k": "bom",
+   "name": "Bureau of Meteorology, Australia",
+   "freq": "every two weeks",
+   "date": "2026-12-08",
+   "now": "Relative Niño-3.4 +2.75°C, week to 6 December (peak +2.88); Indian Ocean Dipole +0.44°C and fading",
+   "forecast": "Peaks in December or January, stays El Niño into autumn (March–May)",
+   "end": "Dipole back to neutral in early summer"
+  },
+  {
+   "k": "c3s",
+   "name": "Copernicus C3S, Europe",
+   "freq": "monthly, on the 10th",
+   "date": "2026-12-10",
+   "now": "Eight-centre multi-system outlook",
+   "forecast": "Models differ on size but agree the eastern Pacific stays El Niño-warm through the forecast period",
+   "end": "No La Niña within the forecast period"
+  },
+  {
+   "k": "asmc",
+   "name": "ASMC, Southeast Asia",
+   "freq": "twice a month",
+   "date": "2026-12-18",
+   "now": "Relative Niño-3.4 +2.2°C in November 2026",
+   "forecast": "At or near its peak; strong until February–March. Drier than normal over most of the palm belt in December–February",
+   "end": "Lasts to at least March–April; over 70% of models still have it in April"
+  },
+  {
+   "k": "jma",
+   "name": "JMA, Japan",
+   "freq": "monthly, about the 10th",
+   "date": "2026-12-10",
+   "now": "NINO.3 +4.6°C in November, highest since 1949",
+   "forecast": "At or near its peak, lasts into spring (100%)",
+   "end": "10% chance of near-normal by April; Indian Ocean stays warm"
+  },
+  {
+   "k": "imd",
+   "name": "IMD, India",
+   "freq": "monthly",
+   "date": "2026-11-30",
+   "now": "Very strong El Niño",
+   "forecast": "Warmer nights and fewer cold spells in the north-west, December–February",
+   "end": "El Niño until about May 2027, neutral by the monsoon"
+  }
+ ]
 }

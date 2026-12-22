@@ -239,6 +239,14 @@ def main():
         notes["forecast"] = outlook(cpc, notes)
     except Exception as e:
         print("CPC table not used:", type(e).__name__, e)
+    # dated readings fetched from agency pages replace the hand-kept "now" text once they are as new
+    au = json.loads((D / "agencies.json").read_text()) if (D / "agencies.json").exists() else {}
+    for g in notes.get("agencies", []):
+        x = au.get(g["k"])
+        if x and x["date"] >= g["date"]:
+            g["date"] = x["date"]
+            if g["k"] != "c3s":
+                g["now"] = x["now"]
     y, yd = yields(ev); p, paths = prices(ev); ng = winter(ev)
     cur = ev[-1]
     analog = [e for e in ev if e["phase"] == "El Niño" and e["strength"] == "very strong" and e["year"] != cur["year"]]

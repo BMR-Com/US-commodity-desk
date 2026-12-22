@@ -190,7 +190,60 @@ def fao_yields():
     df = pd.concat(keep); df.to_csv(OUT / "fao_yield.csv", index=False); ST["fao"] = [int(df.Year.max()), len(df)]
 
 
-for f in (oni, weekly, cpc_probs, psd, worldbank, indices, fao_yields):
+MONTHS = {m: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
+
+
+def agencies():
+    """Latest dated readings from other weather agencies' public pages -> agencies.json. One polite read each; a page that
+    refuses or changes keeps the last good reading with its date."""
+    p = OUT / "agencies.json"; out = json.loads(p.read_text()) if p.exists() else {}
+    def page(u):
+        try:
+            r = requests.get(u, headers=H, timeout=60)
+            print("  ", u, r.status_code, len(r.content)); return r if r.status_code == 200 else None
+        except Exception as e:
+            print("  ", u, type(e).__name__); return None
+    def text(r):
+        r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else "utf-8"
+        import html
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", r.text, flags=re.S)))).replace("\u2212", "-").replace("\u2013", "-")
+    def day(s):
+        m = re.search(r"(\d{1,2}) ([A-Z][a-z]+) (20\d\d)", s or "")
+        return f"{m[3]}-{MONTHS[m[2].lower()]:02d}-{int(m[1]):02d}" if m and m[2].lower() in MONTHS else None
+    def put(k, d, now):
+        old = out.get(k) or {}
+        if d and now and d >= old.get("date", ""):
+            out[k] = {"date": d, "now": now}; print("   ", k, d, now)
+        else:
+            print("   ", k, "kept", old.get("date"), "| read", d, now)
+    r = page("https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf")
+    if r:
+        try:
+            from pypdf import PdfReader
+            t = re.sub(r"\s+", " ", " ".join((x.extract_text() or "") for x in PdfReader(io.BytesIO(r.content)).pages[:6]))
+            v = {k: m[1] for k in ("4", "3.4", "3", "1+2") if (m := re.search(r"Ni.{1,3}o %s\s+(-?\d\.\d)\s*.?C" % re.escape(k), t))}
+            put("noaa_weekly", day(t), f"Weekly relative index: Niño-3.4 +{v['3.4']}°C, Niño-3 +{v['3']}°C" + (f", Niño-1+2 +{v['1+2']}°C" if "1+2" in v else "") if "3.4" in v and "3" in v else None)
+        except Exception as e:
+            print("    pdf", type(e).__name__, e)
+    r = page("https://asmc.asean.org/asmc-el-nino/")
+    if r:
+        t = text(r); m = re.search(r"Relative Nino3\.4 index was (-?\d\.\d)\s*.C for (\w+ 20\d\d)", t)
+        put("asmc", day((re.search(r"Updated on (.{8,20}20\d\d)", t) or [None, ""])[1]), f"Relative Niño-3.4 {float(m[1]):+.1f}°C in {m[2]}" if m else None)
+    r = page("https://www.bom.gov.au/climate/enso/")
+    if r:
+        t = text(r); m = re.search(r"relative Ni.o3\.4 index was ([+-]?\d\.\d+)\s*.C for the week ending (\d{1,2} \w+ 20\d\d)", t); q = re.search(r"IOD index is ([+-]?\d\.\d+)", t)
+        put("bom", day(m[2]) if m else None, f"Relative Niño-3.4 {m[1]}°C, week to {m[2]}" + (f"; Indian Ocean Dipole {q[1]}°C" if q else "") if m else None)
+    r = page("https://ds.data.jma.go.jp/tcc/tcc/products/elnino/outlook.html")
+    if r:
+        t = text(r); m = re.search(r"In (\w+ 20\d\d),.{0,160}?NINO\.3.{0,120}?deviation of ([+-]\d\.\d)", t)
+        put("jma", day((re.search(r"Last Updated:? (.{8,20}20\d\d)", t) or [None, ""])[1]), f"NINO.3 {m[2]}°C in {m[1]}" if m else None)
+    r = page("https://climate.copernicus.eu/seasonal-forecasts")
+    if r:
+        put("c3s", day(text(r)), "Monthly multi-system outlook")
+    p.write_text(json.dumps(out, ensure_ascii=False, indent=0)); ST["agencies"] = {k: v["date"] for k, v in out.items()}
+
+
+for f in (oni, weekly, cpc_probs, agencies, psd, worldbank, indices, fao_yields):
     try:
         f()
     except Exception as e:

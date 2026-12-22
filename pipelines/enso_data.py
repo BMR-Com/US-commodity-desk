@@ -72,8 +72,7 @@ def cpc_table(url, ncol):
     rows = [[k] + v for k, v in out.items()]
     print("  CPC table", url.rsplit("/roni/", 1)[-1], len(rows), "rows", rows[:2])
     if len(rows) < 7:
-        i = t.find("Neutral"); j = t.find("NDJ")
-        print("  page text:", re.sub(r"\s+", " ", t[max(0, i - 200):i + 700]), "| NDJ at", j, repr(t[max(0, j - 50):j + 300]))
+        print("  sources on page:", re.findall(r"(?:src|href|data|fetch|url)\s*[=(:]\s*[\"']([^\"']+)", r.text)[-25:], len(r.text))
     return rows if len(rows) >= 7 else []
 
 

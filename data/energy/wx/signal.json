@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T22:08",
+ "generated": "2026-12-23T01:13",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 1,
@@ -31,13 +31,13 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.30 (now -0.41)",
+   "text": "GEFS AO week 2 -0.59 (now -0.41)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.43 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.44 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
@@ -183,17 +183,17 @@
  "teleconnections": {
   "ao": {
    "now": -0.41,
-   "wk2_mean": -0.3,
+   "wk2_mean": -0.59,
    "min": -1.07
   },
   "nao": {
    "now": 0.55,
-   "wk2_mean": 0.59,
+   "wk2_mean": 0.51,
    "min": 0.24
   },
   "pna": {
    "now": 0.62,
-   "wk2_mean": 0.43,
+   "wk2_mean": 0.44,
    "min": 0.05
   },
   "u10_min": 31.9,
@@ -208,10 +208,10 @@
   "pct_all": 2.0
  },
  "price": {
-  "date": "2026-12-21",
-  "last": 3.515,
-  "chg_5d_pct": -10.8,
-  "rsi14": 51.1
+  "date": "2026-12-22",
+  "last": 3.548,
+  "chg_5d_pct": -7.9,
+  "rsi14": 49.9
  },
  "exit_when": [
   "Two consecutive model cycles not colder on matched dates (24h trend \u2264 0) AND weeks 3-4 no longer colder than normal",

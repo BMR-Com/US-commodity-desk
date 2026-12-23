@@ -1,0 +1,50 @@
+{
+ "note": "Index definitions. Once a year (late Oct to mid Nov) add the new year's BCOM target weights, S&P GSCI contract production weights and S&P GSCI reference weights. contracts: month letters held at the start of January..December.",
+ "sources": {"BCOM 2027": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf", "S&P GSCI 2027": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261106-1485662/1485662_spgsci2027cpwindexannouncement.pdf"},
+ "markets": {
+  "CT": {"name": "Cotton", "group": "Softs", "tv": ["ICEUS", "CT", "HKNZ"], "unit": 0.01, "size": 50000, "bcom": "HHKKNNZZZZZH", "gsci": "HHKKNNZZZZZH", "cftc": "033661"},
+  "SB": {"name": "Sugar", "group": "Softs", "tv": ["ICEUS", "SB", "HKNV"], "unit": 0.01, "size": 112000, "bcom": "HHKKNNVVVHHH", "gsci": "HHKKNNVVVHHH", "cftc": "080732"},
+  "KC": {"name": "Coffee", "group": "Softs", "tv": ["ICEUS", "KC", "HKNUZ"], "unit": 0.01, "size": 37500, "bcom": "HHKKNNUUZZZH", "gsci": "HHKKNNUUZZZH", "cftc": "083731"},
+  "CC": {"name": "Cocoa", "group": "Softs", "tv": ["ICEUS", "CC", "HKNUZ"], "unit": 1, "size": 10, "bcom": "HHKKNNUUZZZH", "gsci": "HHKKNNUUZZZH", "cftc": "073732"},
+  "ZC": {"name": "Corn", "group": "Grains & oilseeds", "tv": ["CBOT", "ZC", "HKNUZ"], "unit": 0.01, "size": 5000, "bcom": "HHKKNNUUZZZH", "gsci": "HHKKNNUUZZZH", "cftc": "002602"},
+  "ZS": {"name": "Soybeans", "group": "Grains & oilseeds", "tv": ["CBOT", "ZS", "FHKNQUX"], "unit": 0.01, "size": 5000, "bcom": "HHKKNNXXXXFF", "gsci": "HHKKNNXXXXFF", "cftc": "005602"},
+  "ZM": {"name": "Soybean meal", "group": "Grains & oilseeds", "tv": ["CBOT", "ZM", "FHKNQUVZ"], "unit": 1, "size": 100, "bcom": "HHKKNNZZZZFF", "cftc": "026603"},
+  "ZL": {"name": "Soybean oil", "group": "Grains & oilseeds", "tv": ["CBOT", "ZL", "FHKNQUVZ"], "unit": 0.01, "size": 60000, "bcom": "HHKKNNZZZZFF", "cftc": "007601"},
+  "ZW": {"name": "Chicago wheat", "group": "Grains & oilseeds", "tv": ["CBOT", "ZW", "HKNUZ"], "unit": 0.01, "size": 5000, "bcom": "HHKKNNUUZZZH", "gsci": "HHKKNNUUZZZH", "cftc": "001602"},
+  "KE": {"name": "KC wheat", "group": "Grains & oilseeds", "tv": ["CBOT", "KE", "HKNUZ"], "unit": 0.01, "size": 5000, "bcom": "HHKKNNUUZZZH", "gsci": "HHKKNNUUZZZH", "cftc": "001612"},
+  "LE": {"name": "Live cattle", "group": "Livestock", "tv": ["CME", "LE", "GJMQVZ"], "unit": 0.01, "size": 40000, "bcom": "GJJMMQQVVZZG", "gsci": "GJJMMQQVVZZG", "cftc": "057642"},
+  "HE": {"name": "Lean hogs", "group": "Livestock", "tv": ["CME", "HE", "GJKMNQVZ"], "unit": 0.01, "size": 40000, "bcom": "GJJMMNQVVZZG", "gsci": "GJJMMNQVVZZG", "cftc": "054642"},
+  "GF": {"name": "Feeder cattle", "group": "Livestock", "tv": ["CME", "GF", "FHJKQUVX"], "unit": 0.01, "size": 50000, "gsci": "HHJKQQQUVXFF", "cftc": "061641"},
+  "CL": {"name": "WTI crude", "group": "Energy", "tv": ["NYMEX", "CL", "FGHJKMNQUVXZ"], "unit": 1, "size": 1000, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF"},
+  "BRN": {"name": "Brent crude", "group": "Energy", "tv": ["ICEEUR", "BRN", "FGHJKMNQUVXZ"], "unit": 1, "size": 1000, "bcom": "HKKNNUUXXFFH", "gsci": "HJKMNQUVXZFG", "proxy": "CL"},
+  "HO": {"name": "ULSD", "group": "Energy", "tv": ["NYMEX", "HO", "FGHJKMNQUVXZ"], "unit": 1, "size": 42000, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF"},
+  "RB": {"name": "RBOB gasoline", "group": "Energy", "tv": ["NYMEX", "RB", "FGHJKMNQUVXZ"], "unit": 1, "size": 42000, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF"},
+  "ULS": {"name": "Gasoil", "group": "Energy", "tv": ["ICEEUR", "ULS", "FGHJKMNQUVXZ"], "unit": 1, "size": 100, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF", "proxy": "HO"},
+  "NG": {"name": "Natural gas", "group": "Energy", "tv": ["NYMEX", "NG", "FGHJKMNQUVXZ"], "unit": 1, "size": 10000, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF"},
+  "GC": {"name": "Gold", "group": "Metals", "tv": ["COMEX", "GC", "GJMQVZ"], "unit": 1, "size": 100, "bcom": "GJJMMQQZZZZG", "gsci": "GJJMMQQZZZZG"},
+  "SI": {"name": "Silver", "group": "Metals", "tv": ["COMEX", "SI", "HKNUZ"], "unit": 1, "size": 5000, "bcom": "HHKKNNUUZZZH", "gsci": "HHKKNNUUZZZH"},
+  "HG": {"name": "Copper (COMEX)", "group": "Metals", "tv": ["COMEX", "HG", "HKNUZ"], "unit": 1, "size": 25000, "bcom": "HHKKNNUUZZZH"},
+  "LCA": {"name": "Copper (LME)", "group": "Metals", "unit": 1, "size": 25, "gsci": "GHJKMNQUVXZF", "proxy": "HG", "adv": 171809, "lme": "LME_Cu_cash", "adv_note": "third-quarter 2026 average"},
+  "LAH": {"name": "Aluminium (LME)", "group": "Metals", "unit": 1, "size": 25, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF", "proxy": "HG", "adv": 250849, "lme": "LME_Al_cash", "adv_note": "third-quarter 2026 average"},
+  "LZS": {"name": "Zinc (LME)", "group": "Metals", "unit": 1, "size": 25, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF", "proxy": "HG", "adv": 133208, "lme": "LME_Zn_cash", "adv_note": "third-quarter 2026 average"},
+  "LNI": {"name": "Nickel (LME)", "group": "Metals", "unit": 1, "size": 6, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF", "proxy": "HG", "adv": 87547, "lme": "LME_Ni_cash", "adv_note": "third-quarter 2026 average"},
+  "LPB": {"name": "Lead (LME)", "group": "Metals", "unit": 1, "size": 25, "bcom": "HHKKNNUUXXFF", "gsci": "GHJKMNQUVXZF", "proxy": "HG", "adv": 88669, "lme": "LME_Pb_cash", "adv_note": "third-quarter 2026 average"}
+ },
+ "bcom_target": {
+  "2025": {"CT": 1.607105, "SB": 2.995634, "KC": 3.006921, "ZC": 5.624109, "ZS": 5.966032, "ZM": 3.529002, "ZL": 3.364288, "ZW": 2.825083, "KE": 1.842212, "LE": 3.59186, "HE": 1.733701, "CL": 6.966005, "BRN": 8.033995, "HO": 2.203933, "RB": 2.170256, "ULS": 2.858314, "NG": 7.778369, "GC": 14.290753, "SI": 4.491389, "HG": 5.374782, "LAH": 4.1595, "LZS": 2.265476, "LNI": 2.399307, "LPB": 0.92197},
+  "2026": {"CT": 1.594979, "SB": 2.951423, "KC": 2.914551, "CC": 1.713699, "ZC": 5.528201, "ZS": 5.355331, "ZM": 2.933473, "ZL": 2.823843, "ZW": 2.721705, "KE": 1.791142, "LE": 3.858015, "HE": 1.77864, "CL": 6.639844, "BRN": 8.360156, "HO": 2.19225, "RB": 2.154721, "ULS": 2.890565, "NG": 7.197939, "GC": 14.895729, "SI": 3.943644, "HG": 6.36198, "LAH": 3.970642, "LZS": 2.249931, "LNI": 2.227777, "LPB": 0.949821},
+  "2027": {"CT": 1.564615, "SB": 2.702224, "KC": 2.874396, "CC": 1.699595, "ZC": 5.238828, "ZS": 5.132293, "ZM": 2.949103, "ZL": 2.958928, "ZW": 2.575555, "KE": 1.753943, "LE": 4.199775, "HE": 1.74173, "CL": 6.414431, "BRN": 8.585569, "HO": 2.239038, "RB": 2.095656, "ULS": 3.013251, "NG": 7.021738, "GC": 14.929757, "SI": 4.555981, "HG": 6.520811, "LAH": 3.906235, "LZS": 2.21391, "LNI": 2.156694, "LPB": 0.955944}
+ },
+ "bcom_multiplier": {
+  "2026": {"CT": 146.4977776, "SB": 1173.561062, "KC": 46.23869813, "CC": 0.01725702, "ZC": 73.70641894, "ZS": 29.89564629, "ZM": 0.57213578, "ZL": 341.1077541, "ZW": 31.29661293, "KE": 20.07302364, "LE": 97.98527471, "HE": 124.9333111, "CL": 7.07509239, "BRN": 8.30498409, "HO": 63.694375, "RB": 74.65793121, "ULS": 0.2879172, "NG": 147.1816694, "GC": 0.19882435, "SI": 3.02655995, "HG": 64.66118756, "LAH": 0.07669236, "LZS": 0.04237981, "LNI": 0.00743382, "LPB": 0.02754751}
+ },
+ "gsci_quantity": {
+  "2025": {"CT": 55873.44, "SB": 397190.2, "KC": 22909.76, "CC": 5.530011, "ZC": 45400.45, "ZS": 12999.81, "ZW": 18940.32, "KE": 8978.328, "LE": 114369.8, "HE": 130487.7, "GF": 38776.7, "CL": 11300.89, "BRN": 11026.17, "HO": 70482.35, "RB": 72252.2, "ULS": 327.9326, "NG": 43851.52, "GC": 102.5609, "SI": 818.5581, "LCA": 24.5, "LAH": 70.18, "LZS": 13.54, "LNI": 2.2812, "LPB": 11.84},
+  "2026": {"CT": 55309.73, "SB": 390626.6, "KC": 23676.96, "CC": 5.59918, "ZC": 45442.7, "ZS": 12960.77, "ZW": 18572.64, "KE": 9661.873, "LE": 109278.2, "HE": 156066.1, "GF": 39937.41, "CL": 11300.2, "BRN": 11087.07, "HO": 70531.64, "RB": 68570.98, "ULS": 335.856, "NG": 45901.5, "GC": 102.2394, "SI": 823.0592, "LCA": 24.8744, "LAH": 71.532, "LZS": 13.34, "LNI": 2.572, "LPB": 11.96},
+  "2027": {"CT": 55099.68, "SB": 390544.1, "KC": 24009.43, "CC": 5.54429, "ZC": 46414.01, "ZS": 13164.62, "ZW": 18976.25, "KE": 9846.155, "LE": 100335.0, "HE": 185929.9, "GF": 44100.75, "CL": 10651.79, "BRN": 11694.84, "HO": 65444.21, "RB": 69009.35, "ULS": 335.0852, "NG": 47684.06, "GC": 102.3037, "SI": 821.1302, "LCA": 25.4016, "LAH": 72.72, "LZS": 13.76, "LNI": 2.8, "LPB": 11.936}
+ },
+ "gsci_reference": {
+  "2026": {"CT": 0.877353, "SB": 1.715561, "KC": 1.84904, "CC": 1.178418, "ZC": 4.671894, "ZS": 3.102528, "ZW": 2.375319, "KE": 1.241523, "LE": 5.202291, "HE": 3.310959, "GF": 2.677597, "CL": 17.7892, "BRN": 18.22456, "HO": 3.68676, "RB": 3.290147, "ULS": 5.220289, "NG": 3.571871, "GC": 7.242292, "SI": 0.645104, "LCA": 5.474302, "LAH": 4.27873, "LZS": 0.885345, "LNI": 0.932302, "LPB": 0.556615},
+  "2027": {"CT": 0.78969, "SB": 1.164924, "KC": 1.543806, "CC": 0.54452, "ZC": 4.122386, "ZS": 2.976123, "ZW": 2.216362, "KE": 1.191603, "LE": 4.635234, "HE": 3.374133, "GF": 3.043986, "CL": 15.90096, "BRN": 18.37963, "HO": 4.067858, "RB": 3.473768, "ULS": 6.10425, "NG": 3.229634, "GC": 8.93867, "SI": 1.088508, "LCA": 6.356276, "LAH": 4.547822, "LZS": 0.914371, "LNI": 0.936198, "LPB": 0.459288}
+ }
+}

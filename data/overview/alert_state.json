@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 13:48 UTC",
+ "updated": "2026-12-23 16:48 UTC",
  "by": "bot",
  "views": {
   "corn": {
@@ -35,7 +35,7 @@
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.71
+   "score": 0.7
   },
   "hogs": {
    "view": "bearish",
@@ -70,7 +70,7 @@
   "natgas": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.72
+   "score": -0.67
   },
   "crude": {
    "view": "mildly bullish",
@@ -90,17 +90,17 @@
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.3
+   "score": -0.24
   },
   "silver": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.07
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.26
   },
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.6
+   "score": -0.45
   },
   "aluminum": {
    "view": "mildly bearish",
@@ -115,7 +115,7 @@
   "palladium": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.07
+   "score": -0.17
   }
  },
  "alerts": {
@@ -124,10 +124,7 @@
   "meal": [],
   "oil": [],
   "wheat": [],
-  "kc": [
-   "Broke below S1 592.25",
-   "Broke below S2 592.00"
-  ],
+  "kc": [],
   "cotton": [],
   "hogs": [],
   "cattle": [],
@@ -136,12 +133,16 @@
   "class4": [],
   "palm": [],
   "natgas": [],
-  "crude": [],
+  "crude": [
+   "Broke below S1 81.55"
+  ],
   "ulsd": [],
   "rbob": [],
   "gold": [],
   "silver": [],
-  "copper": [],
+  "copper": [
+   "Broke below the fund sell trigger (20-day momentum flip) 5.4325"
+  ],
   "aluminum": [],
   "platinum": [],
   "palladium": []

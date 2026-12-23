@@ -4,8 +4,8 @@ Season decides what the tab opens on:
   1 November to the third week of January   estimate of the lots BCOM and S&P GSCI trackers trade in the January rebalance
   first CFTC report after the trade days    estimate against the actual change in index positions (farm markets)
   1 February to 31 October                  index positions, total index money, weights held against index targets
-Inputs: data/index_flows/{index_defs.json, positions.csv, closes.csv, volume.csv}. Output: data/index_flows/index_flows.json.
---asof YYYY-MM-DD rebuilds the tab as it stood on a date (testing); --out writes elsewhere.
+Inputs: data/index_flows/{index_defs.json, positions.csv, closes.csv, volume.csv, oi.csv}. Output: data/index_flows/index_flows.json.
+--asof YYYY-MM-DD rebuilds the tab as it stood on a date (testing); --out writes elsewhere; --partial marks a build whose data run failed.
 """
 import argparse, json
 from datetime import date, datetime, timedelta, timezone
@@ -45,6 +45,11 @@ def bdays(y, m):
     return out
 
 
+def trading_days(a, b):
+    """Trading days after date a up to date b."""
+    y0, y1 = int(a[:4]), int(b[:4]); return sum(a < d <= b for y in range(y0, y1 + 1) for m in range(1, 13) for d in bdays(y, m))
+
+
 def contract(letter, y, m):
     return f"{letter}{y if CODES.index(letter) + 1 >= m else y + 1}"
 
@@ -61,16 +66,17 @@ def held(sym, ix, t):
 class Data:
     def __init__(self, asof=None):
         rd = lambda f: pd.read_csv(D / f, dtype={"date": str})
-        self.pos, self.cl, self.vol = rd("positions.csv"), rd("closes.csv"), rd("volume.csv")
+        self.pos, self.cl, self.vol, self.fut = rd("positions.csv"), rd("closes.csv"), rd("volume.csv"), rd("oi.csv")
         if asof:
             t = date.fromisoformat(asof)
-            self.pos = self.pos[[published(d) <= asof for d in self.pos.date]]
+            self.pos, self.fut = (f[[published(d) <= asof for d in f.date]] for f in (self.pos, self.fut))
             self.cl, self.vol = self.cl[self.cl.date <= asof], self.vol[self.vol.date <= asof]
         self.pos["net"] = self.pos.long - self.pos.short
         self.net = self.pos.pivot_table(index="date", columns="sym", values="net")[AG].dropna()
         self.oi = self.pos.pivot_table(index="date", columns="sym", values="oi")[AG]
         self.px = {k: (g.date.values, g.close.values) for k, g in self.cl.sort_values("date").groupby(["sym", "contract"])}
         self.last = self.cl[self.cl.sym.isin(AG)].groupby("sym").date.max().min()
+        self.futures_oi = self.fut.sort_values("date").groupby("sym").oi.last().to_dict()      # latest open interest in futures
         self.stale = set()
 
     def close(self, sym, c, t, back=7):
@@ -161,7 +167,7 @@ def rebalance(X, y, t):
         if k in GS:
             x0, x1 = g0.get(k, 0) * r1[k] / a, g1.get(k, 0) * r2[k] / b
             lots += A["gsci"] * (x1 / (r2[k] * lot(k)) - x0 / (r1[k] * lot(k))); usd += A["gsci"] * (x1 - x0)
-        out[k] = dict(full=lots, lots=lots * TRADED, usd=usd * TRADED, now=100 * w0[k] if k in BC else None, target=tg.get(k),
+        out[k] = dict(full=lots, lots=lots * TRADED, price=(p2[k] if k in BC else r2[k]) * lot(k), weight_usd=usd * TRADED, now=100 * w0[k] if k in BC else None, target=tg.get(k),
                       qty=100 * (g1[k] / g0[k] - 1) if k in g0 and k in g1 else None)
     return dict(asof=t, markets=out, money=A)
 
@@ -175,20 +181,21 @@ def average_volume(X, sym):
 
 
 r0 = lambda v, n=0: None if v is None or v != v else (int(round(v, n)) if n <= 0 else round(v, n))
+share = lambda v, of: round(100 * v / of, 1) if of else None
 
 
 def estimate(X, y, t):
     E = rebalance(X, y, t)
     if not E:
         return None
-    J = bdays(y, 1); rows = []
+    J = bdays(y, 1); rows = []; usd = {k: m["lots"] * m["price"] for k, m in E["markets"].items()}          # dollars of length: lots x price of the contract held after the roll
     for k, m in E["markets"].items():
         adv, _ = average_volume(X, k); day = m["lots"] / DAYS
         rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], lots=r0(m["lots"], -1), per_day=r0(day, -1), adv=r0(adv, -2), pct_day=round(100 * day / adv, 1) if adv else None,
-                         low=r0(m["full"] * LOW, -1), high=r0(m["full"] * HIGH, -1), usd_m=r0(m["usd"] / 1e6), bcom_now=r0(m["now"], 2), bcom_target=r0(m["target"], 2), gsci_qty=r0(m["qty"], 1), proxy_price=k in X.stale))
+                         low=r0(m["full"] * LOW, -1), high=r0(m["full"] * HIGH, -1), usd_m=r0(usd[k] / 1e6), pct_oi=share(m["lots"], X.futures_oi.get(k)), bcom_now=r0(m["now"], 2), bcom_target=r0(m["target"], 2), gsci_qty=r0(m["qty"], 1), proxy_price=k in X.stale))
     A = E["money"]
     return dict(year=y, asof=E["asof"], report=A["report"], trade_days=J[4:4 + DAYS], fix_day=J[3], fixed=E["asof"] >= J[3], total=r0(A["total"] / 1e9, 1), bcom=r0(A["bcom"] / 1e9, 1), gsci=r0(A["gsci"] / 1e9, 1),
-                each_way=r0(sum(max(m["usd"], 0) for m in E["markets"].values()) / 1e9, 1), gsci_new=str(y) in DEF["gsci_quantity"], rows=rows)
+                added=r0(sum(v for v in usd.values() if v > 0) / 1e6), cut=r0(-sum(v for v in usd.values() if v < 0) / 1e6), gsci_new=str(y) in DEF["gsci_quantity"], rows=rows)
 
 
 def path(X, y, t):
@@ -210,8 +217,8 @@ def actual(X, y):
         return None
     E = rebalance(X, y, J[3]); rows = []
     for k in AG:
-        est = E["markets"][k]["lots"]; got = [int(X.net.at[d, k] - X.net.at[base, k]) for d in later]; px = X.value(k, "bcom" if k in BC else "gsci", J[3]) * lot(k)
-        rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], estimate=r0(est, -1), actual=got[-1], path=got, usd_est=r0(est * px / 1e6), usd_act=r0(got[-1] * px / 1e6)))
+        est = E["markets"][k]["lots"]; got = [int(X.net.at[d, k] - X.net.at[base, k]) for d in later]; px = E["markets"][k]["price"]; adv, _ = average_volume(X, k)
+        rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], estimate=r0(est, -1), actual=got[-1], path=got, usd_est=r0(est * px / 1e6), usd_act=r0(got[-1] * px / 1e6), pct_oi=share(got[-1], X.futures_oi.get(k)), per_day=r0(got[-1] / DAYS), pct_day=share(got[-1] / DAYS, adv)))
     big = [r for r in rows if abs(r["estimate"]) >= 1000]
     return dict(year=y, base=base, reports=later, due=[sum(j <= d for j in J[4:4 + DAYS]) * 20 for d in later], trade_days=J[4:4 + DAYS], right=sum(r["estimate"] * r["actual"] > 0 for r in big), of=len(big), rows=rows)
 
@@ -220,13 +227,15 @@ def actual(X, y):
 def positions(X, t):
     A = money(X, t); R = list(X.net.index); d = A["report"]; i = R.index(d)
     back = lambda n: next((x for x in reversed(R[:i]) if (date.fromisoformat(d) - date.fromisoformat(x)).days >= n), None)
-    w1, w4 = back(6), back(27); y = int(t[:4]); ty = y - 1 if t[5:7] == "01" and t < bdays(y, 1)[8] else y; rows = []
+    w1, w4 = back(6), back(27); n1 = trading_days(w1, d) if w1 else None; y = int(t[:4]); ty = y - 1 if t[5:7] == "01" and t < bdays(y, 1)[8] else y; rows = []
     for k in AG:
         n = X.net.at[d, k]; h = 100 * A["usd"][k] / COVER / A["total"]; mix = 100 * (SHARE * A["b"].get(k, 0) + (1 - SHARE) * A["g"].get(k, 0))
-        rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], net=int(n), chg1=int(n - X.net.at[w1, k]) if w1 else None, chg4=int(n - X.net.at[w4, k]) if w4 else None, pct_oi=r0(100 * n / X.oi.at[d, k], 1),
+        c1 = n - X.net.at[w1, k] if w1 else None; px = A["usd"][k] / n; adv, _ = average_volume(X, k)
+        rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], net=int(n), chg1=int(c1) if w1 else None, usd1=r0(c1 * px / 1e6) if w1 else None, oi1=share(c1, X.futures_oi.get(k)) if w1 else None,
+                         per_day1=r0(c1 / n1) if w1 else None, pct_day1=share(c1 / n1, adv) if w1 else None, chg4=int(n - X.net.at[w4, k]) if w4 else None, pct_oi=r0(100 * n / X.oi.at[d, k], 1),
                          usd_bn=r0(A["usd"][k] / 1e9, 2), held=r0(h, 2), bcom_now=r0(100 * A["b"][k], 2) if k in A["b"] else None, bcom_target=r0(DEF["bcom_target"][str(ty)].get(k), 2),
                          gsci_now=r0(100 * A["g"][k], 2) if k in A["g"] else None, gsci_target=r0(DEF["gsci_reference"].get(str(ty), {}).get(k), 2), over=r0(h - mix, 2)))
-    return dict(asof=t, report=d, week_ago=w1, month_ago=w4, target_year=ty, total=r0(A["total"] / 1e9, 1), bcom=r0(A["bcom"] / 1e9, 1), gsci=r0(A["gsci"] / 1e9, 1), ags_usd=r0(sum(A["usd"].values()) / 1e9, 1), ags_share=r0(100 * A["ags"], 1), rows=rows)
+    return dict(asof=t, report=d, week_ago=w1, days1=n1, month_ago=w4, target_year=ty, total=r0(A["total"] / 1e9, 1), bcom=r0(A["bcom"] / 1e9, 1), gsci=r0(A["gsci"] / 1e9, 1), ags_usd=r0(sum(A["usd"].values()) / 1e9, 1), ags_share=r0(100 * A["ags"], 1), rows=rows)
 
 
 def history(X, P, write):
@@ -245,12 +254,16 @@ def history(X, P, write):
 # ---------------------------------------------------------------- season
 def build(asof=None, write=True):
     now = datetime.now(ZoneInfo("America/New_York")); today = asof or now.date().isoformat(); X = Data(asof); t = min(today, X.last); y, m = int(today[:4]), int(today[5:7])
-    nxt = y + 1 if m >= 11 else y; out = dict(generated=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), today=today, prices=t)
+    nxt = y + 1 if m >= 11 else y; out = dict(generated=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), today=today, prices=t, oi_date=X.fut.date.max())
     out["positions"] = positions(X, t); out["history"] = history(X, out["positions"], write)
     if m >= 11 or m == 1:
         out["estimate"] = estimate(X, nxt, t)
         if out["estimate"]:
-            out["path"] = path(X, nxt, t)
+            P = out["path"] = path(X, nxt, t); w = out["estimate"]["asof"]; w = (date.fromisoformat(w) - timedelta(days=7)).isoformat()
+            i = max((i for i, d in enumerate(P["dates"]) if d <= w), default=None) if P else None                 # the estimate a week earlier
+            out["estimate"]["week_ago"] = P["dates"][i] if i is not None else None
+            for r in out["estimate"]["rows"]:
+                r["lots_week_ago"] = P["lots"][r["sym"]][i] if i is not None else None
     if m <= 10 and str(y) in DEF["bcom_target"] and str(y - 1) in DEF["bcom_target"]:
         out["actual"] = actual(X, y)
     done = out.get("actual") and out["actual"]["reports"][-1] >= out["actual"]["trade_days"][-1]
@@ -262,8 +275,8 @@ def build(asof=None, write=True):
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--asof"); a.add_argument("--out"); a = a.parse_args()
-    J = build(a.asof, write=not a.asof and not a.out); p = Path(a.out) if a.out else D / "index_flows.json"
+    a = argparse.ArgumentParser(); a.add_argument("--asof"); a.add_argument("--out"); a.add_argument("--partial", action="store_true"); a = a.parse_args()
+    J = build(a.asof, write=not a.asof and not a.out); J.update(partial=True) if a.partial else None; p = Path(a.out) if a.out else D / "index_flows.json"
     p.write_text(json.dumps(J, ensure_ascii=False, separators=(",", ":"), default=lambda v: v.item() if hasattr(v, "item") else str(v)))
     print("view", J["view"], "| prices to", J["prices"], "| CFTC", J["positions"]["report"], "| total $bn", J["positions"]["total"], "| proxies", J["proxy"])
     if J["missing_weights"]:

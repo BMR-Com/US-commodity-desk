@@ -1,7 +1,9 @@
 name: index_flows
 # Index flows tab: CFTC index trader positions, closes and volumes of the futures the indices hold, then
-# models/index_flows.py -> data/index_flows/index_flows.json. Weekdays after settlement, and Wednesday and Friday right
-# after the CFTC release (pipelines/clock_timetable.json). Kept separate: if it fails, nothing else on the desk is affected.
+# models/index_flows.py -> data/index_flows/index_flows.json. Runs with the CFTC report only: Wednesday and Friday, and
+# Monday when a holiday moves the report (pipelines/clock_timetable.json). A clock run that finds no new report changes
+# nothing; if one is due that day it fails on purpose, so the clock tries again. Kept separate: if it fails, nothing
+# else on the desk is affected.
 on:
   workflow_dispatch:
     inputs:
@@ -22,14 +24,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install -q pandas numpy requests ./vendor/tvdatafeed websocket-client
-      - name: data (CFTC positions only right after the release, everything in the evening)
+      - name: data (a clock run stops here when the CFTC has nothing new)
         id: data
         continue-on-error: true
-        run: |
-          if [ "$SCHED" = "50 15 * * 3,5" ]; then python -u pipelines/index_flows_data.py positions
-          else python -u pipelines/index_flows_data.py; fi
-      - run: python -W ignore models/index_flows.py
-      - name: commit
+        run: python -u pipelines/index_flows_data.py
+      - name: page data
+        if: steps.data.outputs.skip != 'yes'
+        run: python -W ignore models/index_flows.py ${{ steps.data.outcome == 'failure' && '--partial' || '' }}
+      - name: commit and publish the site
+        if: steps.data.outputs.skip != 'yes'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
@@ -38,7 +41,7 @@ jobs:
           git commit -q -m "index flows $(date -u +%F' '%H:%M)"
           B="${GITHUB_REF_NAME}"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin "$B" && git push -q origin "HEAD:$B" && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }
-          if [ "$SCHED" = "50 15 * * 3,5" ]; then gh workflow run pages.yml --ref main || echo "::warning::could not start the site deploy"; fi   # new CFTC positions go live at once
-      - name: a data step failed (the clock tries again)
+          [ "$B" = main ] && { gh workflow run pages.yml --ref main || echo "::warning::could not start the site deploy"; } || true
+      - name: a data step failed or the report is late (the clock tries again)
         if: steps.data.outcome == 'failure'
         run: exit 1

@@ -222,7 +222,8 @@ def selftest():
     missing = []
     for e in E:
         for t in due_times(e, t0 + timedelta(hours=26), t0 + timedelta(days=2) - timedelta(hours=1)):
-            if not any(r["created"] >= t and r["conc"] == "success" for r in runs.get(e["wf"], [])):
+            good = ("success",) if e.get("retry", True) else ("success", "failure")      # retry false: a failed run is the job's verdict
+            if not any(r["created"] >= t and r["conc"] in good for r in runs.get(e["wf"], [])):
                 missing.append((e["wf"], t))
     per_day = len([s for s in starts if s[0] >= t0 + timedelta(days=1)])
     print(f"selftest: {len(E)} entries, {per_day} starts on day 2, {len(missing)} due times without a successful run after them")

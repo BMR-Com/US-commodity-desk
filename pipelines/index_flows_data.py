@@ -4,11 +4,13 @@ data/index_flows/positions.csv  every CFTC index-trader report since 2006 (date,
 data/index_flows/closes.csv     daily closes of the contracts BCOM and the S&P GSCI hold or are about to hold (TradingView);
                                 LME metals: the 3-month price (westmetall.com), stored as contract 3M
 data/index_flows/volume.csv     daily volume per market, all actively traded months (refreshed once a week)
+data/index_flows/oi.csv         open interest in futures at each CFTC report (futures-only report); US markets
 Only new rows are fetched; everything stored stays. Contracts and codes come from data/index_flows/index_defs.json.
 
-python pipelines/index_flows_data.py [positions] [prices] [volume]     (default: all three, volume only when due)
+python pipelines/index_flows_data.py [positions] [interest] [prices] [volume]     (default: all, volume only when due)
+Started by the desk clock (SCHED is set), it does nothing until the CFTC has a report the page does not show yet.
 """
-import json, re, sys, time
+import json, os, re, sys, time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -20,7 +22,8 @@ D = Path(__file__).resolve().parent.parent / "data" / "index_flows"
 MK = json.loads((D / "index_defs.json").read_text())["markets"]
 CODES = "FGHJKMNQUVXZ"
 NOW = datetime.now(ZoneInfo("America/New_York"))
-API = "https://publicreporting.cftc.gov/resource/4zgm-a668.json"
+API = "https://publicreporting.cftc.gov/resource/4zgm-a668.json"          # index traders (supplemental report)
+API_FUT = "https://publicreporting.cftc.gov/resource/72hh-3qpy.json"      # disaggregated report, futures only: open interest
 
 
 def load(name, cols):
@@ -57,6 +60,22 @@ def positions():
     df = save(pd.concat([old, pd.DataFrame(new)], ignore_index=True), "positions.csv", ["date", "sym"])
     print(f"positions: {len(df)} rows to {df.date.max()}, {len(df) - len(old)} new, {bad} markets failed")
     return bad
+
+
+def interest():
+    code = {m.get("cftc") or m.get("cot"): s for s, m in MK.items() if m.get("cftc") or m.get("cot")}
+    old = load("oi.csv", ["date", "sym", "oi"]); since = (pd.Timestamp(old.date.max() if len(old) else "2020-01-01") - timedelta(days=14)).strftime("%Y-%m-%d")
+    url = (f"{API_FUT}?$select=report_date_as_yyyy_mm_dd,cftc_contract_market_code,open_interest_all&$where=report_date_as_yyyy_mm_dd >= '{since}'"
+           f" AND cftc_contract_market_code in({','.join(repr(c) for c in code)})&$limit=50000")
+    for k in range(3):
+        try:
+            r = requests.get(url, timeout=90); r.raise_for_status(); rows = r.json(); break
+        except Exception as e:
+            print(f"  open interest retry {k + 1}: {str(e)[:90]}"); rows = []; time.sleep(4 * (k + 1))
+    new = pd.DataFrame([dict(date=x["report_date_as_yyyy_mm_dd"][:10], sym=code[x["cftc_contract_market_code"].strip()], oi=int(float(x["open_interest_all"]))) for x in rows], columns=["date", "sym", "oi"])
+    df = save(pd.concat([old, new], ignore_index=True), "oi.csv", ["date", "sym"])
+    print(f"open interest: {len(df)} rows to {df.date.max()}, {len(df) - len(old)} new, {new.sym.nunique()} of {len(code)} markets read")
+    return new.sym.nunique() < len(code)
 
 
 # ---------------------------------------------------------------- TradingView closes and volumes
@@ -153,8 +172,34 @@ def volume(force=False):
     return len(miss) > 0.3 * len(want)
 
 
+# ---------------------------------------------------------------- clock runs: only with a new CFTC report
+def up_to_date():
+    """The page already shows the latest stored report, and its last build had every price."""
+    try:
+        j = json.loads((D / "index_flows.json").read_text())
+    except (OSError, ValueError):
+        return False
+    return j["positions"]["report"] == load("positions.csv", ["date"]).date.max() and not j.get("partial")
+
+
+def report_late():
+    """The CFTC's latest scheduled report (positions date) is out by its calendar, but not in the data yet."""
+    import cot_schedule
+    exp = cot_schedule.expected_asof(NOW)
+    return exp if exp and exp > load("positions.csv", ["date"]).date.max() else None
+
+
 if __name__ == "__main__":
-    jobs = sys.argv[1:] or ["positions", "prices", "volume"]
-    bad = [j for j in jobs if {"positions": positions, "prices": prices, "volume": volume, "volume!": lambda: volume(True)}[j]()]
+    jobs = sys.argv[1:] or ["positions", "interest", "prices", "volume"]
+    bad = []
+    for j in jobs:
+        if {"positions": positions, "interest": interest, "prices": prices, "volume": volume, "volume!": lambda: volume(True)}[j]():
+            bad.append(j)
+        if j == "positions" and os.environ.get("SCHED") and up_to_date():
+            late = report_late()
+            print("no new CFTC report" + (f"; positions of {late} are due, so the clock tries again" if late else ", none due"))
+            if os.environ.get("GITHUB_OUTPUT"):
+                Path(os.environ["GITHUB_OUTPUT"]).open("a").write("skip=yes\n")
+            sys.exit(1 if late else 0)
     if bad:
         print("::warning::index flows data incomplete: " + ", ".join(bad)); sys.exit(1)

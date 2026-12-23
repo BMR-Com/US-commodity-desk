@@ -61,7 +61,7 @@ const IndexFlows = (() => {
       ${x.map(r => `<div class="ix-pr${r.group === focus ? ' f' : ''}"><span>${esc(r.name)}</span><span class="m"><i style="--n:${(Math.abs(r.usd) / unit).toFixed(2)}"></i><b>${susd(r.usd)}</b></span><span>${sig(r.lots)}</span>${pct(r.oi, mo)}${pct(r.day, md)}</div>`).join('')}</div>` : ''; };
     return `<div class="card"><h2>${title}</h2><div class="ix-2">${side(1, words[0])}${side(-1, words[1])}</div><p class="note">Each block is ${usd(unit).replace('m', ' million').replace(/\.0bn|bn/, ' billion')}. ${note}</p></div>`;
   }
-  const ours = rows => focus ? ordered(rows).filter(r => r.group === focus) : rows, desk = () => focus ? focus : 'All markets';
+  const ours = rows => focus ? ordered(rows).filter(r => r.group === focus) : rows;
 
   function line(id, dates, vals, label, unit, colour) {
     if (!window.Chart || !document.getElementById(id)) return;
@@ -86,7 +86,7 @@ const IndexFlows = (() => {
     const oi = by(E.rows, r => r.pct_oi), p3 = focus ? '' : `<b>Largest against open interest:</b> ${list(oi.slice(0, 3).map(r => `${low(r.name)} (${num(Math.abs(r.pct_oi), 1)}%)`))}.`;
     const act = v => v > 0 ? 'buying' : 'selling', gap = r => r.lots * r.lots_week_ago < 0 ? Math.abs(r.lots) + Math.abs(r.lots_week_ago) : Math.abs(r.lots) - Math.abs(r.lots_week_ago);
     const mv = E.fixed || !E.week_ago ? [] : (focus ? F : by(F.filter(r => r.adv), r => gap(r) / r.adv).slice(0, 4)).filter(r => Math.abs(gap(r)) >= Math.max(100, 0.03 * Math.abs(r.lots)));
-    const p4 = mv.length ? `<b>Change in the estimate since ${dm(E.week_ago, true)}:</b> ${list(mv.map(r => r.lots * r.lots_week_ago < 0 ? `${low(r.name)} from ${num(Math.abs(r.lots_week_ago))} lots of ${act(r.lots_week_ago)} to ${num(Math.abs(r.lots))} of ${act(r.lots)}` : `${low(r.name)} ${act(r.lots)} ${gap(r) > 0 ? 'up' : 'down'} ${num(Math.abs(gap(r)))} to ${num(Math.abs(r.lots))} lots`))}.` : '';
+    const p4 = mv.length ? `<b>Change in the estimate since ${dm(E.week_ago, true)}:</b> ${list(mv.map(r => r.lots * r.lots_week_ago < 0 ? `${low(r.name)} from ${num(Math.abs(r.lots_week_ago))} lots of ${act(r.lots_week_ago)} to ${num(Math.abs(r.lots))} of ${act(r.lots)}` : `${low(r.name)} ${act(r.lots)} ${gap(r) > 0 ? 'rose' : 'fell'} by ${num(Math.abs(gap(r)))} to ${num(Math.abs(r.lots))} lots`))}.` : '';
     const ah = by(E.rows, r => r.pct_day)[0], p5 = focus ? `<b>All ${E.rows.length} markets:</b> ${low(ah.name)} ${ah.name.endsWith('s') ? 'are' : 'is'} the heaviest at ${num(Math.abs(ah.pct_day), 1)}% of daily volume. Most dollars go into ${pair(side(1, E.rows), 1)} and out of ${pair(side(-1, E.rows), 1)}.` : '';
     const dn = live ? by(ours(A.rows).filter(r => Math.abs(r.estimate) >= 1000), r => r.usd_est).slice(0, 5) : [], p0 = dn.length ? `<b>Done by ${dm(A.reports.at(-1), true)}, when ${A.due.at(-1)}% was due:</b> ${list(dn.map(r => `${low(r.name)} ${num(100 * r.actual / r.estimate)}%`))}.` : '';
     const top = summary(`${focus ? focus + ': ' : ''}January ${E.year} index rebalance`, lead, T.map(r => ({ name: r.name, lots: r.lots, usd: r.usd_m, oi: r.pct_oi, day: r.pct_day, per_day: r.per_day })), ['Buy', 'Sell'], [p0, p1, p2, p3, p4, p5]);

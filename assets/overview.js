@@ -109,9 +109,9 @@ const Overview = (() => {
       y = top + 16 * (maxr + 1) + 12; parts.push(`<line x1="0" x2="${W}" y1="${y - 5}" y2="${y - 5}" stroke="#e2e2dc"/>`); });
     const tl = ev.length ? `<h3 style="margin:12px 0 2px">Catalysts, next five weeks</h3><div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${y}" style="width:100%;min-width:760px;height:auto;display:block" role="img" aria-label="Catalyst timeline">${ticks.map(([x, l]) => `<line x1="${x}" x2="${x}" y1="18" y2="${y - 5}" stroke="#eceae4"/><text x="${x}" y="12" font-size="11" text-anchor="middle" fill="#777">${l}</text>`).join('')}${parts.join('')}</svg></div>
       <p class="note">Red: market-moving; blue: worth watching; hollow: estimated date. Weekly export sales, on-call and COT are left out.</p>` : '';
-    const rb = R && R.rows && today <= R.window[1] ? `<h3 style="margin:12px 0 2px">Index rebalance, ${day(R.window[0])}–${day(R.window[1])}</h3><div class="tbl"><table><tr><th class="l">Market</th><th>Weight now (est.)</th><th>2027 target</th><th>Lots per $10bn tracking the index</th><th>% of open interest</th></tr>
-      ${R.rows.map(r => `<tr><td class="l">${esc(r.name)}</td><td>${f(r.weight_now, 2)}%</td><td>${f(r.target, 2)}%</td><td class="${r.lots_per_10bn > 0 ? 'up' : 'dn'}"><b>${r.lots_per_10bn > 0 ? 'buy' : 'sell'} ${f(Math.abs(r.lots_per_10bn), 0)}</b></td><td>${r.pct_oi > 0 ? '+' : ''}${f(r.pct_oi, 2)}%</td></tr>`).join('')}</table></div>
-      <p class="note">Funds tracking the ${esc(R.index)} reset to the 2027 weights over five days, after contract weights are fixed on 7 January. Weights now are estimated from prices to ${esc(R.rows[0].asof)}; the size scales with how much money tracks the index. <a href="${esc(R.source)}" target="_blank" rel="noopener">Target weights</a>.</p>` : '';
+    const rb = R && R.view === 'estimate' && R.estimate ? `<h3 style="margin:12px 0 2px">Index rebalance, ${day(R.estimate.trade_days[0])}–${day(R.estimate.trade_days.at(-1))}</h3><div class="tbl"><table><tr><th class="l">Market</th><th>Lots, five days</th><th>Lots a day</th><th>% of daily volume</th><th>BCOM weight now</th><th>${R.estimate.year} target</th></tr>
+      ${R.estimate.rows.filter(r => ms.some(m => m.sym === r.sym)).map(r => `<tr><td class="l">${esc(r.name)}</td><td class="${r.lots > 0 ? 'up' : 'dn'}"><b>${r.lots > 0 ? 'buy' : 'sell'} ${f(Math.abs(r.lots), 0)}</b></td><td>${f(Math.abs(r.per_day), 0)}</td><td>${f(Math.abs(r.pct_day), 1)}%</td><td>${r.bcom_now == null ? '–' : f(r.bcom_now, 2) + '%'}</td><td>${r.bcom_target == null ? '–' : f(r.bcom_target, 2) + '%'}</td></tr>`).join('')}</table></div>
+      <p class="note">Estimate for money tracking BCOM and the S&amp;P GSCI together, a fifth at each close. Prices to ${day(R.estimate.asof)}. <a href="#flows" onclick="document.querySelector('nav.comm button[data-c=flows]').click();return false">All markets on the Index flows tab</a>.</p>` : '';
     return `<div class="card" id="ov-glance"><h2>At a glance</h2><div class="tbl"><table><tr><th class="l">Market</th><th>Price</th><th>1 week</th><th>1 month</th><th>52-week range</th><th>Fundamental</th><th>Technical</th><th>COT</th><th>Seasonal</th><th>Read</th><th class="l">Next big date</th></tr>${rows}</table></div>${tl}${rb}</div>`;
   }
 
@@ -124,7 +124,7 @@ const Overview = (() => {
       D = await fetch('data/overview/overview.json?v=' + Date.now().toString().slice(0, 8)).then(r => r.json()).catch(() => null);
     }
     if (!D) { el.innerHTML = '<div class="card"><p class="note">Overview not built yet.</p></div>'; return; }
-    const [C, R] = await Promise.all([getJSON('data/calendar/calendar.json').catch(() => null), getJSON('data/overview/index_rebal.json').catch(() => null)]);
+    const [C, R] = await Promise.all([getJSON('data/calendar/calendar.json').catch(() => null), getJSON('data/index_flows/index_flows.json').catch(() => null)]);
     const big = D.desk === 'softs';
     const W = D.weights || {};
     el.innerHTML = `<div style="max-width:1400px;margin:0 auto;padding:12px 16px">

@@ -2,6 +2,16 @@
 
 Status as of 2026-10-19. Read this first when picking the work up in a new session.
 
+## Index flows tab (2026-12-23, Ma: "add one tab for both the desks index flows … rebalance estimate from Nov to Jan 3rd week … estimate and actual flows … then index positions, total index AUM, weight in index vs target")
+- `#flows`, rendered by `assets/index_flows.js` (`IndexFlows.show(sel, opts)`; same file on both desks). The season picks the view: rebalance estimate from 1 November; estimate against actual from the first CFTC report dated on or after the last trade day; positions and weights from 1 February. The other views stay one click away.
+- `pipelines/index_flows_data.py` (steps positions, prices, volume) → `data/index_flows/{positions,closes,volume}.csv`: CFTC supplemental report (13 farm markets, every report since 2006), closes of the contracts BCOM and S&P GSCI hold (TradingView; LME metals = 3-month price from westmetall.com), daily volume of all active months (refreshed weekly). Files only grow.
+- `models/index_flows.py` → `data/index_flows/index_flows.json` (+ `money.csv`, one row per CFTC report). `--asof YYYY-MM-DD --out file` rebuilds the tab as of any date; use it to test the other seasons.
+- Workflow `index_flows.yml`: weekdays 19:50 ET, Wednesday and Friday 15:50 ET (CFTC positions only, then publishes the site). The clock retries a failed run.
+- **Once a year, early to mid November:** add the new year's BCOM target weights, S&P GSCI contract production weights and S&P GSCI reference weights to `data/index_flows/index_defs.json` (both desks). Until then the tab says the weights are missing. BCOM multipliers are worked out from the business-day-4 settlements in January; add Bloomberg's own to `bcom_multiplier` when published.
+- Trade days are the closes of business days 5 to 9 (8, 11, 12, 13 and 14 January 2027), not the 11–15 January index calculation days. The Overview table and the calendar now say the same; `models/index_rebal.py`, `data/overview/index_rebal.json` and `data/calendar/index_weights.csv` are gone.
+- Energy and metals have an estimate but no actual: the CFTC publishes index positions for farm markets only. LME daily volume is a fixed third-quarter 2026 average.
+- Method notes and tests are in the private Lab only.
+
 ## Energy → Producer hedging and Customer hedging tabs (NG and CL desks) (2026-12-04, Ma: "producer hedging and customer hedging tabs like coffee … for oil also")
 - New tabs `#energy/ng|cl/prodhedge` and `#energy/ng|cl/custhedge`, rendered by `assets/energy_hedge.js` (`EnergyHedge.producers/customers(el, mk)`); routing in `assets/energy_desk.js`.
 - Hand-kept data (refresh after each results season, from 10-Q / 8-K hedge tables): `data/energy/hedging/manual/gas_producers.csv` (EQT, EXE, DVN incl. Coterra, AR, RRC, CNX, CRK, GPOR, NFG), `oil_producers.csv` (FANG, DVN, OXY, APA, OVV, PR, SM incl. Civitas, CHRD, NOG, CRGY incl. Vital, MTDR, MUR, EOG, non-hedgers), `consumers.csv` (LNG, LDCs, generators, industrials, airlines, cruise, refiners, transport) and `*_notes.md` (per-company changes since Q2, gaps). Every row carries its source URL; secondary sources flagged. Compiled 2026-12-04 from Q3 2026 filings.

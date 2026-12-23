@@ -16,6 +16,7 @@ Research use only; not investment advice.
 | Backtest | Top findings first, then: baskets across commodities, single-market rules (trend, carry, COT, fundamentals, seasonals), technical patterns (RSI, moving averages, MACD, divergences, breakouts), a 2020-23 vs 2024-25 regime check split into short-term and long-term strategies, and a dairy deep dive |
 | Signals | Trend, carry, inventories, options-implied odds, positioning and position sizing per market |
 | Dairy, Grains & oilseeds, Cotton, Lean hogs, Live & feeder cattle | Per market: contract primer, supply and demand, futures / options / COT flows, outlook |
+| Index flows | January index rebalance estimate by market (November to the third week of January), estimate against actual index flows, then index positions, total index money and weights against the BCOM and S&P GSCI targets |
 | COT (full) | CFTC Commitments of Traders desk (summary and trade ideas, analyzer, scatter, index traders, triggers and flows, seasonality, custom formula) |
 | Energy | Primers, supply and demand with storage and stocks-to-use fair-value models, production / trade-flow / LNG-terminal maps, price charts, COT, news and calendar |
 | Metals | Gold, silver, copper, aluminum: primers, prices and curves (carry, lease rate, gold/silver ratio, COMEX–LME copper, Midwest aluminum premium), COT, supply and demand (World Gold Council, ICSG, IAI, USGS, Silver Institute, LME and ETF stocks), seasonality, outlook, news and calendar, data status |
@@ -31,6 +32,7 @@ USDA (AMS mandatory price reporting and Market News, NASS, ERS, ESMIS, FGIS expo
 | USDA (AMS datamart & Market News, NASS, ERS, ESMIS, FGIS, FAS export sales), CFTC COT, WASDE, TradingView prices | GitHub Actions on a schedule (free for public repos) | repo secrets `NASS_API_KEY`, `AMS_API_KEY`, `FAS_API_KEY` |
 | Energy: EIA weekly storage and petroleum stocks, daily prices, ETF options (`energy`); EIA monthly/annual, OWID, Comtrade maps (`energy_geo`, Mondays) | GitHub Actions | repo secret `EIA_API_KEY` |
 | COT (full) desk: all BCOM markets, index traders (`cot_full`, Friday after the release, retries Sat/Mon) | GitHub Actions | — |
+| Index flows: CFTC index trader positions, closes and volumes of the futures the indices hold (`index_flows`, weekdays 7:50 pm ET; Wednesday and Friday 3:50 pm ET after the CFTC release) | GitHub Actions | once a year, in November: the new BCOM and S&P GSCI weights in `data/index_flows/index_defs.json` |
 | Metals: COMEX prices, COT, ETF holdings, LME prices and stocks, WGC / ICSG / IAI / USGS / Silver Institute (`metals`, 9:10 am and 5:50 pm ET weekdays, Friday 3:45 pm ET for COT; `metals-catchup` nightly and next morning) | GitHub Actions | — |
 | Markets & macro snapshot (`markets`, hourly on weekdays), news (`intel`, every 3 h), weather and drought (`geo`, daily) | GitHub Actions | — |
 | Every model, the summary page, the technicals and COT desks | GitHub Actions after each data run | — |

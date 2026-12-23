@@ -524,6 +524,12 @@
    "cron": "50 15 * * 1",
    "tz": "America/New_York",
    "input": true
+  },
+  {
+   "wf": "index_flows.yml",
+   "cron": "50 19 5-7 1 *",
+   "tz": "America/New_York",
+   "input": true
   }
  ]
 }

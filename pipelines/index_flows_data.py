@@ -8,7 +8,9 @@ data/index_flows/oi.csv         open interest in futures at each CFTC report (fu
 Only new rows are fetched; everything stored stays. Contracts and codes come from data/index_flows/index_defs.json.
 
 python pipelines/index_flows_data.py [positions] [interest] [prices] [volume]     (default: all, volume only when due)
-Started by the desk clock (SCHED is set), it does nothing until the CFTC has a report the page does not show yet.
+Started by the desk clock (SCHED is set), it does nothing until the CFTC has a report the page does not show yet. One
+exception: the evening of January business day 4, whose closes set the new BCOM quantities, so the final January lots
+are on the page before trading starts the next day.
 """
 import json, os, re, sys, time
 from datetime import datetime, timedelta
@@ -182,6 +184,21 @@ def up_to_date():
     return j["positions"]["report"] == load("positions.csv", ["date"]).date.max() and not j.get("partial")
 
 
+def fix_due():
+    """January: the day whose closes set the new BCOM quantities (business day 4), if those closes are in but the page's
+    estimate still uses earlier ones. Looks until the last trade day, so a missed or failed run is made good."""
+    if NOW.month != 1:
+        return None
+    sys.path.insert(0, str(D.parent.parent / "models"))
+    from index_flows import bdays
+    J = bdays(NOW.year, 1); closed = str((NOW if NOW.hour >= 18 else NOW - timedelta(days=1)).date())
+    try:
+        e = json.loads((D / "index_flows.json").read_text()).get("estimate")
+    except (OSError, ValueError):
+        return None                       # no page yet: the run goes through anyway
+    return J[3] if J[3] <= closed <= J[8] and e and not e["fixed"] else None
+
+
 def report_late():
     """The CFTC's latest scheduled report (positions date) is out by its calendar, but not in the data yet."""
     import cot_schedule
@@ -191,15 +208,20 @@ def report_late():
 
 if __name__ == "__main__":
     jobs = sys.argv[1:] or ["positions", "interest", "prices", "volume"]
-    bad = []
+    bad = []; fix = fix_due() if os.environ.get("SCHED") else None
     for j in jobs:
         if {"positions": positions, "interest": interest, "prices": prices, "volume": volume, "volume!": lambda: volume(True)}[j]():
             bad.append(j)
-        if j == "positions" and os.environ.get("SCHED") and up_to_date():
+        if j == "positions" and os.environ.get("SCHED") and up_to_date() and not fix:
             late = report_late()
             print("no new CFTC report" + (f"; positions of {late} are due, so the clock tries again" if late else ", none due"))
             if os.environ.get("GITHUB_OUTPUT"):
                 Path(os.environ["GITHUB_OUTPUT"]).open("a").write("skip=yes\n")
             sys.exit(1 if late else 0)
+    if fix:
+        c = load("closes.csv", ["date", "sym"]); last = c[c.sym.isin([k for k, m in MK.items() if "cftc" in m])].groupby("sym").date.max().min()
+        print(f"closes of {fix} set the new BCOM quantities; farm closes are in to {last}")
+        if last < fix:
+            bad.append(f"closes of {fix}")
     if bad:
         print("::warning::index flows data incomplete: " + ", ".join(bad)); sys.exit(1)

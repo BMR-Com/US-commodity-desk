@@ -131,7 +131,7 @@ const IndexFlows = (() => {
         ${kpi('Index money', `$${num(E.total)}bn`, `$${num(E.bcom)}bn on BCOM, $${num(E.gsci)}bn on S&amp;P GSCI`)}
         ${kpi('Length, all markets', `+$${num(E.added / 1000, 1)}bn / −$${num(E.cut / 1000, 1)}bn`, `added and cut in January ${E.year}, both indices`)}
         ${kpi('Trade days', `${+days[0].slice(8)}–${dm(days.at(-1))}`, `closes of ${list(days.map(d => String(+d.slice(8))))} January, a fifth a day`)}
-        ${kpi('BCOM quantities fix', dm(E.fix_day), E.fixed ? 'fixed at that day\'s settlements; the estimate no longer moves' : 'at that day\'s settlements; lots move with prices until then')}</div>
+        ${kpi('BCOM quantities fix', dm(E.fix_day), E.fixed ? 'set at that day\'s settlements; prices no longer move the lots' : 'at that day\'s settlements; lots move with prices until then')}</div>
       ${done}
       ${picture(E.rows.map(r => ({ name: r.name, group: r.group, usd: r.usd_m, lots: r.lots, oi: r.pct_oi, day: r.pct_day })), 'Length added and cut by market', ['Added', 'Cut'], `Dollars: lots times price. Open interest: all five days' lots against futures open interest (CFTC, ${dm(J.oi_date, true)}); not published for Brent, gasoil and LME metals. Daily volume: lots a day against average daily volume. Darker shading marks a larger share.`)}
       <div class="card"><h2>January ${E.year} index rebalance: estimate by market</h2><div class="tbl"><table><tr><th>Market</th><th>Lots, five days</th><th>For BCOM</th><th>For S&amp;P GSCI</th><th>$ million</th><th>% of OI</th><th>Lots a day</th><th>Daily volume</th><th>% of daily volume</th><th>Range, five days</th></tr>

@@ -2,8 +2,9 @@ name: index_flows
 # Index flows tab: CFTC index trader positions, closes and volumes of the futures the indices hold, then
 # models/index_flows.py -> data/index_flows/index_flows.json. Runs with the CFTC report only: Wednesday and Friday, and
 # Monday when a holiday moves the report (pipelines/clock_timetable.json). A clock run that finds no new report changes
-# nothing; if one is due that day it fails on purpose, so the clock tries again. Kept separate: if it fails, nothing
-# else on the desk is affected.
+# nothing; if one is due that day it fails on purpose, so the clock tries again. One extra run a year: the evening of
+# January business day 4, whose closes set the new BCOM quantities (final lots before trading starts the next day).
+# Kept separate: if it fails, nothing else on the desk is affected.
 on:
   workflow_dispatch:
     inputs:

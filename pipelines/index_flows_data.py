@@ -105,7 +105,7 @@ def bars(want, n):
         time.sleep(0.6)
         if d is None or not len(d):
             miss.append(f"{ex}:{root}{c}"); continue
-        f = pd.DataFrame({"date": trade_dates(d.index, ex).date.astype(str), "sym": s, "contract": c, "close": d.close.round(5).values, "volume": d.volume.fillna(0).values})
+        f = pd.DataFrame({"date": trade_dates(d.index).date.astype(str), "sym": s, "contract": c, "close": d.close.round(5).values, "volume": d.volume.fillna(0).values})
         out.append(f[f.date <= last_ok])
     return (pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["date", "sym", "contract", "close", "volume"])), miss
 

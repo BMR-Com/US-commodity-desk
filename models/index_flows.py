@@ -20,9 +20,9 @@ DEF = json.loads((D / "index_defs.json").read_text())
 MK, CODES = DEF["markets"], "FGHJKMNQUVXZ"
 AG = [k for k, m in MK.items() if "cftc" in m]
 BC, GS = [k for k in MK if "bcom" in MK[k]], [k for k in MK if "gsci" in MK[k]]
-SHARE = 0.55                       # BCOM part of all index money, the rest S&P GSCI
+SHARE = 0.68                       # BCOM part of all index money, the rest S&P GSCI; a new split needs a new TRADED fit and a rebuilt money.csv
 COVER = 0.914                      # part of farm index money the weekly CFTC report shows
-TRADED, LOW, HIGH = 0.65, 0.50, 0.86
+TRADED, LOW, HIGH = 0.55, 0.43, 0.72        # part of index money that trades in January: likely, and the range of eight in ten Januaries since 2010 (fitted at this split)
 DAYS = 5
 
 

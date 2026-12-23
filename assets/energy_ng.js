@@ -259,11 +259,26 @@ const EnergyNG = (() => {
   async function weather(el, mk) {
     const h = location.hash;
     if (mk && mk !== 'NG') { el.innerHTML = '<div class="card"><p class="note">Weather panels are for natural gas.</p></div>'; return; }
-    el.innerHTML = `${card('engWxSq', ';margin-top:0')}${card('engWxRuns')}${card('engWxExt')}
+    el.innerHTML = `${card('engWxWin', ';margin-top:0')}${card('engWxSq')}${card('engWxRuns')}${card('engWxExt')}
       <div class="grid g2">${card('engWxTele')}${card('engWxPv')}</div>${card('engWxObs')}
       <div class="grid g2">${card('engWxSnow')}${card('engWxCpc')}</div>`;
-    const tasks = [['engWxSq', wxSqueeze], ['engWxRuns', wxRuns], ['engWxExt', wxExt], ['engWxTele', wxTele], ['engWxPv', wxVortex], ['engWxObs', wxObs], ['engWxSnow', wxSnow], ['engWxCpc', wxCpc]];
+    const tasks = [['engWxWin', wxWinter], ['engWxSq', wxSqueeze], ['engWxRuns', wxRuns], ['engWxExt', wxExt], ['engWxTele', wxTele], ['engWxPv', wxVortex], ['engWxObs', wxObs], ['engWxSnow', wxSnow], ['engWxCpc', wxCpc]];
     for (const [id, fn] of tasks) { if (!still(h)) return; await panel(id, fn); }
+  }
+  // winter trade monitor: today's reading only (models/ng_winter.py)
+  async function wxWinter(c) {
+    const W = await load('data/energy/wx/winter.json'), F = W.forecast, P = W.price, T = W.premium.trades.at(-1), cw = v => v > 0 ? 'colder' : 'warmer';
+    const lab = s => ({ F: 'Jan', G: 'Feb', H: 'Mar', J: 'Apr', K: 'May', M: 'Jun', N: 'Jul', Q: 'Aug', U: 'Sep', V: 'Oct', X: 'Nov', Z: 'Dec' }[s[2]] + ' ' + s.slice(5));
+    c.innerHTML = `<h2>Winter trade monitor <span class="note">settlement of ${W.settle}, GEFS run ${W.run}</span></h2>
+      <p style="font-size:14px">${W.read.join(' ')}</p>
+      ${kpis([['14-day forecast', `${n(Math.abs(F.dev), 0)} HDD ${cw(F.dev)}`, `than normal (${sg(F.pct, 0, '%')})`], ['Change between settlements', F.chg == null ? '–' : `${n(Math.abs(F.chg), 0)} HDD ${cw(F.chg)}`, ''],
+        [`${lab(P.march)} over ${lab(P.april)}`, `${n(P.gap * 100, 1)}¢`, `${n(P.gap_pct, 1)}% of ${lab(P.april)}`], ['Winter premium', W.premium.state === 'flat' ? 'No position' : W.premium.state, W.premium.since ? `since ${W.premium.since}` : T ? `last closed ${T.out}` : ''],
+        ['Forecast shift', W.follow ? `${W.follow.side} ${lab(P.front)}` : 'No position', W.follow ? `${W.follow.left} session${W.follow.left > 1 ? 's' : ''} left` : '']])}
+      <div class="grid g2"><div><h3>14-day forecast against normal, HDD (above zero is colder)</h3><div class="chart short"><canvas id="engWinF"></canvas></div></div>
+        <div><h3>${lab(P.march)} over ${lab(P.april)}, ¢/MMBtu</h3><div class="chart short"><canvas id="engWinP"></canvas></div></div></div>
+      <p class="note">Built from ${W.vars.join('; ')}. Research only.</p>`;
+    chart('engWinF', { type: 'bar', data: { labels: F.hist.map(x => x[0]), datasets: [{ label: 'HDD against normal', data: F.hist.map(x => x[1]), backgroundColor: F.hist.map(x => x[1] > 0 ? '#2c6fbb' : '#d98a4e') }] }, options: { plugins: { legend: { display: false } } } });
+    chart('engWinP', { type: 'line', data: { labels: P.hist.map(x => x[0]), datasets: [{ label: 'March over April', data: P.hist.map(x => x[1] * 100), borderColor: GREEN, borderWidth: 2, pointRadius: 0 }] }, options: { plugins: { legend: { display: false } } } });
   }
   async function wxSqueeze(c) {
     const S = await load('data/energy/wx/signal.json');

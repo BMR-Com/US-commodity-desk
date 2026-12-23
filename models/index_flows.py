@@ -3,7 +3,8 @@
 Season decides what the tab opens on:
   1 November to the third week of January   estimate of the lots BCOM and S&P GSCI trackers trade in the January rebalance
   first CFTC report after the trade days    estimate against the actual change in index positions (farm markets)
-  1 February to 31 October                  index positions, total index money, weights held against index targets
+  1 February to 31 October                  index positions and total index money
+Every view also has the two indices one by one: weights, and the lots each index's money needs, against what index traders hold.
 Inputs: data/index_flows/{index_defs.json, positions.csv, closes.csv, volume.csv, oi.csv}. Output: data/index_flows/index_flows.json.
 --asof YYYY-MM-DD rebuilds the tab as it stood on a date (testing); --out writes elsewhere; --partial marks a build whose data run failed.
 """
@@ -161,14 +162,13 @@ def rebalance(X, y, t):
     a, b = sum(g0.get(k, 0) * r1[k] for k in GS), sum(g1.get(k, 0) * r2[k] for k in GS)
     out = {}
     for k in MK:
-        lots = usd = 0.0
+        b_lots = g_lots = usd = 0.0
         if k in BC:
-            lots += A["bcom"] * (w1[k] / (p2[k] * lot(k)) - w0[k] / (p1[k] * lot(k))); usd += A["bcom"] * (w1[k] - w0[k])
+            b_lots = A["bcom"] * (w1[k] / (p2[k] * lot(k)) - w0[k] / (p1[k] * lot(k))); usd += A["bcom"] * (w1[k] - w0[k])
         if k in GS:
             x0, x1 = g0.get(k, 0) * r1[k] / a, g1.get(k, 0) * r2[k] / b
-            lots += A["gsci"] * (x1 / (r2[k] * lot(k)) - x0 / (r1[k] * lot(k))); usd += A["gsci"] * (x1 - x0)
-        out[k] = dict(full=lots, lots=lots * TRADED, price=(p2[k] if k in BC else r2[k]) * lot(k), weight_usd=usd * TRADED, now=100 * w0[k] if k in BC else None, target=tg.get(k),
-                      qty=100 * (g1[k] / g0[k] - 1) if k in g0 and k in g1 else None)
+            g_lots = A["gsci"] * (x1 / (r2[k] * lot(k)) - x0 / (r1[k] * lot(k))); usd += A["gsci"] * (x1 - x0)
+        out[k] = dict(full=b_lots + g_lots, lots=(b_lots + g_lots) * TRADED, bcom=b_lots * TRADED if k in BC else None, gsci=g_lots * TRADED if k in GS else None, price=(p2[k] if k in BC else r2[k]) * lot(k), weight_usd=usd * TRADED)
     return dict(asof=t, markets=out, money=A)
 
 
@@ -192,7 +192,7 @@ def estimate(X, y, t):
     for k, m in E["markets"].items():
         adv, _ = average_volume(X, k); day = m["lots"] / DAYS
         rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], lots=r0(m["lots"], -1), per_day=r0(day, -1), adv=r0(adv, -2), pct_day=round(100 * day / adv, 1) if adv else None,
-                         low=r0(m["full"] * LOW, -1), high=r0(m["full"] * HIGH, -1), usd_m=r0(usd[k] / 1e6), pct_oi=share(m["lots"], X.futures_oi.get(k)), bcom_now=r0(m["now"], 2), bcom_target=r0(m["target"], 2), gsci_qty=r0(m["qty"], 1), proxy_price=k in X.stale))
+                         low=r0(m["full"] * LOW, -1), high=r0(m["full"] * HIGH, -1), usd_m=r0(usd[k] / 1e6), pct_oi=share(m["lots"], X.futures_oi.get(k)), bcom=r0(m["bcom"], -1), gsci=r0(m["gsci"], -1), proxy_price=k in X.stale))
     A = E["money"]
     return dict(year=y, asof=E["asof"], report=A["report"], trade_days=J[4:4 + DAYS], fix_day=J[3], fixed=E["asof"] >= J[3], total=r0(A["total"] / 1e9, 1), bcom=r0(A["bcom"] / 1e9, 1), gsci=r0(A["gsci"] / 1e9, 1),
                 added=r0(sum(v for v in usd.values() if v > 0) / 1e6), cut=r0(-sum(v for v in usd.values() if v < 0) / 1e6), gsci_new=str(y) in DEF["gsci_quantity"], rows=rows)
@@ -227,15 +227,29 @@ def actual(X, y):
 def positions(X, t):
     A = money(X, t); R = list(X.net.index); d = A["report"]; i = R.index(d)
     back = lambda n: next((x for x in reversed(R[:i]) if (date.fromisoformat(d) - date.fromisoformat(x)).days >= n), None)
-    w1, w4 = back(6), back(27); n1 = trading_days(w1, d) if w1 else None; y = int(t[:4]); ty = y - 1 if t[5:7] == "01" and t < bdays(y, 1)[8] else y; rows = []
+    w1, w4 = back(6), back(27); n1 = trading_days(w1, d) if w1 else None; rows = []
     for k in AG:
-        n = X.net.at[d, k]; h = 100 * A["usd"][k] / COVER / A["total"]; mix = 100 * (SHARE * A["b"].get(k, 0) + (1 - SHARE) * A["g"].get(k, 0))
-        c1 = n - X.net.at[w1, k] if w1 else None; px = A["usd"][k] / n; adv, _ = average_volume(X, k)
+        n = X.net.at[d, k]; c1 = n - X.net.at[w1, k] if w1 else None; px = A["usd"][k] / n; adv, _ = average_volume(X, k)
         rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], net=int(n), chg1=int(c1) if w1 else None, usd1=r0(c1 * px / 1e6) if w1 else None, oi1=share(c1, X.futures_oi.get(k)) if w1 else None,
-                         per_day1=r0(c1 / n1) if w1 else None, pct_day1=share(c1 / n1, adv) if w1 else None, chg4=int(n - X.net.at[w4, k]) if w4 else None, pct_oi=r0(100 * n / X.oi.at[d, k], 1),
-                         usd_bn=r0(A["usd"][k] / 1e9, 2), held=r0(h, 2), bcom_now=r0(100 * A["b"][k], 2) if k in A["b"] else None, bcom_target=r0(DEF["bcom_target"][str(ty)].get(k), 2),
-                         gsci_now=r0(100 * A["g"][k], 2) if k in A["g"] else None, gsci_target=r0(DEF["gsci_reference"].get(str(ty), {}).get(k), 2), over=r0(h - mix, 2)))
-    return dict(asof=t, report=d, week_ago=w1, days1=n1, month_ago=w4, target_year=ty, total=r0(A["total"] / 1e9, 1), bcom=r0(A["bcom"] / 1e9, 1), gsci=r0(A["gsci"] / 1e9, 1), ags_usd=r0(sum(A["usd"].values()) / 1e9, 1), ags_share=r0(100 * A["ags"], 1), rows=rows)
+                         per_day1=r0(c1 / n1) if w1 else None, pct_day1=share(c1 / n1, adv) if w1 else None, chg4=int(n - X.net.at[w4, k]) if w4 else None, pct_oi=r0(100 * n / X.oi.at[d, k], 1), usd_bn=r0(A["usd"][k] / 1e9, 2)))
+    return dict(asof=t, report=d, week_ago=w1, days1=n1, month_ago=w4, total=r0(A["total"] / 1e9, 1), bcom=r0(A["bcom"] / 1e9, 1), gsci=r0(A["gsci"] / 1e9, 1), ags_usd=r0(sum(A["usd"].values()) / 1e9, 1), rows=rows)
+
+
+def indices(X, t):
+    """The two indices one by one: the last two years' weights, the weight now, and the lots each index's money needs: money x weight / value of a lot.
+    Until the January change is done, also the lots at the new BCOM weights and S&P GSCI quantities. Farm markets carry what index traders hold."""
+    A = money(X, t); y = int(t[:4]); y1 = max(int(k) for k in DEF["bcom_target"] if int(k) <= y + (int(t[5:7]) >= 11)); y0 = y1 - 1; ahead = t < bdays(y1, 1)[3 + DAYS]
+    old = lambda table, yr, k: DEF[table].get(str(yr), {}).get(k); q0, q1 = (DEF["gsci_quantity"].get(str(v)) for v in (y0, y1)); g1 = {}
+    if q1:
+        v = {k: q1[k] * X.value(k, "gsci", t) for k in q1}; s = sum(v.values()); g1 = {k: x / s for k, x in v.items()}
+    rows = []
+    for k in MK:
+        n = lambda ix, w: A[ix] * w / (X.value(k, ix, t) * lot(k)) if w else None; b, g = A["b"].get(k), A["g"].get(k)
+        rows.append(dict(sym=k, name=MK[k]["name"], group=MK[k]["group"], b0=r0(old("bcom_target", y0, k), 2), b1=r0(old("bcom_target", y1, k), 2), b=r0(100 * b, 2) if b else None, g0=r0(old("gsci_reference", y0, k), 2), g1=r0(old("gsci_reference", y1, k), 2),
+                         g=r0(100 * g, 2) if g else None, qty=r0(100 * (q1[k] / q0[k] - 1), 1) if q0 and q1 and k in q0 and k in q1 else None, b_lots=r0(n("bcom", b), -1), g_lots=r0(n("gsci", g), -1),
+                         b_new=r0(n("bcom", (old("bcom_target", y1, k) or 0) / 100), -1) if ahead else None, g_new=r0(n("gsci", g1.get(k)), -1) if ahead else None, b_usd=r0(A["bcom"] * (b or 0) / 1e9, 2), g_usd=r0(A["gsci"] * (g or 0) / 1e9, 2),
+                         held=int(X.net.at[A["report"], k]) if k in AG else None, held_usd=r0(A["usd"][k] / 1e9, 2) if k in AG else None))
+    return dict(asof=t, report=A["report"], years=[y0, y1], ahead=ahead, bcom=r0(A["bcom"] / 1e9, 1), gsci=r0(A["gsci"] / 1e9, 1), rows=rows)
 
 
 def history(X, P, write):
@@ -255,7 +269,7 @@ def history(X, P, write):
 def build(asof=None, write=True):
     now = datetime.now(ZoneInfo("America/New_York")); today = asof or now.date().isoformat(); X = Data(asof); t = min(today, X.last); y, m = int(today[:4]), int(today[5:7])
     nxt = y + 1 if m >= 11 else y; out = dict(generated=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), today=today, prices=t, oi_date=X.fut.date.max())
-    out["positions"] = positions(X, t); out["history"] = history(X, out["positions"], write)
+    out["positions"] = positions(X, t); out["index"] = indices(X, t); out["history"] = history(X, out["positions"], write)
     if m >= 11 or m == 1:
         out["estimate"] = estimate(X, nxt, t)
         if out["estimate"]:

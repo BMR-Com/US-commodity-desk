@@ -146,11 +146,14 @@ def stored(sym):
 
 
 def settle(sym, out):
-    """Yahoo's newest bar closes on the last trade and is corrected to the settlement a day later. The contract history (data/contracts,
-    fetched after the close) already has the exchange settlement, so use it for the last two weeks wherever both have the contract and day.
-    A difference of more than 3% is taken as a bad row and left alone."""
+    """Yahoo's newest bar closes on the last trade; it is corrected to the exchange settlement overnight. For CME, CBOT, NYMEX and COMEX the
+    contract history (data/contracts, TradingView, fetched after the close) already has the settlement that evening, so use it for the last
+    two weeks. Checked against CME's own files for 18 to 22 December 2026: no difference. TradingView shows no volume on the settled
+    bar that evening; a row with some volume but under 90% of the day's was fetched during the session and is left out, as is anything
+    more than 3% away. ICE markets get their settlement only overnight from
+    both sources, so nothing is changed for them here; the 06:40 UTC run on the softs desk picks it up."""
     p = ROOT / "data" / "contracts" / f"{sym}.csv"
-    if not p.exists():
+    if SPEC.get(sym, ("",))[0] not in ("CME", "CBOT", "NYMEX", "COMEX") or not p.exists():
         return out
     c = pd.read_csv(p, dtype={"date": str}); c = c[c.date >= str((pd.Timestamp.now() - pd.Timedelta(days=14)).date())]
     px = {(k, d): (float(x), float(v or 0)) for k, d, x, v in zip(c.contract, c.date, c.close, c.volume.fillna(0))}
@@ -160,8 +163,8 @@ def settle(sym, out):
         if v > 0:
             out.loc[i, "volume"] = v
     for i in out.index[(out.series != "cont") & out.date.isin(set(c.date))]:
-        s, d, old = out.at[i, "series"], out.at[i, "date"], float(out.at[i, "close"])
-        if (s, d) in px and abs(px[s, d][0] / old - 1) < 0.03:
+        s, d, old, vol = out.at[i, "series"], out.at[i, "date"], float(out.at[i, "close"]), float(out.at[i, "volume"] or 0)
+        if (s, d) in px and abs(px[s, d][0] / old - 1) < 0.03 and (px[s, d][1] == 0 or px[s, d][1] >= 0.9 * vol):
             was[d, round(old, 4)] = px[s, d]; put(i, *px[s, d])
     for i in out.index[(out.series == "cont") & out.date.isin(set(c.date))]:   # the front series carries one contract's close
         k = (out.at[i, "date"], round(float(out.at[i, "close"]), 4))

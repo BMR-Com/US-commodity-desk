@@ -54,7 +54,7 @@ const Shell = (() => {
     if (!S.length) {
       const I = await insight(), L = c === 'overview' ? I : null, T1 = ((I && I.pages) || {})[location.hash]; if (key !== headKey) return;
       const px = L && L.asof;
-      host.innerHTML = P ? `<div class="ph"><h1>${esc(P[0])}</h1>${px ? `<p>Settlements of ${nice(px)}</p>` : ''}${(L && L.lead) || T1 ? `<p class="lead">${esc((L && L.lead) || T1)}</p>` : P[1] ? `<p>${esc(P[1])}</p>` : ''}</div>` : ''; document.title = `${P ? P[0] + ' · ' : ''}${D.name}`; return; }
+      host.innerHTML = P ? `<div class="ph"><h1>${esc(P[0])}</h1>${px ? `<p>Closing prices of ${nice(px)}</p>` : ''}${(L && L.lead) || T1 ? `<p class="lead">${esc((L && L.lead) || T1)}</p>` : P[1] ? `<p>${esc(P[1])}</p>` : ''}</div>` : ''; document.title = `${P ? P[0] + ' · ' : ''}${D.name}`; return; }
     const [O, I] = await Promise.all([overview(), insight()]); if (key !== headKey) return;
     const ms = S.map(s => (O?.markets || []).find(m => m.sym === s && !m.error)).filter(Boolean);
     document.title = `${(ms[0] || {}).name || (P || [''])[0]} · ${D.name}`;

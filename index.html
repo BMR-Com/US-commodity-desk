@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US Commodity Desk · BMR-Com</title>
 <meta name="description" content="BMR-Com research desk for US commodity futures: grains and oilseeds, livestock, dairy, palm oil, energy and metals. The case for each market, balance sheets, weather, fund positions, spreads and tested rules. Research use only.">
-<link rel="stylesheet" href="assets/style.css?v=20261224h">
-<link rel="stylesheet" href="assets/esr.css?v=20261224h">
+<link rel="stylesheet" href="assets/style.css?v=20261224i">
+<link rel="stylesheet" href="assets/esr.css?v=20261224i">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 </head>
@@ -252,7 +252,7 @@
 <script>
 // Script loader: each section pulls in only what it needs; the rest is fetched when the browser is idle.
 // Bump VER on any change to a file in assets/ (one version for all of them).
-const VER='20261224h';
+const VER='20261224i';
 const CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', LWC = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
 const COMMON = [CHART, LWC, 'specs', 'playbook', 'tech', 'cotdesk', 'intel', 'optsig', 'seasonal', 'geo', 'balance', 'enso', 'rv', 'overview'];
 const PARTS = {
@@ -292,8 +292,8 @@ window.DESK = { name: 'US Commodity Desk', cards: 6,
     signals: ['Signals', 'Trend, carry, inventories and options-implied odds for each market.'], backtest: ['Backtests', 'Which rules have worked, on which markets, and which have not.'], options: ['Options pricer', 'Black-76 prices, greeks and payoff for any structure on the desk’s markets.'] } };
 DESK.home = Object.fromEntries(Object.entries(DESK.mk).filter(([, k]) => !k.plain).map(([s, k]) => [s, k.url || (k.base + k.t).slice(1)])); DESK.home.GF = 'c-outlook'; DESK.home.GDK = 'd-outlook';
 </script>
-<script src="assets/lib.js?v=20261224h"></script>
-<script src="assets/shell.js?v=20261224h"></script>
+<script src="assets/lib.js?v=20261224i"></script>
+<script src="assets/shell.js?v=20261224i"></script>
 <script>
 const SECTIONS = ['overview', 'optsig', 'grains', 'hogs', 'cattle', 'dairy', 'palm', 'energy', 'metals', 'markets', 'sheet', 'enso', 'cotfull', 'flows', 'seasonal', 'basis', 'signals', 'backtest', 'options', 'primer'];
 // COT (full): the CFTC positioning desk (cot/index.html) in a frame; #cot/<tab or ticker> deep-links

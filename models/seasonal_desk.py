@@ -398,6 +398,8 @@ def main():
         done = {m["sym"] for m in summ["markets"]}
         summ["markets"] += [m for m in prev.get("markets", []) if m["sym"] not in done]
         summ["trades"] += [t for t in prev.get("trades", []) if t["sym"] not in done]
+    rank = {k: i for i, k in enumerate(GROUP)}
+    summ["markets"].sort(key=lambda m: rank.get(m["sym"], 99))      # a partial run must not reorder the page
     summ["trades"].sort(key=lambda t: (t.get("next_entry") or "9999"))
     old.write_text(json.dumps(clean(summ), separators=(",", ":")))
     if allT:

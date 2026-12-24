@@ -26,6 +26,11 @@ jobs:
       - run: python pipelines/contracts.py CT
       - run: python pipelines/contracts.py NG CL HO RB
         continue-on-error: true
+      - name: the evening's settlements into the daily bars (Yahoo's newest bar closes on the last trade), then technicals
+        continue-on-error: true
+        run: |
+          python pipelines/ohlc.py --settle || echo settle >> "$RUNNER_TEMP/failed"
+          python -W ignore models/technicals.py || echo technicals >> "$RUNNER_TEMP/failed"
       - name: spreads, crush, vol and trader sheet on the evening closes
         continue-on-error: true
         run: |
@@ -68,7 +73,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/contracts data/seasonal data/basis data/grains/raw/agtransport data/dairy/derived/dairy_arb.json data/dairy/derived/dairy_lab.json data/dairy/derived/dairy_ideas.json data/dairy/derived/playbook.json data/livestock/derived/meats_lab.json data/livestock/derived/playbook_hogs.json data/livestock/derived/playbook_cattle.json data/specs data/lab_export data/grains/derived/rv.json data/summary/sheet.json data/research data/ai
+          git add data/contracts data/ohlc data/price_archive/ohlc data/technicals data/seasonal data/basis data/grains/raw/agtransport data/dairy/derived/dairy_arb.json data/dairy/derived/dairy_lab.json data/dairy/derived/dairy_ideas.json data/dairy/derived/playbook.json data/livestock/derived/meats_lab.json data/livestock/derived/playbook_hogs.json data/livestock/derived/playbook_cattle.json data/specs data/lab_export data/grains/derived/rv.json data/summary/sheet.json data/research data/ai
           git diff --cached --quiet && exit 0
           git commit -q -m "data: per-contract futures history $(date -u +%F)"
           for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 5; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }

@@ -14,7 +14,8 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contracts import SPEC, CODES  # noqa: E402
 
-OUT = Path(__file__).resolve().parent.parent / "data" / "ohlc"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "ohlc"
 N_ACTIVE = {"DC": 6, "GDK": 6, "CSC": 6, "CB": 6, "GNF": 6, "DY": 6, "HE": 5, "LE": 5, "GF": 5,
             "ZC": 5, "ZS": 6, "ZM": 6, "ZL": 6, "ZW": 5, "KE": 5, "CT": 5, "NG": 8, "CL": 8, "HO": 6, "RB": 6, "FCPO": 6,
             "GC": 6, "SI": 5, "HG": 5, "ALI": 8, "AUP": 8, "PL": 4, "PA": 4}
@@ -144,8 +145,40 @@ def stored(sym):
     return {s: g.assign(date=pd.to_datetime(g.date).dt.date).set_index("date")[["open", "high", "low", "close", "volume"]] for s, g in a.groupby("series")}
 
 
+def settle(sym, out):
+    """Yahoo's newest bar closes on the last trade and is corrected to the settlement a day later. The contract history (data/contracts,
+    fetched after the close) already has the exchange settlement, so use it for the last two weeks wherever both have the contract and day.
+    A difference of more than 3% is taken as a bad row and left alone."""
+    p = ROOT / "data" / "contracts" / f"{sym}.csv"
+    if not p.exists():
+        return out
+    c = pd.read_csv(p, dtype={"date": str}); c = c[c.date >= str((pd.Timestamp.now() - pd.Timedelta(days=14)).date())]
+    px = {(k, d): (float(x), float(v or 0)) for k, d, x, v in zip(c.contract, c.date, c.close, c.volume.fillna(0))}
+    out = out.reset_index(drop=True); was = {}
+    def put(i, x, v):
+        out.loc[i, "close"] = x; out.loc[i, "high"] = max(out.at[i, "high"], x); out.loc[i, "low"] = min(out.at[i, "low"], x)
+        if v > 0:
+            out.loc[i, "volume"] = v
+    for i in out.index[(out.series != "cont") & out.date.isin(set(c.date))]:
+        s, d, old = out.at[i, "series"], out.at[i, "date"], float(out.at[i, "close"])
+        if (s, d) in px and abs(px[s, d][0] / old - 1) < 0.03:
+            was[d, round(old, 4)] = px[s, d]; put(i, *px[s, d])
+    for i in out.index[(out.series == "cont") & out.date.isin(set(c.date))]:   # the front series carries one contract's close
+        k = (out.at[i, "date"], round(float(out.at[i, "close"]), 4))
+        if k in was:
+            put(i, *was[k])
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    if "--settle" in sys.argv:               # no download: write new settlements into the stored bars
+        for f in sorted(OUT.glob("*.csv")):
+            a = pd.read_csv(f, dtype={"date": str}); b = settle(f.stem, a.copy())
+            n = int((a.close.values != b.close.values).sum())
+            if n:
+                b.to_csv(f, index=False); archive(f.stem, b); print(f.stem, n, "closes set to the settlement")
+        return
     tv = None
     today = pd.Timestamp.now()
     src = {"yahoo": 0, "tradingview": 0}
@@ -180,6 +213,7 @@ def main():
         out = pd.concat(frames)
         for c in ("open", "high", "low", "close"):
             out[c] = out[c].round(4)
+        out = settle(sym, out)
         out.to_csv(OUT / f"{sym}.csv", index=False)
         archive(sym, out)
         print(sym, out.series.nunique(), "series", len(out), "rows")

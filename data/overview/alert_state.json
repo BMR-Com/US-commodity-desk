@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 13:49 UTC",
+ "updated": "2026-12-24 16:46 UTC",
  "by": "bot",
  "views": {
   "corn": {
@@ -90,32 +90,32 @@
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.33
+   "score": -0.32
   },
   "silver": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.31
+   "score": -0.25
   },
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.5
+   "score": -0.46
   },
   "aluminum": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.14
+   "score": -0.16
   },
   "platinum": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.11
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.05
   },
   "palladium": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.19
+   "score": -0.16
   }
  },
  "alerts": {
@@ -129,30 +129,32 @@
   ],
   "cotton": [],
   "hogs": [],
-  "cattle": [],
-  "feeders": [],
-  "class3": [],
+  "cattle": [
+   "Broke above resistance at 226.600",
+   "Broke above resistance at 226.625",
+   "Broke above the fund buy trigger (50-day average) 225.143"
+  ],
+  "feeders": [
+   "Broke above resistance at 321.050",
+   "Broke above resistance at 321.500",
+   "Broke above the fund buy trigger (20-day momentum flip) 323.974"
+  ],
+  "class3": [
+   "Broke below support at 15.92",
+   "Broke below the 52-wk low 15.92"
+  ],
   "class4": [],
   "palm": [],
   "natgas": [],
   "crude": [],
-  "ulsd": [],
+  "ulsd": [
+   "Broke below support at 3.2364"
+  ],
   "rbob": [],
-  "gold": [
-   "Broke above resistance at 3,626.3",
-   "Broke above resistance at 3,642.5"
-  ],
-  "silver": [
-   "Broke above resistance at 42.071"
-  ],
-  "copper": [
-   "Broke above resistance at 5.4810",
-   "Broke above resistance at 5.5015"
-  ],
-  "aluminum": [
-   "Broke above resistance at 2,657.0",
-   "Broke above resistance at 2,661.8"
-  ],
+  "gold": [],
+  "silver": [],
+  "copper": [],
+  "aluminum": [],
   "platinum": [],
   "palladium": []
  },

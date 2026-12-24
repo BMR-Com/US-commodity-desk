@@ -32,20 +32,23 @@ const Palm = (() => {
   }
 
   function outlook() {
-    const K = D.kpi, P = D.prices || {}, f = P.fcpo, pr = D.projection, sp = P.soy_palm;
-    body(`<div id="poTech" style="margin-bottom:12px"></div><div class="card"><h2>Palm oil brief · ${D.view}</h2>
-        ${D.brief.map(b => `<p><b>${b.h}.</b> ${md(b.t)}</p>`).join('')}
-        <p class="note">Updated ${D.generated}; Malaysian data through ${D.asof_label}${D.prelim ? ' (preliminary)' : ''}. Next MPOB report about ${D.calendar.next_mpob}. ${D.calendar.note}</p></div>
-      <div class="grid g4" style="margin-top:12px">
-        ${kpi('Malaysian stocks', `${mt(K.stocks)} mt`, `${D.asof_label} · ${sgn(K.stocks_mom, 1, '%')} m/m · ${sgn(K.stocks_vs5, 0, '%')} vs 5-yr avg`)}
-        ${kpi('CPO production', `${mt(K.prod)} mt`, `${sgn(K.prod_mom, 1, '%')} m/m`)}
-        ${kpi('Exports', `${mt(K.exports)} mt`, `${sgn(K.exports_mom, 1, '%')} m/m`)}
-        ${f ? kpi('Bursa FCPO', `RM${fmt(f.last, 0)}`, `US$${fmt(f.usd, 0)}/t · ${sgn(f.chg_1w, 1, '%')} wk · ${sgn(f.chg_1m, 1, '%')} mo`) : ''}
-      </div>
-      <div class="grid g2" style="margin-top:12px">
-        <div class="card"><h2>What drives the read</h2><div class="tbl"><table><thead><tr><th class="l">Factor</th><th class="l">Reading</th><th class="l">Effect</th></tr></thead><tbody>
-          ${D.factors.map(x => `<tr><td class="l">${x.name}</td><td class="l">${x.txt}</td><td class="l">${pill(x.s)}</td></tr>`).join('')}</tbody></table></div>
-          <p class="note">Each factor scores +1, 0 or −1; the view is their sum (${sgn(D.score, 0)}). Rule-based context, not a tested trading signal.</p></div>
+    Overview.page($('#poBody'), { sym: 'FCPO', tech: ['FCPO'], tags: ['oil'], more: ['The palm oil brief, item by item', box => { box.innerHTML = `${D.brief.map(b => `<p><b>${b.h}.</b> ${md(b.t)}</p>`).join('')}
+        <div class="tbl"><table><thead><tr><th class="l">Factor</th><th class="l">Reading</th><th class="l">Effect</th></tr></thead><tbody>${D.factors.map(x => `<tr><td class="l">${x.name}</td><td class="l">${x.txt}</td><td class="l">${pill(x.s)}</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">Updated ${D.generated}; Malaysian data through ${D.asof_label}${D.prelim ? ' (preliminary)' : ''}. Next MPOB report about ${D.calendar.next_mpob}. ${D.calendar.note}</p>`; }] });
+  }
+
+  function sd() {
+    const S = D.series, T = D.table, K = D.kpi, pr = D.projection;
+    const cols = ['open', 'prod', 'imports', 'exports', 'dom', 'stocks'];
+    body(`<div class="grid g4" style="margin-bottom:12px">
+        ${kpi('Stocks', `${mt(K.stocks)} mt`, `${D.asof_label} · ${sgn(K.stocks_mom, 1, '%')} on the month · ${sgn(K.stocks_vs5, 0, '%')} against 5 years`)}
+        ${kpi('Output', `${mt(K.prod)} mt`, `${sgn(K.prod_mom, 1, '%')} on the month`)}${kpi('Exports', `${mt(K.exports)} mt`, `${sgn(K.exports_mom, 1, '%')} on the month`)}${kpi('Next month, desk', `${pr ? mt(pr.base) : '–'} mt`, 'stocks, usual seasonal changes')}</div>
+      <div class="grid g2">
+        <div class="card"><h2>Malaysian palm oil stocks (million t)</h2><div class="chart"><canvas id="cPoSt"></canvas></div><p class="note">MPOB month-end stocks of crude and processed palm oil. Shaded: range of the previous five years.</p></div>
+        <div class="card"><h2>Crude palm oil production (million t)</h2><div class="chart"><canvas id="cPoPr"></canvas></div><p class="note">Output bottoms in January–February and peaks in August–October.</p></div>
+        <div class="card"><h2>Exports (million t)</h2><div class="chart"><canvas id="cPoEx"></canvas></div><p class="note">Palm oil exports (crude and processed), MPOB.</p></div>
+        <div class="card"><h2>Stocks ÷ monthly use</h2><div class="chart"><canvas id="cPoSu"></canvas></div><p class="note">Month-end stocks divided by the three-month average of exports plus domestic use: months of use in store.
+          ${D.kpi.su != null ? `Now ${fmt(D.kpi.su, 2)}${D.kpi.su_pct != null ? `, ${D.kpi.su_pct}th percentile of the last 10 years` : ''}.` : ''}</p></div>
         <div class="card"><h2>Stocks: next month's projection</h2>${pr ? `<div class="tbl"><table><thead><tr><th class="l">${lbl(pr.month)}</th><th>Low stocks</th><th>Base</th><th>High stocks</th></tr></thead><tbody>
           <tr><td class="l">Closing stocks (mt)</td><td>${mt(Math.min(pr.bull, pr.bear))}</td><td><b>${mt(pr.base)}</b></td><td>${mt(Math.max(pr.bull, pr.bear))}</td></tr>
           <tr><td class="l">Production (mt)</td><td colspan="3">${mt(pr.prod)} — usual change into the month ${sgn(pr.prod_mom.med * 100, 0, '%')} (${sgn(pr.prod_mom.lo * 100, 0, '%')} to ${sgn(pr.prod_mom.hi * 100, 0, '%')})</td></tr>
@@ -53,20 +56,6 @@ const Palm = (() => {
           <tr><td class="l">Imports / domestic use (mt)</td><td colspan="3">${mt(pr.imports)} / ${mt(pr.dom)}</td></tr></tbody></table></div>
           <p class="note">Opening stocks plus production and imports, less exports and domestic use, with production and exports moved by their usual month-on-month change (last 10 years).
           ${D.backtest ? `Since ${D.backtest.since.slice(0, 4)} it called the direction of the stock change ${D.backtest.dir_hit}% of the time; on the level it missed by ${D.backtest.mae_pct}% on average vs ${D.backtest.mae_naive_pct}% for "no change", so use it for direction only.` : ''}</p>` : '<p class="note">Not enough history.</p>'}</div>
-      </div>
-      <div id="poSzUp" style="margin-top:12px"></div>`);
-    Tech.mount($('#poTech'), ['FCPO']);
-    MktStudy.upcoming($('#poSzUp'), ['FCPO'], () => $('#poTabs button[data-t="po-seas"]').click());  }
-
-  function sd() {
-    const S = D.series, T = D.table;
-    const cols = ['open', 'prod', 'imports', 'exports', 'dom', 'stocks'];
-    body(`<div class="grid g2">
-        <div class="card"><h2>Malaysian palm oil stocks (million t)</h2><div class="chart"><canvas id="cPoSt"></canvas></div><p class="note">MPOB month-end stocks of crude and processed palm oil. Shaded: range of the previous five years.</p></div>
-        <div class="card"><h2>Crude palm oil production (million t)</h2><div class="chart"><canvas id="cPoPr"></canvas></div><p class="note">Output bottoms in January–February and peaks in August–October.</p></div>
-        <div class="card"><h2>Exports (million t)</h2><div class="chart"><canvas id="cPoEx"></canvas></div><p class="note">Palm oil exports (crude and processed), MPOB.</p></div>
-        <div class="card"><h2>Stocks ÷ monthly use</h2><div class="chart"><canvas id="cPoSu"></canvas></div><p class="note">Month-end stocks divided by the three-month average of exports plus domestic use: months of use in store.
-          ${D.kpi.su != null ? `Now ${fmt(D.kpi.su, 2)}${D.kpi.su_pct != null ? `, ${D.kpi.su_pct}th percentile of the last 10 years` : ''}.` : ''}</p></div>
       </div>
       <div class="card" style="margin-top:12px"><h2>Malaysia: monthly balance (thousand t)</h2><div class="tbl"><table><thead><tr><th class="l">Month</th><th>Opening</th><th>Production</th><th>Imports</th><th>Exports</th><th>Domestic use</th><th>Closing</th><th>Months of use</th></tr></thead><tbody>
         ${T.map(r => `<tr><td class="l">${lbl(r.m)}${r.flag === 'p' ? ' (p)' : ''}</td>${cols.map(c => `<td>${kt(r[c])}</td>`).join('')}<td>${r.su == null ? '–' : fmt(r.su, 2)}</td></tr>`).join('')}</tbody></table></div>

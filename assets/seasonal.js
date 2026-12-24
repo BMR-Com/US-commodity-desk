@@ -8,7 +8,7 @@
   const st = document.createElement('style'); st.id = 'szCss';
   st.textContent = `
     .sz .sz-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-    .sz .sz-chips .lab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
+    .sz .sz-chips .lab{font-size:11px;color:var(--muted);margin-right:4px}
     .sz .sz-chip{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#444;cursor:pointer}
     .sz .sz-chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
     .sz .sz-grp{font-size:11px;color:var(--muted);margin:0 2px 0 8px}
@@ -47,35 +47,42 @@ function szChips(el, items, cur, cb, label) {
     `<button class="sz-chip${it[0] === cur ? ' on' : ''}" data-k="${it[0]}">${it[1]}</button>`).join('');
   $$('button', el).forEach(b => b.onclick = () => cb(b.dataset.k));
 }
+// short market names, and the Seasonality tab of a market
+const szName = (s, n) => ({ SB: 'Sugar', KC: 'Coffee', CC: 'Cocoa', CT: 'Cotton', LE: 'Live cattle', HE: 'Lean hogs', DC: 'Class III milk', NG: 'Natural gas', HO: 'ULSD', RB: 'Gasoline', CL: 'WTI crude', KE: 'Kansas wheat', FCPO: 'Palm oil' })[s] || String(n || s).replace(/ \(.*\)$/, '');
+function szHome(s) {
+  if (['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY'].includes(s)) return '#d-seas'; if (s === 'FCPO') return '#po-seas';
+  const k = ((window.DESK || {}).mk || {})[s], own = { CT: '#ct-seas', SB: '#su-seas', KC: '#kc-seas', CC: '#cc-seas' }[s];
+  return !k ? own || '#seasonal' : k.url ? k.url.replace('outlook', 'seas') : k.base + k.t.replace('outlook', 'seas');
+}
+const szMonth = m => ({ Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' })[m] || m;
+const szWhat = w => w.replace(/^Bear spread \(sell front\) (\w+)\/(\w+) in (\w+)/, (_, a, b, m) => `Sell ${a}, buy ${b} in ${szMonth(m)}`).replace(/^Bull spread \(buy front\) (\w+)\/(\w+) in (\w+)/, (_, a, b, m) => `Buy ${a}, sell ${b} in ${szMonth(m)}`)
+  .replace(/^(Long|Short) front month in (\w+)/, (_, s, m) => `${s === 'Long' ? 'Buy' : 'Sell'} the nearby month in ${szMonth(m)}`).replace(/^(Long|Short) (\w+) from 5 days before the (\w+) roll date, hold (\d+) days/, (_, s, a, b, h) => `${s === 'Long' ? 'Buy' : 'Sell'} ${a} five days before ${b} rolls, hold ${h} days`);
 function szTradeRows(S, L, link) {
   const unit = s => (S.markets.find(m => m.sym === s) || {}).unit || '';
-  let h = '<tr><th class="l">Market</th><th class="l">Trade</th><th>Next window</th><th>% of years worked</th><th>Last 10 yrs</th><th>Average per trade</th><th>Worst year</th><th>Last 5 years</th><th>Years</th></tr>';
+  let h = `<tr>${link ? '<th class="l">Market</th>' : ''}<th class="l">Trade</th><th>Next window</th><th>Worked</th><th>Last 10 years</th><th>Average</th><th>Worst</th><th>Last 5 years</th>${link ? '' : '<th>Years</th>'}</tr>`;
   if (!L.length) h += '<tr><td colspan="9" class="l note">No rule passes the screen for this market.</td></tr>';
   L.forEach(t => {
     const d = szDays(t.next_entry), due = d >= 0 && d <= 45, u = unit(t.sym);
     const avg = t.avg_pct != null ? `${szF(t.avg_pct, 2)}%${t.usd != null ? ' · ' + szUsd(t.usd) : ''}` : `${szF(t.avg_chg, 3)} ${u} · ${szUsd(t.usd)}`;
     const worst = t.worst_pct != null ? szF(t.worst_pct, 1) + '%' : `${szF(t.worst_chg, 3)} ${u}`;
     const sc = t.avg_pct != null ? 5 : Math.abs(t.avg_chg) * 2 || 1;
-    h += `<tr class="${due ? 'sz-due' : ''}"><td class="l">${link ? `<a href="#seasonal/${t.sym}" data-s="${t.sym}">${t.market}</a>` : t.market}</td><td class="l">${t.what}${t.contract ? ` <span class="note">(${t.contract})</span>` : ''}${due ? `<span class="sz-tag">in ${d}d</span>` : d < 0 && d >= -10 ? '<span class="sz-tag">open</span>' : ''}</td>
+    h += `<tr${due && !link ? ' class="sz-due"' : ''}>${link ? `<td class="l"><a class="nw" href="${szHome(t.sym)}">${szName(t.sym, t.market)}</a></td>` : ''}<td class="l">${szWhat(t.what)}${t.contract ? ` <span class="note">(${t.contract})</span>` : ''}${due && !link ? `<span class="sz-tag">in ${d}d</span>` : d < 0 && d >= -10 ? '<span class="sz-tag">open</span>' : ''}</td>
       <td>${t.next_entry} → ${t.next_exit}</td><td><b>${t.hit}%</b></td><td>${t.hit_last10 == null ? '–' : t.hit_last10 + '%'}</td><td>${avg}</td><td class="dn">${worst}</td>
-      <td class="sz-l5">${(t.last5 || []).map(x => `<span style="${szCol(x, sc)}">${szF(x, t.avg_pct != null ? 1 : 2)}</span>`).join('')}</td><td>${t.n}</td></tr>`;
+      <td class="sz-l5">${(t.last5 || []).map(x => `<span style="${szCol(x, sc)}">${szF(x, t.avg_pct != null ? 1 : 2)}</span>`).join('')}</td>${link ? '' : `<td>${t.n}</td>`}</tr>`;
   });
   return h;
 }
 
-// One seasonality view in `root`. opts.full = top-level tab (market bar + trade scope chips); otherwise embedded, one market at a time.
+// One market's seasonality study in `root`.
 function SeasonView(root, opts = {}) {
-  const p = opts.prefix || 'sz', full = !!opts.full;
-  let S = null, cur = null, sym = opts.sym || 'ZC', scope = full ? 'soon' : 'mk', hm = 'avg', sp = 'avg', seasKey = null;
+  const p = opts.prefix || 'sz';
+  let S = null, cur = null, sym = opts.sym || 'ZC', hm = 'avg', sp = 'avg', seasKey = null;
   const q = id => root.querySelector('#' + p + id);
   root.classList.add('sz');
   root.innerHTML = `
-    ${full ? `<div class="card"><h2>Seasonality — every desk market</h2>
-      <p class="note" id="${p}Asof"></p><div class="sz-chips" id="${p}Mk"></div>
-      <p class="note">Crops are shown on their marketing year (corn, soybeans, meal and oil Sep–Aug; wheat Jun–May; cotton Aug–Jul). Livestock, dairy and energy have no crop year, so they run on the calendar year (Jan–Dec), and contracts roll every month for dairy and energy.</p></div>` : ''}
-    <div class="card"><h2 id="${p}TrH">Seasonal trades</h2>${full ? '' : `<p class="note" id="${p}Asof"></p>`}
-      <p class="note">Rules that worked in at least 70% of years, are statistically clear (t ≥ 2) and worked in both halves of the history (before and after 2016). Rows are highlighted when the next window starts within 45 days. Spreads are one lot each leg; "sell front" = short the nearby, long the deferred.${full ? ' Energy history starts 2015, so energy rules rest on about 11 years.' : ''}</p>
-      ${full ? `<div class="sz-chips" id="${p}Scope"></div>` : ''}<div class="tbl"><table id="${p}Trades"></table></div></div>
+    <div class="card"><h2 id="${p}TrH">Seasonal trades</h2><p class="note" id="${p}Asof"></p>
+      <p class="note">Rules that worked in at least 70% of years, are statistically clear (t ≥ 2) and worked in both halves of the history (before and after 2016). Rows are highlighted when the next window starts within 45 days. Spreads are one lot a leg.</p>
+      <div class="tbl"><table id="${p}Trades"></table></div></div>
     <div class="card"><h2 id="${p}PathH">Front contract through the season</h2>
       <p class="note" id="${p}PathNote"></p>
       <div style="position:relative;height:320px"><canvas id="${p}Path"></canvas></div>
@@ -101,31 +108,22 @@ function SeasonView(root, opts = {}) {
     const el = q(id); el.innerHTML = `<span class="lab">${label}</span>` + items.map(i => `<button class="sz-chip${i[0] === get() ? ' on' : ''}" data-k="${i[0]}">${i[1]}</button>`).join('');
     $$('button', el).forEach(b => b.onclick = () => { $$('button', el).forEach(x => x.classList.toggle('on', x === b)); set(b.dataset.k); });
   }
-  if (full) sw('Scope', [['soon', 'Next 60 days, all markets'], ['all', 'All markets'], ['mk', 'Selected market']], () => scope, k => { scope = k; trades(); }, 'Show');
   sw('HmSw', [['avg', 'Average %'], ['hit', '% of years up']], () => hm, k => { hm = k; heat(); });
   sw('SpSw', [['avg', 'Average change'], ['hit', '% of years front gained']], () => sp, k => { sp = k; spreads(); });
 
-  function marketBar() {
-    const groups = [...new Set(S.markets.map(m => m.group))];
-    const items = []; groups.forEach(g => { items.push({ grp: g }); S.markets.filter(m => m.group === g).forEach(m => items.push([m.sym, m.name])); });
-    szChips(q('Mk'), items, sym, k => go(k), 'Market');
-  }
   async function go(k) {
     sym = k; seasKey = null;
     if (!S) { try { S = await SzData.summary(); } catch (e) { q('Asof').textContent = 'Could not load seasonal data.'; return; } }
-    if (full) { history.replaceState(null, '', '#seasonal/' + sym); marketBar(); }
     let d; try { d = await SzData.market(sym); } catch (e) { q('Asof').textContent = 'No seasonal data for this market yet.'; return; }
     if (sym !== k) return;   // a newer selection arrived while loading
     cur = d;
     q('Asof').textContent = `Exchange closes of every contract since ${d.first_year} · prices through ${d.as_of} · rebuilt ${S.generated}`;
-    if (!full) q('TrH').textContent = `Seasonal trades — ${d.name}`;
+    q('TrH').textContent = `Seasonal trades — ${d.name}`;
     trades(); path(); seas(); heat(); spreads(); grid(); roll();
   }
   function trades() {
-    let L = S.trades.filter(t => scope === 'all' || (scope === 'mk' ? t.sym === sym : (d => d >= -10 && d <= 60)(szDays(t.next_entry))));
-    L = L.slice().sort((a, b) => (a.next_entry || '9') < (b.next_entry || '9') ? -1 : 1);
-    q('Trades').innerHTML = szTradeRows(S, L, full);
-    if (full) $$('a[data-s]', q('Trades')).forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.s); });
+    const L = S.trades.filter(t => t.sym === sym).sort((a, b) => (a.next_entry || '9') < (b.next_entry || '9') ? -1 : 1);
+    q('Trades').innerHTML = szTradeRows(S, L, false);
   }
   function bandsDS(x, P) {
     const band = 'rgba(138,137,132,.16)', band2 = 'rgba(138,137,132,.28)';
@@ -159,9 +157,9 @@ function SeasonView(root, opts = {}) {
     if (!seasKey || !L.some(s => s.key === seasKey)) seasKey = L[0].key;
     szChips(q('SeasChips'), L.map(s => [s.key, (s.kind === 'px' ? '' : 'Spread ') + s.label]), seasKey, k => { seasKey = k; seas(); }, 'Series');
     const f2 = v => v == null ? '–' : (+v).toFixed(Math.abs(v) < 10 ? 3 : 2);
-    q('Pct').innerHTML = '<tr><th class="l">Series</th><th>Roll date</th><th>Now</th><th>Weeks to roll</th><th>Percentile, same week</th><th>Years</th></tr>' + L.map(s => {
+    q('Pct').innerHTML = '<tr><th class="l">Series</th><th>Roll date</th><th>Now</th><th>Weeks to roll</th><th>Percentile for the date</th><th>Last 10 years</th><th>Years</th></tr>' + L.map(s => {
       const pc = s.pct_same_time, b = pc != null && (pc >= 80 || pc <= 20);
-      return `<tr><td class="l">${s.kind === 'px' ? '' : 'Spread '}${s.label}</td><td>${s.roll}</td><td><b>${f2(s.now)}</b></td><td>${s.wk_now ?? '–'}</td><td${b ? ' style="font-weight:700;color:var(--acc)"' : ''}>${pc ?? '–'}</td><td>${s.n_years}</td></tr>`;
+      return `<tr><td class="l">${s.kind === 'px' ? '' : 'Spread '}${s.label}</td><td>${s.roll}</td><td><b>${f2(s.now)}</b></td><td>${s.wk_now ?? '–'}</td><td${b ? ' style="font-weight:700;color:var(--acc)"' : ''}>${pc ?? '–'}</td><td>${s.pct_10y ?? '–'}</td><td>${s.n_years}</td></tr>`;
     }).join('');
     const x = L.find(s => s.key === seasKey), rd = new Date(x.roll + 'T00:00:00Z'), P = a => (a || []).map(pt => ({ x: pt[0], y: pt[1] }));
     const lab = w => { const dt = new Date(rd); dt.setUTCDate(dt.getUTCDate() - 7 * w); return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
@@ -249,7 +247,7 @@ function TechStudyView(root, p) {
 
 const MktStudy = (() => {
   let uid = 0;
-  const NAMES = { ZC: 'Corn', ZS: 'Soybeans', ZM: 'Meal', ZL: 'Soy oil', ZW: 'Chicago wheat', KE: 'KC wheat', CT: 'Cotton', LE: 'Live cattle', GF: 'Feeder cattle', HE: 'Lean hogs',
+  const NAMES = { CC: 'Cocoa', KC: 'Coffee', SB: 'Sugar', ZC: 'Corn', ZS: 'Soybeans', ZM: 'Meal', ZL: 'Soy oil', ZW: 'Chicago wheat', KE: 'KC wheat', CT: 'Cotton', LE: 'Live cattle', GF: 'Feeder cattle', HE: 'Lean hogs',
     DC: 'Class III', GDK: 'Class IV', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey', CL: 'WTI crude', NG: 'Natural gas', HO: 'ULSD', RB: 'RBOB', FCPO: 'Palm oil', GC: 'Gold', SI: 'Silver', HG: 'Copper', ALI: 'Aluminum', PL: 'Platinum', PA: 'Palladium' };
   // Full sub-tab: picker (several symbols) → seasonality + technical studies.
   function mount(el, syms) {
@@ -258,7 +256,7 @@ const MktStudy = (() => {
     el.innerHTML = `<div class="sz">${syms.length > 1 ? `<div class="card"><div class="sz-chips" id="${p}Pk"></div></div>` : ''}
       <h2 class="sz-sec">Seasonality</h2><div id="${p}S"></div>
       <h2 class="sz-sec">Technical studies</h2><div id="${p}T"></div>
-      <p class="note">Seasonal trades for every market side by side: the Seasonality tab at the top. Live price chart with indicators: the Outlook tab.</p></div>`;
+    </div>`;
     const S = SeasonView(el.querySelector('#' + p + 'S'), { prefix: p + 's', sym });
     const T = TechStudyView(el.querySelector('#' + p + 'T'), p + 't');
     const go = k => { sym = k; if (syms.length > 1) szChips(el.querySelector('#' + p + 'Pk'), syms.map(s => [s, NAMES[s] || s]), sym, go, 'Market'); S.go(sym); T.go(sym); };
@@ -281,14 +279,24 @@ const MktStudy = (() => {
   return { mount, upcoming };
 })();
 
-// Top-level Seasonality tab (all markets).
+// Seasonality page: every market's months side by side, and the tested trades that open next. The full study is on each market's own tab.
 const Seasonal = (() => {
-  let V = null;
+  const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;'), nm = m => szName(m.sym, m.name);
   async function show() {
-    const want = (location.hash.match(/^#seasonal\/(\w+)/) || [])[1];
-    if (!V) { const el = document.getElementById('seasonal'); el.innerHTML = '<main></main>'; V = SeasonView($('main', el), { prefix: 'sz', full: true }); }
-    let S = null; try { S = await SzData.summary(); } catch (e) {}
-    V.go(want && S && S.markets.some(m => m.sym === want) ? want : V.sym);
+    const old = (location.hash.match(/^#seasonal\/(\w+)/) || [])[1], el = document.getElementById('seasonal'); if (old && szHome(old) !== '#seasonal') { location.hash = szHome(old); return; }
+    history.replaceState(null, '', '#seasonal'); el.innerHTML = '<div class="wrap"><div class="card"><p class="note">Loading…</p></div></div>';
+    const [S, O] = await Promise.all([SzData.summary().catch(() => null), Shell.overview()]); if (!S) { el.innerHTML = '<div class="wrap"><div class="card"><p class="note">Could not load the seasonal data.</p></div></div>'; return; }
+    const M = S.markets.filter(m => m.months && (m.sym !== 'CT' || !(((window.DESK || {}).mk || {}).CT || {}).url)), as = M.map(m => m.as_of).sort().pop(), c0 = +as.slice(5, 7) - 1, late = +as.slice(8) >= 15, C = [...Array(12)].map((_, i) => MON[(c0 + i) % 12]), nx = C[late ? 1 : 0], full = Object.fromEntries(MON.map(m => [m, szMonth(m)]));
+    const view = s => { const m = ((O && O.markets) || []).find(x => x.sym === s); return m && m.view ? `<span class="vb ${m.shade}">${esc(m.view[0].toUpperCase() + m.view.slice(1))}</span>` : ''; };
+    const K = M.map(m => ({ m, x: m.months[nx] })).filter(k => k.x && k.x.n >= 12), up = K.filter(k => k.x.avg > 0 && k.x.hit >= 60).sort((a, b) => b.x.hit - a.x.hit || b.x.avg - a.x.avg)[0], dn = K.filter(k => k.x.avg < 0 && k.x.hit <= 40).sort((a, b) => a.x.hit - b.x.hit || a.x.avg - b.x.avg)[0];
+    const say = (k, w) => `${w} for ${nm(k.m).replace(/^(?!WTI|ULSD|Class|Chicago|Kansas)./, c => c.toLowerCase())} (${k.x.avg > 0 ? 'up' : 'down'} in ${k.x.avg > 0 ? k.x.hit : 100 - k.x.hit}% of years, ${szF(k.x.avg, 1)}% on average)`;
+    const G = [...new Set(M.map(m => m.group))], L = S.trades.slice().filter(t => t.next_entry && szDays(t.next_entry) >= -10 && M.some(m => m.sym === t.sym)).sort((a, b) => a.next_entry < b.next_entry ? -1 : 1), near = L.filter(t => szDays(t.next_entry) <= 45), top = near.length >= 5 ? near : L.slice(0, 8), rest = L.filter(t => !top.includes(t));
+    el.innerHTML = `<div class="wrap">${up || dn ? `<p class="lead" style="margin-bottom:14px">${full[nx]} has been ${[up && say(up, 'best'), dn && say(dn, 'worst')].filter(Boolean).join(' and ')}.</p>` : ''}<div class="stack">
+      <div class="card sz"><h2>Usual return by month <span class="note">nearest contract, average of past years, with the share of years it rose</span></h2>
+        <div class="tbl"><table class="sz-hm sz-map"><tr><th class="l">Market</th><th>${full[C[0]]} so far</th>${C.map((c, i) => `<th${c === nx ? ' class="nx"' : ''}>${c}</th>`).join('')}<th class="l">Desk read</th></tr>
+        ${G.map(g => `${G.length > 1 && M.length > 6 ? `<tr class="gr"><td colspan="15">${esc(g.replace('&', 'and'))}</td></tr>` : ''}${M.filter(m => m.group === g).map(m => `<tr><td class="l"><a href="${szHome(m.sym)}">${esc(nm(m))}</a></td><td><b>${m.mtd == null ? '–' : szF(m.mtd, 1) + '%'}</b></td>${C.map(c => { const x = m.months[c]; return x ? `<td class="${c === nx ? 'nx' : ''}" style="${szCol(x.avg, 5)}" title="${esc(nm(m))} in ${full[c]}: ${szF(x.avg, 2)}% on average, up in ${x.hit}% of ${x.n} years">${szF(x.avg, 1)}<small>${x.hit}%</small></td>` : '<td>·</td>'; }).join('')}<td class="l">${view(m.sym)}</td></tr>`).join('')}`).join('')}</table></div></div>
+      <div class="card sz"><h2>Tested trades that open next</h2><div class="tbl"><table>${szTradeRows(S, top, true)}</table></div>${rest.length ? `<details><summary>Later in the year (${rest.length})</summary><div class="tbl"><table>${szTradeRows(S, rest, true)}</table></div></details>` : ''}
+        <p class="note">These worked in at least 70% of years and in both halves of the history, before and after 2016. A trade that works in 75% of years still fails one year in four. Spreads are one lot a leg. Settlement prices, before costs.</p></div></div></div>`;
   }
   return { show };
 })();

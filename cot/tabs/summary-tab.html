@@ -73,7 +73,7 @@
      SOFTS FOCUS
      ============================================================ -->
 <div class="desk" id="softsSec">
-  <div class="desk-hdr"><div><div class="desk-title">&#x2615; Softs Focus — Cocoa · Coffee · Sugar · Cotton</div><div class="desk-sub">Managed-money positioning, old/new-crop split, price trend and current trade idea. Click a market for the full COT history.</div></div></div>
+  <div class="desk-hdr"><div><div class="desk-title">Softs Focus — Cocoa · Coffee · Sugar · Cotton</div><div class="desk-sub">Managed-money positioning, old/new-crop split, price trend and current trade idea. Click a market for the full COT history.</div></div></div>
   <div class="softs" id="softCards"></div>
 </div>
 
@@ -83,13 +83,13 @@
 <div class="desk" id="briefSec">
   <div class="desk-hdr">
     <div>
-      <div class="desk-title">&#x1F9ED; COT Desk Brief</div>
+      <div class="desk-title">COT Desk Brief</div>
       <div class="desk-sub" id="briefSub">Loading pre-computed positioning…</div>
     </div>
     <div class="desk-ctl">
       <div><label>Look-back</label><select id="dkWin" onchange="renderDesk()"><option value="y3" selected>3 years (COT idx)</option><option value="y1">1 year</option><option value="y5">5 years</option><option value="f">Since 2006</option></select></div>
       <div><label>Crop view</label><select id="dkCrop" onchange="renderDesk()" title="Applies to markets with old/other crop breakdown"><option value="all" selected>All crop years</option><option value="old">Old crop</option><option value="other">Other (new) crop</option></select></div>
-      <div><button type="button" onclick="copyBrief()" id="copyBriefBtn">&#x1F4CB; Copy brief</button></div>
+      <div><button type="button" onclick="copyBrief()" id="copyBriefBtn">Copy brief</button></div>
     </div>
   </div>
   <div class="brief-grid" id="briefBody"></div>
@@ -100,7 +100,7 @@
      TRADE IDEAS — trend × carry × positioning × technicals
      ============================================================ -->
 <div class="desk" id="ideasSec">
-  <div class="desk-hdr"><div><div class="desk-title">&#x1F4A1; Trade Ideas</div><div class="desk-sub" id="ideasSub">Weekly prices + COT positioning</div></div></div>
+  <div class="desk-hdr"><div><div class="desk-title">Trade Ideas</div><div class="desk-sub" id="ideasSub">Weekly prices + COT positioning</div></div></div>
   <div class="regime" id="regimeBar"></div>
   <div class="ideas" id="ideaCards"></div>
   <div class="sub-h">Watchlist — COT contrarian setups waiting for price confirmation</div>
@@ -116,7 +116,7 @@
      POSITIONING MONITOR
      ============================================================ -->
 <div class="desk" id="monSec">
-  <div class="desk-hdr"><div><div class="desk-title">&#x1F4E1; Positioning Monitor — Managed Money</div><div class="desk-sub">Click a column to sort · click a market to open it in the COT Analyzer</div></div></div>
+  <div class="desk-hdr"><div><div class="desk-title">Positioning Monitor — Managed Money</div><div class="desk-sub">Click a column to sort · click a market to open it in the COT Analyzer</div></div></div>
   <div class="sec-strip" id="secStrip"></div>
   <div class="mon-wrap"><table class="mon" id="monTable"><thead><tr>
     <th data-k="name">Market</th><th data-k="px4w">Px 4w</th><th data-k="cot">Regime</th><th data-k="N">MM Net</th><th data-k="dN">&Delta; w/w</th><th data-k="z">Flow &sigma;</th><th data-k="drv">Driver</th><th data-k="spark">52-wk net</th><th data-k="cot">COT idx</th><th data-k="pN">Net %ile</th><th data-k="pmP">P/M %ile</th><th data-k="score" class="sorted">Setup</th><th data-k="read">Desk read</th>
@@ -125,7 +125,7 @@
 </div>
 
 <div class="exec-summary" id="execSec" style="display:none;">
-  <div class="exec-title">&#x1F4CA; BCOM COT Percentile League Tables — Managed Money</div>
+  <div class="exec-title">BCOM COT Percentile League Tables — Managed Money</div>
   <div class="exec-analysis" id="execText" style="display:none;"></div>
   <div class="pctile-row">
     <div class="pctile-wrap"><div class="pctile-title pt-gs">&#x1F534; Gross Short %ile</div><table class="pctile-tbl"><thead><tr><th>Commodity</th><th>%ile</th></tr></thead><tbody id="t_gs"></tbody></table></div>
@@ -139,7 +139,7 @@
 
 <div class="summary-section" id="sumSec" style="display:none;">
   <div style="margin-bottom:15px;">
-    <div class="summary-title">&#x1F4CB; BCOM Market Summary — All Trader Categories (Since 2006)</div>
+    <div class="summary-title">BCOM Market Summary — All Trader Categories (Since 2006)</div>
   </div>
   <div style="overflow-x:auto;"><table class="summary-table" id="sumTable"><thead><tr><th rowspan="2">Commodity</th><th rowspan="2">Category</th><th colspan="2">Net</th><th colspan="2">Net%OI</th><th colspan="2">Long</th><th colspan="2">Long%OI</th><th colspan="2">Short</th><th colspan="2">Short%OI</th></tr><tr><th>Range</th><th>Cur</th><th>Range</th><th>Cur</th><th>Range</th><th>Cur</th><th>Range</th><th>Cur</th><th>Range</th><th>Cur</th><th>Range</th><th>Cur</th></tr></thead><tbody id="sumBody"></tbody></table></div>
   <div class="stats-legend"><strong>Range bar:</strong> dot = current position. Green = positive, Red = negative. Full history since 2006.</div>

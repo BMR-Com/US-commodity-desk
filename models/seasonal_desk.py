@@ -237,6 +237,8 @@ def seas_series(m, kind, code, today):
     if not fut:
         return None
     cur = min(fut); hist = [y for y in sorted(by_year) if y < cur and y >= m.first_year + 1]
+    if m.sym == "KC" and kind == "sp":   # coffee spreads before the May 2019 grading rules are not comparable
+        hist = [y for y in hist if m.roll[(code, y)] > pd.Timestamp("2019-06-01")]
     if len(hist) < 5:
         return None
     A = np.array([[np.nan if v is None else v for v in by_year[y]] for y in hist], dtype=float)
@@ -245,13 +247,23 @@ def seas_series(m, kind, code, today):
     pts = lambda arr: [[w, v] for w, v in enumerate(arr) if v is not None and not (isinstance(v, float) and np.isnan(v))]
     k = (code, cur)
     nm = m.label(k) if kind == "px" else f"{NAME[code]}/{NAME[m.nxt(k)[0]]} {cur}"
-    now_w = next((w for w, v in enumerate(by_year[cur]) if v is not None), None)
-    now_v = by_year[cur][now_w] if now_w is not None else None
-    same = [r[now_w] for r in A if now_w is not None and not np.isnan(r[now_w])]
+    # today's price against the same number of days before the roll date in every past year
+    dd = (m.roll[k] - today).days
+
+    def at(y):
+        kk = (code, y)
+        if kk not in m.P:
+            return np.nan
+        t = m.roll[kk] - pd.Timedelta(days=dd); v = m.px(kk, t)
+        return v - m.px(m.nxt(kk), t) if kind == "sp" else v
+    now_v = at(cur); now_v = None if pd.isna(now_v) else round(float(now_v), 4); now_w = round(dd / 7)
+    same = [v for v in map(at, hist) if not pd.isna(v)]
+    pct = lambda z: round(100 * np.mean([s < now_v for s in z])) if len(z) >= 5 and now_v is not None else None
+    cur_pts = ([[round(dd / 7, 2), now_v]] if now_v is not None else []) + [q for q in pts(by_year[cur]) if q[0] > dd / 7]
     return dict(key=f"{kind}-{code}{cur}", kind=kind, code=code, label=nm, roll=str(m.roll[k].date()),
-                current=pts(by_year[cur]), last_year=pts(by_year.get(cur - 1, [])),
+                current=cur_pts, last_year=pts(by_year.get(cur - 1, [])),
                 avg5=[[w, round(float(v), 4)] for w, v in enumerate(avg5) if not np.isnan(v)], bands=bands,
-                now=now_v, wk_now=now_w, pct_same_time=(round(100 * np.mean([s < now_v for s in same])) if same and now_v is not None else None),
+                now=now_v, wk_now=now_w, pct_same_time=pct(same), pct_10y=pct(same[-10:]),
                 n_years=len(hist), first_year=hist[0])
 
 
@@ -357,6 +369,15 @@ def build(sym, min_hit=70, min_t=2.0):
     return clean(out), T
 
 
+def month_so_far(o):
+    """Front-month return since the end of last month, from the newest season that has the month."""
+    mon = MON[int(o["as_of"][5:7]) - 1]; g = o["front_grid"]
+    for y in sorted(g, key=int, reverse=True):
+        if g[y].get(mon) is not None:
+            return g[y][mon]
+    return None
+
+
 def main():
     syms = sys.argv[1:] or list(GROUP)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -370,7 +391,7 @@ def main():
         except Exception as e:
             print(s, "FAILED", repr(e)[:200]); continue
         (OUT / f"{s}.json").write_text(json.dumps(o, separators=(",", ":")))
-        summ["markets"].append(dict(sym=s, name=o["name"], group=o["group"], as_of=o["as_of"], n_rules=len(o["trades"]), season_kind=o["season_kind"]))
+        summ["markets"].append(dict(sym=s, name=o["name"], group=o["group"], as_of=o["as_of"], n_rules=len(o["trades"]), season_kind=o["season_kind"], months=o["front_avg"], mtd=month_so_far(o)))
         summ["trades"] += o["trades"]; allT.append(T)
         print(f"{s}: {len(T)} rules tested, {len(o['trades'])} kept, {(OUT / f'{s}.json').stat().st_size / 1024:.0f} KB")
     if len(sys.argv) > 1 and prev:   # partial run: keep the other markets

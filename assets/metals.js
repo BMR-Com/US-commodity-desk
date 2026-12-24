@@ -122,7 +122,7 @@ const Metals = (() => {
   }
   function nav() {
     $$('#mtDesks button').forEach(x => x.classList.toggle('on', x.dataset.m === mk));
-    if (!tabs().some(t => t[0] === tab)) tab = 'px';
+    if (!tabs().some(t => t[0] === tab)) tab = 'outlook';
     $('#mtTabs').innerHTML = tabs().map(([k, l], i) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${i + 1} · ${l}</button>`).join('');
     $$('#mtTabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
   }
@@ -173,7 +173,7 @@ const Metals = (() => {
     chart('mtCurve', { type: 'line', data: { labels: p.curve.map(c => c.label), datasets: [ln(p.curve.map(c => c.last), DESKS[mk], PAL[0], { pointRadius: 3 })] }, options: { plugins: { legend: { display: false } } } });
     chart('mtLong', { type: 'line', data: { labels: p.weekly.date, datasets: [ln(p.weekly.v, DESKS[mk], PAL[2])] }, options: { plugins: { legend: { display: false } } } });
     if (extra) safe(() => extra(m));
-    if (typeof RVView !== 'undefined') safe(() => Promise.resolve(RVView.mount($('#mtRv'), mk)).then(() => $$('#mtRv .card').forEach(c => { if (/Report-day playbook/.test(c.querySelector('h2')?.textContent || '')) c.remove(); })));
+    if (typeof RVView !== 'undefined') safe(() => RVView.mount($('#mtRv'), mk));
   }
   // ───────── 3 · ETFs & options (GLD for gold, SLV for silver; data/metals/etf/etf.json from pipelines/metals_etf.py) ─────────
   let eoView = { r: '1y' };
@@ -282,12 +282,10 @@ const Metals = (() => {
   // ───────── 3 · Futures & COT ─────────
   function flows() {
     const cs = COT[mk];
-    body().innerHTML = `<div class="card"><h2>${DESKS[mk]}: price and technicals</h2><div id="mtTech"></div></div>
-      <div class="card" style="margin-top:12px"><h2>Positioning (CFTC) ${mk === 'ALI' ? '<span class="note">aluminum Midwest premium (AUP)</span>' : ''}</h2>
+    body().innerHTML = `<div class="card"><h2>Fund positions (CFTC) ${mk === 'ALI' ? '<span class="note">aluminum Midwest premium (AUP)</span>' : ''}</h2>
         ${mk === 'ALI' ? '<p class="note">The CFTC reports COMEX aluminum (ALI) only in weeks with enough traders (it has been missing for months at a time), so positioning here is the COMEX aluminum Midwest premium contract, which has a continuous weekly report. Its open interest is mostly physical hedgers; the LME, where the outright price is set, publishes its own positions report that is not freely downloadable.</p>' : ''}
         <div id="mtCot"></div></div>
       <div class="card" style="margin-top:12px"><h2>Options</h2><p>CME publishes no free implied volatility for COMEX metals options. The <a href="#options/${mk}" id="mtOpt">options pricer</a> prices ${mk === 'ALI' ? 'gold, silver and copper' : DESKS[mk].toLowerCase()} options off realized volatility (editable).</p></div>`;
-    Tech.mount($('#mtTech'), mk === 'ALI' ? ['ALI', 'AUP'] : [mk]);
     CotDesk.mount($('#mtCot'), [cs]);
     const o = $('#mtOpt'); if (o) o.onclick = e => { e.preventDefault(); history.pushState(null, '', '#options/' + (mk === 'ALI' ? 'HG' : mk)); $('nav.comm button[data-c="options"]').click(); };
   }
@@ -442,15 +440,8 @@ const Metals = (() => {
   // ───────── 6 · Outlook ─────────
   function outlook() {
     const m = M();
-    body().innerHTML = `${m && !m.error ? `<div class="card"><h2>${DESKS[mk]} brief · ${esc(m.view)} <span class="note">built ${esc(D.generated)}</span></h2>
-        ${m.brief.map(b => `<p><b>${esc(b.h)}.</b> ${esc(b.t)}</p>`).join('')}</div>
-      <div class="grid g2" style="margin-top:12px"><div class="card"><h2>What drives the read</h2><div class="tbl"><table><thead><tr><th class="l">Factor</th><th class="l">Reading</th><th class="l">Effect</th></tr></thead><tbody>
-        ${m.factors.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.txt)}</td><td class="l">${pill(x.s)}</td></tr>`).join('')}</tbody></table></div>
-        <p class="note">Each factor reads +1, 0 or −1 and the view is their average (${m.score == null ? '–' : (m.score > 0 ? '+' : '') + m.score}). Rule-based context from public data, not a tested trading signal. The same read feeds the ${DESKS[mk]} tile on the Overview tab.</p></div>
-        <div class="card"><h2>Seasonal windows due</h2><div id="mtSz"></div></div></div>` : none('The metals model')}
-      <div class="card" style="margin-top:12px"><h2>Technicals and positioning</h2><div id="mtOTech"></div></div>`;
-    Tech.mount($('#mtOTech'), [mk]);
-    if ($('#mtSz')) MktStudy.upcoming($('#mtSz'), [mk], () => { tab = 'seas'; render(); });
+    Overview.page(body(), { sym: mk, tech: mk === 'ALI' ? ['ALI', 'AUP'] : [mk], tags: [KEY[mk]], more: m && !m.error ? [`The ${DESKS[mk].toLowerCase()} brief, item by item`, box => { box.innerHTML = `${m.brief.map(b => `<p><b>${esc(b.h)}.</b> ${esc(b.t)}</p>`).join('')}
+        <div class="tbl"><table><thead><tr><th class="l">Factor</th><th class="l">Reading</th><th class="l">Effect</th></tr></thead><tbody>${m.factors.map(x => `<tr><td class="l">${esc(x.name)}</td><td class="l">${esc(x.txt)}</td><td class="l">${pill(x.s)}</td></tr>`).join('')}</tbody></table></div><p class="note">Built ${esc(D.generated)}.</p>`; }] : null });
   }
 
   // ───────── 7 · News & calendar ─────────

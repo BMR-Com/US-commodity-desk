@@ -302,20 +302,21 @@ button:disabled { background: #95a5a6; cursor: not-allowed; transform: none; }
 <base target="_blank">
 <style>html.embed #tabBar .brand{display:none}</style>
 <script>if (window.self !== window.top) document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="../assets/frame.css?v=20261224f">
 </head>
-<body>
+<body class="fr fr-cot">
 
 <!-- ── Tab Navigation Bar ── -->
 <div id="tabBar">
   <span class="brand">BMR-Com <small>COT Positioning Desk</small></span>
-  <button class="tab-btn active" onclick="switchTab('summary')" id="tb_summary">📋 Summary &amp; Ideas</button>
-  <button class="tab-btn" onclick="switchTab('cot')" id="tb_cot">📊 COT Analyzer</button>
-  <button class="tab-btn" onclick="switchTab('scatter')" id="tb_scatter">🎯 Scatter</button>
-  <button class="tab-btn" onclick="switchTab('index')" id="tb_index">🏦 Index (CIT)</button>
-  <button class="tab-btn" onclick="switchTab('levels')" id="tb_levels">🚦 Triggers &amp; Flows</button>
-  <button class="tab-btn" onclick="switchTab('seasonality')" id="tb_seasonality">📅 Seasonality</button>
-  <button class="tab-btn" onclick="switchTab('formula')" id="tb_formula">🔧 Custom Formula</button>
-  <input id="mktSearch" list="mktList" placeholder="🔎 Go to market…" aria-label="Go to market" autocomplete="off"><datalist id="mktList"></datalist>
+  <button class="tab-btn active" onclick="switchTab('summary')" id="tb_summary">Summary &amp; Ideas</button>
+  <button class="tab-btn" onclick="switchTab('cot')" id="tb_cot">COT Analyzer</button>
+  <button class="tab-btn" onclick="switchTab('scatter')" id="tb_scatter">Scatter</button>
+  <button class="tab-btn" onclick="switchTab('index')" id="tb_index">Index (CIT)</button>
+  <button class="tab-btn" onclick="switchTab('levels')" id="tb_levels">Triggers &amp; Flows</button>
+  <button class="tab-btn" onclick="switchTab('seasonality')" id="tb_seasonality">Seasonality</button>
+  <button class="tab-btn" onclick="switchTab('formula')" id="tb_formula">Custom Formula</button>
+  <input id="mktSearch" list="mktList" placeholder="Go to market" aria-label="Go to market" autocomplete="off"><datalist id="mktList"></datalist>
 </div>
 
 <div id="dataStatus" style="display:none;"></div>

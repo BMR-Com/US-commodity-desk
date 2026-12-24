@@ -917,7 +917,7 @@ def build(cfg):
     # bottom line: weigh sales pace, destinations and competitor supply
     sig = []
     if implied:
-        g_ = implied / target - 1; sig.append(("sales pace", -1 if g_ < -0.04 else 1 if g_ > 0.04 else 0))
+        g_ = implied / target - 1; sig.append(("sales pace", (0 if abs(g_) <= 0.04 else 1 if abs(g_) < 0.10 else 3) * (1 if g_ > 0 else -1)))   # a gap of 10% or more outweighs the rest: it has called USDA's next export change 8 to 9 times in 10
     if dd:
         sig.append(("destination buying", -1 if xs < -0.03 * target else 1 if xs > 0.03 * target else 0))
     if S and S.get("exporters"):

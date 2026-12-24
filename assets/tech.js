@@ -8,7 +8,7 @@ const Tech = (() => {
   let on = {}; Object.keys(OV).forEach(k => on[k] = !!OV[k][1]); Object.keys(OSC).forEach(k => on[k] = !!OSC[k][1]);
   try { const s = JSON.parse(localStorage.getItem('ags_tech_on') || 'null'); if (s) on = Object.assign(on, s); } catch (e) {}
   const save = () => { try { localStorage.setItem('ags_tech_on', JSON.stringify(on)); } catch (e) {} };
-  const NAMES = { ZC: 'Corn', ZS: 'Soybeans', ZW: 'Chicago wheat', KE: 'KC wheat', ZM: 'Meal', ZL: 'Oil', HE: 'Lean hogs', LE: 'Live cattle', GF: 'Feeder cattle', DC: 'Class III', GDK: 'Class IV', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey' };
+  const NAMES = { CT: 'Cotton', SB: 'Sugar', KC: 'Coffee', CC: 'Cocoa', NG: 'Natural gas', CL: 'WTI crude', HO: 'ULSD', RB: 'Gasoline', GC: 'Gold', SI: 'Silver', HG: 'Copper', ALI: 'Aluminum', PL: 'Platinum', PA: 'Palladium', FCPO: 'Palm oil', ZC: 'Corn', ZS: 'Soybeans', ZW: 'Chicago wheat', KE: 'KC wheat', ZM: 'Soybean meal', ZL: 'Soybean oil', HE: 'Lean hogs', LE: 'Live cattle', GF: 'Feeder cattle', DC: 'Class III milk', GDK: 'Class IV milk', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey' };
   const cache = {};
   let uid = 0;
 
@@ -39,24 +39,26 @@ const Tech = (() => {
     crosshair: { mode: 0 }, handleScroll: true, handleScale: true, localization: { locale: 'en-US' } }; }
   const lineS = (c, color, w = 1.5, extra = {}) => c.addLineSeries({ color, lineWidth: w, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, ...extra });
 
-  function mount(root, syms) {
+  // part: 'chart' = price chart and technical read only (Outlook tab), 'seas' = season percentiles only (Seasonality tab), none = both
+  function mount(root, syms, { part } = {}) {
+    const hasC = part !== 'seas', hasS = part !== 'chart';
     const id = 't' + (++uid);
     const st = { sym: syms[0], D: null, S: null, tf: 'D', range: '1Y', charts: [], seasIdx: 0, seasChart: null };
     const q = s => root.querySelector(s);
-    root.innerHTML = `<div class="card tech"><h2>Price &amp; technicals</h2><div class="note" data-r="asof">Loading…</div>
+    root.innerHTML = `<div class="card tech"><h2>${hasC ? 'Price chart and technical read' : 'Prices and spreads against the same time of year'}</h2><div class="note" data-r="asof">Loading…</div>
       ${syms.length > 1 ? `<div class="tbar"><div class="grp" data-r="g-sym"><span class="lab">Market</span></div></div>` : ''}
-      <div class="tbar"><div class="grp" data-r="g-series"><span class="lab">Contract</span></div></div>
+      ${!hasC ? '' : `<div class="tbar"><div class="grp" data-r="g-series"><span class="lab">Contract</span></div></div>
       <div class="tbar"><div class="grp" data-r="g-tf"><span class="lab">Bars</span></div><div class="grp" data-r="g-range"><span class="lab">Range</span></div></div>
-      <div class="tbar"><div class="grp" data-r="g-ov"><span class="lab">Overlays</span></div></div>
-      <div class="tbar"><div class="grp" data-r="g-osc"><span class="lab">Panels</span></div></div>
+      <details class="tind"><summary>Indicators on the chart</summary><div class="tbar"><div class="grp" data-r="g-ov"><span class="lab">Overlays</span></div></div>
+      <div class="tbar"><div class="grp" data-r="g-osc"><span class="lab">Panels</span></div></div></details>
       <div class="tlayout"><div><div class="tlegend" data-r="legend"></div><div data-r="main" class="tmain"></div><div data-r="panes"></div><p class="note" data-r="tnote"></p></div>
-        <div class="tside"><div data-r="summary"></div><div data-r="levels" style="margin-top:12px"></div></div></div>
-      <div data-r="seas-card" style="margin-top:16px"><h2>Seasonality and percentiles — price and spreads</h2><p class="note" data-r="seas-lead"></p>
+        <div class="tside"><div data-r="summary"></div><div data-r="levels" style="margin-top:12px"></div></div></div>`}
+      ${!hasS ? '' : `<div data-r="seas-card" style="margin-top:${hasC ? 16 : 0}px">${hasC ? '<h2>Prices and spreads against the same time of year</h2>' : ''}<p class="note" data-r="seas-lead"></p>
         <div class="tbl"><table data-r="t-seas"></table></div>
         <div class="tbar"><div class="grp" data-r="g-seas"><span class="lab">Seasonal chart</span></div></div>
         <div class="tlegend"><span style="color:#2a78d6">■</span> current contract &nbsp; <span style="color:#eb6834">■</span> same contract last year &nbsp; <span style="color:#8a8984">■</span> 5-yr average &nbsp; shaded: 10–90th and 25–75th percentile of all years</div>
         <div style="position:relative;height:340px"><canvas data-r="c-seas" id="${id}seas"></canvas></div>
-        <p class="note">History: per-contract daily closes (TradingView). Each contract is aligned on weeks before its last trading day, so the same point in every season lines up. Percentile = share of past observations below today's level.</p></div></div>`;
+        <p class="note">History: per-contract daily closes (TradingView). Each contract is aligned on weeks before its last trading day, so the same point in every season lines up. Percentile = share of past observations below today's level.</p></div>`}</div>`;
     const R = n => q(`[data-r="${n}"]`);
 
     function chips(name, items, cur, cb, cls = '') { const g = R(name); g.querySelectorAll('button').forEach(b => b.remove());
@@ -145,7 +147,7 @@ const Tech = (() => {
       h += `</table><table style="margin-top:8px"><tr><th>52-week Fibonacci</th><th>Level</th></tr><tr><td>52-wk high</td><td>${f(A.hi52)}</td></tr>` +
         Object.entries(fb).map(([k, v]) => `<tr><td>${k}</td><td>${f(v)}</td></tr>`).join('') + `<tr><td>52-wk low</td><td>${f(A.lo52)}</td></tr></table>` +
         `<table style="margin-top:8px"><tr><th>Swing levels</th><th>Nearest first</th></tr><tr><td>Resistance</td><td style="white-space:normal">${(A.resistance || []).slice(0, 4).map(f).join(', ') || '–'}</td></tr><tr><td>Support</td><td style="white-space:normal">${(A.support || []).slice(0, 4).map(f).join(', ') || '–'}</td></tr></table>`;
-      R('levels').innerHTML = h;
+      R('levels').innerHTML = `<details><summary>Pivots, Fibonacci and swing levels</summary>${h.replace('<h3>Key levels</h3>', '')}</details>`;
     }
 
     function renderSeas() {
@@ -182,6 +184,7 @@ const Tech = (() => {
 
     function controls() {
       if (syms.length > 1) chips('g-sym', syms.map(s => [s, NAMES[s] || s]), st.sym, k => { st.sym = k; load(); });
+      if (!hasC) return;
       chips('g-series', st.D.series.map((s, i) => [i, s.label]), st.D.series.indexOf(st.S), k => { st.S = st.D.series[k]; controls(); render(); renderSide(); });
       chips('g-tf', [['D', 'Daily'], ['W', 'Weekly'], ['M', 'Monthly']], st.tf, k => { st.tf = k; controls(); render(); });
       chips('g-range', [['3M', '3M'], ['6M', '6M'], ['1Y', '1Y'], ['3Y', '3Y'], ['All', 'All']], st.range, k => { st.range = k; controls(); render(); });
@@ -193,8 +196,8 @@ const Tech = (() => {
         if (!cache[st.sym]) cache[st.sym] = await fetch(`data/technicals/${st.sym}.json?` + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
         st.D = cache[st.sym];
         st.S = st.D.series.find(s => s.ticker === st.D.default) || st.D.series[0];
-        R('asof').textContent = `${st.D.name} · TradingView daily bars · updated ${st.D.generated} · default view is the most active nearby contract`;
-        controls(); render(); renderSide(); renderSeas();
+        R('asof').textContent = hasC ? `Daily bars, updated ${st.D.generated}. The chart opens on the most active nearby contract.` : '';
+        controls(); if (hasC) { render(); renderSide(); } if (hasS) renderSeas();
       } catch (e) { R('asof').textContent = `Price data for ${st.sym} is not built yet (data/technicals/${st.sym}.json).`; }
     }
     window.addEventListener('resize', () => { if (!root.isConnected) return; const w = R('main')?.clientWidth; if (w) st.charts.forEach(c => c.applyOptions({ width: w })); });

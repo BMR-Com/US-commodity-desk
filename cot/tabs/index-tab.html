@@ -29,19 +29,19 @@
 </style>
 <div class="container">
 <header>
-  <h1>&#x1F3E6; Index Traders (CIT) Analyzer</h1>
+  <h1>Index Traders (CIT) Analyzer</h1>
   <div class="subtitle">CFTC Supplemental Report — Commodity Index Traders, futures &amp; options combined</div>
   <div class="info-box"><strong>Source:</strong> CFTC Supplemental (CIT) report &nbsp;|&nbsp; <strong>Coverage:</strong> 13 agricultural markets (12 with dollar values) &nbsp;|&nbsp; <strong>Dollars:</strong> contracts × contract size × front-month price &nbsp;|&nbsp; <strong>Update:</strong> Weekly (Fri 3:30 PM ET)</div>
 </header>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x1F4CB; Index money this week</div><div class="chart-title" style="font-size:.85em;font-weight:600;color:#555;" id="ixDate"></div></div>
+  <div class="chart-header"><div class="chart-title">Index money this week</div><div class="chart-title" style="font-size:.85em;font-weight:600;color:#555;" id="ixDate"></div></div>
   <div class="ix-kpis" id="ixKpis"></div>
   <div class="ix-note" id="ixNote">Loading index-trader data…</div>
 </div>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x1F4B5; Weekly flows: index traders vs managed money</div><div class="chart-controls"><label>Flow:</label><select id="ixFlowWin" onchange="ixTable()"><option value="1">Week</option><option value="4">4 weeks (lots)</option></select></div></div>
+  <div class="chart-header"><div class="chart-title">Weekly flows: index traders vs managed money</div><div class="chart-controls"><label>Flow:</label><select id="ixFlowWin" onchange="ixTable()"><option value="1">Week</option><option value="4">4 weeks (lots)</option></select></div></div>
   <div style="overflow-x:auto;"><table class="ix-tbl"><thead>
     <tr><th rowspan="2">Market</th><th colspan="5" class="grp">Index traders (CIT)</th><th colspan="4" class="grp">Managed money</th></tr>
     <tr><th>Net (lots)</th><th>w/w (lots)</th><th>w/w ($)</th><th>Net ($)</th><th>Long / Short ($)</th><th>Net (lots)</th><th>w/w (lots)</th><th>w/w ($)</th><th>Net ($)</th></tr>
@@ -55,37 +55,37 @@
 </div>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x1F4CF; Index positioning vs history, all markets</div></div>
+  <div class="chart-header"><div class="chart-title">Index positioning vs history, all markets</div></div>
   <div style="overflow-x:auto;"><table class="ix-tbl pct-tbl"><thead id="ixPctHead"></thead><tbody id="ixPctBody"></tbody></table></div>
   <div style="font-size:.75em;color:#666;margin-top:8px;">Percentile of the latest week within each look-back. Bar position and colour: left/red = low versus history, right/green = high. Click a market to chart it below.</div>
 </div>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x1F4CA; Position Analysis</div><div class="chart-controls"><label>Metric:</label><select id="ixPosMet" onchange="ixDrawPos()"><option value="net">Net</option><option value="long">Long</option><option value="short">Short</option><option value="net_pct">Net%OI</option><option value="long_pct">Long%OI</option><option value="net_usd">Net ($)</option><option value="long_usd">Long ($)</option></select></div></div>
+  <div class="chart-header"><div class="chart-title">Position Analysis</div><div class="chart-controls"><label>Metric:</label><select id="ixPosMet" onchange="ixDrawPos()"><option value="net">Net</option><option value="long">Long</option><option value="short">Short</option><option value="net_pct">Net%OI</option><option value="long_pct">Long%OI</option><option value="net_usd">Net ($)</option><option value="long_usd">Long ($)</option></select></div></div>
   <div class="chart-container"><canvas id="ixPosChart"></canvas></div>
-  <div class="zoom-bar"><label>&#x1F50E; Zoom:</label><input type="range" class="zoom-slider" id="ixz_pos" min="5" max="100" value="100" oninput="ixZoom('pos',this.value)"><span class="zoom-lbl" id="ixzl_pos">All data</span><button class="zoom-rst" onclick="ixZoom('pos',100)">&#x21BA; Reset</button></div>
+  <div class="zoom-bar"><label>Zoom:</label><input type="range" class="zoom-slider" id="ixz_pos" min="5" max="100" value="100" oninput="ixZoom('pos',this.value)"><span class="zoom-lbl" id="ixzl_pos">All data</span><button class="zoom-rst" onclick="ixZoom('pos',100)">&#x21BA; Reset</button></div>
 </div>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x2696;&#xFE0F; All Trader Categories</div><div class="chart-controls"><label>Metric:</label><select id="ixCmpMet" onchange="ixDrawCmp()"><option value="net">Net</option><option value="long">Long</option><option value="short">Short</option><option value="net_pct">Net%OI</option></select></div></div>
+  <div class="chart-header"><div class="chart-title">All Trader Categories</div><div class="chart-controls"><label>Metric:</label><select id="ixCmpMet" onchange="ixDrawCmp()"><option value="net">Net</option><option value="long">Long</option><option value="short">Short</option><option value="net_pct">Net%OI</option></select></div></div>
   <div class="chart-container"><canvas id="ixCmpChart"></canvas></div>
-  <div class="zoom-bar"><label>&#x1F50E; Zoom:</label><input type="range" class="zoom-slider" id="ixz_cmp" min="5" max="100" value="100" oninput="ixZoom('cmp',this.value)"><span class="zoom-lbl" id="ixzl_cmp">All data</span><button class="zoom-rst" onclick="ixZoom('cmp',100)">&#x21BA; Reset</button></div>
+  <div class="zoom-bar"><label>Zoom:</label><input type="range" class="zoom-slider" id="ixz_cmp" min="5" max="100" value="100" oninput="ixZoom('cmp',this.value)"><span class="zoom-lbl" id="ixzl_cmp">All data</span><button class="zoom-rst" onclick="ixZoom('cmp',100)">&#x21BA; Reset</button></div>
 </div>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x1F465; Trader Count</div><div class="chart-controls"><label>Metric:</label><select id="ixTrdMet" onchange="ixDrawTrd()"><option value="long">Long</option><option value="short">Short</option><option value="both" selected>Both</option></select></div></div>
+  <div class="chart-header"><div class="chart-title">Trader Count</div><div class="chart-controls"><label>Metric:</label><select id="ixTrdMet" onchange="ixDrawTrd()"><option value="long">Long</option><option value="short">Short</option><option value="both" selected>Both</option></select></div></div>
   <div class="chart-container"><canvas id="ixTrdChart"></canvas></div>
-  <div class="zoom-bar"><label>&#x1F50E; Zoom:</label><input type="range" class="zoom-slider" id="ixz_trd" min="5" max="100" value="100" oninput="ixZoom('trd',this.value)"><span class="zoom-lbl" id="ixzl_trd">All data</span><button class="zoom-rst" onclick="ixZoom('trd',100)">&#x21BA; Reset</button></div>
+  <div class="zoom-bar"><label>Zoom:</label><input type="range" class="zoom-slider" id="ixz_trd" min="5" max="100" value="100" oninput="ixZoom('trd',this.value)"><span class="zoom-lbl" id="ixzl_trd">All data</span><button class="zoom-rst" onclick="ixZoom('trd',100)">&#x21BA; Reset</button></div>
 </div>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x1F4D0; Position Size</div><div class="chart-controls"><label>Metric:</label><select id="ixSzMet" onchange="ixDrawSz()"><option value="per_trader_long">Long/Trader</option><option value="per_trader_long_usd">Long/Trader ($)</option></select></div></div>
+  <div class="chart-header"><div class="chart-title">Position Size</div><div class="chart-controls"><label>Metric:</label><select id="ixSzMet" onchange="ixDrawSz()"><option value="per_trader_long">Long/Trader</option><option value="per_trader_long_usd">Long/Trader ($)</option></select></div></div>
   <div class="chart-container"><canvas id="ixSzChart"></canvas></div>
-  <div class="zoom-bar"><label>&#x1F50E; Zoom:</label><input type="range" class="zoom-slider" id="ixz_sz" min="5" max="100" value="100" oninput="ixZoom('sz',this.value)"><span class="zoom-lbl" id="ixzl_sz">All data</span><button class="zoom-rst" onclick="ixZoom('sz',100)">&#x21BA; Reset</button></div>
+  <div class="zoom-bar"><label>Zoom:</label><input type="range" class="zoom-slider" id="ixz_sz" min="5" max="100" value="100" oninput="ixZoom('sz',this.value)"><span class="zoom-lbl" id="ixzl_sz">All data</span><button class="zoom-rst" onclick="ixZoom('sz',100)">&#x21BA; Reset</button></div>
 </div>
 
 <div class="chart-section">
-  <div class="chart-header"><div class="chart-title">&#x1F310; Breadth: share of markets where index money rose over 4 weeks</div></div>
+  <div class="chart-header"><div class="chart-title">Breadth: share of markets where index money rose over 4 weeks</div></div>
   <div class="chart-container" style="height:260px;"><canvas id="ixBreadth"></canvas></div>
 </div>
 </div>

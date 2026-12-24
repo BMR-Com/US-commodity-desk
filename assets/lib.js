@@ -13,13 +13,31 @@ async function getCSV(u) {
   return cache[u];
 }
 const charts = {};
+// one look for every chart on the desk; runs once Chart.js is in
+const ISO = /^(\d{4})-(\d\d)(?:-(\d\d))?/;
+function chartLook() {
+  if (chartLook.done || typeof Chart === 'undefined') return; chartLook.done = true;
+  const d = Chart.defaults, mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  d.font.family = '"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif'; d.font.size = 11; d.color = '#5d685f'; d.borderColor = '#ebe9e0';
+  d.elements.line.borderWidth = 1.8; d.elements.line.borderJoinStyle = 'round'; d.elements.point.hoverRadius = 4; d.elements.bar.borderRadius = 2;
+  Object.assign(d.plugins.legend, { align: 'start' }); const gl = d.plugins.legend.labels.generateLabels;
+  // legend keys: a short line for lines, a block for bars and areas
+  Object.assign(d.plugins.legend.labels, { usePointStyle: true, pointStyleWidth: 16, boxWidth: 14, boxHeight: 7, padding: 12, color: '#3d4841', generateLabels: ch => gl(ch).map(l => { const ds = ch.data.datasets[l.datasetIndex]; if (!ds) return l; const ln = (ds.type || ch.config.type) === 'line' && ds.borderWidth !== 0, first = c => Array.isArray(c) ? c[c.length - 1] : c;
+    return Object.assign(l, ln ? { pointStyle: ds.showLine === false ? 'circle' : 'line', lineWidth: 2.4, strokeStyle: first(ds.borderColor) || l.strokeStyle, fillStyle: first(ds.borderColor) || l.fillStyle } : { pointStyle: 'rectRounded', lineWidth: 0, fillStyle: first(ds.backgroundColor) || l.fillStyle }); }) });
+  Object.assign(d.plugins.tooltip, { backgroundColor: 'rgba(18,35,26,.95)', cornerRadius: 7, padding: 9, titleFont: { weight: '600', size: 11.5 }, boxPadding: 4, usePointStyle: false });
+  // dates on category axes read "12 Dec" or "Dec 25", never 2025-12-12
+  const season = L => Array.isArray(L) && L.length > 1 && L.every(x => { const m = /^(\d{4})[-/](\d\d)$/.exec(x); return m && +m[2] === (+m[1] + 1) % 100; });   // 2010-11 is a season, not November
+  const nice = (l, long) => { const m = ISO.exec(l); if (!m || typeof l !== 'string' || +m[2] < 1 || +m[2] > 12) return l; const M = mo[+m[2] - 1]; return long ? `${m[3] ? +m[3] + ' ' : ''}${M} ${m[1]}` : m[3] && !nice.wide ? `${+m[3]} ${M}` : `${M} ${m[1].slice(2)}`; };
+  d.set('scales.category', { ticks: { callback(v) { const l = this.getLabelForValue(v), L = this.chart.data.labels || [], a = L[0], b = L[L.length - 1]; if (season(L)) return l; nice.wide = typeof a === 'string' && typeof b === 'string' && ISO.test(a) && ISO.test(b) && Math.abs(new Date(b.slice(0, 10)) - new Date(a.slice(0, 10))) > 300 * 864e5; return nice(l); } } });
+  d.plugins.tooltip.callbacks.title = it => { const t = it.length ? (it[0].label || '') : ''; return ISO.test(t) && !season(it[0].chart.data.labels) ? nice(t, true) : t; };
+}
 const PAL = ['#2f6b3a', '#c0392b', '#2c6fbb', '#d68910', '#7d3c98', '#17a589', '#7f8c8d', '#a04000'];
 function chart(id, cfg) {
-  if (charts[id]) charts[id].destroy();
+  chartLook(); if (charts[id]) charts[id].destroy();
   const base = { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-    plugins: { legend: { labels: { boxWidth: 10, font: { size: 11 } } }, tooltip: { bodyFont: { size: 11 } } },
-    scales: { x: { ticks: { font: { size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { display: false } },
-              y: { ticks: { font: { size: 10 } }, grid: { color: '#eee' } } } };
+    plugins: { legend: { labels: { font: { size: 11.5 } } }, tooltip: { bodyFont: { size: 11.5 } } },
+    scales: { x: { ticks: { font: { size: 11 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 14, maxTicksLimit: 10 }, grid: { display: false } },
+              y: { ticks: { font: { size: 11 }, maxTicksLimit: 7 }, border: { display: false }, grid: { color: '#ebe9e0' } } } };
   cfg.options = deepMerge(base, cfg.options || {});
   charts[id] = new Chart(document.getElementById(id), cfg);
   return charts[id];
@@ -43,7 +61,7 @@ function seasonalDatasets(s, label = '') {
     { label: `${s.cy}`, data: s.by[s.cy], borderColor: '#c0392b', borderWidth: 2.4, pointRadius: 2 },
   ];
 }
-const legendNoMin = { labels: { filter: i => !i.text.startsWith('_'), boxWidth: 10, font: { size: 11 } } };
+const legendNoMin = { labels: { filter: i => !i.text.startsWith('_'), boxWidth: 14, boxHeight: 6, font: { size: 11.5 } } };
 function tabs(root, onShow) {
   $$('nav.tabs button', root).forEach(b => b.onclick = () => {
     $$('nav.tabs button', root).forEach(x => x.classList.toggle('on', x === b));

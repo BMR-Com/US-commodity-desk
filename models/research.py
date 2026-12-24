@@ -369,7 +369,8 @@ def main():
         cost_1pct = 0.75 * sg / math.sqrt(AF) * math.sqrt(0.01) * 1e4
         sr_ts = (bt["tsmom_12m"] or {}).get("sharpe")
         kelly = round(0.5 * (0.5 * sr_ts) / TARGET, 2) if sr_ts and sr_ts > 0 else None
-        car_now = float(h.carry.dropna().iloc[-1]) if h.carry.notna().any() else None
+        hc = h[h.carry.notna()].iloc[-1] if h.carry.notna().any() else None       # the last day both months have a price
+        car_now = float(hc.carry) if hc is not None else None
         car_adj = m.carry_adj.dropna()
         car_adj_now = float(car_adj.iloc[-1]) if len(car_adj) else None
         cm = h.carry[h.carry.index.month == h.index[-1].month].dropna()
@@ -381,7 +382,7 @@ def main():
                     f"{'long' if sign > 0 else 'short'} at {lev:.2f}x for 40% vol (EWMA vol {sg * 100:.0f}%, {nth(sig_pct)} 5-yr percentile).")
         if car_now is not None:
             kind = "storage carry" if sym in STORABLE else "curve slope (the market's forecast of the cash path)"
-            read.append(f"Carry: front {h.c.iloc[-1]} vs {h.n.iloc[-1]} {car_now * 100:+.1f}%/yr {kind}"
+            read.append(f"Carry: front {hc.c} vs {hc.n} {car_now * 100:+.1f}%/yr {kind}"
                         + (f", {nth(car_pct)} percentile for this calendar month" if car_pct is not None else "")
                         + (f"; seasonal-adjusted {car_adj_now * 100:+.1f}%" if car_adj_now is not None and sym in STORABLE else "") + ".")
         if n_rank:
@@ -395,7 +396,7 @@ def main():
         if inv_:
             read.append(inv_["read"])
         out[sym] = {"sym": sym, "name": name, "group": sp["group"], "unit": sp["unit"], "date": str(h.index[-1].date()),
-                    "held": h.c.iloc[-1], "next": h.n.iloc[-1], "price": price,
+                    "held": h.c.iloc[-1], "next": (hc.n if hc is not None else None), "price": price,
                     "trend": {"r12": r12, "r6": r6, "r3": r3, "r1": r1, "sign": sign, "lev": round(lev, 2) if lev else None,
                               "ewma_vol": round(sg * 100, 1), "vol_pct5y": sig_pct, "id": round(id_, 2) if id_ is not None else None},
                     "vr": vr, "carry": {"now": car_now, "pct_month": car_pct, "adj": car_adj_now, "storable": sym in STORABLE,

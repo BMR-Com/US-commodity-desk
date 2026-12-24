@@ -15,6 +15,7 @@ CON = ROOT / "data" / "contracts"
 OUT = ROOT / "data" / "grains" / "derived" / "rv.json"
 CODES = "FGHJKMNQUVXZ"
 MN = dict(zip(CODES, ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]))
+SINCE = {"KC": pd.Timestamp("2019-06-01")}   # coffee spreads before the May 2019 grading rules are not comparable
 SYMS = {"ZC": "Corn", "ZS": "Soybeans", "ZM": "Soybean meal", "ZL": "Soybean oil", "ZW": "Chicago wheat", "KE": "KC HRW wheat", "CT": "Cotton",
         "HE": "Lean hogs", "LE": "Live cattle", "GF": "Feeder cattle",
         "NG": "Natural gas", "CL": "WTI crude oil", "HO": "ULSD (heating oil)", "RB": "RBOB gasoline",
@@ -153,7 +154,7 @@ def spreads(sym, px, today, r):
         hist, hist_pf = [], []
         for k in range(1, 16):
             ca, cb = f"{sym}{a[len(sym)]}{ya - k}", f"{sym}{b[len(sym)]}{yb - k}"
-            if ca not in px or cb not in px:
+            if ca not in px or cb not in px or ltd(sym, ca) < SINCE.get(sym, pd.Timestamp("1900-01-01")):
                 continue
             d = ltd(sym, ca) - pd.Timedelta(days=dte)
             s = (px[ca] - px[cb]).dropna()

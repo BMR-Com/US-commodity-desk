@@ -4,7 +4,7 @@ series = 'cont' or the contract code (e.g. ZCZ2026).
 
 Source: Yahoo Finance first (free; CBOT/CME ~10 min delayed, ICE US ~30 min), e.g. ZC=F for the front month and
 ZCZ26.CBT for a contract; TradingView (tvdatafeed, no login, also free and ~10 min delayed) only as a fallback
-for a series Yahoo does not return. Yahoo's last bar during the session is the latest trade, not a settlement.
+for a series Yahoo does not return. During the day session Yahoo's last bar is the latest trade, not a settlement; evening and overnight bars are left out (settled()).
 """
 import sys, time
 from pathlib import Path
@@ -111,6 +111,39 @@ def archive(sym, out):
     a.to_csv(p, index=False)
 
 
+def settled(d, old):
+    """From 6 pm New York Yahoo serves the evening session (cotton trades from 9 pm) under today's or tomorrow's date and drops the day
+    that has just settled, or keeps that day with a volume of zero. Keep the settled bar stored earlier in the day, and leave overnight
+    bars out until 8 am. A day's bar counts as whole when its range is at least half the usual one."""
+    now = pd.Timestamp.now(tz="America/New_York"); today = now.date()
+    d = d[[x.weekday() < 5 for x in pd.to_datetime(d.index)]].copy()
+    if old is not None and len(old):         # a zero volume from Yahoo never replaces a volume already stored
+        v = old.volume.reindex(d.index); m = (d.volume.fillna(0) == 0) & (v.fillna(0) > 0)
+        d.loc[m, "volume"] = v[m]
+    if now.hour < 8:
+        return d[[x < today for x in d.index]]
+    if now.hour >= 18:
+        d = d[[x <= today for x in d.index]]
+        past = d[[x != today for x in d.index]]; usual = float((past.high - past.low).tail(10).median() or 0)
+        n = d.loc[today] if today in d.index else None
+        o = old.loc[today] if old is not None and today in old.index else None
+        size = lambda b: float(b.high - b.low)
+        if o is not None and (n is None or size(o) >= size(n) or float(o.volume or 0) >= float(n.volume or 0)):
+            d = pd.concat([past, old[old.index == today].tail(1)[past.columns]])
+        elif n is not None and o is None and size(n) < 0.5 * usual:
+            d = past
+    return d
+
+
+def stored(sym):
+    """bars already in the archive, by series"""
+    p = ARCHIVE / f"{sym}.csv"
+    if not p.exists():
+        return {}
+    a = pd.read_csv(p); a = a[a.date >= str((pd.Timestamp.now() - pd.Timedelta(days=12)).date())]
+    return {s: g.assign(date=pd.to_datetime(g.date).dt.date).set_index("date")[["open", "high", "low", "close", "volume"]] for s, g in a.groupby("series")}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tv = None
@@ -118,7 +151,7 @@ def main():
     src = {"yahoo": 0, "tradingview": 0}
     for sym in (sys.argv[1:] or SPEC):
         ex, root, months, _ = SPEC[sym]
-        frames = []
+        frames, old = [], stored(sym)
         for series, symbol, n in [("cont", f"{root}1!", 2700)] + [(c, c, 800) for c in active(sym, today)]:
             # range=max makes Yahoo return weekly bars for some contracts; 2y (contracts) / 10y (front) stay daily
             d = yahoo(yahoo_symbol(series, root, ex), "10y" if series == "cont" else "2y") if ex in Y_SUFFIX else None
@@ -126,6 +159,7 @@ def main():
             daily = d is not None and len(d) >= 20 and pd.Series(pd.to_datetime(d.index)).diff().dt.days.tail(60).median() <= 3
             if daily:
                 src["yahoo"] += 1
+                d = settled(d, old.get(series))
             else:
                 if tv is None:
                     from tvDatafeed import TvDatafeed, Interval  # noqa: F401  (fallback only)

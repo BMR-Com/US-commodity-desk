@@ -20,6 +20,10 @@ try:
     from summary import technical, flows  # same rule-based reads the Summary tab uses
 except Exception:  # keep the overview alive even if summary.py cannot be imported
     technical = flows = None
+try:
+    import insight as INS                       # models/insight.py: this desk's market factors, scored and written out
+except Exception:
+    INS = None
 
 SOFTS = (D / "sugar").exists() and (ROOT / "sugar.html").exists()
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -28,12 +32,12 @@ if SOFTS:
     GROUPS = [("Softs", [("cotton", "CT", "Cotton"), ("sugar", "SB", "Sugar No. 11"), ("coffee", "KC", "Coffee C"), ("cocoa", "CC", "Cocoa")])]
 else:
     GROUPS = [("Grains & oilseeds", [("corn", "ZC", "Corn"), ("soybeans", "ZS", "Soybeans"), ("meal", "ZM", "Soybean meal"), ("oil", "ZL", "Soybean oil"),
-                                     ("wheat", "ZW", "Chicago SRW wheat"), ("kc", "KE", "KC HRW wheat")]),
+                                     ("wheat", "ZW", "Chicago wheat"), ("kc", "KE", "Kansas wheat")]),
               ("Cotton", [("cotton", "CT", "Cotton")]),
               ("Livestock", [("hogs", "HE", "Lean hogs"), ("cattle", "LE", "Live cattle"), ("feeders", "GF", "Feeder cattle")]),
               ("Dairy", [("class3", "DC", "Class III milk"), ("class4", "GDK", "Class IV milk")]),
-              ("Vegetable oils", [("palm", "FCPO", "Palm oil (Bursa)")]),
-              ("Energy", [("natgas", "NG", "Natural gas"), ("crude", "CL", "WTI crude"), ("ulsd", "HO", "ULSD (heating oil)"), ("rbob", "RB", "RBOB gasoline")]),
+              ("Vegetable oils", [("palm", "FCPO", "Palm oil")]),
+              ("Energy", [("natgas", "NG", "Natural gas"), ("crude", "CL", "WTI crude"), ("ulsd", "HO", "ULSD"), ("rbob", "RB", "Gasoline")]),
               ("Metals", [("gold", "GC", "Gold"), ("silver", "SI", "Silver"), ("copper", "HG", "Copper"), ("aluminum", "ALI", "Aluminum"),
                           ("platinum", "PL", "Platinum"), ("palladium", "PA", "Palladium")])]
 NEWS_TAG = {"corn": "corn", "soybeans": "soybeans", "meal": "meal", "oil": "oil", "wheat": "wheat", "kc": "wheat", "cotton": "cotton", "hogs": "hogs",
@@ -268,9 +272,9 @@ def live_alerts(sym, T, C):
         if side == "up" and px > lvl:
             al.append({"kind": "break", "side": "up", "text": f"{'Broke' if prev <= lvl else 'Holding'} above {name} {lvl:,.{dp}f}", "new": prev <= lvl})
     for i, v in enumerate(L.get("support") or []):
-        chk(f"S{i + 1}", v, "dn")
+        chk("support at", v, "dn")
     for i, v in enumerate(L.get("resistance") or []):
-        chk(f"R{i + 1}", v, "up")
+        chk("resistance at", v, "up")
     chk("the 52-wk low", L.get("lo52"), "dn")
     chk("the 52-wk high", L.get("hi52"), "up")
     tr = (C or {}).get("triggers") or {}
@@ -383,46 +387,6 @@ def palm_fund():
     return sc, txt, fit
 
 
-def sugar_fund():
-    s = J("sugar/signals.json") or {}
-    n = s.get("now") or {}
-    z = J("sugar/czapp_digest.json") or {}
-    bits, sc = [], 0.0
-    if n.get("parity_premium") is not None:
-        p = n["parity_premium"]
-        bits.append(f"Raw sugar is {abs(p):.2f}¢/lb {'above' if p > 0 else 'below'} hydrous-ethanol parity in Brazil, so mills {'favour sugar in the mix (more supply)' if p > 0 else 'lean to ethanol (less sugar)'}.")
-        sc += clip(-p / 4) * 0.6
-    if n.get("brl_t") is not None:
-        bits.append(f"Sugar in BRL at R${n['brl_t']:,.0f}/t ({ordn(n['brl_t_pctile_5y'])} pct of 5 yrs).")
-    th = z.get("themes") or []
-    if th:
-        bits.append(th[0])
-    return (clip(sc) if bits else None), " ".join(bits) or None, None
-
-
-def coffee_fund():
-    bits, sc = [], 0.0
-    try:
-        rows = list(csv.DictReader(open(D / "coffee/ice_certs.csv")))
-        cert = {}
-        for r in rows:
-            if r["section"] == "certified":
-                cert[r["date"]] = cert.get(r["date"], 0) + float(r["bags"] or 0)
-        ds = sorted(cert)
-        if len(ds) > 25:
-            now, m1 = cert[ds[-1]], cert[ds[-22]]
-            ch = 100 * (now / m1 - 1) if m1 else None
-            bits.append(f"ICE certified arabica {now / 1000:,.0f}k bags ({sgn(ch, 0, '%')} over ~1 month)" + (", building" if ch and ch > 3 else ", drawing" if ch and ch < -3 else "") + ".")
-            if ch is not None:
-                sc += clip(-ch / 20) * 0.5
-    except Exception:
-        pass
-    c = J("coffee/cecafe.json") or {}
-    if c.get("mtd"):
-        bits.append(f"Brazil export registrations {c['month']} month-to-date {c['mtd']['total'] / 1e6:.2f}m bags (Cecafé, to {c.get('asof')}; prior month {c.get('prev_month_total', {}).get('total', 0) / 1e6:.2f}m).")
-    return (clip(sc) if bits else None), " ".join(bits) or None, None
-
-
 def metals_fund(key):
     m = ((J("metals/metals.json") or {}).get("metals") or {}).get(key)
     if not m or m.get("error"):
@@ -437,6 +401,56 @@ def metals_fund(key):
     return (clip(m["score"] * 1.5) if m.get("score") is not None else None), txt, fit
 
 
+# ───────── price map: the levels that matter around today's price ─────────
+FAIR_NAME = {"ZC": "Fair on USDA stocks", "ZS": "Fair on USDA stocks", "ZW": "Fair on USDA stocks", "KE": "Fair on USDA stocks", "NG": "Fair on storage", "GC": "Fair on yields, dollar", "FCPO": "Fair on stocks"}
+
+
+def softs_anchors():
+    """cotton's levels come from the softs desk, which keeps the cotton models"""
+    try:
+        import urllib.request
+        with urllib.request.urlopen(INS.SOFTS_RAW.replace("insight/insight.json", "overview/overview.json"), timeout=25) as r:
+            return next(m for m in json.load(r)["markets"] if m["sym"] == "CT")["anchors"]
+    except Exception as e:
+        print("  cotton levels from the softs desk not read:", type(e).__name__)
+        return None
+
+
+def anchors(sym, T, fair):
+    """[{name, px, kind}] kind: fund (fundamental), flow (fund triggers), tech"""
+    if sym == "CT":
+        A = softs_anchors()
+        if A:
+            return A
+    A = []
+    add = lambda name, px, kind: A.append({"name": name, "px": round(float(px), 4), "kind": kind}) if px is not None else None
+    if sym in FAIR_NAME and fair and fair.get("value") is not None:
+        add(FAIR_NAME[sym], fair["value"], "fund")
+    if sym == "HE":
+        add("CME hog index", ((J("livestock/derived/hogs.json") or {}).get("curve") or {}).get("index"), "fund")
+    if sym in ("LE", "GF"):
+        add("Cash cattle" if sym == "LE" else "CME feeder index", ((J("livestock/derived/cattle.json") or {}).get("curve_" + sym.lower()) or {}).get("cash"), "fund")
+    try:                                         # where a tested settlement rule expects the front-page contract to end
+        c = (T or {}).get("contract", "").replace(" futures", "").split()
+        r = next((r for r in INS.rules(sym) if r.get("estimate") is not None and len(c) == 2 and r["contract"].endswith(f"{c[0]} 20{c[1]}")), None) if INS else None
+        add("Rule's estimate", r and r["estimate"], "fund")
+    except Exception:
+        traceback.print_exc()
+    c = ((J(f"cot_desk/{COT_SYM.get(sym, sym)}.json") or {}).get("cta") or {}) if sym not in COT_SYM else {}
+    for t in c.get("triggers") or []:
+        if t.get("k") == "s200":
+            add("200-day average", t.get("lvl"), "tech")
+        if t.get("k") == "d55":
+            add("55-day high", t.get("up"), "tech"); add("55-day low", t.get("dn"), "tech")
+    for k, nm in (("up", "Funds buy above"), ("dn", "Funds sell below")):
+        x = (c.get("next") or {}).get(k)
+        if x and x.get("name") != "200-day average" and c.get("r2", 0) >= 0.3:
+            add(nm, x["lvl"], "flow")
+    if T:
+        add("Support", (T["levels"].get("support") or [None])[0], "tech"); add("Resistance", (T["levels"].get("resistance") or [None])[0], "tech")
+    return A
+
+
 def fundamental(key, sym, T):
     n = NOTES.get(key) or {}
     sm = SUMMARY.get(key)
@@ -447,10 +461,6 @@ def fundamental(key, sym, T):
         score, txt, fair = palm_fund()
     elif key in ("gold", "silver", "copper", "aluminum", "platinum", "palladium"):
         score, txt, fair = metals_fund(key)
-    elif key == "sugar":
-        score, txt, fair = sugar_fund()
-    elif key == "coffee":
-        score, txt, fair = coffee_fund()
     elif sm:
         score = (sm.get("scores") or {}).get("fundamental")
         txt = sentences(sm["paras"].get("fundamental"), 3)
@@ -461,17 +471,21 @@ def fundamental(key, sym, T):
             txt = " ".join(i["t"] for i in ob["items"] if i["h"] in ("Crop", "Exports", "Balance sheet"))
     elif key in ("corn", "soybeans", "meal", "oil", "wheat", "kc") and T:
         fair = grains_fair(key, {"kc": "wheat"}.get(key, key), T)
-    # the daily research reading adds an own-words read; for markets without a model it is the fundamental read
-    if n.get("fundamental"):
-        txt = (txt + " " if txt else "") + ("Auto read (GitHub backup, no analyst): " if n.get("by") == "bot" else "Desk read: ") + n["fundamental"]
-        if score is None and n.get("fund_score") is not None:
-            score = clip(float(n["fund_score"]))
-        elif n.get("fund_score") is not None:
-            score = clip(0.7 * score + 0.3 * float(n["fund_score"]))
-    if fair and score is not None and fair.get("score") is not None:
-        score = clip(0.7 * score + 0.3 * fair["score"])
-    elif fair and score is None:
-        score = fair.get("score")
+    # the desk's own factors (models/insight.py) give the score and the text; they already hold the fair-value gap where one is used
+    X = []
+    try:
+        X = INS.fund_factors(sym) if INS else []
+    except Exception:
+        traceback.print_exc()
+    if X:
+        score, txt = INS.fund_score(X), INS.fund_text(X)
+    elif fair and fair.get("score") is not None:
+        score = fair["score"] if score is None else clip(0.7 * score + 0.3 * fair["score"])
+    # an analyst's read is added when there is one; the automatic backup only counts headline words, so it says nothing about value
+    if n.get("fundamental") and n.get("by") != "bot":
+        txt = (txt + " " if txt else "") + n["fundamental"]
+        if n.get("fund_score") is not None:
+            score = clip(float(n["fund_score"])) if score is None else clip(0.7 * score + 0.3 * float(n["fund_score"]))
     return {"score": None if score is None else round(score, 2), "text": txt or "No fundamental model for this market yet."}, fair
 
 
@@ -497,7 +511,7 @@ def build(key, sym, name, group):
             "parts": parts, "price": T and {k: T[k] for k in ("contract", "last", "unit", "dp", "chg_1w", "chg_1m")},
             "fundamental": F, "fair": fair, "events": ev, "headlines": events(key), "notes_date": n.get("date"), "notes_by": n.get("by") or "claude",
             "technical": T and {"text": T["text"], "score": T["score"]}, "levels": T and T["levels"],
-            "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts,
+            "anchors": anchors(sym, T, fair), "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts,
             "optsig": (lambda o: o and {"lean": o["idea"]["lean"], "structure": o["idea"]["structure"], "asof": o["asof"], "signals": [a["text"].split(":")[0] for a in o["active"]]})(OPTSIG.get(sym))}
 
 

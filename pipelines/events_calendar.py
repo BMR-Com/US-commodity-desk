@@ -113,6 +113,11 @@ def rules(start, end):
         if start <= d <= end:
             ev.append({"date": str(d.date()), "time": "11:00 AM CT", "event": "EIA Short-Term Energy Outlook (date estimated)", "cat": "Energy", "markets": ["CL", "NG", "HO", "RB"],
                        "importance": 2, "estimated": True, "link": "https://www.eia.gov/outlooks/steo/"})
+        d = m + pd.Timedelta(days=9)   # MPOB: the 10th, or the next working day
+        while d.weekday() > 4:
+            d += pd.Timedelta(days=1)
+        if start <= d <= end:
+            ev.append({"date": str(d.date()), "time": "", "event": "MPOB Malaysian palm oil stocks, output and exports (date estimated)", "cat": "Palm", "markets": ["FCPO", "ZL"], "importance": 3, "estimated": True, "link": "https://bepi.mpob.gov.my/"})
         for day, what in [(11, "OPEC Monthly Oil Market Report (date estimated)"), (13, "IEA Oil Market Report (date estimated)")]:
             d = m + pd.Timedelta(days=day - 1)
             while not bday(d):

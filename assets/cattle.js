@@ -1,10 +1,10 @@
 // Live & feeder cattle section.
 const Cattle = (() => {
   const L = 'data/livestock/derived/';
-  let built = false, tab = 'c-primer', C, F, BIAS, CS;
+  let built = false, tab = 'c-outlook', C, F, BIAS, CS;
   function shell() {
-    $('#cattle').innerHTML = `<nav class="tabs" id="cTabs"><button data-t="c-primer" class="on">1 · Primer</button><button data-t="c-geo">Where it's produced, trade &amp; weather</button><button data-t="c-sd">2 · Supply &amp; demand</button>
-      <button data-t="c-flows">3 · Futures, options &amp; COT</button><button data-t="c-outlook">4 · Outlook</button><button data-t="c-seas">5 · Seasonality &amp; technicals</button></nav><main><div id="cBody"></div></main>`;
+    $('#cattle').innerHTML = `<nav class="tabs" id="cTabs"><button data-t="c-primer">1 · Primer</button><button data-t="c-geo">Where it's produced, trade &amp; weather</button><button data-t="c-sd">2 · Supply &amp; demand</button>
+      <button data-t="c-flows">3 · Futures, options &amp; COT</button><button data-t="c-outlook" class="on">4 · Outlook</button><button data-t="c-seas">5 · Seasonality &amp; technicals</button><button data-t="c-rv">Spreads and vol</button></nav><main><div id="cBody"></div></main>`;
     $$('#cTabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; $$('#cTabs button').forEach(x => x.classList.toggle('on', x === b)); render(); });
   }
   async function show() {
@@ -12,7 +12,11 @@ const Cattle = (() => {
     const h = location.hash.slice(1); if (/^c-/.test(h)) { tab = h; $$('#cTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab)); }
     render();
   }
-  function render() { history.replaceState(null, '', '#' + tab); ({ 'c-primer': primer, 'c-geo': () => Geo.mount($('#cBody'), 'beef'), 'c-sd': sd, 'c-flows': flows, 'c-outlook': outlook, 'c-seas': () => MktStudy.mount($('#cBody'), ['LE', 'GF']) })[tab](); }
+  function render() { history.replaceState(null, '', '#' + tab); ({ 'c-primer': primer, 'c-geo': () => Geo.mount($('#cBody'), 'beef'), 'c-sd': sd, 'c-flows': flows, 'c-outlook': outlook, 'c-seas': () => MktStudy.mount($('#cBody'), ['LE', 'GF']), 'c-rv': rv }[tab] || outlook)();
+  }
+  function rv() {
+    $('#cBody').innerHTML = '<div class="ctl" id="cRvPk" style="margin-bottom:12px"></div><div id="cRv"></div>';
+    const go = k => { $('#cRvPk').innerHTML = [['LE', 'Live cattle'], ['GF', 'Feeder cattle']].map(([s, n]) => `<button class="chip${s === k ? ' on' : ''}" data-k="${s}">${n}</button>`).join(' '); $$('#cRvPk button').forEach(b => b.onclick = () => go(b.dataset.k)); RVView.mount($('#cRv'), k); }; go('LE'); }
   const body = h => { $('#cBody').innerHTML = h; };
 
   function primer() {
@@ -84,13 +88,14 @@ const Cattle = (() => {
     Lr.push(`<b>Cattle on feed:</b> ${yo('on_feed')}, ${yo('placements')}, ${yo('marketings')}.`);
     if (b && b.h20) Lr.push(`<b>Structural edge (tested):</b> live cattle futures have finished ${sgn(b.h20.mean_pct, 1, '%')} above their 20-day-out price and ${sgn(b.h60.mean_pct, 1, '%')} above their 60-day-out price on average since 2010 (${Math.round(100 * b.h60.up_share)}% of contracts), robust across 2010–17 and 2018–26. Feeder cattle show no comparable bias (${g?.h60 ? sgn(g.h60.mean_pct, 1, '%') : '–'} from 60 days).`);
     const x = F?.cot?.LE?.summary; if (x) Lr.push(`<b>Positioning (secondary):</b> managed money ${x.mm_net >= 0 ? 'long' : 'short'} ${fmt(Math.abs(x.mm_net), 0)} (${fmt(x.mm_net_percentile_3y, 0)} pctl 3y); producer/merchant ${sgn(x.pm_net, 0)}.`);
-    body(`<div id="cOb" style="margin-bottom:12px"></div><div id="cOb2" style="margin-bottom:12px"></div><div id="cattlePlaybook" data-playbook="data/livestock/derived/playbook_cattle.json" style="margin-bottom:12px"></div><div id="cTech" style="margin-bottom:12px"></div><div class="grid g2"><div class="card"><h2>Cattle desk readout</h2><ul class="read">${Lr.map(v => `<li>${v}</li>`).join('')}</ul><p class="note">What the numbers say, not a trade recommendation.</p></div>
-      <div class="card"><h2>What has been tested</h2><div class="tbl"><table><tr><th>Contract</th><th>From 20 bdays</th><th>From 60</th><th>From 120</th></tr>
+    const more = key => ['The numbers item by item, and what the models have been tested to do', box => {
+      box.innerHTML = `<ul class="read">${Lr.map(v => `<li>${v}</li>`).join('')}</ul><div id="cOb"></div><h3>Tests</h3><div class="tbl"><table><tr><th>Contract</th><th>From 20 bdays</th><th>From 60</th><th>From 120</th></tr>
         ${[['Live cattle', b], ['Feeder cattle', g]].map(([n, v]) => v && v.h20 ? `<tr><td>${n} (${v.n_contracts})</td>${['h20', 'h60', 'h120'].map(h => `<td>${sgn(v[h].mean_pct, 2, '%')} · ${Math.round(100 * v[h].up_share)}% up</td>`).join('')}</tr>` : '').join('')}</table></div>
-        <p class="note">Futures vs their own final price for every expired contract since 2010. The live cattle premium held in both halves of the sample (quarter-clustered t 2.3–3.2), but it coincides with a long cattle-cycle bull market, so treat it as a risk premium that can vanish in a herd-liquidation bear phase. </p>${CS ? `<h3>Placements → marketings pipeline</h3><p>Forecasting monthly fed-cattle marketings from placements by weight with fixed days on feed: mean abs error ${CS.test.mape_pipeline}% vs ${CS.test.mape_naive}% for the trailing marketings trend; the pipeline wins only ${Math.round(100 * CS.test.pipeline_beats_naive)}% of months (n=${CS.test.n}). Days on feed vary too much with feed costs, heifer share and weather for a fixed-lag pipeline; it is shown for context only. Implied y/y marketings from placements already reported: ${CS.forward.map(f => `${f.month} ${sgn(f.yoy_pct, 1, '%')}`).join(', ')}.</p>` : ''}</div></div>`);
-    OutlookBrief.mount($('#cOb'), 'cattle'); OutlookBrief.mount($('#cOb2'), 'feeders'); Playbook.mount($('#cattlePlaybook')); Tech.mount($('#cTech'), ['LE', 'GF']);
-    $('#cBody').insertAdjacentHTML('beforeend', '<div id="cSzUp" style="margin-top:12px"></div>');
-    MktStudy.upcoming($('#cSzUp'), ['LE', 'GF'], () => $('#cTabs button[data-t="c-seas"]').click());
+        <p class="note">Futures vs their own final price for every expired contract since 2010. The live cattle premium held in both halves of the sample (quarter-clustered t 2.3–3.2), but it coincides with a long cattle-cycle bull market, so treat it as a risk premium that can vanish in a herd-liquidation bear phase. </p>${CS ? `<h3>Placements → marketings pipeline</h3><p>Forecasting monthly fed-cattle marketings from placements by weight with fixed days on feed: mean abs error ${CS.test.mape_pipeline}% vs ${CS.test.mape_naive}% for the trailing marketings trend; the pipeline wins only ${Math.round(100 * CS.test.pipeline_beats_naive)}% of months (n=${CS.test.n}). Days on feed vary too much with feed costs, heifer share and weather for a fixed-lag pipeline; it is shown for context only. Implied y/y marketings from placements already reported: ${CS.forward.map(f => `${f.month} ${sgn(f.yoy_pct, 1, '%')}`).join(', ')}.</p>` : ''}`;
+      OutlookBrief.mount($('#cOb'), key); }];
+    body('<div id="cPages"></div><div class="stack" style="margin-top:12px"><div id="cattlePlaybook" data-playbook="data/livestock/derived/playbook_cattle.json"></div></div>');
+    Overview.pages($('#cPages'), [{ sym: 'LE', label: 'Live cattle', tech: ['LE'], tags: ['cattle'], more: more('cattle') }, { sym: 'GF', label: 'Feeder cattle', tech: ['GF'], tags: ['cattle'], more: more('feeders') }]);
+    Playbook.brief($('#cattlePlaybook'), ['LE', 'GF']);
   }
   return { show };
 })();

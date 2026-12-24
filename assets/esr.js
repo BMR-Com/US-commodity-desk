@@ -15,12 +15,12 @@ const ESR = (() => {
   function q(v){if(v==null||isNaN(v))return '–';return (+v).toLocaleString(undefined,{minimumFractionDigits:Math.abs(v)>=100?0:1,maximumFractionDigits:Math.abs(v)>=100?0:1});}
   // cell shading vs last year: green above, red below, deeper with the size of the gap (full at ±50%)
   function shade(a,b){if(a==null||b==null||isNaN(a)||isNaN(b)||(Math.abs(b)<1e-9&&Math.abs(a)<1e-9))return '';var r=Math.abs(b)<1e-9?1:(a-b)/Math.abs(b);if(Math.abs(r)<0.02)return '';
-    var t=Math.min(1,Math.abs(r)/0.5),al=(0.12+0.5*t).toFixed(2);return ' style="background:'+(r>0?'rgba(34,139,84,'+al+')':'rgba(214,40,40,'+al+')')+(t>0.75?';color:#fff':'')+'"';}
+    var t=Math.min(1,Math.abs(r)/0.5),al=(0.07+0.2*t).toFixed(2);return ' style="background:'+(r>0?'rgba(24,122,71,'+al+')':'rgba(181,56,44,'+al+')')+'"';}
   function pc(v,d){return v==null||isNaN(v)?'–':(v*100).toFixed(d==null?0:d)+'%';}
   function rel(a,b){if(a==null||b==null)return '<span class="mut">–</span>';if(b<=0){var dd=a-b;return Math.abs(dd)<0.05?'<span class="mut">0</span>':'<span class="'+(dd>0?'up':'dn')+'">'+(dd>0?'+':'')+q(dd)+'</span>';}var r=a/b-1;if(Math.abs(r)<0.005)return '<span class="mut">0%</span>';return '<span class="'+(r>0?'up':'dn')+'">'+(r>0?'+':'')+(r*100).toFixed(0)+'%</span>';}
   function dif(a,b,d){if(a==null||b==null)return '<span class="mut">–</span>';var r=a-b;if(Math.abs(r)<Math.pow(10,-d)/2)return '<span class="mut">0</span>';return '<span class="'+(r>0?'up':'dn')+'">'+(r>0?'+':'')+n(r,d)+'</span>';}
-  function tint(a,b){if(a==null||b==null||!b)return '';var r=(a-b)/Math.abs(b);if(Math.abs(r)<0.02)return '';var t=Math.min(1,Math.abs(r)/0.5),al=(0.10+0.32*t).toFixed(2);
-    return 'background:'+(r>0?'rgba(34,139,84,'+al+')':'rgba(214,40,40,'+al+')')+';border-color:'+(r>0?'rgba(34,139,84,.55)':'rgba(214,40,40,.55)');}
+  function tint(a,b){if(a==null||b==null||!b)return '';var r=(a-b)/Math.abs(b);if(Math.abs(r)<0.02)return '';var t=Math.min(1,Math.abs(r)/0.5),al=(0.05+0.13*t).toFixed(2);
+    return 'background:'+(r>0?'rgba(24,122,71,'+al+')':'rgba(181,56,44,'+al+')')+';border-color:'+(r>0?'rgba(24,122,71,.3)':'rgba(181,56,44,.3)');}
   function kpi(l,v,u,s,st){return '<div class="k" style="'+(st||'')+'"><span>'+l+'</span><b>'+v+'</b><i>'+(u||'')+'</i><small>'+(s||'')+'</small></div>';}
   var METRICS={commit:'Total commitments',accumulatedExports:'Shipped to date',outstandingSales:'Outstanding sales',currentMYNetSales:'Net sales (weekly)',weeklyExports:'Shipments (weekly)',grossNewSales:'Gross new sales (weekly)',nextMYOutstandingSales:'Next-season outstanding',nextMYNetSales:'Next-season net sales (weekly)'};
   var FLOWS={currentMYNetSales:1,weeklyExports:1,grossNewSales:1,nextMYNetSales:1};

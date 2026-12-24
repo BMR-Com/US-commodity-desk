@@ -1,10 +1,10 @@
 // Lean hogs section.
 const Hogs = (() => {
   const L = 'data/livestock/derived/';
-  let built = false, tab = 'h-primer', H, SDH, CV, EX, F, CB, BIAS;
+  let built = false, tab = 'h-outlook', H, SDH, CV, EX, F, CB, BIAS;
   function shell() {
-    $('#hogs').innerHTML = `<nav class="tabs" id="hTabs"><button data-t="h-primer" class="on">1 · Primer</button><button data-t="h-geo">Where it's produced, trade &amp; weather</button><button data-t="h-sd">2 · Supply &amp; demand</button>
-      <button data-t="h-flows">3 · Futures, options &amp; COT</button><button data-t="h-outlook">4 · Outlook</button><button data-t="h-seas">5 · Seasonality &amp; technicals</button></nav><main><div id="hBody"></div></main>`;
+    $('#hogs').innerHTML = `<nav class="tabs" id="hTabs"><button data-t="h-primer">1 · Primer</button><button data-t="h-geo">Where it's produced, trade &amp; weather</button><button data-t="h-sd">2 · Supply &amp; demand</button>
+      <button data-t="h-flows">3 · Futures, options &amp; COT</button><button data-t="h-outlook" class="on">4 · Outlook</button><button data-t="h-seas">5 · Seasonality &amp; technicals</button><button data-t="h-rv">Spreads and vol</button></nav><main><div id="hBody"></div></main>`;
     $$('#hTabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; $$('#hTabs button').forEach(x => x.classList.toggle('on', x === b)); render(); });
   }
   async function show() {
@@ -17,7 +17,7 @@ const Hogs = (() => {
     const h = location.hash.slice(1); if (/^h-/.test(h)) { tab = h; $$('#hTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab)); }
     render();
   }
-  function render() { history.replaceState(null, '', '#' + tab); ({ 'h-primer': primer, 'h-geo': () => Geo.mount($('#hBody'), 'pork'), 'h-sd': sd, 'h-flows': flows, 'h-outlook': outlook, 'h-seas': () => MktStudy.mount($('#hBody'), ['HE']) })[tab](); }
+  function render() { history.replaceState(null, '', '#' + tab); ({ 'h-primer': primer, 'h-geo': () => Geo.mount($('#hBody'), 'pork'), 'h-sd': sd, 'h-flows': flows, 'h-outlook': outlook, 'h-seas': () => MktStudy.mount($('#hBody'), ['HE']), 'h-rv': () => RVView.mount($('#hBody'), 'HE') }[tab] || outlook)(); }
   const body = html => { $('#hBody').innerHTML = html; };
 
   function primer() {
@@ -109,18 +109,15 @@ const Hogs = (() => {
     const t = CV?.tests, e = EX?.tests;
     const row = (n, x) => x ? `<tr><td>${n}</td><td>${fmt(x.mae_model ?? x.mae_model, 2)}</td><td>${fmt(x.mae_futures_post ?? x.mae_futures, 2)}</td><td>${fmt(x.gap_vs_convergence_corr, 2)}</td></tr>` : '';
     const b = BIAS?.HE;
-    body(`<div id="hOb" style="margin-bottom:12px"></div><div id="hogsPlaybook" data-playbook="data/livestock/derived/playbook_hogs.json" style="margin-bottom:12px"></div><div id="hTech" style="margin-bottom:12px"></div><div class="grid g2"><div class="card"><h2>Lean hogs desk readout</h2><ul class="read">${Lr.map(x => `<li>${x}</li>`).join('')}</ul><p class="note">What the numbers say, not a trade recommendation.</p></div>
-      <div class="card"><h2>What the models have been tested to do</h2>
-        <h3>Convergence: forecasting the final Lean Hog Index ($/cwt mean abs error)</h3>
+    Overview.page($('#hBody'), { sym: 'HE', tech: ['HE'], tags: ['hogs'], after: '<div id="hogsPlaybook" data-playbook="data/livestock/derived/playbook_hogs.json"></div>', more: ['The numbers item by item, and what the models have been tested to do', box => {
+      box.innerHTML = `<ul class="read">${Lr.map(x => `<li>${x}</li>`).join('')}</ul><div id="hOb"></div><h3>Convergence: forecasting the final Lean Hog Index ($/cwt mean abs error)</h3>
         <div class="tbl"><table><tr><th>Model (origin)</th><th>Model</th><th>Futures</th><th>Gap→convergence corr</th></tr>
           ${t ? row('Cash + seasonal (after each Hogs and Pigs)', t['cash+seasonal']) + row('+ supply surprise', t['cash+seasonal+supply_delta']) + row('Year-ago + supply + cash', t['supply+cash']) : ''}
           ${e ? row('Daily, last 30 bdays: cash + seasonal', e['cash+seasonal']) + row('Daily: + momentum, margin, slaughter, weights', e['all']) : ''}</table></div>
         <p class="note">Futures beat every fundamental model at every horizon, and the best-fit blend weight on the models is zero: the market prices USDA hog data as it is published. The supply pipeline still forecasts slaughter better than trend (S&amp;D tab), and the index rebuild gives the cash number a day before CME posts it.</p>
-        ${b && b.h20 ? `<h3>Futures vs their own final settlement</h3><p>From 20 business days out ${sgn(b.h20.mean_pct, 2, '%')} (${Math.round(100 * b.h20.up_share)}% up), from 60 ${sgn(b.h60.mean_pct, 2, '%')}: no reliable bias.</p>` : ''}
-      </div></div>`);
-    OutlookBrief.mount($('#hOb'), 'hogs'); Playbook.mount($('#hogsPlaybook')); Tech.mount($('#hTech'), ['HE']);
-    $('#hBody').insertAdjacentHTML('beforeend', '<div id="hSzUp" style="margin-top:12px"></div>');
-    MktStudy.upcoming($('#hSzUp'), ['HE'], () => $('#hTabs button[data-t="h-seas"]').click());
+        ${b && b.h20 ? `<h3>Futures vs their own final settlement</h3><p>From 20 business days out ${sgn(b.h20.mean_pct, 2, '%')} (${Math.round(100 * b.h20.up_share)}% up), from 60 ${sgn(b.h60.mean_pct, 2, '%')}: no reliable bias.</p>` : ''}`;
+      OutlookBrief.mount($('#hOb'), 'hogs'); }] });
+    Playbook.brief($('#hogsPlaybook'), ['HE']);
   }
   return { show };
 })();

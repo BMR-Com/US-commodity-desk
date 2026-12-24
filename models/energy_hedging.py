@@ -39,21 +39,25 @@ def strip(sym, year):
     p = os.path.join(ROOT, 'data', 'contracts', f'{sym}.csv')
     if not os.path.exists(p):
         return None
-    last = {}
+    by = {}
     with open(p, newline='') as f:
         for r in csv.DictReader(f):
             c = r['contract']
-            if c.endswith(str(year)):
-                if c not in last or r['date'] > last[c][0]:
-                    last[c] = (r['date'], num(r['close']))
-    if not last:
+            if c.endswith(str(year)) and num(r['close']) is not None:
+                by.setdefault(c[len(sym)], {})[r['date']] = num(r['close'])
+    if len(by) < 12:
         return None
-    d = max(v[0] for v in last.values())
-    px = [last[f'{sym}{m}{year}'][1] for m in MC if f'{sym}{m}{year}' in last and last[f'{sym}{m}{year}'][0] == d]
-    if len(px) < 12:
+    dates = {}
+    for m, h in by.items():
+        for d in h:
+            dates[d] = dates.get(d, 0) + 1
+    d = max((x for x, n in dates.items() if n >= 9), default=None)      # a month that has expired keeps its last settlement
+    if d is None:
         return None
-    months = {m: last[f'{sym}{m}{year}'][1] for m in MC}
-    return {'year': year, 'date': d, 'avg': round(sum(px) / 12, 3), 'months': months}
+    months = {m: (by[m].get(d) if by[m].get(d) is not None else by[m][max(x for x in by[m] if x <= d)]) for m in MC if any(x <= d for x in by[m])}
+    if len(months) < 12:
+        return None
+    return {'year': year, 'date': d, 'avg': round(sum(months.values()) / 12, 3), 'months': months}
 
 
 def is_price_hedge(inst):

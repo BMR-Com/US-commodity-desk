@@ -400,9 +400,18 @@ def build(sym):
                               "bars": [[i.strftime("%Y-%m-%d"), r.Open, r.High, r.Low, r.Close, int(r.Volume or 0)] for i, r in h.iterrows()],
                               "analysis": analyse(h, "Continuous front month" if s == "cont" else label, u=u, dp=dp)})
     live = [s for s in order if s != "cont" and s in frames]
-    # make the first live contract with real volume the default view
-    vol = {s: frames[s].Volume.tail(10).mean() for s in live}
-    out["default"] = next((s for s in live if vol[s] >= 0.25 * max(vol.values())), live[0] if live else "cont") if live else "cont"
+    # default view: the most active of the four nearest contracts, leaving out one that has to be closed within three days (data/specs/calendar.json);
+    # milk products and palm oil trade thinly, so there it is the first month with real volume
+    vol = {s: frames[s].Volume.tail(5).mean() for s in live}
+    try:
+        cal = json.loads((ROOT / "data/specs/calendar.json").read_text())["markets"][sym]["contracts"]; soon = {f"{sym}{CODES[int(c['month'][5:7]) - 1]}{c['month'][:4]}" for c in cal if c.get("days_to_out") is not None and c["days_to_out"] <= 3}
+    except Exception:
+        soon = set()
+    near = [s for s in live if s not in soon][:4] or live[:4]
+    if sym in ("DC", "GDK", "CSC", "CB", "GNF", "DY", "FCPO"):
+        out["default"] = next((s for s in live if vol[s] >= 0.25 * max(vol.values())), live[0] if live else "cont") if live else "cont"
+    else:
+        out["default"] = max(near, key=lambda s: vol[s]) if near else "cont"
     for a, b in zip(live, live[1:4]):
         j = frames[a].join(frames[b], how="inner", lsuffix="_a", rsuffix="_b")
         if len(j) < 60:

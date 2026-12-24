@@ -55,7 +55,34 @@ const Playbook = (() => {
       ${d.intro ? `<p>${d.intro}</p>` : ''}${accHtml(d.accuracy)}${gridHtml(d.grid)}</div>${d.trades.map(card).join('')}
       <p class="note">Research only, not advice. Results assume fills at settlement for one lot per signal after half a bid-ask per side; these markets are thin, so larger size moves prices. Check live quotes before acting.</p>`;
   }
-  const run = () => document.querySelectorAll('[data-playbook]').forEach(el => el.dataset.mounted || (el.dataset.mounted = 1, mount(el)));
-  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();
-  return { mount };
+  // ---------- one card per rule: live positions, estimate against futures, record (Trade ideas page and Outlook tabs) ----------
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f = (v, d = 2) => v == null || isNaN(v) ? '–' : Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const money = v => v == null ? '–' : `${v < 0 ? '−' : ''}$${f(Math.abs(v), 0)}`, cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+  // a rule counts as tested when it made money in every period: 2012-19, 2020-23 and 2024-26
+  const per = s => ['sharpe_2012_19', 'sharpe_2020_23', 'sharpe_2024_26'].map(k => s[k]).filter(v => v != null);
+  const held = t => t.stats && t.stats.sharpe >= 0.5 && Math.min(...per(t.stats)) > 0 && !/not traded/.test(t.type);
+  const sent = (t, n = 2) => (t || '').split(/(?<=[.!?])\s+(?=[A-Z])/).slice(0, n).join(' ');
+
+  // trend rules hold many months at once: one line per market and side
+  function lines(P) {
+    const G = {}; P.forEach(p => { const m = p.contract.match(/^(.*) (\w{3} \d{4})$/) || [0, p.contract, '']; ((G[m[1] + '|' + p.side] ||= []).push(m[2])); });
+    return `<ul class="read">${Object.entries(G).map(([k, a]) => { const [n, s] = k.split('|'); return `<li><b class="${s === 'long' ? 'up' : 'dn'}">${cap(s)}</b> ${esc(n)}: ${esc(a.length > 2 ? `${a[0]} to ${a[a.length - 1]}` : a.join(' and '))}</li>`; }).join('')}</ul>`;
+  }
+  function rule(t, since, only) {
+    const s = t.stats, P = only ? t.positions.filter(p => only.includes(p.sym)) : t.positions, est = P.filter(p => p.estimate != null), mx = Math.max(...est.map(p => Math.abs(100 * (p.estimate / p.futures - 1))), 1), dp = u => u === '$/lb' ? 3 : 2;
+    return `<div class="card"><h2>${esc(t.name)} <span class="note">${P.length ? `${P.length} live` : 'no position now'}</span></h2><p>${esc(sent(t.thesis))}</p>
+      ${est.length ? `<div class="tbl"><table class="plain"><thead><tr><th class="l">Position</th><th>Futures</th><th>Estimate</th><th class="l">Gap</th><th>Edge a lot</th><th class="l">Settles</th></tr></thead><tbody>${est.map(p => { const g = 100 * (p.estimate / p.futures - 1), w = 50 * Math.abs(g) / mx;
+        return `<tr><td class="l"><b class="${p.side === 'long' ? 'up' : 'dn'}">${cap(p.side)}</b> ${esc(p.contract)}</td><td>${f(p.futures, dp(p.unit))}</td><td>${f(p.estimate, dp(p.unit))}</td><td class="l"><span class="gap"><b><u class="${g < 0 ? 'd' : ''}" style="${g >= 0 ? 'left:50%' : 'right:50%'};width:${w.toFixed(0)}%"></u></b> ${g > 0 ? '+' : '−'}${f(Math.abs(g), 1)}%</span></td><td>${money(p.edge_usd)}</td><td class="l">${esc((p.settles || '').replace(/\s*\(.*$/, ''))}</td></tr>`; }).join('')}</tbody></table></div>` : P.length ? lines(P) : ''}
+      <p><b>Record.</b> Right ${f(s.hit, 0)}% of ${f(s.trades, 0)} trades since ${esc((since || '').slice(0, 4))}; average win ${money(s.avg_win_usd)}, average loss ${money(Math.abs(s.avg_loss_usd))}. Worst drawdown ${money(Math.abs(s.maxdd_usd))}. Sharpe ${f(s.sharpe, 1)} after costs.</p>
+      <details><summary>Entry, exit and risk</summary><p><b>Entry.</b> ${esc(t.entry)}</p><p><b>Exit.</b> ${esc(t.exit)}</p><p><b>Risk.</b> ${esc(t.risk)}</p></details></div>`;
+  }
+  // Outlook tabs: live positions of the rules that held up, for this tab's contracts; everything ever tested stays behind a click
+  async function brief(el, syms) {
+    const d = await getJSON(el.dataset.playbook).catch(() => null); if (!d || !el.isConnected) return;
+    const live = d.trades.filter(t => held(t) && t.positions.some(p => syms.includes(p.sym)));
+    el.className = 'stack'; el.innerHTML = `${live.map(t => rule(t, d.stats_since, syms)).join('')}<details class="card more"><summary>Every rule tested here, with entries, exits and records</summary><div data-playbook="${el.dataset.playbook}"></div></details>`;
+    const D = el.querySelector('details.more'); D.addEventListener('toggle', () => { const b = D.querySelector('[data-playbook]'); if (D.open && !b.dataset.mounted) { b.dataset.mounted = 1; mount(b); } });
+  }
+  return { mount, brief, rule, held };
 })();

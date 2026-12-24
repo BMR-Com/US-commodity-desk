@@ -1,4 +1,5 @@
-// Dairy section: primer calculator, S&D, flows, outlook.
+// Dairy section: outlook, supply and demand, flows, primer with the class-price calculator.
+const Dairy = (() => {
 const D = 'data/dairy/derived/';
 const ord = n => { n = Math.round(n); const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const SYM = { DC: 'Class III', GDK: 'Class IV', CSC: 'Cheese', CB: 'Butter', GNF: 'NDM', DY: 'Dry whey' };
@@ -21,16 +22,19 @@ function components(cheese, butter, ndm, whey, r) {
 
 let SD, FLOWS, REB, IMPL, SUMM, sym = 'DC', optMonth = null;
 
+let ready = null;
+async function show() {
+  await (ready ||= init());
+  const h = /^#d-/.test(location.hash) ? location.hash.slice(1) : 'd-outlook'; ($(`#dTabs button[data-tab="${h}"]`) || $('#dTabs button[data-tab="d-outlook"]')).click();
+}
 async function init() {
   [SD, FLOWS, REB, IMPL, SUMM] = await Promise.all([getJSON(D + 'sd.json'), getJSON(D + 'flows.json'),
     getCSV(D + 'class_rebuild.csv'), getCSV(D + 'class_futures_implied.csv').catch(() => []), getJSON(D + 'class_summary.json')]);
   IMPL = IMPL.slice(0, 18);  // deferred component months are illiquid; their settlements go stale
-  const cot = FLOWS.cot.DC?.summary;
-  $('#meta').innerHTML = `Dairy data: ERS through ${SD.milk.fat.metrics.last_month} · class prices through ${SUMM.last_announced} · COT ${cot?.date ?? '–'} · CME ${FLOWS.oi.DC?.date ?? '–'}`;
   initPrimer(); initSD(); initFlows(); initOutlook();
-  tabs($('#dairy'), t => { if (t === 'd-geo' && !$('#dGeo').dataset.on) { $('#dGeo').dataset.on = 1; Geo.mount($('#dGeo'), ['milk', 'cheese', 'butter', 'nfdm'], ['Milk', 'Cheese', 'Butter', 'Nonfat dry milk']); } if (t === 'd-flows') { drawFlows(); if (!$('#dCotDesk').dataset.on) { $('#dCotDesk').dataset.on = 1; CotDesk.mount($('#dCotDesk'), ['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY']); } } if (t === 'd-sd') drawSD(); if (t === 'd-outlook' && !$('#dTech').dataset.on) { $('#dTech').dataset.on = 1; OutlookBrief.mount($('#dOb'), 'dairy'); Tech.mount($('#dTech'), ['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY']); MktStudy.upcoming($('#dSzUp'), ['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY'], () => $('#dairy nav.tabs button[data-tab="d-seas"]').click()); } if (t === 'd-seas' && !$('#dSeas').dataset.on) { $('#dSeas').dataset.on = 1; MktStudy.mount($('#dSeas'), ['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY']); } });
-  const h = location.hash.slice(1); if (h) $(`nav.tabs button[data-tab="${h}"]`)?.click();
+  tabs($('#dairy'), t => { if (t === 'd-geo' && !$('#dGeo').dataset.on) { $('#dGeo').dataset.on = 1; Geo.mount($('#dGeo'), ['milk', 'cheese', 'butter', 'nfdm'], ['Milk', 'Cheese', 'Butter', 'Nonfat dry milk']); } if (t === 'd-flows') { drawFlows(); if (!$('#dCotDesk').dataset.on) { $('#dCotDesk').dataset.on = 1; CotDesk.mount($('#dCotDesk'), ['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY']); } } if (t === 'd-sd') drawSD(); if (t === 'd-outlook' && !$('#dCase').dataset.on) { $('#dCase').dataset.on = 1; Playbook.brief($('#d-outlook [data-playbook]'), ['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY']); Overview.pages($('#dCase'), [{ sym: 'DC', label: 'Class III milk', tech: ['DC', 'CSC', 'DY'], tags: ['dairy'], more: brief }, { sym: 'GDK', label: 'Class IV milk', tech: ['GDK', 'CB', 'GNF'], tags: ['dairy'], more: brief }]); } if (t === 'd-seas' && !$('#dSeas').dataset.on) { $('#dSeas').dataset.on = 1; MktStudy.mount($('#dSeas'), ['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY']); } });
 }
+const brief = ['The longer read, item by item', box => { box.innerHTML = '<div></div>'; OutlookBrief.mount(box.firstElementChild, 'dairy'); }];
 
 // ── PRIMER ──
 const SL = { cheese: 'sCheese', butter: 'sButter', ndm: 'sNdm', whey: 'sWhey' };
@@ -273,7 +277,7 @@ async function initOutlook() {
       <div class="tbl"><table><tr><th>Contract</th><th>All weeks</th><th>After extreme short (≤10th pctl 3y)</th><th>After extreme long (≥90th)</th></tr>${['DC', 'CSC', 'CB', 'GNF', 'GDK', 'DY'].map(cot).join('')}</table></div>
       <p class="note">Fund extremes have tended to persist: Class III and Class IV rose after extreme longs (t≈2), cheese fell after extreme shorts (t≈−2.5); the other contracts show nothing. No contract shows a reliable contrarian squeeze.</p>`;
   }
-  try { const t = await fetch('data/dairy/outlook.md').then(r => r.ok ? r.text() : ''); if (t.trim()) $('#olView').innerHTML = t.split(/\n\s*\n/).map(p => `<p>${p.replace(/^#+\s*/, '')}</p>`).join(''); } catch (e) {}
 }
 
-init();
+return { show };
+})();

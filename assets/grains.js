@@ -73,7 +73,7 @@ const GC = {
 };
 
 const Grains = (() => {
-  let built = false, com = 'corn', tab = 'g-primer', W, F, COND, EXP, TESTS, SAL, FL, BAS, ESRB;
+  let built = false, com = 'corn', tab = 'g-outlook', W, F, COND, EXP, TESTS, SAL, FL, BAS, ESRB;
   // the desk's one export projection: ESR brief central (middle of its sales-flow views), in USDA units
   const deskProj = c => { const b = ESRB?.commodities?.find(x => x.key === (c.sym === 'KE' ? 'kc' : c.wasde)); const v = b?.proj?.central ?? b?.implied;
     return v ? { v, usda: b.target, unit: b.w_unit, week: b.week } : null; };
@@ -82,9 +82,9 @@ const Grains = (() => {
     $('#grains').innerHTML = `
       <nav class="tabs" id="gCom" style="background:#f0f6f1"><button data-com="sum" class="${com === 'sum' ? 'on' : ''}"><b>Grain summary</b></button>${Object.entries(GC).map(([k, v]) => `<button data-com="${k}" class="${k === com ? 'on' : ''}">${v.name}</button>`).join('')}<button data-com="sa" class="${com === 'sa' ? 'on' : ''}">Brazil &amp; Argentina</button></nav>
       <nav class="tabs" id="gTabs">
-        <button data-t="g-primer" class="on">1 · Primer</button><button data-t="g-geo">Where it's grown, trade &amp; weather</button><button data-t="g-sd">2 · Supply &amp; demand</button>
+        <button data-t="g-primer">1 · Primer</button><button data-t="g-geo">Where it's grown, trade &amp; weather</button><button data-t="g-sd">2 · Supply &amp; demand</button>
         <button data-t="g-crop">Crop progress &amp; estimate</button><button data-t="g-india" style="display:none">India</button><button data-t="g-esr">3 · Export sales</button><button data-t="g-wasde">4 · WASDE</button>
-        <button data-t="g-flows">5 · Futures, options &amp; COT</button><button data-t="g-rv">6 · Spreads, crush &amp; vol</button><button data-t="g-outlook">7 · Outlook</button><button data-t="g-seas">8 · Seasonality &amp; technicals</button></nav>
+        <button data-t="g-flows">5 · Futures, options &amp; COT</button><button data-t="g-rv">6 · Spreads, crush &amp; vol</button><button data-t="g-outlook" class="on">7 · Outlook</button><button data-t="g-seas">8 · Seasonality &amp; technicals</button></nav>
       <main><div id="gBody"></div></main>`;
     $$('#gCom button').forEach(b => b.onclick = () => { com = b.dataset.com; $$('#gCom button').forEach(x => x.classList.toggle('on', x === b)); render(); });
     $$('#gTabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; $$('#gTabs button').forEach(x => x.classList.toggle('on', x === b)); render(); });
@@ -110,7 +110,7 @@ const Grains = (() => {
   async function render() {
     const wheat = com === 'wheat' || com === 'kc';                     // India is a wheat-only tab
     el('#gTabs button[data-t="g-india"]').style.display = wheat ? '' : 'none';
-    if (tab === 'g-india' && !wheat) { tab = 'g-primer'; $$('#gTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab)); }
+    if (tab === 'g-india' && !wheat) { tab = 'g-outlook'; $$('#gTabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab)); }
     const want = com + tab;
     if (com !== 'sum' && com !== 'sa' && ['g-sd', 'g-flows', 'g-outlook'].includes(tab) && F === undefined) { el('#gBody').innerHTML = '<div class="card"><p class="note">Loading…</p></div>'; await heavy(tab); if (com + tab !== want) return; }
     el('#gTabs').style.display = com === 'sa' || com === 'sum' ? 'none' : '';
@@ -160,6 +160,7 @@ const Grains = (() => {
         ${kpi('Brazil corn (CONAB, all crops)', cc ? `${kt(cc.production_kt)} mt` : '–', cc ? `${cc.season} survey ${cc.survey} · USDA ${usda('corn', 'BR', 'production') ? fmt(usda('corn', 'BR', 'production') / 1000, 1) : '–'} mt · last season ${kt(cc.prev_final_kt)}` : '')}
         ${kpi('Argentina soybeans / corn (USDA)', `${usda('soybeans', 'AR', 'production') ? fmt(usda('soybeans', 'AR', 'production') / 1000, 1) : '–'} / ${usda('corn', 'AR', 'production') ? fmt(usda('corn', 'AR', 'production') / 1000, 1) : '–'} mt`, `crush ${usda('soybeans', 'AR', 'crush') ? fmt(usda('soybeans', 'AR', 'crush') / 1000, 1) : '–'} mt; meal exports ${usda('meal', 'AR', 'exports') ? fmt(usda('meal', 'AR', 'exports') / 1000, 1) : '–'} mt`)}
         ${kpi('Brazil soybean exports YTD', X.soybeans ? `${fmt(X.soybeans.ytd_kt / 1000, 1)} mt` : '–', X.soybeans ? `Jan–${MON[X.soybeans.last_month - 1]}: ${sgn(X.soybeans.ytd_yoy_pct, 1, '%')} y/y; 5-yr avg ${fmt(X.soybeans.ytd_avg5_kt / 1000, 1)} mt` : '')}</div>
+      <div class="card" style="margin-top:12px"><h2>Crop weather: Brazil and Argentina</h2><div id="saWx"></div><p id="saProg"></p></div>
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>CONAB estimate by survey (Brazil, mt)</h2><div class="ctrls" id="saConabSel"></div><div class="chart"><canvas id="cSaConab"></canvas></div>
           <p class="note" id="saConabNote"></p></div>
@@ -167,10 +168,6 @@ const Grains = (() => {
           <p class="note" id="saExpNote"></p></div></div>
       <div class="card" style="margin-top:12px"><h2>USDA balances: Brazil, Argentina, China (PSD, thousand t)</h2><div class="tbl" id="saPsd"></div>
         <p class="note">USDA Foreign Agricultural Service PSD, latest two marketing years (local marketing years: Brazil soybeans Feb–Jan, Argentina Apr–Mar). Compare with CONAB above; focus on each agency's revisions rather than the gap in levels.</p></div>
-      <div class="grid g2" style="margin-top:12px">
-        <div class="card"><h2>Argentina: ministry estimates by campaign (MAGyP)</h2><div class="tbl" id="saArg"></div><p class="note">Planted, harvested and production from Argentina's agriculture ministry open data (monthly). Harvest % = harvested / planted area for the latest campaign.</p></div>
-        <div class="card"><h2>Crop progress</h2><div id="saProg"></div></div></div>
-      <div class="card" style="margin-top:12px"><h2>Weather watch: Brazil and Argentina</h2><div id="saWx"></div></div>
       <div class="grid g2" style="margin-top:12px"><div class="card"><h2>South America events</h2><div id="saCal"></div></div><div class="card"><h2>Headlines</h2><div id="saNews"></div></div></div>`;
     // CONAB revision path
     const prods = ['soybeans', 'corn', 'corn_2nd', 'wheat'].filter(p => C[p]);
@@ -204,12 +201,8 @@ const Grains = (() => {
     const CN = { BR: 'Brazil', AR: 'Argentina', CH: 'China' };
     el('#saPsd').innerHTML = blocks.length ? `<table><tr><th>Balance</th><th>MY</th>${rows.map(r => `<th>${r[1]}</th>`).join('')}</tr>${blocks.map(([c, k]) => { const t = P[c][k], mys = Object.keys(t).sort().slice(-2);
       return mys.map((my, i) => `<tr><td>${i === 0 ? `<b>${CN[k]} ${c}</b>` : ''}</td><td>${my}/${String(+my + 1).slice(-2)}</td>${rows.map(r => `<td>${t[my][r[0]] != null ? fmt(t[my][r[0]], 0) : '–'}</td>`).join('')}</tr>`).join(''); }).join('')}</table>` : '<p class="note">USDA PSD not loaded yet.</p>';
-    // Argentina
-    const ar = Object.entries(A);
-    el('#saArg').innerHTML = ar.length ? `<table><tr><th>Crop</th><th>Campaign</th><th>Planted (kha)</th><th>Harvested</th><th>Harvest %</th><th>Production (kt)</th><th>Previous</th></tr>${ar.map(([k, x]) => `<tr><td>${k}</td><td>${x.campaign}</td><td>${fmt(x.sown_ha / 1000, 0)}</td><td>${fmt(x.harvested_ha / 1000, 0)}</td><td>${fmt(x.harvest_pct, 0)}%</td><td>${fmt(x.production_t / 1000, 0)}</td><td>${x.prev_campaign}: ${fmt(x.prev_production_t / 1000, 0)}</td></tr>`).join('')}</table>` : '<p class="note">MAGyP data not loaded yet.</p>';
     const pb = SA.progress_bulletin;
-    el('#saProg').innerHTML = `${pb ? `<p>CONAB weekly crop bulletin: <a href="${pb.url}" target="_blank" rel="noopener">${pb.title}</a> (Brazil planting and harvest progress by state).</p>` : '<p class="note">CONAB weekly bulletin link not loaded yet.</p>'}
-      <p class="note">Weekly progress sources: CONAB Acompanhamento das Lavouras (Brazil, Monday), IMEA (Mato Grosso, Friday), Buenos Aires Grain Exchange (Argentina, Thursday). The Buenos Aires exchange blocks automated access, so its figures appear through the headlines feed.</p>`;
+    el('#saProg').innerHTML = pb ? `Planting and harvest by state: <a href="${pb.url}" target="_blank" rel="noopener">${pb.title}</a>.` : '';
     Intel.weather(el('#saWx'), { countries: ['Brazil', 'Argentina'] });
     Intel.calendar(el('#saCal'), { cats: ['South America', 'USDA'], markets: ['ZS', 'ZC'], days: 45, minImp: 3 });
     Intel.news(el('#saNews'), { tags: ['south_america'], n: 12, chips: false });
@@ -290,7 +283,7 @@ const Grains = (() => {
     const cell = (my, k, d) => { const x = u.b[my]?.items[k]; return x ? `<td>${fmt(x.value, d)}</td><td>${sgn(x.change, d)}</td>` : '<td>–</td><td></td>'; };
     const su = my => { const i = u.b[my].items; return i.end_stocks && i.use ? (100 * i.end_stocks.value / i.use.value).toFixed(1) + '%' : '–'; };
     const world = W.commodities[c.wasde].world;
-    el('#gBody').innerHTML = `
+    el('#gBody').innerHTML = `<div id="gBal" style="margin-bottom:12px"></div>
       <div class="grid g2">
         <div class="card"><h2>US balance (WASDE ${u.b[u.cur].report}, ${c.qty})</h2><div class="tbl"><table>
           <tr><th></th>${mys.map(m => `<th>${m}</th><th>chg</th>`).join('')}</tr>
@@ -330,7 +323,7 @@ const Grains = (() => {
         options: { interaction: { mode: 'nearest', intersect: true }, plugins: { tooltip: { callbacks: { label: q => `${q.raw.m}: ${q.raw.x.toFixed(1)}%, $${q.raw.y}` } } },
           scales: { x: { title: { display: true, text: 'ending stocks / total use %' } }, y: { title: { display: true, text: 'season-average farm price' } } } } });
       $('#gSUnote').textContent = `Log-log fit over WASDE final estimates: elasticity ${s.fit.elasticity}, R² ${s.fit.r2}. ${s.fit.r2 < 0.3 ? 'Weak: US stocks alone do not set this price (world balances, crush economics or policy dominate).' : 'US stocks-to-use explains a large share of price differences across years.'}`; }
-    condCard(c); expCard(c); salesCard(c); flashCard(c); basisCard(c);
+    BalanceSheet.mount(el('#gBal'), com); condCard(c); expCard(c); salesCard(c); flashCard(c); basisCard(c);
   }
   function basisCard(c) {
     const box = el('#gBasis'), key = c.sym === 'KE' ? 'kc' : c.wasde, d = BAS?.[key];
@@ -490,13 +483,12 @@ const Grains = (() => {
     const x = F?.cot?.[c.sym]?.summary; if (x) L.push(`<b>Positioning (secondary):</b> managed money ${x.mm_net >= 0 ? 'net long' : 'net short'} ${fmt(Math.abs(x.mm_net), 0)} (${fmt(x.mm_net_percentile_3y, 0)} pctl of 3y).`);
     const cv = F?.curves?.[c.sym]; if (cv) { const k = Object.keys(cv).sort().at(-1), a = cv[k].settle; if (a.length > 1) L.push(`<b>Curve:</b> front spread ${(a[1] - a[0]).toFixed(2)} ${a[1] > a[0] ? '(carry)' : '(inverse)'}; front ${fmt(a[0], 2)} ${c.unit}.`); }
     const t = TESTS?.[c.wasde];
-    el('#gBody').innerHTML = `<div id="gOb" style="margin-bottom:12px"></div><div id="gBal" style="margin-bottom:12px"></div><div id="gTech" style="margin-bottom:12px"></div><div class="grid g2"><div class="card"><h2>${c.name} desk readout</h2><ul class="read">${L.map(l => `<li>${l}</li>`).join('')}</ul>
-      <p class="note">Built from tabs 2 and 3 each time the data update; what the numbers say, not a trade recommendation.</p></div>
-      <div class="card"><h2>What the models have been tested to do</h2><div id="gTests">${t ? t.html : '<p class="note">Backtests run once the crop condition, export and contract histories finish downloading.</p>'}</div></div></div><div id="gSzUp" style="margin-top:12px"></div>`;
-    CropEst.line(com).then(t => { const x = el('#gCropLine'); if (x) { if (t) x.innerHTML = t + ' <a href="#g/' + com + '/g-crop">Crop progress &amp; estimate</a>'; else x.closest('li').remove(); } });
-    OutlookBrief.mount(el('#gOb'), com); BalanceSheet.mount(el('#gBal'), com);
-    Tech.mount(el('#gTech'), [c.sym]);
-    MktStudy.upcoming(el('#gSzUp'), [c.sym], () => el('#gTabs button[data-t="g-seas"]').click());
+    const TAGS = { corn: ['corn'], soybeans: ['soybeans', 'south_america'], meal: ['meal'], oil: ['oil'], wheat: ['wheat'], kc: ['wheat'] }, k = com;
+    Overview.page(el('#gBody'), { sym: c.sym, tech: [c.sym], tags: TAGS[com], more: ['The numbers item by item, and what the models have been tested to do', box => {
+      box.innerHTML = `<ul class="read">${L.map(l => `<li>${l}</li>`).join('')}</ul><div id="gOb"></div><h3>Tests</h3><div id="gTests">${t ? t.html : '<p class="note">Backtests run once the crop condition, export and contract histories finish downloading.</p>'}</div>`;
+      OutlookBrief.mount(el('#gOb'), k);
+      CropEst.line(k).then(t => { const x = el('#gCropLine'); if (x) { if (t) x.innerHTML = t + ' <a href="#g/' + k + '/g-crop">Crop progress and estimate</a>'; else x.closest('li').remove(); } });
+    }] });
   }
   return { show };
 })();

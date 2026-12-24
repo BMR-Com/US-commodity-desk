@@ -152,16 +152,19 @@ const Enso = (() => {
     'enso-meal': ['Fishmeal', ['Peru']], 'enso-palm': ['Palm oil', ['Malaysia', 'Indonesia']], 'enso-ng': ['Natural gas', ['United States']]
   };
   function strip(el, tab, link) {
-    const m = MAP[tab]; if (!m || !el) return;
+    if (!el) return; el.dataset.enso = tab; const m = MAP[tab]; if (!m) return;      // a newer tab in the same element cancels this one
     load().then(() => {
       if (!D) return;
       const rows = (D.notes.impacts || []).filter(r => r.crop === m[0] && m[1].includes(r.country)); if (!rows.length) return;
       const ev = D.current.event;
-      const html = `<div class="card enso-strip" style="border-left:4px solid ${ev.phase === 'El Niño' ? '#d4532f' : ev.phase === 'La Niña' ? '#2f6fc4' : '#999'}"><h3 style="margin:0 0 4px">${ev.phase === 'Neutral' ? 'ENSO neutral' : esc(ev.strength) + ' ' + esc(ev.phase)} (${esc(ev.label)}, ONI ${sg(D.current.oni.anom)}°C): what it means here</h3>
-        ${rows.map(r => { const t = ((D.notes.timing || {}).rows || {})[r.crop + '|' + r.country] || {}; return `<p style="margin:3px 0"><b>${esc(r.crop)}, ${esc(r.country)}:</b> El Niño ${effect(r.nino_sign, r.nino)}. La Niña ${effect(r.nina_sign, r.nina)}. <span class="note">Window: ${esc(r.window)}${t.signal ? '; ENSO acts ' + esc(t.signal) : ''}. ${esc(r.precedents)}. Confidence ${esc(r.conf)}${t.link ? '; track record: ' + esc(t.link) : ''}.</span></p>${t.now ? `<p style="margin:3px 0"><b>Starting point (${esc(t.asof)}):</b> ${esc(t.now)}</p><p style="margin:3px 0"><b>Net read:</b> ${esc(t.net)}</p>` : ''}`; }).join('')}
-        <p class="note" style="margin:3px 0"><a href="#enso" data-enso-go="${esc((rows[0].crop + '-' + rows[0].country).replace(/[^a-z0-9]+/gi, '-').toLowerCase())}">El Niño / La Niña tracker: history, outlook and prices →</a></p></div>`;
+      const T = r => ((D.notes.timing || {}).rows || {})[r.crop + '|' + r.country] || {}, first = t => (t.match(/^.*?[.](?=\s|$)/) || [t])[0], nin = ev.phase === 'El Niño';
+      const one = rows.map(r => { const t = T(r); return `${rows.length > 1 ? esc(r.country) + ': ' : ''}${esc(first(t.net || (nin ? r.nino : r.nina) || '')).replace(/[.;]$/, '')}`; }).filter(x => !/: $/.test(x)).slice(0, 2).join('. ');
+      const html = `<details class="card enso-strip" style="margin-bottom:14px"><summary><b>${ev.phase === 'Neutral' ? 'ENSO is neutral' : esc(ev.phase) + ' (' + esc(ev.strength) + ')'}:</b> ${one}.</summary>
+        ${rows.map(r => { const t = T(r); return `<p><b>${esc(r.crop)}, ${esc(r.country)}.</b> ${t.now ? `Now (${esc(t.asof)}): ${esc(t.now)} ` : ''}${t.net ? esc(t.net) : ''}</p><p class="note">El Niño ${effect(r.nino_sign, r.nino)}. La Niña ${effect(r.nina_sign, r.nina)}. Window: ${esc(r.window)}${t.signal ? '; ENSO acts ' + esc(t.signal) : ''}. ${esc(r.precedents)}. Confidence ${esc(r.conf)}${t.link ? '; track record: ' + esc(t.link) : ''}.</p>`; }).join('')}
+        <p><a href="#enso" data-enso-go="${esc((rows[0].crop + '-' + rows[0].country).replace(/[^a-z0-9]+/gi, '-').toLowerCase())}">History, outlook and prices on the El Niño page</a></p></details>`;
       let tries = 0, t0 = Date.now();
       const put = () => {
+        if (el.dataset.enso !== tab) return;
         const has = el.querySelector('.enso-strip');
         const ready = [...el.querySelectorAll('.card')].some(c => !/Loading|loading…/.test(c.textContent.slice(0, 60))) || (Date.now() - t0 > 3000 && el.children.length > 0 && !/Loading/.test(el.textContent.slice(0, 80)));
         if (!has && ready) {

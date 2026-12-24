@@ -144,7 +144,7 @@ function renderLeagueAndRanges() {
   document.getElementById('execSec').style.display = 'block';
   fillPctTables('', ex);
   var t = document.querySelector('#execSec .exec-title');
-  if (t) t.innerHTML = '&#x1F4CA; Percentile League Tables — Managed Money (' + COTInsights.WIN_LBL[w] + ')';
+  if (t) t.innerHTML = 'Percentile League Tables — Managed Money (' + COTInsights.WIN_LBL[w] + ')';
 
   document.getElementById('sumSec').style.display = 'block';
   sumData = snapToSumRows(_snap, o.crop);

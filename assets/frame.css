@@ -1,0 +1,67 @@
+/* Desk look for the pages shown inside the desk: COT desk (cot/), cotton on-call and Brazil exports. Loaded last in each page.
+   Same file on both desks. Class on <body>: fr-cot, fr-oncall, fr-exp. */
+@font-face{font-family:"Public Sans";src:url(fonts/public-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+.fr{--acc:#1f6b45;--ink:#18211b;--ink2:#3d4841;--mut:#657068;--ln:#e6e4db;--ln2:#d2d0c4;--tint:#f7f6f1;background:#f4f3ee!important;color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.fr button,.fr select,.fr input{font-family:inherit}
+@media screen{
+/* ---------- COT desk ---------- */
+.fr-cot .container{max-width:1320px;padding:14px 22px}
+.fr-cot #tabBar{background:#fff;box-shadow:none;border-bottom:1px solid var(--ln);padding:0 14px;gap:2px;align-items:center}
+.fr-cot .brand{color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-weight:600}.fr-cot .brand small{color:var(--mut);text-transform:none;letter-spacing:0;font-family:"Public Sans",sans-serif}
+.fr-cot .tab-btn{color:var(--mut);background:none;padding:11px 12px;font-size:13.5px;font-weight:600;letter-spacing:0;border-bottom:2px solid transparent}
+.fr-cot .tab-btn:hover:not(:disabled){background:var(--tint);color:var(--ink)}.fr-cot .tab-btn.active{color:var(--ink);border-bottom-color:var(--acc)}
+.fr-cot #mktSearch{border:1px solid var(--ln2);background:#fff;color:var(--ink);border-radius:8px;padding:6px 11px}.fr-cot #mktSearch::placeholder{color:var(--mut)}.fr-cot #mktSearch:focus{outline:2px solid #1b5a86;background:#fff}
+.fr-cot #dataStatus{background:none;color:var(--mut);font-size:12px;padding:9px 22px 0}.fr-cot #dataStatus b{color:var(--ink)}
+.fr-cot header{color:var(--ink);text-align:left;padding:8px 0 4px;margin:0 0 8px}.fr-cot h1{font-family:"Source Serif 4",Georgia,serif;font-size:23px;font-weight:600;text-shadow:none}.fr-cot .subtitle{color:var(--mut);font-size:13px;margin:0}
+.fr-cot .desk,.fr-cot .chart-section,.fr-cot .summary-section,.fr-cot .exec-summary,.fr-cot .controls{background:#fff;box-shadow:none;border:1px solid var(--ln);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.fr-cot .tab-pane>.desk{max-width:1276px;width:calc(100% - 44px);margin:14px auto 0}
+.fr-cot .desk-title,.fr-cot .chart-title,.fr-cot .summary-title,.fr-cot .exec-title{font-size:15.5px;font-weight:650;color:var(--ink)}
+.fr-cot .desk-hdr,.fr-cot .chart-header,.fr-cot .exec-title{border-bottom:1px solid var(--ln);padding-bottom:9px}
+.fr-cot .desk-sub,.fr-cot .chart-subtitle{font-size:12px;color:var(--mut)}
+.fr-cot label{text-transform:none!important;letter-spacing:0!important;font-weight:500;font-size:12px;color:var(--mut)}
+.fr-cot select,.fr-cot input[type=date]{border:1px solid var(--ln2)!important;border-radius:7px;padding:6px 9px;font-size:13px}
+.fr-cot button:not(.tab-btn):not(.crop-tab){background:#fff;color:var(--ink);border:1px solid var(--ln2);text-transform:none;letter-spacing:0;font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:7px}
+.fr-cot button:not(.tab-btn):not(.crop-tab):hover:not(:disabled){background:var(--tint);transform:none}
+.fr-cot .crop-tab{border:1px solid var(--ln2);font-size:12.5px;padding:5px 13px}.fr-cot .crop-tab.active-old,.fr-cot .crop-tab.active-other,.fr-cot .crop-tab.active-all{background:#e4efe7;color:#154c30;border-color:#b9d5c2}
+.fr-cot .crop-notes-box,.fr-cot .info-box{background:#fff;color:var(--ink2);border:1px solid var(--ln);border-left:3px solid var(--acc);border-radius:10px}.fr-cot .crop-notes-header:hover{background:var(--tint)}
+.fr-cot .crop-year-tbl th{background:var(--tint)}.fr-cot .crop-year-tbl td{border-bottom:1px solid var(--ln)}.fr-cot .bcom-tag{background:#e4efe7;color:#154c30}
+.fr-cot .brief-grid .bh,.fr-cot .setup-card h4,.fr-cot .idea-k{text-transform:none;letter-spacing:0;color:var(--ink);font-size:13px}.fr-cot .setup-card.bull h4{color:#187a47}.fr-cot .setup-card.bear h4{color:#b5382c}.fr-cot .idea-k{color:var(--mut);font-size:11.5px}
+.fr-cot .setup-card,.fr-cot .soft,.fr-cot .sec-card{border-color:var(--ln);background:var(--tint)}.fr-cot .idea{border:1px solid var(--ln);border-left:3px solid #999}.fr-cot .idea.long{border-left-color:#187a47}.fr-cot .idea.short{border-left-color:#b5382c}
+.fr-cot .conv-High{background:#1c7042}.fr-cot .conv-Medium{background:#e3f1e2;color:#285c30}.fr-cot .conv-Low{background:#efeee6;color:#4c4a3c}.fr-cot .conv-Watch{background:#fff8e6;color:#7a5000}
+.fr-cot .mon th,.fr-cot .summary-table th,.fr-cot .pctile-tbl th{background:#f3f2ec;color:var(--ink2);border-bottom:1px solid var(--ln2)}.fr-cot .mon th:hover{background:#ebe9e0}.fr-cot .mon-wrap,.fr-cot .table-container{border-color:var(--ln)}
+.fr-cot .mon td,.fr-cot .summary-table td{border-bottom-color:var(--ln)}.fr-cot .mon tr:hover td,.fr-cot .summary-table tr:hover{background:#faf9f5}.fr-cot .mon .mk,.fr-cot .setup-item:hover,.fr-cot .idea-t:hover{color:#1b5a86}
+.fr-cot .section-header{background:#eef4ef!important;color:#154c30!important}
+.fr-cot .sv,.fr-cot td.num,.fr-cot .data-cell,.fr-cot .pctile-tbl td:last-child,.fr-cot .weekly-detail-tbl td{font-family:inherit!important;font-variant-numeric:tabular-nums}
+.fr-cot .exec-analysis,.fr-cot .stats-legend,.fr-cot .scatter-wrap,.fr-cot .comm-legend,.fr-cot .yr-sel,.fr-cot .comm-sel{background:var(--tint)}.fr-cot .exec-analysis{border-left:3px solid var(--acc)}
+.fr-cot .comm-sel-label{color:var(--ink2)}.fr-cot .comm-chip,.fr-cot .yr-chip{border:1px solid var(--ln2)}.fr-cot .comm-chip.active,.fr-cot .yr-chip.active{background:#e4efe7;color:#154c30;border-color:#b9d5c2}
+.fr-cot .loading{color:var(--ink)}.fr-cot .spinner{border-color:var(--ln2);border-top-color:var(--acc)}
+.fr-cot #siteFooter{max-width:1276px;color:var(--mut);border-top:1px solid var(--ln)}.fr-cot #siteFooter b{color:var(--ink2)}.fr-cot a{color:#1b5a86}
+
+/* ---------- cotton on-call ---------- */
+.fr-oncall header{background:none;color:var(--ink);box-shadow:none;padding:10px 2px 2px}.fr-oncall header h1{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:600}.fr-oncall header h1 span{color:inherit!important}
+.fr-oncall #badge{background:#fff!important;color:var(--mut);border:1px solid var(--ln2)!important}.fr-oncall .btn-print{background:#fff;color:var(--ink);border:1px solid var(--ln2)}
+.fr-oncall .page{padding:8px 0;max-width:1320px}
+.fr-oncall .cw,.fr-oncall .sum-outer,.fr-oncall .card,.fr-oncall .intel{box-shadow:none;border:1px solid var(--ln);border-radius:10px;background:#fff}
+.fr-oncall h2,.fr-oncall .cw h2,.fr-oncall .sum-outer h2,.fr-oncall .ihdr h2,.fr-oncall .trader-summary h3,.fr-oncall .ct{color:var(--ink);font-size:15.5px;font-weight:650}
+.fr-oncall .ct{font-size:13px;border-bottom:1px solid var(--ln)}
+.fr-oncall .cw-tbl th,.fr-oncall .sum-tbl th,.fr-oncall .sum-tbl th.sub-hdr{background:#f3f2ec!important;color:var(--ink2);border-left-color:var(--ln)!important}
+.fr-oncall .sum-tbl th.crop-old,.fr-oncall .sum-tbl th.crop-all,.fr-oncall .sum-tbl th.crop-new{background:#eef4ef!important;color:#154c30}
+.fr-oncall .cw-tbl td:first-child,.fr-oncall .sum-tbl tr.cur-row td:not(:first-child){color:var(--ink)}.fr-oncall .cw-tbl tr.total td{background:var(--tint);border-top:1px solid var(--ln2)}
+.fr-oncall .sum-tbl td{border-left-color:var(--ln)!important;border-right-color:var(--ln)!important}.fr-oncall .sum-tbl tr.metric-hdr td{background:#eef4ef;color:#154c30;border-top:1px solid var(--ln2)}
+.fr-oncall .sec{color:var(--ink);text-transform:none;letter-spacing:0;font-size:15.5px;font-weight:650;border-left:0;padding-left:0}
+.fr-oncall .chip.on{background:#e4efe7;color:#154c30;border-color:#b9d5c2}.fr-oncall .tog{color:#1b5a86}.fr-oncall .cl{text-transform:none;letter-spacing:0;font-size:11px;color:var(--mut)}
+.fr-oncall .trader-summary{background:#fff;border:1px solid var(--ln);border-left:3px solid var(--acc);border-radius:10px}.fr-oncall .trader-summary p{font-size:13px;color:var(--ink2)}
+.fr-oncall .isec{box-shadow:none;border:1px solid var(--ln);border-radius:10px}.fr-oncall .ihdr{border-bottom:1px solid var(--ln)}
+.fr-oncall .ik{background:var(--tint)}.fr-oncall .ik span,.fr-oncall .iscore span,.fr-oncall .ibh{text-transform:none;letter-spacing:0;font-size:12px}.fr-oncall .ik b,.fr-oncall .iscore b{font-family:inherit;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.fr-oncall .ibh,.fr-oncall .ititle{color:var(--ink);font-size:13px}.fr-oncall .ibrief{font-size:13px;color:var(--ink2);gap:9px 16px}.fr-oncall .icharts>div{background:var(--tint)}
+.fr-oncall .itbl th{background:#f3f2ec;color:var(--ink2);border-bottom:1px solid var(--ln2)}.fr-oncall .itbl td.n{font-family:inherit;font-variant-numeric:tabular-nums}
+.fr-oncall #loading{background:rgba(244,243,238,.95)}.fr-oncall .spin{border-top-color:var(--acc)}
+
+/* ---------- Brazil exports ---------- */
+.fr-exp header{background:#fff;border-bottom:1px solid var(--ln);position:static}.fr-exp .brand-title{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:0}.fr-exp .brand-flag{display:none}
+.fr-exp .brand-sub,.fr-exp .nav-btn,.fr-exp .sec-title,.fr-exp .kpi-label,.fr-exp .ins-head,.fr-exp th,.fr-exp .ctrl-label{text-transform:none;letter-spacing:0}
+.fr-exp .nav-btn{font-size:13px}.fr-exp .nav-btn.active{color:var(--ink);border-bottom-color:var(--acc)}.fr-exp nav{background:#fff}
+.fr-exp .sec-title{font-size:15.5px;font-weight:650;color:var(--ink)}.fr-exp .kpi-label,.fr-exp th,.fr-exp .ctrl-label,.fr-exp .brand-sub,.fr-exp .ins-head{font-size:12px}.fr-exp .page{max-width:1320px;padding:18px 22px}
+.fr-exp td.r{font-family:inherit;font-variant-numeric:tabular-nums;font-size:12.5px}.fr-exp .kpi-val{font-size:25px;font-weight:650}.fr-exp tbody tr:hover{background:#faf9f5}.fr-exp td{border-bottom-color:var(--ln)}
+}

@@ -64,7 +64,7 @@ const Markets = (() => {
     const main = i => i.kind === 'index' ? `${sg(i.yoy)}% y/y` : i.kind === 'k' ? `${sg(i.chg)}k` : `${i.value.toFixed(1)}${i.unit.startsWith('%') ? '%' : ''}`;
     const sub = i => i.kind === 'index' ? `m/m ${sg(i.mom)}%${i.ann3 != null ? ` · 3m ann. ${sg(i.ann3)}%` : ''} · prev ${sg(i.yoy_prev)}% y/y` : i.kind === 'k' ? `3-mo avg ${sg(i.avg3)}k · prev ${sg(i.chg_prev)}k` : `prev ${i.prev == null ? '–' : i.prev.toFixed(1)} (${sg(i.chg)})`;
     return `<div class="card" style="margin-top:12px"><h2>US economy snapshot <span class="note">${U.sources}; updated ${U.generated}</span></h2>
-      <p><b>${U.read}</b></p>
+      <p>${U.read}</p>
       <div class="us-rates">${[['Fed funds target', R.target_lo != null ? `${R.target_lo}–${R.target_hi}%` : '–', `effective ${R.effr ?? '–'}% (${R.effr_date || ''})`],
         ['SOFR', R.sofr != null ? R.sofr + '%' : '–', R.sofr_date || ''], ['2-year Treasury', R.y2 != null ? R.y2.toFixed(2) + '%' : '–', R.y2_minus_ff != null ? `${R.y2_minus_ff > 0 ? '+' : ''}${R.y2_minus_ff} vs fed funds` : ''],
         ['10-year Treasury', R.y10 != null ? R.y10.toFixed(2) + '%' : '–', R.y3m != null ? `3m ${R.y3m}% · 30y ${R.y30}%` : ''], ['10-yr real yield (TIPS)', R.real10 != null ? R.real10.toFixed(2) + '%' : '–', R.real_date || ''],
@@ -80,7 +80,7 @@ const Markets = (() => {
     const el = document.getElementById('markets');
     el.innerHTML = `<main>
       ${X ? `<div class="card"><h2>Macro outlook for commodities &amp; ags <span class="sv-badge" style="border-color:${X.view === 'tailwind' ? 'var(--up)' : X.view === 'headwind' ? 'var(--dn)' : '#666'};color:${X.view === 'tailwind' ? 'var(--up)' : X.view === 'headwind' ? 'var(--dn)' : '#666'}">${X.view} (${X.score > 0 ? '+' : ''}${X.score})</span></h2>
-        <p><b>${X.summary}</b></p><div class="grid g2">${X.sections.map(s => `<div><h3>${s.title} <span class="${s.score > 0 ? 'up' : s.score < 0 ? 'dn' : 'note'}">${s.score > 0 ? '▲ tailwind' : s.score < 0 ? '▼ headwind' : '● neutral'}</span></h3><p>${s.text}</p></div>`).join('')}</div>
+        <p>${X.summary}</p><div class="grid g2">${X.sections.map(s => `<div><h3>${s.title} <span class="${s.score > 0 ? 'up' : s.score < 0 ? 'dn' : 'note'}">${s.score > 0 ? '▲ tailwind' : s.score < 0 ? '▼ headwind' : '● neutral'}</span></h3><p>${s.text}</p></div>`).join('')}</div>
         <p class="note">${X.caveat} Updated ${X.generated}.</p></div>` : ''}
       ${usCard()}
       <div class="card" style="margin-top:12px"><h2>Heat map</h2>

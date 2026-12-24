@@ -5,54 +5,51 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US Commodity Desk · BMR-Com</title>
-<meta name="description" content="BMR-Com research desk for US commodity futures: grains and oilseeds, cotton, livestock, dairy, energy and metals, with COT positioning, signals and backtests. Research use only.">
-<link rel="stylesheet" href="assets/style.css?v=20261222a">
-<link rel="stylesheet" href="assets/esr.css?v=20261222a">
+<meta name="description" content="BMR-Com research desk for US commodity futures: grains and oilseeds, livestock, dairy, palm oil, energy and metals. The case for each market, balance sheets, weather, fund positions, spreads and tested rules. Research use only.">
+<link rel="stylesheet" href="assets/style.css?v=20261224f">
+<link rel="stylesheet" href="assets/esr.css?v=20261224f">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 </head>
-<body>
-<header>
-  <h1>BMR-Com · US Commodity Desk</h1>
-  <div class="meta" id="meta">Grains &amp; oilseeds, cotton, livestock, dairy, energy, metals · USDA / EIA / CFTC / CME data</div>
-</header>
+<body class="desk">
+<div class="topbar"><button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="side">☰</button><b>US Commodity Desk</b></div>
+<div id="scrim"></div>
+<aside class="side" id="side">
+<div class="brand"><span>BMR-Com</span><b>US Commodity Desk</b></div>
 <nav class="comm">
-  <button class="on" data-c="summary">Summary</button>
-  <button data-c="optsig" title="Weekly trade ideas from options and open interest">Trade ideas</button>
-  <button data-c="overview" title="One coloured tile per market: overall read, fundamentals, fair value, recent events, technicals and levels, vol, seasonality, COT">Overview</button>
-  <button data-c="markets">Markets &amp; macro</button>
-  <button data-c="options">Options pricer</button>
-  <button data-c="primer" title="Options on commodity futures in plain terms: Black-76, the greeks and how they connect, skew, strategies, hedging, with worked cotton examples">Options primer</button>
-  <button data-c="backtest" title="Trend, COT, carry, fundamental and seasonal rules tested on every market">Backtest</button>
-  <button data-c="enso" title="El Niño / La Niña tracker: live state, outlook, primer, impact by crop and country, price history for ags, energy and metals">El Niño / La Niña</button>
-  <button data-c="seasonal" title="Seasonal trades, heat maps, spreads and seasonal charts for every market">Seasonality</button>
-  <button data-c="basis" title="Cash minus nearby futures for cotton, grains and livestock: seasonal pattern, current reading and what followed">Basis</button>
-  <button data-c="flows" title="January index rebalance estimate, estimate against actual index flows, and index positions and weights by market">Index flows</button>
-  <button data-c="signals" title="Trend, carry, inventories, options-implied odds, positioning and sizing per market, from the research library">Signals</button>
-  <button data-c="dairy">Dairy</button>
-  <button data-c="grains">Grains &amp; oilseeds</button>
-  <button data-c="cotton">Cotton</button>
-  <button data-c="hogs">Lean hogs</button>
-  <button data-c="cattle">Live &amp; feeder cattle</button>
-  <button data-c="palm" title="Malaysian and world palm oil balance, Bursa and CME prices, spreads to soybean oil and gasoil">Palm oil</button>
-  <button data-c="cotfull" title="CFTC Commitments of Traders desk: summary and trade ideas, COT analyzer, scatter, index traders (CIT), triggers and flows, seasonality, custom formula">COT (full)</button>
-  <button data-c="metals" title="Gold, silver, copper, aluminum, platinum and palladium desks: primers, prices and curves, COT, supply and demand (WGC, WPIC, ICSG, IAI, USGS, LME and ETF stocks), news, data status">Metals</button>
-  <button data-c="energy" title="Natural gas, WTI crude, ULSD and RBOB desks: storage and stocks, weather and model runs, S&amp;D and fair value, cracks, curves, options and COT">Energy</button>
+  <button class="on" data-c="overview" title="The case for each market, the week's moves, dates and calls">Overview</button>
+  <button data-c="optsig" title="Every live idea from the desk's tested rules and the weekly options read">Trade ideas</button>
+  <button data-c="grains">Grains and oilseeds</button>
+  <button data-c="hogs">Hogs</button>
+  <button data-c="cattle">Cattle</button>
+  <button data-c="dairy">Milk</button>
+  <button data-c="palm">Palm oil</button>
+  <button data-c="energy">Energy</button>
+  <button data-c="metals">Metals</button>
+  <button data-c="markets">Markets and macro</button>
+  <button data-c="sheet" title="Curve, carry, volatility in dollars and the next report's usual move, by market">Trader sheet</button>
+  <button data-c="enso" title="El Niño and La Niña: where the event stands and what it does to each crop">El Niño and La Niña</button>
+  <button data-c="cotfull" title="CFTC Commitments of Traders desk">Fund positions (COT)</button>
+  <button data-c="flows" title="January index rebalance estimate, and index positions and weights by market">Index flows</button>
+  <button data-c="seasonal" title="Seasonal trades, heat maps, spreads and seasonal charts">Seasonality</button>
+  <button data-c="basis" title="Cash minus nearby futures: seasonal pattern, current reading and what followed">Cash basis</button>
+  <button data-c="signals" title="Trend, carry, inventories, options-implied odds and sizing per market">Signals</button>
+  <button data-c="backtest" title="Trend, COT, carry, fundamental and seasonal rules tested on every market">Backtests</button>
+  <button data-c="options" title="Black-76 prices, greeks and payoff for any structure">Options pricer</button>
+  <button data-c="primer" title="Options on commodity futures in plain terms">Options primer</button>
 </nav>
+<div class="side-ft"><a href="https://bmr-com.github.io/Brazil--trade/">Softs Desk</a>Research use only, not investment advice.</div>
+</aside>
+<div class="content">
+<div id="pagehead"></div>
 
-<section id="summary"></section>
-<section id="overview" style="display:none;padding:0"></section>
+<section id="overview" style="padding:0"></section>
 <section id="optsig" style="display:none;padding:0"></section>
-<section id="markets" style="display:none"></section>
-<section id="options" style="display:none"></section>
-<section id="primer" style="display:none;padding:0"><iframe id="primer-frame" title="Options primer" style="display:block;width:100%;height:calc(100vh - 92px);min-height:640px;border:0;background:#f5f5f3"></iframe></section>
-<section id="flows" style="display:none;padding:0"></section>
-<section id="signals" style="display:none"></section>
-<section id="seasonal" style="display:none"></section>
-<section id="enso" style="display:none"></section>
-<section id="basis" style="display:none"></section>
-<section id="backtest" style="display:none"></section>
-<section id="cotton" style="display:none"></section>
+<section id="grains" style="display:none"></section>
+<section id="hogs" style="display:none"></section>
+<section id="cattle" style="display:none"></section>
 <section id="dairy" style="display:none">
-<nav class="tabs">
+<nav class="tabs" id="dTabs">
   <button data-tab="d-primer" class="on">1 · Primer</button>
   <button data-tab="d-geo">Where it's produced, trade &amp; weather</button>
   <button data-tab="d-sd">2 · Supply &amp; demand</button>
@@ -226,58 +223,80 @@
 <div class="panel" id="d-seas"><div id="dSeas"></div></div>
 
 <div class="panel" id="d-outlook">
-  <div id="dOb" style="margin-bottom:12px"></div>
-  <div data-playbook="data/dairy/derived/playbook.json" style="margin-bottom:12px"></div>
-  <div id="dTech" style="margin-bottom:12px"></div>
-  <div id="dSzUp" style="margin-bottom:12px"></div>
-  <div class="grid g2">
-    <div class="card">
-      <h2>Desk readout</h2>
-      <p class="note" id="olAsOf"></p>
-      <ul class="read" id="olList"></ul>
-      <p class="note">Generated from the data on tabs 2 and 3 each time it updates: what the numbers say, not a trade recommendation.</p>
-    </div>
-    <div class="card">
-      <h2>Desk view</h2>
-      <div id="olView" class="note">No written view yet. Add <code>data/dairy/outlook.md</code> to the repo and it appears here.</div>
-    </div>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <h2>What the models have been tested to do</h2>
-    <div id="olTests" class="note">Loading backtests…</div>
-  </div>
+  <div id="dCase"></div>
+  <div class="stack" style="margin-top:12px"><div data-playbook="data/dairy/derived/playbook.json"></div>
+  <details class="card more"><summary>What the numbers say and what the models have been tested to do</summary>
+    <p class="note" id="olAsOf"></p><ul class="read" id="olList"></ul>
+    <h3>Tests</h3><div id="olTests" class="note">Loading backtests…</div>
+  </details></div>
 </div>
 
 </main>
 </section>
-<section id="grains" style="display:none"></section>
-<section id="hogs" style="display:none"></section>
-<section id="cattle" style="display:none"></section>
 <section id="palm" style="display:none"></section>
-<section id="cotfull" style="display:none;padding:0"><iframe id="cot-frame" title="COT positioning desk" style="display:block;width:100%;height:calc(100vh - 92px);min-height:640px;border:0;background:#1e3c72"></iframe></section>
 <section id="energy" style="display:none"></section>
 <section id="metals" style="display:none"></section>
-<footer>Data: USDA AMS (mandatory reporting datamart), USDA ERS, USDA WASDE, CFTC, CME Group. Prices and positions as of the dates shown. Research use only; not investment advice.</footer>
+<section id="markets" style="display:none"></section>
+<section id="sheet" style="display:none;padding:0"></section>
+<section id="enso" style="display:none"></section>
+<section id="cotfull" style="display:none;padding:0"><iframe id="cot-frame" title="COT positioning desk" class="frame"></iframe></section>
+<section id="flows" style="display:none;padding:0"></section>
+<section id="seasonal" style="display:none"></section>
+<section id="basis" style="display:none"></section>
+<section id="signals" style="display:none"></section>
+<section id="backtest" style="display:none"></section>
+<section id="options" style="display:none"></section>
+<section id="primer" style="display:none;padding:0"><iframe id="primer-frame" title="Options primer" class="frame"></iframe></section>
+<footer>Data: USDA (WASDE, FAS, NASS, AMS, ERS), Conab, EIA, NOAA, CFTC, CME Group, LME, MPOB and the bodies named on each page. Prices and positions as of the dates shown. Research use only; not investment advice.</footer>
+</div>
 <script>
-const VER = '20261224a';
+// Script loader: each section pulls in only what it needs; the rest is fetched when the browser is idle.
+// Bump VER on any change to a file in assets/ (one version for all of them).
+const VER='20261224f';
 const CHART = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js', LWC = 'https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';
-// each section loads only the scripts it uses; the rest follow when the browser is idle
-const DESK = [CHART, LWC, 'specs', 'tech', 'cotdesk', 'intel', 'optsig', 'seasonal', 'geo', 'balance', 'enso', 'rv'];
+const COMMON = [CHART, LWC, 'specs', 'playbook', 'tech', 'cotdesk', 'intel', 'optsig', 'seasonal', 'geo', 'balance', 'enso', 'rv', 'overview'];
 const PARTS = {
-  overview: ['overview'], summary: [CHART, 'intel', 'rv', 'balance', 'summary'], optsig: ['options', 'optsig'], markets: [CHART, 'markets'], options: [CHART, 'options'], primer: [], cotfull: [],
-  flows: [CHART, 'index_flows'], signals: [CHART, 'signals'], seasonal: [CHART, LWC, 'optsig', 'tech', 'seasonal'], enso: [CHART, 'enso'], basis: [CHART, 'basis'], backtest: [CHART, 'backtest'],
-  dairy: [...DESK, 'dairylab', 'playbook', 'dairy'], grains: [...DESK, 'esr', 'wasde', 'fsa_acres', 'grains_pack', 'crop_est', 'india_wheat', 'grains'],
-  cotton: [...DESK, 'esr', 'wasde', 'fsa_acres', 'china', 'price_outlook', 'india', 'australia', 'cotton_loan', 'ams_review', 'cotton'],
-  hogs: [...DESK, 'playbook', 'hogs'], cattle: [...DESK, 'playbook', 'cattle'], palm: [...DESK, 'palm'], metals: [...DESK, 'metals'],
-  energy: [...DESK, 'options', 'energy_geo', 'energy_infra', 'energy_ng', 'energy_oil', 'energy_hedge', 'energy_desk']
+  overview: ['intel', 'overview', 'front'], optsig: ['playbook', 'optsig', 'ideas'], sheet: ['rv'],
+  grains: [...COMMON, 'esr', 'wasde', 'fsa_acres', 'grains_pack', 'crop_est', 'india_wheat', 'grains'], hogs: [...COMMON, 'hogs'], cattle: [...COMMON, 'cattle'], dairy: [...COMMON, 'dairylab', 'dairy'],
+  palm: [...COMMON, 'palm'], metals: [...COMMON, 'metals'], energy: [...COMMON, 'options', 'energy_geo', 'energy_infra', 'energy_ng', 'energy_oil', 'energy_hedge', 'energy_desk'],
+  markets: [CHART, 'markets'], enso: [CHART, 'enso'], flows: [CHART, 'index_flows'], seasonal: [CHART, LWC, 'optsig', 'tech', 'seasonal'], basis: [CHART, 'basis'], signals: [CHART, 'signals'], backtest: [CHART, 'backtest'],
+  options: [CHART, 'options'], primer: [], cotfull: []
 };
 const loaded = {};
-const script = f => loaded[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.async = false; s.src = f.startsWith('http') ? f : `assets/${f}.js?v=${VER}`; s.onload = ok; s.onerror = () => f.startsWith('http') ? ok() : no(new Error(f)); document.head.appendChild(s); });
+const script = f => loaded[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.async = false; s.src = f.startsWith('http') ? f : `assets/${f}.js?v=${VER}`; s.onload = () => { if (f === CHART) chartLook(); ok(); }; s.onerror = () => f.startsWith('http') ? ok() : no(new Error(f)); document.head.appendChild(s); });
 const need = c => Promise.all((PARTS[c] || []).map(script));
 </script>
-<script src="assets/lib.js?v=20261222a"></script>
 <script>
-// COT (full): the CFTC positioning desk (cot/index.html, port of cftc-cot-full) in a frame; #cot/<tab or ticker> deep-links
+const SOFTS = 'https://bmr-com.github.io/Brazil--trade/';
+// Cotton lives on the softs desk: old cotton links open the same tab there
+if (/^#(ct-|cotton)/.test(location.hash)) location.replace(SOFTS + location.hash);
+window.DESK = { name: 'US Commodity Desk', cards: 6,
+  board: { 'Grains & oilseeds': 'Grains and oilseeds', Cotton: 'Livestock, milk, palm oil and cotton', Livestock: 'Livestock, milk, palm oil and cotton', Dairy: 'Livestock, milk, palm oil and cotton', 'Vegetable oils': 'Livestock, milk, palm oil and cotton' },
+  groups: [['Today', ['overview', 'optsig']], ['Grains and oilseeds', ['ZC', 'ZS', 'ZM', 'ZL', 'ZW', 'KE', 'sa', 'sum']], ['Livestock, milk, palm oil', ['HE', 'LE', 'DC', 'FCPO']], ['Energy', ['NG', 'CL', 'HO', 'RB']], ['Metals', ['GC', 'SI', 'HG', 'ALI', 'PL', 'PA']], ['Softs desk', ['CT']],
+    ['Across markets', ['markets', 'sheet', 'enso', 'cotfull', 'flows', 'seasonal', 'basis']], ['Tests and tools', ['signals', 'backtest', 'options', 'primer']]],
+  // one sidebar line per market: section, link base, tab it opens on, name
+  mk: { ZC: { c: 'grains', base: '#g/corn/', t: 'g-outlook', n: 'Corn' }, ZS: { c: 'grains', base: '#g/soybeans/', t: 'g-outlook', n: 'Soybeans' }, ZM: { c: 'grains', base: '#g/meal/', t: 'g-outlook', n: 'Soybean meal' }, ZL: { c: 'grains', base: '#g/oil/', t: 'g-outlook', n: 'Soybean oil' },
+    ZW: { c: 'grains', base: '#g/wheat/', t: 'g-outlook', n: 'Chicago wheat' }, KE: { c: 'grains', base: '#g/kc/', t: 'g-outlook', n: 'Kansas wheat' }, sa: { c: 'grains', base: '#g/', t: 'sa', n: 'Brazil and Argentina', plain: 1 }, sum: { c: 'grains', base: '#g/', t: 'summary', n: 'Grains side by side', plain: 1 },
+    HE: { c: 'hogs', base: '#', t: 'h-outlook', n: 'Hogs' }, LE: { c: 'cattle', base: '#', t: 'c-outlook', n: 'Cattle' }, DC: { c: 'dairy', base: '#', t: 'd-outlook', n: 'Milk' }, FCPO: { c: 'palm', base: '#', t: 'po-outlook', n: 'Palm oil' },
+    NG: { c: 'energy', base: '#energy/ng/', t: 'outlook', n: 'Natural gas' }, CL: { c: 'energy', base: '#energy/cl/', t: 'outlook', n: 'WTI crude' }, HO: { c: 'energy', base: '#energy/ho/', t: 'outlook', n: 'ULSD' }, RB: { c: 'energy', base: '#energy/rb/', t: 'outlook', n: 'Gasoline' },
+    GC: { c: 'metals', base: '#metals/gc/', t: 'outlook', n: 'Gold' }, SI: { c: 'metals', base: '#metals/si/', t: 'outlook', n: 'Silver' }, HG: { c: 'metals', base: '#metals/hg/', t: 'outlook', n: 'Copper' }, ALI: { c: 'metals', base: '#metals/ali/', t: 'outlook', n: 'Aluminum' },
+    PL: { c: 'metals', base: '#metals/pl/', t: 'outlook', n: 'Platinum' }, PA: { c: 'metals', base: '#metals/pa/', t: 'outlook', n: 'Palladium' }, CT: { url: SOFTS + '#ct-outlook', n: 'Cotton' } },
+  sym: { hogs: ['HE'], cattle: ['LE', 'GF'], dairy: ['DC', 'GDK'], palm: ['FCPO'] }, short: {},
+  lower: { ZW: 'Chicago wheat', KE: 'Kansas wheat', CL: 'WTI crude', HO: 'ULSD', DC: 'Class III milk', GDK: 'Class IV milk', NG: 'natural gas' },
+  // #summary was the old landing page
+  route: h => h === '#overview' || h === '#summary' ? 'overview' : h === '#ideas' ? 'optsig' : /^#g(\/|-|$)/.test(h) ? 'grains' : /^#h-/.test(h) ? 'hogs' : /^#c-/.test(h) ? 'cattle' : /^#d-/.test(h) ? 'dairy' : /^#po-/.test(h) ? 'palm'
+    : /^#energy/.test(h) || /^#e-(primer|sd|geo|charts|seas|news)$/.test(h) ? 'energy' : /^#metals/.test(h) ? 'metals' : h.startsWith('#cot/') || h === '#cot' ? 'cotfull' : h.startsWith('#bt-') ? 'backtest' : (h.match(/^#(primer|options|seasonal|enso|flows|markets|sheet|basis|signals|backtest)/) || [])[1],
+  pages: { overview: ['US commodities today', ''], optsig: ['Trade ideas', 'Every live idea from the desk’s tested rules, and the weekly read of options and open interest.'], '#g/sa': ['Brazil and Argentina', 'The competing crops: estimates, progress, weather and shipments.'], '#g/summary': ['Grains side by side', 'Yields, balance sheets, exports and spreads for corn, soybeans and wheat on one page.'],
+    markets: ['Markets and macro', 'Rates, the dollar, equities and every commodity, and what each means for the desk’s markets.'], sheet: ['Trader sheet', 'Curve and carry, a normal day in dollars per contract, and the usual move on the next report.'], enso: ['El Niño and La Niña', 'Where the event stands, where it is heading, and what it does to each crop.'],
+    flows: ['Index flows', 'What index money has to buy and sell in the January rebalance, and what it did in past years.'], seasonal: ['Seasonality', 'What each market and spread has done at this time of year.'], basis: ['Cash basis', 'Cash minus nearby futures against normal, and what futures did next.'],
+    signals: ['Signals', 'Trend, carry, inventories and options-implied odds for each market.'], backtest: ['Backtests', 'Which rules have worked, on which markets, and which have not.'], options: ['Options pricer', 'Black-76 prices, greeks and payoff for any structure on the desk’s markets.'] } };
+DESK.home = Object.fromEntries(Object.entries(DESK.mk).filter(([, k]) => !k.plain).map(([s, k]) => [s, k.url || (k.base + k.t).slice(1)])); DESK.home.GF = 'c-outlook'; DESK.home.GDK = 'd-outlook';
+</script>
+<script src="assets/lib.js?v=20261224f"></script>
+<script src="assets/shell.js?v=20261224f"></script>
+<script>
+const SECTIONS = ['overview', 'optsig', 'grains', 'hogs', 'cattle', 'dairy', 'palm', 'energy', 'metals', 'markets', 'sheet', 'enso', 'cotfull', 'flows', 'seasonal', 'basis', 'signals', 'backtest', 'options', 'primer'];
+// COT (full): the CFTC positioning desk (cot/index.html) in a frame; #cot/<tab or ticker> deep-links
 const CotFull = {
   show() {
     const f = $('#cot-frame'), t = (location.hash.match(/^#cot\/(\w+)/) || [])[1];
@@ -299,54 +318,26 @@ window.addEventListener('message', e => {
   const pf = document.getElementById('primer-frame');
   if (pf && e.source === pf.contentWindow && e.data && e.data.primerTab) history.replaceState(null, '', '#primer/' + e.data.primerTab);
 });
-window.addEventListener('message', e => {
-  const ef = document.getElementById('energy-frame'); if (!ef || e.source !== ef.contentWindow) return;
-  if (e.data && e.data.energyTab) history.replaceState(null, '', '#energy/' + e.data.energyTab);
-  if (e.data && e.data.deskGo) {   // links inside the energy tab to other desk tabs
-    const h = e.data.deskGo; history.pushState(null, '', h);
-    const c = h.startsWith('#options') ? 'options' : h.startsWith('#markets') ? 'markets' : 'summary';
-    $('nav.comm button[data-c="' + c + '"]').click();
-    if (c === 'options' && window.Options && Options.goto) Options.goto(h.split('/')[1]);
-  }
-});
+const SHOW = {
+  overview: () => Overview.show(), optsig: () => Ideas.show(), grains: () => Grains.show(), hogs: () => Hogs.show(), cattle: () => Cattle.show(), palm: () => Palm.show(), energy: () => Energy.show(), metals: () => Metals.show(),
+  dairy: () => Dairy.show(), markets: () => Markets.show(), sheet: () => { history.replaceState(null, '', '#sheet'); $('#sheet').innerHTML = '<div class="wrap"><div class="card" id="shB"></div></div>'; return RVView.sheet($('#shB')); }, enso: () => Enso.show('#enso', { group: 'Grains' }), cotfull: () => CotFull.show(),
+  flows: () => IndexFlows.show('#flows', { pick: 'ZC', focus: 'Grains & oilseeds', groups: ['Grains & oilseeds', 'Livestock', 'Energy', 'Metals', 'Softs'] }), seasonal: () => Seasonal.show(), basis: () => Basis.show(), signals: () => Signals.show(), backtest: () => Backtest.show(), options: () => Options.show(), primer: () => Primer.show() };
 $$('nav.comm button[data-c]').forEach(b => b.onclick = async () => {
   $$('nav.comm button').forEach(x => x.classList.toggle('on', x === b));
-  ['summary', 'overview', 'optsig', 'markets', 'options', 'primer', 'flows', 'signals', 'seasonal', 'enso', 'basis', 'backtest', 'dairy', 'grains', 'cotton', 'hogs', 'cattle', 'palm', 'cotfull', 'energy', 'metals'].forEach(id => $('#' + id).style.display = id === b.dataset.c ? '' : 'none');
+  SECTIONS.forEach(id => $('#' + id).style.display = id === b.dataset.c ? '' : 'none');
   const c = b.dataset.c, el = $('#' + c);
-  if (c === 'dairy' && !location.hash.startsWith('#d-')) history.replaceState(null, '', '#d-primer');
   if (!el.innerHTML.trim()) el.innerHTML = '<div class="card"><p class="note">Loading…</p></div>';
   try {
     await need(c);
     if (!b.classList.contains('on')) return;                     // another section was opened meanwhile
-    if (c === 'flows') IndexFlows.show('#flows', { pick: 'ZC' }); else if (b.dataset.c === 'grains') Grains.show(); else if (b.dataset.c === 'cotton') Cotton.show(); else if (b.dataset.c === 'hogs') Hogs.show(); else if (b.dataset.c === 'cattle') Cattle.show(); else if (b.dataset.c === 'palm') Palm.show(); else if (b.dataset.c === 'summary') Summary.show(); else if (b.dataset.c === 'optsig') { try { OptSig.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'overview') { try { Overview.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'markets') Markets.show(); else if (b.dataset.c === 'options') Options.show(); else if (b.dataset.c === 'energy') Energy.show(); else if (b.dataset.c === 'metals') { try { Metals.show(); } catch (e) { console.error(e); } } else if (b.dataset.c === 'signals') Signals.show(); else if (b.dataset.c === 'seasonal') Seasonal.show(); else if (b.dataset.c === 'enso') Enso.show('#enso', { group: 'Grains' }); else if (b.dataset.c === 'basis') Basis.show(); else if (b.dataset.c === 'backtest') Backtest.show(); else if (b.dataset.c === 'cotfull') CotFull.show(); else if (b.dataset.c === 'primer') Primer.show(); else { }
+    await SHOW[c]();
   } catch (e) { if (c !== 'dairy') el.innerHTML = '<div class="card"><p class="note">This section failed to load.</p></div>'; console.error(e); }
 });
-if (location.hash.startsWith('#cot/') || location.hash === '#cot') $('nav.comm button[data-c="cotfull"]').click();
-else if (location.hash.startsWith('#energy') || /^#e-(primer|sd|geo|charts|seas|news)$/.test(location.hash)) $('nav.comm button[data-c="energy"]').click();
-else if (location.hash.startsWith('#metals')) $('nav.comm button[data-c="metals"]').click();
-else if (location.hash.startsWith('#d-')) $('nav.comm button[data-c="dairy"]').click();
-else if (location.hash === '#markets') $('nav.comm button[data-c="markets"]').click();
-else if (location.hash === '#ideas') $('nav.comm button[data-c="optsig"]').click();
-else if (location.hash === '#overview') $('nav.comm button[data-c="overview"]').click();
-else if (location.hash.startsWith('#backtest') || location.hash.startsWith('#bt-')) $('nav.comm button[data-c="backtest"]').click();
-else if (location.hash.startsWith('#basis')) $('nav.comm button[data-c="basis"]').click();
-else if (location.hash.startsWith('#seasonal')) $('nav.comm button[data-c="seasonal"]').click();
-else if (location.hash.startsWith('#enso')) $('nav.comm button[data-c="enso"]').click();
-else if (location.hash.startsWith('#flows')) $('nav.comm button[data-c="flows"]').click();
-else if (location.hash.startsWith('#signals')) $('nav.comm button[data-c="signals"]').click();
-else if (location.hash.startsWith('#primer')) $('nav.comm button[data-c="primer"]').click();
-else if (location.hash.startsWith('#options')) $('nav.comm button[data-c="options"]').click();
-else if (!/^#(g|h-|c-|ct-|po-)/.test(location.hash)) $('nav.comm button[data-c="summary"]').click();
-if (location.hash.startsWith('#g')) $('nav.comm button[data-c="grains"]').click();
-if (location.hash.startsWith('#ct-')) $('nav.comm button[data-c="cotton"]').click();
-if (location.hash.startsWith('#h-')) $('nav.comm button[data-c="hogs"]').click();
-if (location.hash.startsWith('#c-')) $('nav.comm button[data-c="cattle"]').click();
-if (location.hash.startsWith('#po-')) $('nav.comm button[data-c="palm"]').click();
-</script>
-<script>
-const rest = () => [...new Set(Object.values(PARTS).flat())].filter(f => f !== 'dairy').forEach(script);   // dairy.js fetches its data on load
+const pick = DESK.route(location.hash) || 'overview';
+Shell.start();
+$('nav.comm button[data-c="' + pick + '"]').click();
+const rest = () => [...new Set(Object.values(PARTS).flat())].forEach(script);
 window.addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(rest), 4000));
 </script>
-<script src="assets/ticker.js?v=20261222a"></script>
 </body>
 </html>

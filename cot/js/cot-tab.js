@@ -158,7 +158,7 @@ function buildWDSection(raw, variant, weeks){
 function buildWeeklyDetail(){
   if(!rawCache||!rawCache.length||!CD)return;
   var comm=CD.comm||'';
-  document.getElementById('wdTitle').textContent='📋 '+comm.split(' - ')[0]+' — 4-Week Positioning Detail (All Trader Categories)';
+  document.getElementById('wdTitle').textContent=''+comm.split(' - ')[0]+' — 4-Week Positioning Detail (All Trader Categories)';
 
   /* Summary line from procData (all-crop, MM) */
   var mm=procData(rawCache,'managed_money','all');
@@ -179,9 +179,9 @@ function buildWeeklyDetail(){
 
   if(cropInfo){
     var secs=[
-      {lbl:'🌾 Old Crop — expiring/current crop year',  cls:'hdr-old',   sfx:'old'},
-      {lbl:'🌱 Other Crop — subsequent crop year',       cls:'hdr-other', sfx:'other'},
-      {lbl:'📊 All Crop Years — aggregate (cross-year spreading here)', cls:'hdr-all', sfx:'all'}
+      {lbl:'Old Crop — expiring/current crop year',  cls:'hdr-old',   sfx:'old'},
+      {lbl:'Other Crop — subsequent crop year',       cls:'hdr-other', sfx:'other'},
+      {lbl:'All Crop Years — aggregate (cross-year spreading here)', cls:'hdr-all', sfx:'all'}
     ];
     secs.forEach(function(sec){
       var wrap=document.createElement('div');wrap.className='weekly-crop-section';
@@ -193,7 +193,7 @@ function buildWeeklyDetail(){
     /* Crop notes at bottom of this section */
     var notesDiv=document.createElement('div');
     notesDiv.style.cssText='margin-top:16px;background:rgba(139,105,20,0.08);border-left:4px solid #8B6914;border-radius:6px;padding:12px 16px;font-size:0.82em;color:#1a1a1a;';
-    notesDiv.innerHTML='<strong style="color:#8B6914;">&#x1F4C5; Crop Year Breakdown — '+comm.split(' - ')[0]+'</strong> '+
+    notesDiv.innerHTML='<strong style="color:#8B6914;">Crop Year Breakdown — '+comm.split(' - ')[0]+'</strong> '+
       (cropInfo?'(Crop year: '+cropInfo.first+' &rarr; '+cropInfo.last+')':'')+
       '<br><strong>Old Crop:</strong> Futures for the current/expiring crop year. '+
       '<strong>Other Crop:</strong> All subsequent futures months. '+
@@ -202,7 +202,7 @@ function buildWeeklyDetail(){
     cont.appendChild(notesDiv);
   } else {
     var wrap=document.createElement('div');wrap.className='weekly-crop-section';
-    var hdr=document.createElement('div');hdr.className='weekly-crop-hdr hdr-all';hdr.textContent='📊 All Positions';
+    var hdr=document.createElement('div');hdr.className='weekly-crop-hdr hdr-all';hdr.textContent='All Positions';
     wrap.appendChild(hdr);
     var inner=document.createElement('div');inner.innerHTML=buildWDSection(rawCache,'all',weeks);
     wrap.appendChild(inner);cont.appendChild(wrap);

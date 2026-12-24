@@ -34,12 +34,13 @@ jobs:
         run: |
           python -W ignore models/desk_read_bot.py notes
           python -W ignore models/overview.py
+          python -W ignore models/insight.py || echo "::warning::insight failed"
           python -W ignore models/desk_read_bot.py alerts
       - if: steps.chk.outputs.mode == 'backup'
         name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/overview/notes.json data/overview/overview.json data/overview/alert_state.json
+          git add data/overview/notes.json data/overview/overview.json data/insight/insight.json data/overview/alert_state.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Overview backup read $(TZ=America/Chicago date +'%F %H:%M') CT (bot)"
           B="${GITHUB_REF_NAME}"

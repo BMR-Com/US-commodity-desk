@@ -4,7 +4,7 @@
 // producer and customer hedge books (NG, CL): assets/energy_hedge.js (EnergyHedge).
 // Deep links: #energy/<ng|cl|ho|rb>/<tab>; old terminal links (#energy/oref etc.) map to the matching tab.
 const Energy = (() => {
-  let built = false, tab = 'primer', mk = 'NG';
+  let built = false, tab = 'outlook', mk = 'NG';
   const P = {
     NG: { name: 'Natural gas (Henry Hub)', spec: [['Contract', 'NYMEX Henry Hub Natural Gas (NG)'], ['Size', '10,000 MMBtu'], ['Quote / tick', '$/MMBtu; $0.001 = $10'],
         ['Months', 'Every month, many years out'], ['Delivery', 'Physical, at the Sabine Pipe Line Henry Hub in Erath, Louisiana'], ['Last trade', '3 business days before the first calendar day of the contract month']],
@@ -94,10 +94,8 @@ const Energy = (() => {
         <p class="note">Live numbers for each driver are in the other tabs of this desk. Learn more: <a href="https://www.cmegroup.com/education.html" target="_blank" rel="noopener">CME Group education (energy courses)</a> · <a href="https://www.eia.gov/energyexplained/" target="_blank" rel="noopener">EIA Energy Explained</a> · <a href="https://www.iea.org/topics" target="_blank" rel="noopener">IEA topics</a>.</p></div>`;
   }
   function flows() {
-    body().innerHTML = `<div class="card"><h2>${DESKS[mk]}: price and technicals</h2><div id="eTech"></div></div>
-      <div class="card" style="margin-top:12px"><h2>Positioning (CFTC)</h2><div id="eCot"></div></div>
-      <div class="card" style="margin-top:12px"><h2>Options</h2><p>CME implied vols, smile, skew, open-interest walls and the Black-76 pricer for ${mk}: <a href="#options/${mk}" onclick="setTimeout(()=>document.querySelector('nav.comm button[data-c=options]').click(),0)">Options pricer ↗</a></p><div id="eOpt"></div></div>`;
-    Tech.mount($('#eTech'), [mk]);
+    body().innerHTML = `<div class="card"><h2>Fund positions (CFTC)</h2><div id="eCot"></div></div>
+      <div class="card" style="margin-top:12px"><h2>Options</h2><p>CME implied vols, smile, skew, open-interest walls and the Black-76 pricer for ${mk}: <a href="#options/${mk}">Options pricer</a></p><div id="eOpt"></div></div>`;
     CotDesk.mount($('#eCot'), [mk]);
     if (typeof EnergyOil !== 'undefined' && EnergyOil.options) safe(() => EnergyOil.options($('#eOpt'), mk));
   }
@@ -175,27 +173,25 @@ const Energy = (() => {
       flows,
       rv: () => { body().innerHTML = '<div id="eCurve"></div><div id="eRv" style="margin-top:12px"></div>';
         if (OILm() && OILm().curve) safe(() => OILm().curve($('#eCurve'), mk));
-        Promise.resolve(RVView.mount($('#eRv'), mk)).then(() => $$('#eRv .card').forEach(c => { if (/Report-day playbook/.test(c.querySelector('h2')?.textContent || '')) c.remove(); })); },
+        RVView.mount($('#eRv'), mk); },
       seas: () => MktStudy.mount(body(), [mk]),
       outlook, news };
-    (R[tab] || primer)();
+    (R[tab] || outlook)();
   }
   async function outlook() {
     const [S, SDx, W] = await Promise.all([getJSON('data/energy/summary.json').catch(() => null), SD ? Promise.resolve(SD) : getJSON('data/energy/sd.json').catch(() => null),
       mk === 'NG' ? getJSON('data/energy/wx/signal.json').catch(() => null) : null]);
     SD = SDx; const M = SD?.markets?.[mk], P2 = S?.prices?.[mk], V = S?.vol?.[mk];
     const pct = (v) => v == null ? '–' : `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${v > 0 ? '+' : ''}${(+v).toFixed(1)}%</span>`;
-    body().innerHTML = `<div class="card"><h2>${DESKS[mk]}: outlook <span class="note">${S ? 'built ' + S.generated : ''}</span></h2>
-      ${P2 ? `<div class="kpi-row" style="display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 10px"><div><div class="note">front month (${P2.date})</div><b>${P2.last}</b></div><div><div class="note">day</div><b>${pct(P2.d1)}</b></div><div><div class="note">week</div><b>${pct(P2.w1)}</b></div><div><div class="note">month</div><b>${pct(P2.m1)}</b></div>${V?.atm ? `<div><div class="note">ATM vol (${V.label})</div><b>${V.atm.toFixed(0)}%</b> <span class="note">RV20 ${V.rv20?.toFixed(0) ?? '–'}%, 25d RR ${V.rr25 ?? '–'}</span></div>` : ''}</div>` : ''}
+    const TAGS = { NG: ['natgas'], CL: ['crude'], HO: ['products', 'crude'], RB: ['products', 'crude'] };
+    Overview.page(body(), { sym: mk, tech: [mk], tags: TAGS[mk], more: ['The numbers item by item', box => { box.innerHTML = `${M ? `<h3>Inventories and fair value</h3><p>${M.read}</p>` : ''}
       ${W ? `<h3>Weather and positioning</h3><p><b>Squeeze risk ${W.regime}.</b> ${W.action}</p><ul class="read">${W.cold_checks.filter(c => c.on).map(c => `<li>${c.text}</li>`).join('') || '<li>No cold-risk checks on.</li>'}</ul>` : ''}
-      ${M ? `<h3>Inventories and fair value</h3><p>${M.read}</p>` : ''}
-      <h3>Technicals and positioning</h3><div id="eOutTech"></div></div>`;
-    Tech.mount($('#eOutTech'), [mk]);
+      ${V ? `<h3>Options</h3><p>${V.label || 'Front'} at-the-money implied vol ${V.atm ?? '–'}% against ${V.rv20 ?? '–'}% realized over 20 days; 25-delta risk reversal ${V.rr25 ?? '–'}.</p>` : ''}`; }] });
   }
   function show() {
     if (!built) { shell(); built = true; }
     const h = location.hash.slice(1), m = h.match(/^energy\/(ng|cl|ho|rb)(?:\/(\w+))?/i);
-    if (m) { mk = m[1].toUpperCase(); tab = TABS[mk].some(x => x[0] === m[2]) ? m[2] : 'primer'; }
+    if (m) { mk = m[1].toUpperCase(); tab = TABS[mk].some(x => x[0] === m[2]) ? m[2] : 'outlook'; }
     else { const lg = h.match(/^energy\/(\w+)/) || h.match(/^(e-\w+)/); if (lg && LEGACY[lg[1]]) [mk, tab] = LEGACY[lg[1]]; }
     render(); window.scrollTo(0, 0);
   }

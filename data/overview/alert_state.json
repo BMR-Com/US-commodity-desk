@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 16:46 UTC",
+ "updated": "2026-12-24 19:46 UTC",
  "by": "bot",
  "views": {
   "corn": {
@@ -70,7 +70,7 @@
   "natgas": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.65
+   "score": -0.64
   },
   "crude": {
    "view": "mildly bullish",
@@ -119,13 +119,18 @@
   }
  },
  "alerts": {
-  "corn": [],
+  "corn": [
+   "Broke below support at 446.25"
+  ],
   "soybeans": [],
-  "meal": [],
+  "meal": [
+   "Broke below support at 346.2"
+  ],
   "oil": [],
   "wheat": [],
   "kc": [
-   "Broke below support at 596.50"
+   "Broke below support at 596.50",
+   "Broke below support at 592.50"
   ],
   "cotton": [],
   "hogs": [],
@@ -150,7 +155,10 @@
   "ulsd": [
    "Broke below support at 3.2364"
   ],
-  "rbob": [],
+  "rbob": [
+   "Broke below support at 2.4427",
+   "Broke below the fund sell trigger (20-day momentum flip) 2.4371"
+  ],
   "gold": [],
   "silver": [],
   "copper": [],

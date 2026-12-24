@@ -1,12 +1,12 @@
-# Morning brief · Thu Dec 24, 2026 06:41 AM ET
+# Morning brief · Thu Dec 24, 2026 08:42 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-24 11:41 UTC). CME open interest from 20261222. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-24 13:42 UTC). CME open interest from 20261222. Research only, not investment advice.
 
 ## Key points
 
 - Biggest moves vs prior settle: Lean hogs +2.175 (+3.8%); Soybean meal +5.2 (+1.5%); Class III milk -0.24 (-1.5%).
 - Today: EIA Weekly Natural Gas Storage Report 10:30 AM ET; USDA weekly export sales 8:30 AM ET; CFTC cotton on-call report 3:30 PM ET; Buenos Aires Grain Exchange crop progress (weekly).
-- 1 flash export sale announcement(s) in the last 3 days, latest: Private exporters reported sales of 204,000 MT of soybeans for delivery to China during MY 2026/2027.
+- 2 flash export sale announcement(s) in the last 3 days, latest: Private exporters reported sales of 120,000 MT of soybeans for delivery to unknown destinations during MY 2026/2027.
 - Strongest desk views: Corn strongly bearish; Soybeans strongly bullish; Cotton strongly bullish.
 - Macro backdrop for ags: headwind (-2).
 
@@ -36,16 +36,16 @@ Inflation: CPI 3.7% y/y (2026-11), core 2.9%; core 3-month annualized 3.6%; core
 
 ## Macro outlook and what it means for ags
 
-Macro backdrop for ags: headwind (score -2 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl +; mxn −; risk 0; energy 0; china 0; breadth −. Strongest ag/soft over the month: Coffee +10.8%; weakest: Chicago wheat -6.2%. 
+Macro backdrop for ags: headwind (score -2 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl +; mxn −; risk 0; energy 0; china 0; breadth −. Strongest ag/soft over the month: Coffee +10.6%; weakest: Chicago wheat -6.3%. 
 
 - **Rates**: US 10-year 5.03% (+11 bp in a month), 2-year 4.86% (+23 bp); 2s10s curve +17 bp (-12 bp in a month). Yields are little changed on the month. T-bill yield 4.33% sets the cost of carrying inventory.
-- **Dollar & farm currencies**: Dollar index 106.27 (+2.4% in a month, +8.1% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.649 (-4.7% in a month): a firmer real slows Brazilian farmer selling and supports world prices. USD/CNY 6.668 (+0.1%); USD/MXN 19.98 (+4.2%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
+- **Dollar & farm currencies**: Dollar index 106.23 (+2.3% in a month, +8.1% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.650 (-4.7% in a month): a firmer real slows Brazilian farmer selling and supports world prices. USD/CNY 6.668 (+0.1%); USD/MXN 19.96 (+4.1%); a sharply weaker peso cuts Mexico's buying power for US corn, pork, dairy and wheat (Mexico is the top buyer of all four).
 - **Risk appetite**: S&P 500 +2.0% in a month (+7.8% YTD); VIX 15.6. Neutral risk backdrop. 
-- **Energy**: WTI 81.16 $/bbl (+0.1% in a month), Brent 88.35, ULSD 3.293 $/gal (-8.9%), natural gas 3.45 (-5.8%). Crude little changed on the month. 
-- **China & industrial demand**: Copper +1.1% in a month, Shanghai Composite +1.0%, Hang Seng +2.2%, yuan -0.1% vs USD. Mixed China signals. 
-- **Commodity breadth**: 10 of 33 commodities trade above their 50-day average (30%); S&P GSCI -1.5% in a month; gold +2.0%. 
+- **Energy**: WTI 81.16 $/bbl (+0.1% in a month), Brent 88.36, ULSD 3.287 $/gal (-9.1%), natural gas 3.46 (-5.7%). Crude little changed on the month. 
+- **China & industrial demand**: Copper +1.0% in a month, Shanghai Composite +1.0%, Hang Seng +2.2%, yuan -0.1% vs USD. Mixed China signals. 
+- **Commodity breadth**: 10 of 33 commodities trade above their 50-day average (30%); S&P GSCI -1.5% in a month; gold +1.9%. 
 
-Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,457.500 (+0.22% d/d); S&P 500 7,378.440 (+0.82% d/d); VIX 15.570 (-0.70% d/d); US 10-year 5.028 (+2 bp d/d); US dollar index 106.272 (-0.09% d/d); EUR/USD 1.069 (-0.10% d/d); USD/BRL 5.649 (-0.17% d/d); USD/CNY 6.668 (-0.55% d/d); WTI crude 81.160 (-0.16% d/d); Natural gas 3.452 (-2.57% d/d); Gold 3,661.300 (+1.18% d/d); Copper 5.511 (+0.72% d/d); S&P GSCI 635.662 (+0.00% d/d).
+Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,457.500 (+0.22% d/d); S&P 500 7,378.440 (+0.82% d/d); VIX 15.560 (-0.77% d/d); US 10-year 5.028 (+2 bp d/d); US dollar index 106.233 (-0.13% d/d); EUR/USD 1.069 (-0.09% d/d); USD/BRL 5.650 (-0.15% d/d); USD/CNY 6.668 (-0.55% d/d); WTI crude 81.160 (-0.16% d/d); Natural gas 3.456 (-2.46% d/d); Gold 3,658.700 (+1.11% d/d); Copper 5.510 (+0.69% d/d); S&P GSCI 635.662 (+0.00% d/d).
 
 _Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context._
 
@@ -70,6 +70,7 @@ Board crush 1.089 $/bu (10-yr pct 43), oil share 45.7%. Soybean / corn price rat
 
 ## Flash export sales (last 3 days)
 
+- 2026-12-23: Private exporters reported sales of 120,000 MT of soybeans for delivery to unknown destinations during MY 2026/2027.
 - 2026-12-22: Private exporters reported sales of 204,000 MT of soybeans for delivery to China during MY 2026/2027.
 
 ## Technical outlook by market
@@ -77,7 +78,7 @@ Board crush 1.089 $/bu (10-yr pct 43), oil share 45.7%. Soybean / corn price rat
 ### Grains & oilseeds
 
 **Corn** (Mar 27, strongly bearish). Mar 27 trades at 447.00 ¢/bu (+2.1% on the week, -0.6% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 45 and ADX 26 (trending). Nearest support 446.25, resistance 462.75; 52-week range 435.00–564.00. Levels to watch: a close above 456.50 (20-day momentum flip) would bring trend-follower buying; the 446.25–462.75 band is the immediate range. Next catalysts: USDA weekly export sales Dec 24; USDA weekly export sales Dec 31; USDA weekly export sales Jan 7.
-Flags: Funds near a 10-yr short extreme (8th pct); Mar 27 / May 27 at 84% of full carry; Desk export projection -14% vs USDA; Weather watch: Sorriso, Mato Grosso; Marcos Juárez, Córdoba.
+Flags: Funds near a 10-yr short extreme (8th pct); Mar 27 / May 27 at 84% of full carry; Desk export projection -14% vs USDA; Weather watch: Sorriso, Mato Grosso; Rio Verde, Goiás.
 Research signals: trend short 2.0x for 40% vol (12m excess -13%); carry -15.1%/yr (13th percentile for the month); IV-RV +1.4. Crowded: managed money at the 10th 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR).
 - [Corn Edges Higher on Strong US Export Sales and Ethanol Output](https://news.google.com/rss/articles/CBMiswFBVV95cUxOZnNmSEhrZ01sMHZTRkYwSkdqbXYwVmFITFg2N2NNYk5pSGxGQXJ4SVJvS2pQWHRINW10OHkwaHptSzR2LXdlMHgxMFZjRzg0MlNnSkx5ZUZFV3ptMkdlaVVud25ZaDU2N2FiV3hVdk42cU9wdnlvYlZYM09vTUpYaUxSQWFQOUNaLU1zUTd0czJkTVZhRjFIaE1JeGpqQWJKOVpvRFB1VXc4ZUk5UHRTMmJmdw?oc=5) · Bloomberg.com
 - [Corn Pushes Higher on Wednesday, with Solid Export Sales Data](https://news.google.com/rss/articles/CBMipwFBVV95cUxPcGtUemFPYzRLS19kdExMRGJwQVp2Wi0yVFlpYUdTMllhWWNzbHAteTBPUTBrZVdlR2c0Z3BGd2RyYjlvcEdzWnNMSW80aGdNQW1BX2tfMGhXR2pxRm03NFJzc0lEMFl6MkItWnlLSW03YVMzOXNPZVVCaFNFN0JZSEk1TVNIS0Nhb0phMjM3MmdHYTRyRW5FMmF1aVA4SzNYc2NwNzRoSQ?oc=5) · Barchart.com
@@ -91,11 +92,11 @@ Research signals: trend long 2.3x for 40% vol (12m excess +14%); carry -2.6%/yr 
 - [Brazil weather and input costs could reshape 2027 acreage](https://news.google.com/rss/articles/CBMilwFBVV95cUxOWDNDS011Z1Z3R0JKNkNTRDhWWWZpOGxleHFmSFBoTjRNTlA2V05GeFJqMVFqNG1rc19MYkZFaGx5U0NUNE9MT3MxZXQ1LTVndGV4ZzJoS2F3RUFyR3AxamRuM1VBUVhlVjlWdWhWSER2MzB4RmJTQlhEYUdKRXpKOWlrZ25PLVlzUU5yblJ3OHl4dTkxaGlv?oc=5) · Brownfield Ag News
 
 **Soybean meal** (Mar 27, neutral). Mar 27 trades at 346.6 $/st (+3.7% on the week, +0.4% on the month), in an up trend: the daily rating is buy and the weekly strong buy. RSI is 52 and ADX 20 (range-bound). Nearest support 346.2, resistance 361.6; 52-week range 303.9–375.0. Levels to watch: a close above 360.0 (60-day momentum flip) would bring trend-follower buying; below 344.3 (100-day average) adds selling; the 346.2–361.6 band is the immediate range. Next catalysts: USDA weekly export sales Dec 24; USDA weekly export sales Dec 31; Soybean meal Jan 27: first notice day Dec 31.
-Flags: Funds near a 10-yr long extreme (94th pct); Desk export projection -16% vs USDA; Weather watch: Marcos Juárez, Córdoba.
+Flags: Funds near a 10-yr long extreme (94th pct); Desk export projection -16% vs USDA; Weather watch: Rafaela, Santa Fe.
 Research signals: trend long 1.8x for 40% vol (12m excess +14%); carry -6.2%/yr (27th percentile for the month); IV-RV -2.2. Crowded: managed money at the 89th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR). Fat right tail: options price a 18% rally 2.2x as likely as a lognormal at ATM vol.
 
 **Soybean oil** (Mar 27, bearish). Mar 27 trades at 58.49 ¢/lb (+3.4% on the week, -2.6% on the month), in a down trend: the daily rating is sell and the weekly sell. RSI is 45 and ADX 32 (trending). Nearest support 58.06, resistance 61.45; 52-week range 49.11–73.35. Levels to watch: a close above 58.99 (20-day momentum flip) would bring trend-follower buying; below 48.79 (250-day momentum flip) adds selling; the 58.06–61.45 band is the immediate range. Next catalysts: USDA weekly export sales Dec 24; USDA weekly export sales Dec 31; Soybean oil Jan 27: first notice day Dec 31.
-Flags: Desk export projection -35% vs USDA; Weather watch: Marcos Juárez, Córdoba.
+Flags: Desk export projection -35% vs USDA; Weather watch: Rafaela, Santa Fe.
 Research signals: trend long 1.6x for 40% vol (12m excess +20%); carry -6.3%/yr (8th percentile for the month); IV-RV -3.0.
 - [Make It Grain: Biofuel Demand Could Bring New Revenue Opportunities in 2027, CoBank Economist Says](https://news.google.com/rss/articles/CBMiugFBVV95cUxOVDZ5OC1paWVpUmF2czFMN1liYUpidGh2Skx4UGNyMzNwc2wxZjR5Mm1CMDd2dW13cEtlZ1I5RHZDUjhqSjBaN3RYYjdkUmJOSTlSRUd0WDRGT2pIZXlMRTBkd2dudjVLVlFRemUtbjZ0Z0ZwZHZJcDN4a2tndks3ZnZUTjk1UWI3RmdCTmdObERXM3hoVExDNDNnSXdFV193ZlpFRl9zSWJ6TGlnVlRSM1kwVjVqUWl5RHc?oc=5) · RFD-TV
 
@@ -114,8 +115,8 @@ Research signals: trend long 1.6x for 40% vol (12m excess +4%); carry -6.8%/yr (
 ### Cotton
 
 **Cotton** (Mar 27, strongly bullish). Mar 27 trades at 89.45 ¢/lb (+0.1% on the week, +9.9% on the month), in an up trend: the daily rating is buy and the weekly buy. RSI is 56 and ADX 24 (weak trend). Nearest support 83.40, resistance 92.85; 52-week range 68.03–95.59. Levels to watch: below 85.95 (100-day average) adds selling; the 83.40–92.85 band is the immediate range. Next catalysts: USDA weekly export sales Dec 24; India cotton duty waiver ends (11% duty returns on 1 January unless extended) Dec 31; USDA weekly export sales Dec 31.
-Flags: Funds near a 10-yr long extreme (91th pct); Weather watch: Sorriso, Mato Grosso.
-Research signals: trend long 1.7x for 40% vol (12m excess +21%); carry -7.4%/yr (39th percentile for the month). Crowded: managed money at the 97th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR).
+Flags: Funds near a 10-yr long extreme (91th pct); Weather watch: Sorriso, Mato Grosso; Greenwood, Mississippi Delta (cotton).
+Research signals: trend long 1.8x for 40% vol (12m excess +21%); carry -7.4%/yr (39th percentile for the month). Crowded: managed money at the 97th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR).
 - [Protect Cotton from Cutworm Damage with Proper Cover Crop Termination](https://news.google.com/rss/articles/CBMiYkFVX3lxTE00WUZFd21YLTdsZm9kc1lSdy13OHZ4Zm1KMG9XOTlpMFQ2S2RTVjJpVW9yaURUcnFKQnBUT0JmTFlTTmVVVUZKUG5ZR3BmV0NLN3pOMC0zQ29SX0dZRk53S3N3?oc=5) · AgWeb
 - [Cotton prices may stay at loftier levels in 2027](https://news.google.com/rss/articles/CBMijAFBVV95cUxPR2NQaHVXLXRWQU9QcTM2NFRxZHFQTVduenUxWWl2bmR3ZVF1bUpQNWNaZ2F1aXlGMGtlQUd5OENRMVc5VnY4U3ZhZldIU3g5aHY4ZWNyOXdNQk84UTBGaHlXeHR3SVdpUjc5THlIRGZld28xNU9rMnR5RGhrQ0hQOFZDdVZDbHlBVmVqRg?oc=5) · Farm Progress
 - [Cotton Posts Mixed Trade, with Front Month Weakness on Poor Export Business](https://news.google.com/rss/articles/CBMiugFBVV95cUxQNU95SjZRdDlyMDNiSHc3WktRMkpkOGJxY1RLR0I0SDVzRDlNMUltX0p4OFJqR1k3M3VZZGJkbzZOd2V5V2xwVllRQ1ZNMjlSYlFJbng1ajlhZ1NvN0JSSHpYb19qdHpyMHN1NU9zNUk2S2lMVU5YVVhDcjZXbGZTRGFWWWRHSzB2bk1fc2g4NU5JT0k5SGpwOTByellVS0F6UEJDQy1jWGpBUDh6UnI1MlQyTjVKOENHb3c?oc=5) · Barchart.com
@@ -127,7 +128,7 @@ Flags: Funds near a 10-yr short extreme (2th pct); Realized vol high (41%, 90th 
 Research signals: trend short 1.3x for 40% vol (12m excess -38%); carry -87.3%/yr (0th percentile for the month); IV-RV -14.3. Rebound risk: trend is short a beaten-down market in high vol, the setting where momentum shorts crash (Daniel-Moskowitz). Crowded: managed money at the 4th 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR). Fat left tail: options price a 20% drop 2.3x as likely as a lognormal at ATM vol.
 - [Bearish Surprise: December USDA Hogs and Pigs Report Tops All Trade Expectations](https://news.google.com/rss/articles/CBMiswFBVV95cUxPVXBrcV9hOE1IRUtFVkRldkF1ZWx3TWpZYWlkb0x0TjlwREdmR1VSVmx2a0hsR19tZjc3eERCRFNzeGlnRkRYbzUtc3h6MUlRYkRITklYNUNMeFk3R0V5a29iSmVxcTdYaHFMS1lMYWZublVuWTlLVDNYNUFyVm1nWVVCeUJGZmpaR3U1R2JJallheEhwQ1FNQjk3YVdoWjB3U3I1YWdaMEdYMnFhNl90TktYRQ?oc=5) · Pork Business
 - [Hogs Rally Ahead of Hogs & Pigs Report](https://news.google.com/rss/articles/CBMihwFBVV95cUxQQmVaOTJoRjB6N2RLaURzNFBqc21IWDlHZ3JMb3M3TVFoQ1QxeE9tTm1JNTh4SHVPWkRGVlRTbWMzQ2dqUUVSSm5ELVRBM3ZLLTFRZDkwNk1fTE85NWVkWXNydG1ZS1g0eS1zeHJsYXNnNFlIdXFEMW9aTXdxSnQ2Yjg2NHRjcWs?oc=5) · Barchart.com
-- [Bearish USDA hogs report shows bigger herd, record litter rate](https://news.google.com/rss/articles/CBMiqwFBVV95cUxONXN4dFA2SU5LaG5PcWcxenpDRU9BWFpOSE5lNWJKY1lGR3J4RmFwTWxOaWRodE5pWkJMMDFDNXFId1VHM3JNWjVOSmxDR3lUZUg2cC1IckhPdkN5aE92WnVpRDl5dS1jOFg0MGR1bGhhQWZJUkJqUUpoTThIZE1sR09xZ2l5MUJwbGxTQVRoS1NRX0lSR3FWTHljU1ZKYVBiX040V29yc05tVWs?oc=5) · National Hog Farmer
+- [Hogs Rally Ahead of Hogs & Pigs Report](https://news.google.com/rss/articles/CBMihwFBVV95cUxQQmVaOTJoRjB6N2RLaURzNFBqc21IWDlHZ3JMb3M3TVFoQ1QxeE9tTm1JNTh4SHVPWkRGVlRTbWMzQ2dqUUVSSm5ELVRBM3ZLLTFRZDkwNk1fTE85NWVkWXNydG1ZS1g0eS1zeHJsYXNnNFlIdXFEMW9aTXdxSnQ2Yjg2NHRjcWs?oc=5) · Barchart.com
 
 **Live cattle** (Feb 27, neutral). Feb 27 trades at 224.325 ¢/lb (+2.8% on the week, -1.9% on the month), in a down trend: the daily rating is buy and the weekly neutral. RSI is 53 and ADX 20 (weak trend). Nearest support 222.475, resistance 226.600; 52-week range 212.750–245.900. Levels to watch: a close above 225.143 (50-day average) would bring trend-follower buying; below 223.423 (100-day average) adds selling; the 222.475–226.600 band is the immediate range. Next catalysts: USDA weekly export sales Dec 24; USDA weekly export sales Dec 31; USDA weekly export sales Jan 7.
 Research signals: trend short 2.7x for 40% vol (12m excess -1%); carry -8.4%/yr (59th percentile for the month); IV-RV -0.8. Choppy: 3-month variance ratio 0.81 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Crowded: managed money at the 9th 5-year percentile of its net position, short with the trend; COT is a crowding gauge, not a return signal (GHR). Fat left tail: options price a 10% drop 2.0x as likely as a lognormal at ATM vol.
@@ -152,11 +153,11 @@ Research signals: trend short 1.9x for 40% vol (12m excess -24%); carry +1.5%/yr
 
 **Class IV milk** (Jan 27, bullish). Jan 27 trades at 19.69 $/cwt (+2.9% on the week, +3.7% on the month), in an up trend: the daily rating is strong buy and the weekly strong buy. RSI is 57 and ADX 12 (range-bound). Nearest support 19.50, resistance 19.99; 52-week range 16.15–20.36. Levels to watch: below 19.48 (50-day average) adds selling; the 19.50–19.99 band is the immediate range. Next catalysts: USDA class & component milk prices (DC/GDK settle) Jan 6; USDA class & component milk prices (DC/GDK settle) Feb 3; USDA class & component milk prices (DC/GDK settle) Mar 3.
 Flags: Funds near a 10-yr long extreme (99th pct).
-Research signals: trend long 2.0x for 40% vol (12m excess +45%); carry +7.4%/yr (73rd percentile for the month); IV-RV -3.6. Crowded: managed money at the 98th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR). Fat left tail: options price a 11% drop 2.3x as likely as a lognormal at ATM vol.
+Research signals: trend long 2.0x for 40% vol (12m excess +46%); carry -12.9%/yr (29th percentile for the month); IV-RV -3.6. Crowded: managed money at the 98th 5-year percentile of its net position, long with the trend; COT is a crowding gauge, not a return signal (GHR). Fat left tail: options price a 11% drop 2.3x as likely as a lognormal at ATM vol.
 - [Cheese barrels drop sharply Wednesday at CME](https://news.google.com/rss/articles/CBMihgFBVV95cUxOd2g2bVVBaENIMmdqR3dLcTlRMFZKbld6b1ZVY2puUWQ4Mmo4amRPZGFFNjZtX1dWRXc3UXNoY2hPWm5yLUVQXzZIY1dGODV4QzNQbS1iN1EyVVJpMkNGYmQxcXpqNjI0YmxzVXhVNGVZSEpiNjMxN1BNMFV1Q09JRTVyd2pSZw?oc=5) · Brownfield Ag News
 - [USDA Proposes Mandatory Dairy Manufacturing Cost Surveys](https://news.google.com/rss/articles/CBMipAFBVV95cUxOM0s0VFFwRElBYm9Tc3BzRmVRY3hCbVRSVGtLTXdieWRzMExxWDFwTkNBMldSaERGR0NZbGEwemstaWNnUzNfSjVDMWt0VEZtMlEyU3ZMZWt3YWZibkVWN1ItMVNuTlpORTM3aW10VkhxaDhTR0wyWHM5aTZTYWFrTWdtZTV3ZzFlU1N3Y3dVeEhnTUJ5b0c5bGlmUFRBazlPRU5iZg?oc=5) · American Ag Network
 - [Dairy groups welcome USDA manufacturing cost survey proposal](https://news.google.com/rss/articles/CBMimgFBVV95cUxOR3pCNl9YUHJZYzljVDBLN2t0bFh3OC1rWGlfYzIyVHB1WE5XSWNCb01sU1dPdWQ1RHkwWjhqaDRTM2FLZ0kxaFlTTlRHbE9YYy1rN0xrTzBPcWFackVUaEdSQ2prTzRENHl0QUtva0JDajF2ZklKNk9nQk1jSjNVZEtJRk1TR2s4N09WaWJwUmcxczZPekpYYzhR?oc=5) · Feedstuffs
 
 ## Track record
 
-Track record: 684 calls logged since 2026-10-21; scoring needs about 50 trading days of 5-day calls before the numbers mean anything. Calls are logged daily in data/brief/calls.csv and scored in data/brief/scorecard.json.
+Desk-view track record (5-day, 467 directional calls since 2026-10-21): hit 58.0% vs base 49.9%, avg +0.75% in the called direction (t 0.84). Calls are logged daily in data/brief/calls.csv and scored in data/brief/scorecard.json.

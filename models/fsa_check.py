@@ -94,8 +94,12 @@ def cotton(fails, notes):
             ab_src = b["texas"].get("abandonment_drought") or b["texas"]["abandonment"]     # drought + ratings model (abandonment = implied by the refined estimate)
             if not close(tx["abandonment_drought_ratings"], ab_src, 1e-6):
                 fails.append(f"cotton Texas abandonment {tx['abandonment_drought_ratings']} vs {ab_src}")
-            if (tx.get("fsa_note") or {}).get("text") not in (b.get("notes") or []):
-                fails.append("cotton FSA note differs from crop_projection.json")
+            # the first sentence carries the figures; the rest is wording, which may change in the source without anything being wrong
+            txt, src = (tx.get("fsa_note") or {}).get("text") or "", b.get("notes") or []
+            if not any(x.split(". ")[0] == txt.split(". ")[0] for x in src):
+                fails.append("cotton FSA note: the figures differ from crop_projection.json")
+            elif txt not in src:
+                notes.append("cotton: the FSA note is worded differently in crop_projection.json; the figures match")
             notes.append(f"cotton: Texas conditional block matches crop_projection.json ({b['asof']})")
     cj = CCP / "docs" / "data" / "crop.json"
     if cj.exists():

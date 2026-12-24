@@ -1,121 +1,121 @@
 {
- "updated": "2026-12-23 22:45 UTC",
+ "updated": "2026-12-24 13:49 UTC",
  "by": "bot",
  "views": {
   "corn": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.6
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.43
   },
   "soybeans": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.69
+   "score": 0.53
   },
   "meal": {
-   "view": "mildly bullish",
-   "shade": "bull1",
+   "view": "neutral",
+   "shade": "neutral",
    "score": 0.07
   },
   "oil": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.44
-  },
-  "wheat": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.46
+   "score": -0.49
+  },
+  "wheat": {
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.37
   },
   "kc": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.26
+   "score": -0.3
   },
   "cotton": {
    "view": "strongly bullish",
    "shade": "bull3",
-   "score": 0.7
+   "score": 0.6
   },
   "hogs": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.12
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.23
   },
   "cattle": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.14
+   "view": "neutral",
+   "shade": "neutral",
+   "score": -0.06
   },
   "feeders": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.03
+   "score": 0.04
   },
   "class3": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.42
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.72
   },
   "class4": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.42
+   "score": 0.24
   },
   "palm": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.25
-  },
-  "natgas": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.67
-  },
-  "crude": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.17
-  },
-  "ulsd": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.07
-  },
-  "rbob": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.04
-  },
-  "gold": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.3
-  },
-  "silver": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.46
-  },
-  "copper": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.45
-  },
-  "aluminum": {
    "view": "mildly bearish",
    "shade": "bear1",
    "score": -0.13
   },
+  "natgas": {
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.65
+  },
+  "crude": {
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.09
+  },
+  "ulsd": {
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.21
+  },
+  "rbob": {
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.12
+  },
+  "gold": {
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.33
+  },
+  "silver": {
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.31
+  },
+  "copper": {
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.5
+  },
+  "aluminum": {
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.14
+  },
   "platinum": {
-   "view": "bullish",
-   "shade": "bull2",
-   "score": 0.22
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.11
   },
   "palladium": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.01
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.19
   }
  },
  "alerts": {
@@ -124,7 +124,9 @@
   "meal": [],
   "oil": [],
   "wheat": [],
-  "kc": [],
+  "kc": [
+   "Broke below support at 596.50"
+  ],
   "cotton": [],
   "hogs": [],
   "cattle": [],
@@ -136,12 +138,21 @@
   "crude": [],
   "ulsd": [],
   "rbob": [],
-  "gold": [],
-  "silver": [],
-  "copper": [
-   "Broke above R1 5.5015"
+  "gold": [
+   "Broke above resistance at 3,626.3",
+   "Broke above resistance at 3,642.5"
   ],
-  "aluminum": [],
+  "silver": [
+   "Broke above resistance at 42.071"
+  ],
+  "copper": [
+   "Broke above resistance at 5.4810",
+   "Broke above resistance at 5.5015"
+  ],
+  "aluminum": [
+   "Broke above resistance at 2,657.0",
+   "Broke above resistance at 2,661.8"
+  ],
   "platinum": [],
   "palladium": []
  },

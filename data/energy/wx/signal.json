@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T15:50",
+ "generated": "2026-12-25T22:08",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -7,19 +7,19 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -4.3 HDD on matched dates (\u2248+7 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -5.9 HDD on matched dates (\u2248+9 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -6.9 HDD",
+   "text": "\u2026and over ~24h: -4.2 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -6.0 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -5.4 HDD/day vs normal",
    "role": "trigger"
   },
   {
@@ -31,83 +31,83 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.75 (now +0.48)",
+   "text": "GEFS AO week 2 -0.35 (now +1.02)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.42 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.39 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +29.2 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +29.4 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
  "trend_24h": {
-  "avg_hdd": -6.9,
-  "bcf": -11,
+  "avg_hdd": -4.2,
+  "bcf": -7,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -11.1,
+    "hdd": -17.6,
     "days": 9,
-    "vs_run": "2026-12-24T06:47"
+    "vs_run": "2026-12-24T20:47"
    },
    "ECMWF ENS": {
-    "hdd": -10.2,
-    "days": 13,
-    "vs_run": "2026-12-24T06:47"
+    "hdd": 10.9,
+    "days": 14,
+    "vs_run": "2026-12-24T20:47"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 0.6,
-    "days": 13,
-    "vs_run": "2026-12-24T06:47"
+    "hdd": -6.0,
+    "days": 14,
+    "vs_run": "2026-12-24T20:47"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -4.3,
-  "bcf": -7,
+  "avg_hdd": -5.9,
+  "bcf": -9,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -0.7,
+    "hdd": -6.0,
     "days": 8,
     "vs_run": "2026-12-23T06:42"
    },
    "ECMWF ENS": {
-    "hdd": -19.9,
+    "hdd": -15.6,
     "days": 12,
     "vs_run": "2026-12-23T06:42"
    },
    "ECMWF AIFS ENS": {
-    "hdd": 7.6,
+    "hdd": 3.8,
     "days": 12,
     "vs_run": "2026-12-23T06:42"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -5.95,
+  "avg_per_day": -5.43,
   "by_model": {
-   "GEFS (GFS ensemble)": -4.38,
-   "ECMWF ENS": -5.24,
-   "ECMWF AIFS ENS": -8.22
+   "GEFS (GFS ensemble)": -4.94,
+   "ECMWF ENS": -3.12,
+   "ECMWF AIFS ENS": -8.23
   }
  },
  "extended": {
-  "wk34_avg": -20.0,
+  "wk34_avg": -19.5,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2027-01-08",
      "to": "2027-01-14",
-     "mean": -31.5,
-     "p10": -56.4,
-     "p90": 2.8,
-     "share_cold": 0.129,
+     "mean": -28.0,
+     "p10": -62.2,
+     "p90": -3.9,
+     "share_cold": 0.097,
      "chg_24h": null
     },
     "wk4": {
@@ -124,28 +124,28 @@
     "wk3": {
      "from": "2027-01-08",
      "to": "2027-01-14",
-     "mean": -10.7,
-     "p10": -44.2,
-     "p90": 18.5,
-     "share_cold": 0.412,
+     "mean": -15.6,
+     "p10": -45.7,
+     "p90": 9.9,
+     "share_cold": 0.196,
      "chg_24h": null
     },
     "wk4": {
      "from": "2027-01-15",
      "to": "2027-01-21",
-     "mean": -12.7,
-     "p10": -58.7,
-     "p90": 31.2,
-     "share_cold": 0.353,
+     "mean": -8.0,
+     "p10": -53.2,
+     "p90": 26.9,
+     "share_cold": 0.431,
      "chg_24h": null
     },
     "wk5": {
      "from": "2027-01-22",
      "to": "2027-01-28",
-     "mean": -2.9,
-     "p10": -39.1,
-     "p90": 53.4,
-     "share_cold": 0.333,
+     "mean": 12.0,
+     "p10": -22.3,
+     "p90": 48.9,
+     "share_cold": 0.627,
      "chg_24h": null
     }
    },
@@ -182,21 +182,21 @@
  },
  "teleconnections": {
   "ao": {
-   "now": 0.48,
-   "wk2_mean": -0.75,
-   "min": -1.23
+   "now": 1.02,
+   "wk2_mean": -0.35,
+   "min": -0.76
   },
   "nao": {
-   "now": 0.6,
-   "wk2_mean": 0.41,
-   "min": 0.12
+   "now": 0.47,
+   "wk2_mean": 0.59,
+   "min": 0.36
   },
   "pna": {
-   "now": 1.15,
-   "wk2_mean": 0.42,
-   "min": -0.16
+   "now": 0.69,
+   "wk2_mean": 0.39,
+   "min": -0.15
   },
-  "u10_min": 29.2,
+  "u10_min": 29.4,
   "ssw": false
  },
  "positioning": {

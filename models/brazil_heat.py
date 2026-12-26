@@ -63,10 +63,11 @@ def main():
     yl = q.yield_t_ha; dy = np.log(yl).diff(); i = list(range(1997, y)); ks = list(H)
     wet = pd.Series({t: sum(w[k] * C.soak(C.win(H[k], t, (12, 1), END), 60) for k in ks) / tw for t in range(1996, y)})
     hd = pd.Series({t: sum(w[k] * hot(C.win(H[k], t, (12, 1), END)) for k in ks) / tw for t in range(1996, y)})
-    X = np.column_stack([wet.diff()[i], hd.diff()[i]]); b = C.fit(X, dy[i]); err = 100 * (C.loo(X, dy[i]) - dy[i].values)
+    X = np.column_stack([wet.diff()[i], hd.diff()[i]]); b, b1 = C.fit(X, dy[i]), C.fit(X[:, :1], dy[i]); err = 100 * ((C.loo(X, dy[i]) + C.loo(X[:, :1], dy[i])) / 2 - dy[i].values)
     J = {k: C.finish(H[k], y, end, END) for k in ks}; yrs = list(J[ks[0]])
     a = {t: sum(w[k] * C.soak(J[k][t], 60) for k in ks) / tw for t in yrs}; h = {t: sum(w[k] * hot(J[k][t]) for k in ks) / tw for t in yrs}
-    chg = lambda wv, hv: 100 * (np.exp(b[0] + b[1] * (wv - wet[y - 1]) + b[2] * (hv - hd[y - 1])) - 1)
+    # rain alone and rain with heat have tested equally well, and the heat term alone moves with the choice of towns: use their average
+    chg = lambda wv, hv: 50 * (np.exp(b[0] + b[1] * (wv - wet[y - 1]) + b[2] * (hv - hd[y - 1])) + np.exp(b1[0] + b1[1] * (wv - wet[y - 1])) - 2)
     E = {t: chg(a[t], h[t]) for t in yrs}; N = [chg(wet[t], hd[t]) for t in wet.index]
     sv = pd.read_csv(D / "conab_surveys.csv"); sv = sv[(sv["product"] == "soybeans") & (sv.ano_agricola == f"{y - 1}/{y % 100:02d}")].sort_values("survey").iloc[-1]
     area, ly = sv.area_plantada_mil_ha / 1000, float(yl[y - 1]); mt = lambda c: round(area * ly * (1 + c / 100), 1)

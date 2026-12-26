@@ -36,7 +36,8 @@ const DeskWatch = (() => {
   async function frontPage(a, b) {
     const I = await Shell.insight(); if (!I || !a || !b) return;
     a.className = b.className = 'stack';
-    a.innerHTML = weather(I.weather) + spreads(I.spreads); 
+    const heat = typeof Heat !== 'undefined' ? await Heat.card() : '';   // the heat card covers Brazil, so its places drop out of the risk list
+    a.innerHTML = heat + weather((I.weather || []).filter(r => !heat || !/Mato Grosso|Bahia|Goiás|Paraná|Grande do Sul/.test(r.where))) + spreads(I.spreads); 
     b.innerHTML = rules(I.rules) + `<div class="card"><h2>Headlines</h2>${(I.flash || []).map(x => `<p><b>${day(x.d)}, export sale:</b> ${esc(x.t.replace(/^Private exporters reported /, '').replace(/^./, c => c.toUpperCase()))}</p>`).join('')}<div id="fpNews"></div></div>` + record(I.record);
     if (typeof Intel !== 'undefined') Intel.news(document.getElementById('fpNews'), { n: 9, chips: false });
   }

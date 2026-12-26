@@ -81,6 +81,10 @@ def grain(sym):
     def brazil_wx():
         """December to February: pod set and filling in the Centre-West"""
         if date.today().month not in (12, 1, 2): return None
+        h = J("data/south_america/heat/heat.json") or {}
+        if h.get("soy") and (date.today() - date.fromisoformat(h["built"])).days <= 6:
+            s, z = h["soy"], h["verdicts"][0]; m = s["mt"]; base = s["usda"] or s["conab"]
+            return f("brazil_wx", "Brazil's weather", (base - m["mid"]) / base / .055, 1.2, f"heat and dryness point to a Brazilian crop near {m['mid']:.0f} million tonnes, {base - m['mid']:.0f} below USDA's" if m["mid"] < base - 1 else f"Brazil's weather supports a crop near {m['mid']:.0f} million tonnes", z["t"], "g/sa")
         R = wx(); D_ = {k: dry(R[k]) for k in BR_SOY if k in R}; tot = sum(BR_SOY[k][1] for k in D_); d = sum(max(-.2, v) * BR_SOY[k][1] for k, v in D_.items()) / tot; r = R["br_mt"]; rain = f"{r['f16_rain']:.0f} mm of rain is forecast in the next 16 days against a usual {r['f16_rain_n']:.0f}"
         st = "the driest of 15 years" if r["sm100_p"] <= 1 else f"drier than in {100 - r['sm100_p']:.0f} of 100 past years" if r["sm100_p"] < 40 else "close to normal" if r["sm100_p"] <= 60 else f"wetter than in {r['sm100_p']:.0f} of 100 past years"
         return f("brazil_wx", "Brazil's weather", d * 1.4, 1.1, f"Mato Grosso's soils are {st} with {'little' if r['f16_rain'] < .5 * r['f16_rain_n'] else 'normal' if r['f16_rain'] < 1.3 * r['f16_rain_n'] else 'plenty of'} rain on the way",

@@ -115,7 +115,8 @@ const Grains = (() => {
     if (com !== 'sum' && com !== 'sa' && ['g-sd', 'g-flows', 'g-outlook'].includes(tab) && F === undefined) { el('#gBody').innerHTML = '<div class="card"><p class="note">Loading…</p></div>'; await heavy(tab); if (com + tab !== want) return; }
     el('#gTabs').style.display = com === 'sa' || com === 'sum' ? 'none' : '';
     if (com === 'sum') { history.replaceState(null, '', '#g/summary'); GrainPack.mount(el('#gBody')); return; }
-    if (com === 'sa') { history.replaceState(null, '', '#g/sa'); saPage(); if (typeof Enso !== 'undefined') Enso.strip(el('#gBody'), 'enso-soy'); return; }
+    if (com === 'sa') { history.replaceState(null, '', '#g/sa'); saPage(); if (typeof Enso !== 'undefined') Enso.strip(el('#gBody'), 'enso-soy'); if (typeof Heat !== 'undefined') Heat.strip(el('#gBody'), 'g/sa'); return; }
+    el('#gBody').dataset.heat = '';
     if (typeof Enso !== 'undefined' && ['g-geo', 'g-sd', 'g-outlook', 'g-primer'].includes(tab)) Enso.strip(el('#gBody'), ({ corn: 'enso-corn', soybeans: 'enso-soy', wheat: 'enso-wheat', kc: 'enso-wheat', meal: 'enso-meal', oil: 'enso-palm' })[com]);
     history.replaceState(null, '', `#g/${com}/${tab}`);
     const c = GC[com];

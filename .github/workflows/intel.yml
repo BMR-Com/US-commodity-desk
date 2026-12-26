@@ -5,7 +5,7 @@ on:
       schedule: {description: "Cron line this run stands in for (set by the desk clock)", type: string, default: ""}
   push:
     branches: [main]
-    paths: ['pipelines/news.py', 'pipelines/research_sources.py', 'pipelines/weather.py', 'pipelines/events_calendar.py', 'pipelines/south_america.py', 'models/south_america.py', '.github/workflows/intel.yml']
+    paths: ['pipelines/news.py', 'pipelines/research_sources.py', 'pipelines/weather.py', 'pipelines/events_calendar.py', 'pipelines/south_america.py', 'models/south_america.py', 'pipelines/brazil_heat.py', '.github/workflows/intel.yml']
 permissions: {contents: write}
 concurrency: {group: intel, cancel-in-progress: false}
 env:
@@ -30,6 +30,8 @@ jobs:
           timeout 900 python pipelines/weather.py || true
           python pipelines/south_america.py || true
           python models/south_america.py || true
+          timeout 900 python pipelines/brazil_heat.py || echo brazil_heat_feed >> "$RUNNER_TEMP/failed"
+          [ ! -f models/brazil_heat.py ] || python -W ignore models/brazil_heat.py || echo brazil_heat >> "$RUNNER_TEMP/failed"
           python -W ignore models/summary.py || echo summary >> "$RUNNER_TEMP/failed"
           python -W ignore models/outlook_brief.py || true
         env: {FAS_API_KEY: '${{ secrets.FAS_API_KEY }}'}

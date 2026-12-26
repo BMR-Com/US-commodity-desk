@@ -49,6 +49,7 @@ def _conab_frame(raw, safra_col):
     d.loc[P.str.startswith("SOJA"), "product"] = "soybeans"
     d.loc[P.str.startswith("MILHO"), "product"] = "corn"
     d.loc[P.str.startswith("TRIGO"), "product"] = "wheat"
+    d.loc[P.str.startswith("ALGOD") & P.str.contains("PLUMA"), "product"] = "cotton_lint"
     d = d[d["product"].notna()].copy()
     sf = d[safra_col].astype(str).str.upper() if safra_col in d else pd.Series("UNICA", index=d.index)
     crop = sf.str.extract(r"(\d)")[0]
@@ -65,6 +66,10 @@ def conab():
     r = get(CONAB + "SerieHistoricaGraos.txt")
     if r:
         d = _conab_frame(r.content, "dsc_safra_previsao")
+        st = d[d["product"].isin(["soybeans", "corn_1st", "corn_2nd", "cotton_lint"])].groupby(["ano_agricola", "uf", "product"])[["area_plantada_mil_ha", "producao_mil_t"]].sum().reset_index()
+        st[st.area_plantada_mil_ha > 0].round(1).to_csv(OUT / "conab_state_history.csv", index=False)   # by state, for models/brazil_heat.py
+        out["all_products"] = sorted(P0 for P0 in d.produto.unique())
+        d = d[d["product"] != "cotton_lint"]
         nat = d.groupby(["ano_agricola", "product"])[["area_plantada_mil_ha", "producao_mil_t"]].sum().reset_index()
         tot = nat[nat["product"].str.startswith("corn_")].groupby("ano_agricola")[["area_plantada_mil_ha", "producao_mil_t"]].sum().reset_index().assign(product="corn")
         nat = pd.concat([nat, tot])
@@ -76,6 +81,7 @@ def conab():
     r = get(CONAB + "LevantamentoGraos.txt")
     if r:
         d = _conab_frame(r.content, "safra")
+        d = d[d["product"] != "cotton_lint"]
         d["survey"] = pd.to_numeric(d.id_levantamento, errors="coerce")
         nat = d.groupby(["ano_agricola", "product", "survey"])[["area_plantada_mil_ha", "producao_mil_t"]].sum().reset_index()
         tot = nat[nat["product"].str.startswith("corn_")].groupby(["ano_agricola", "survey"])[["area_plantada_mil_ha", "producao_mil_t"]].sum().reset_index().assign(product="corn")

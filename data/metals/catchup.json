@@ -1,19 +1,5 @@
 [
  {
-  "at": "2026-11-26 13:07 UTC",
-  "late": [],
-  "needs_mac": [
-   "NYMEX platinum and palladium warehouse stocks (via Mac collector)",
-   "COMEX warehouse stocks (CME daily reports; via Mac collector)"
-  ],
-  "last_run": {
-   "id": 45755173344,
-   "conclusion": "success",
-   "at": "2026-11-26T04:36:27Z"
-  },
-  "action": "none"
- },
- {
   "at": "2026-11-26 22:26 UTC",
   "late": [],
   "needs_mac": [
@@ -925,6 +911,31 @@
   "action": "reran metals.yml (dispatch 204)",
   "rerun": {
    "id": 51954298921,
+   "conclusion": "success"
+  },
+  "late_after": [
+   "GLD option chain (Yahoo; archived each evening)",
+   "SLV option chain (Yahoo; archived each evening)"
+  ]
+ },
+ {
+  "at": "2026-12-26 14:07 UTC",
+  "late": [
+   "GLD option chain (Yahoo; archived each evening)",
+   "SLV option chain (Yahoo; archived each evening)"
+  ],
+  "needs_mac": [
+   "NYMEX platinum and palladium warehouse stocks (via Mac collector)",
+   "COMEX warehouse stocks (CME daily reports; via Mac collector)"
+  ],
+  "last_run": {
+   "id": 51954298921,
+   "conclusion": "success",
+   "at": "2026-12-26T13:35:46Z"
+  },
+  "action": "reran metals.yml (dispatch 204)",
+  "rerun": {
+   "id": 51958803393,
    "conclusion": "success"
   },
   "late_after": [

@@ -157,7 +157,7 @@ const Shell = (() => {
   // very long pages open as an outline: the first sections in full, the rest as titles to click
   const opened = new Set();
   function outline() {
-    const sec = $$('.content > section').find(s => s.style.display !== 'none'); if (!sec || sec.id === 'overview' || sec.id === 'options') return;
+    const sec = $$('.content > section').find(s => s.style.display !== 'none'); if (!sec || sec.id === 'overview' || sec.id === 'options' || /-lon$/.test(location.hash)) return;
     const key = location.hash, C = $$('.card', sec).filter(c => { const h = c.querySelector(':scope > h2, :scope > .sec'); return h && h.offsetParent && !c.parentElement.closest('.card') && !c.closest('details'); });
     const fresh = C.filter(c => !c.dataset.ol); if (!fresh.length) return;
     if (!C.some(c => c.dataset.ol) && (C.length < 9 || sec.scrollHeight < 6200)) return;

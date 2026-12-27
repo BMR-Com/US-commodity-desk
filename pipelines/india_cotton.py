@@ -52,8 +52,12 @@ def jload(name, default):
 def jsave(name, obj):
     RAW.mkdir(parents=True, exist_ok=True)
     f = RAW / f"{name}.json"
+    t = json.dumps(obj, indent=0, separators=(",", ":"))
+    if f.exists() and len(t) < .7 * len(f.read_text()):      # a site outage must never erase stored history
+        print(f"::warning::{name}.json kept as it was: the new copy has lost over 30% of its data")
+        return
     tmp = f.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj, indent=0, separators=(",", ":")))
+    tmp.write_text(t)
     tmp.replace(f)
 
 
@@ -152,10 +156,10 @@ def cai(s):
 
 def trade(s):
     """Raw cotton (HS 5201-5203) and cotton yarn exports/imports by month; one call returns every season shown on the site."""
-    out = {}
+    out, old = {}, jload("trade", {})
     for name, path, var in (("raw_export", "raw/cotton/export/data", 5201), ("raw_import", "raw/cotton/import/data", 5201),
                             ("yarn_export", "yarn/cotton/export/data", 5205)):
-        rows = {}
+        rows = {k: dict(v) for k, v in (old.get(name) or {}).items()}      # stored months stay when the site does not answer
         for unit in (0, 1, 2):
             try:
                 j = post(s, path, {"season": 37 + (CUR_SEASON_END - 2027), "unit": unit, "variety": var})
@@ -168,6 +172,8 @@ def trade(s):
             out.setdefault("unit_labels", j.get("unit_list") or j.get("units"))
             time.sleep(1)
         out[name] = rows
+    if old.get("unit_labels"):
+        out.setdefault("unit_labels", old["unit_labels"])
     jsave("trade", out)
     print("trade", {k: (len(v), max(v) if v else None) for k, v in out.items() if isinstance(v, dict) and k != "unit_labels"})
 

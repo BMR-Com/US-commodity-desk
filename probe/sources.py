@@ -37,10 +37,16 @@ def links(u,show=False):
         for h,t in L[:140]:
             if 1<len(t)<14: p("   ",t,h)
     return L
-for u in ("https://www.sinotex.cn/news/","https://www.sinotex.cn/"): links(u,True)
-for u in ("https://www.sinotex.cn/news/subject/ShouChu/","https://www.sinotex.cn/news/subject/shouchu/index.asp","https://www.sinotex.cn/news/list.asp?keyword=%BD%F8%BF%DA%C3%DE","https://m.sinotex.cn/news/","https://www.168tex.com/","https://m.tnc.com.cn/info/list-034001-1.html"): links(u)
+
+links("https://m.sinotex.cn/news/",True)
+for u in ("http://www.sinotex.cn/news/News.asp?Channel=MHHQ","https://www.sinotex.cn/news/News.asp?Channel=MHHQ&page=2","https://www.sinotex.cn/news/Html/mianhua-info/mianhuaxianhuo/","https://www.sinotex.cn/news/Html/mianhua-info/meimianxianhuo/","https://www.sinotex.cn/news/Html/mianhua-info/shouchu/","https://www.sinotex.cn/News/oldnews.html","https://www.sinotex.cn/news/Newest.asp","https://m.sinotex.cn/news/list.asp?channel=MHHQ","https://m.sinotex.cn/news/?page=2"):
+    L=links(u); 
+    for h,t in L:
+        if re.search("下一页|末页|尾页",t): p("   NEXT",t,h)
 for h,t in seen.items(): p("ART",t[:70],h)
-for u in list(seen)[:8]:
-    q=get(u)
-    if q is None: continue
-    x=re.sub(r"\s+"," ",re.sub("<.*?>"," ",re.sub(r"<(script|style).*?</\1>","",q.text,flags=re.S))); i=x.find("据"); p("BODY",u,x[max(0,i-150):i+1500]); time.sleep(2)
+for ty in ("quarterlyTotalRevenue","quarterlyInventory,quarterlyTotalRevenue","quarterlyInventory,quarterlyTotalRevenue,annualInventory,annualTotalRevenue","quarterlyOperatingRevenue"):
+  for sym in ("SBUX","9983.T"):
+    try:
+        r=S.get(f"https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{sym}?symbol={sym}&type={ty}&period1=1262304000&period2={int(time.time())}",timeout=40)
+        p("YH",sym,ty,r.status_code,[(x["meta"]["type"][0],len([y for y in x.get(x["meta"]["type"][0],[]) or [] if y])) for x in r.json()["timeseries"]["result"]])
+    except Exception as e: p("YH",sym,ty,repr(e)[:200])

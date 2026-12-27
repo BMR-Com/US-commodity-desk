@@ -1046,6 +1046,10 @@ def main():
     tv = load_tv()
     psd = psd_china()
     nbs = T.get("nbs")
+    pol = ROOT / "data" / "china" / "policy.json"   # a statistics bureau crop figure released before the association's table carries it
+    if pol.exists():
+        have = {n["year"] for n in nbs or []}
+        nbs = [r for r in json.loads(pol.read_text()).get("nbs_reported", []) if r["year"] not in have] + (nbs or [])
     bal = T.get("balance")
     quotes = T.get("quotes") or {}
     E = estimates_block(est, nbs, bal, psd, T.get("cca_final"))

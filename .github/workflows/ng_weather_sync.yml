@@ -23,7 +23,24 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/BMR-Com/natgas.git src
           cd src && git sparse-checkout set data/research && cd ..
           mkdir -p data/energy/wx
-          for f in hdd_members.json hdd_ext.json hdd_hist.json vortex.json snow.json cpc_dd.json hdd_fcst.json cpc.json; do cp src/data/research/$f data/energy/wx/ 2>/dev/null || true; done
+          # a copy that has lost over 40% of its content waits for the next run, unless the stored one is over 3 days old
+          python3 - <<'EOF'
+          import json, shutil, datetime as dt
+          from pathlib import Path
+          for f in "hdd_members hdd_ext hdd_hist vortex snow cpc_dd hdd_fcst cpc".split():
+              n, o = Path(f"src/data/research/{f}.json"), Path(f"data/energy/wx/{f}.json")
+              if not n.exists():
+                  continue
+              if o.exists() and n.stat().st_size < 0.6 * o.stat().st_size:
+                  try:
+                      g = str(json.loads(o.read_text()).get("generated", ""))[:10]
+                      fresh = (dt.date.today() - dt.date.fromisoformat(g)).days <= 3
+                  except Exception:
+                      fresh = False
+                  if fresh:
+                      print(f"::warning::{f}.json kept: the new copy is {n.stat().st_size} bytes against {o.stat().st_size}"); continue
+              shutil.copy(n, o)
+          EOF
           rm -rf src
           python3 pipelines/ng_wx_runs.py
           python3 models/ng_wx_signal.py || echo "signal failed"

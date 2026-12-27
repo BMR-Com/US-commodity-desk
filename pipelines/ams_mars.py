@@ -1,7 +1,8 @@
 """USDA AMS Market News (MARS API, needs AMS_API_KEY): cash grain bids/basis, CME daily spot dairy, ethanol.
 
 History in MARS starts mid-2020. Stored per report and year in data/ams/<slug>/<year>.csv; completed years are
-fetched once, the current and previous year are refreshed each run.
+fetched once, the current and previous year are refreshed each run. A quarter that fails, or comes back with over 30% fewer rows
+than stored, keeps its stored rows, so a bad download never shortens a year.
 """
 import os, sys, time
 from pathlib import Path
@@ -32,6 +33,15 @@ def fetch(slug, start, end):
     return pd.DataFrame(rows)
 
 
+def stored(p, y, q0, q1):
+    """Rows already on file for one quarter (as text, so they are written back unchanged)."""
+    if not p.exists():
+        return pd.DataFrame()
+    o = pd.read_csv(p, dtype=str, keep_default_na=False)
+    d = pd.to_datetime(o["report_date"] if "report_date" in o else o["report_begin_date"], errors="coerce", format="%m/%d/%Y")
+    return o[(d >= pd.Timestamp(f"{y}/{q0}")) & (d <= pd.Timestamp(f"{y}/{q1}"))]
+
+
 def main():
     if not KEY:
         print("no AMS_API_KEY")
@@ -51,11 +61,15 @@ def main():
             for q0, q1 in [("01/01", "03/31"), ("04/01", "06/30"), ("07/01", "09/30"), ("10/01", "12/31")]:
                 if pd.Timestamp(f"{y}/{q0}") > now:
                     break
+                old = stored(p, y, q0, q1)
                 try:
                     x = fetch(slug, f"{q0}/{y}", f"{q1}/{y}")
                 except Exception as e:
                     print(name, y, q0, "ERR", str(e)[:120])
-                    continue
+                    x = pd.DataFrame()
+                if len(x.drop_duplicates()) < 0.7 * len(old):
+                    print(f"::warning::{name} {y} {q0}: {len(x)} rows received, {len(old)} on file; the stored rows were kept")
+                    x = old
                 if len(x):
                     parts.append(x)
                 time.sleep(0.5)

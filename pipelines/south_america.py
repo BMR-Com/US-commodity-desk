@@ -75,7 +75,7 @@ def conab():
         nat = pd.concat([nat, tot])
         nat["yield_t_ha"] = (nat.producao_mil_t / nat.area_plantada_mil_ha).round(3)
         nat.to_csv(OUT / "conab_history.csv", index=False)
-        d[d.ano_agricola == d.ano_agricola.max()].groupby(["uf", "product"])[["area_plantada_mil_ha", "producao_mil_t"]].sum().reset_index().to_csv(OUT / "conab_states_latest.csv", index=False)
+        d[d.ano_agricola == d.groupby("product").ano_agricola.transform("max")].groupby(["uf", "product"])[["area_plantada_mil_ha", "producao_mil_t"]].sum().reset_index().to_csv(OUT / "conab_states_latest.csv", index=False)
         out["history_rows"] = len(nat)
         out["products_seen"] = sorted(d.produto.unique().tolist())[:20]
     r = get(CONAB + "LevantamentoGraos.txt")

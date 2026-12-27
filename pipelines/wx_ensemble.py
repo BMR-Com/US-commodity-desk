@@ -10,7 +10,8 @@ For every region with a 2011-2025 history file (data/geo/weather_hist/<id>.csv.g
   models disagree.
 Global drivers: NOAA CPC weekly Nino 3.4, and the GEFS Arctic Oscillation / North Atlantic Oscillation / Pacific-North
 American forecasts.
-Writes data/geo/wx_ensemble.json. A rate limit (HTTP 429) stops the run and keeps the last file.
+Writes data/geo/wx_ensemble.json. A per-minute rate limit (HTTP 429) is waited out; an hourly or daily one ends the ensemble
+downloads. Whatever a run does not receive (a model, a region, the drivers) keeps its values from the last run if that is at most a day old.
 """
 import io, json, sys, time
 from datetime import date, timedelta
@@ -33,7 +34,7 @@ log = []
 
 
 def get(url, params, tries=3, timeout=180, pause=15):
-    if LIMIT["hit"]:
+    if LIMIT["hit"] and "open-meteo" in url:
         return None
     for i in range(tries):
         try:
@@ -42,6 +43,9 @@ def get(url, params, tries=3, timeout=180, pause=15):
                 return r
             log.append([url.split("/")[2], r.status_code, r.text[:160]])
             if r.status_code == 429:
+                if "inutely" in r.text and i < tries - 1:     # the limit of the current minute: wait for the next one
+                    time.sleep(65)
+                    continue
                 LIMIT["hit"] = True
                 return None
             if r.status_code == 400:
@@ -199,6 +203,16 @@ def main():
     n_ok = sum(1 for v in res.values() if v.get("next15"))
     if n_ok == 0 and old:
         print("no ensemble data this run; keeping last file", log[-3:]); return
+    kept, first = 0, (today - pd.Timedelta(days=1)).strftime("%Y-%m-%d")     # fill the gaps from yesterday's or this morning's run
+    for rid, v in res.items():
+        o = old.get("regions", {}).get(rid, {})
+        for key, _, _, _ in MODELS:
+            q = o.get("next15", {}).get(key)
+            if q and q["from"] >= first and key not in v.get("next15", {}):
+                v.setdefault("next15", {})[key] = q; kept += 1
+        q = o.get("wk34")
+        if q and "wk34" not in v and pd.Timestamp(q["from"]) - pd.Timedelta(days=14) >= pd.Timestamp(first):
+            v["wk34"] = q
     for rid, v in res.items():
         n = v.get("next15", {})
         e, a = n.get("ecmwf_ens"), n.get("aifs_ens")
@@ -216,9 +230,9 @@ def main():
         if fr:
             v["p_frost3_max"] = max(fr)
     out = {"generated": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC"), "models": {k: l for k, l, _, _ in MODELS},
-           "normals": "2011-2025, same calendar days (ERA5 via Open-Meteo)", "regions": res, "drivers": drivers(), "log": log[-20:]}
+           "normals": "2011-2025, same calendar days (ERA5 via Open-Meteo)", "regions": res, "drivers": {**old.get("drivers", {}), **{k: x for k, x in drivers().items() if x}}, "log": log[-20:]}
     OUT.write_text(json.dumps(out, separators=(",", ":"), default=float))
-    print("wx ensemble: regions with data", n_ok, "of", len(res), "| consensus", pd.Series([v.get("consensus") for v in res.values()]).value_counts().to_dict())
+    print("wx ensemble: regions with data", n_ok, "of", len(res), "| kept from the last run", kept, "| consensus", pd.Series([v.get("consensus") for v in res.values()]).value_counts().to_dict())
 
 
 if __name__ == "__main__":

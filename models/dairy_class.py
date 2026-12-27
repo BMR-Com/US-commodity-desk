@@ -145,11 +145,20 @@ def check_weighting(w, cp):
 
 
 def futures_implied():
-    """Implied Class III/IV from CME component futures settlements (latest CME trade date)."""
-    cme = sorted((ROOT / "data" / "cme").glob("2*/fut_settlements.csv"))
-    if not cme:
-        return None
-    s = pd.read_csv(cme[-1])
+    """Implied Class III/IV from CME component futures settlements: the newest trade date with at least six full months
+    (a first, partial file of the day can hold only two or three), else the newest with any."""
+    best = None
+    for f in sorted((ROOT / "data" / "cme").glob("2*/fut_settlements.csv"))[-6:][::-1]:
+        df = _implied(f)
+        if df is not None and (best is None or len(df) >= 6 > len(best)):
+            best = df
+        if best is not None and len(best) >= 6:
+            break
+    return best
+
+
+def _implied(f):
+    s = pd.read_csv(f)
     s = s[s.sym.isin(["DC", "GDK", "CSC", "CB", "GNF", "DY"])].copy()
     s["settle"] = pd.to_numeric(s.settle.astype(str).str.replace(r"[AB]$", "", regex=True), errors="coerce")
     p = s.pivot_table(index="month", columns="sym", values="settle")

@@ -272,7 +272,10 @@ def rain(_s=None):
     if not have:
         raise RuntimeError("no rain data")
     daily_write(f, "site", "mm", have)
-    jsave("rain_forecast", {"fetched": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "sites": fc})
+    if fc:                                                # towns that did not answer keep their last forecast (the model only reads days still ahead)
+        jsave("rain_forecast", {"fetched": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "sites": {**(jload("rain_forecast") or {}).get("sites", {}), **fc}})
+    else:
+        print("::warning::no rain forecast received; the last one was kept")
     jsave("sites", [dict(zip(["id", "label", "state", "valley", "lat", "lon"], s)) for s in SITES])
 
 
@@ -281,7 +284,11 @@ def prices(_s=None):
     import yfinance as yf
     df = yf.download(["CT=F", "AUDUSD=X"], start="2000-01-01", progress=False, auto_adjust=False)["Close"].dropna(how="all")
     RAW.mkdir(parents=True, exist_ok=True)
-    df.round(4).to_csv(RAW / "prices.csv", index_label="date")
+    f = RAW / "prices.csv"
+    if f.exists():                                        # Yahoo sometimes leaves one of the two series out: stored prices stay
+        import pandas as pd
+        df = df.combine_first(pd.read_csv(f, index_col="date", parse_dates=True))
+    df.round(4).to_csv(f, index_label="date")
     print("prices rows", len(df), "through", df.index[-1].date())
 
 

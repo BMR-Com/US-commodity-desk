@@ -23,30 +23,24 @@ def get(u):
             if "charset" not in r.headers.get("content-type","").lower() or r.encoding.lower()=="iso-8859-1": r.encoding=r.apparent_encoding
             return r
         except Exception as e: p("ERR",u,repr(e)[:120]); time.sleep(5)
-r=get("https://www.sinotex.cn/news/")
-if r is not None:
-    p("LIST",r.status_code,len(r.text)); L=dict((urljoin(r.url,h),re.sub("<.*?>","",t).strip()) for h,t in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',r.text,re.S) if "进口棉" in t)
-    for u,t in L.items(): p("ART",t[:60],u)
-    for u,t in [x for x in L.items() if "基差" in x[1] or x[1].startswith("进口棉")][:6]:
-        q=get(u)
-        if q is None: continue
-        x=re.sub(r"\s+"," ",re.sub("<.*?>"," ",re.sub(r"<(script|style).*?</\1>","",q.text,flags=re.S)))
-        i=x.find("据"); p("BODY",u,q.status_code,x[max(0,i-150):i+1800]); time.sleep(3)
-try:
-    import openpyxl
-except ImportError:
-    import subprocess,sys; subprocess.run([sys.executable,"-m","pip","install","-q","openpyxl"]); import openpyxl
-for pg in ("https://www.ers.usda.gov/publications/116025",):
-    r=get(pg); 
-    if r is None: continue
-    p("ERS",r.status_code); m=re.findall(r'href="([^"]*tables[^"]*\.xlsx[^"]*)"',r.text); p(m[:3])
-    if m:
-        z=get(urljoin(r.url,m[0])); p("XLSX",z.status_code,len(z.content)); wb=openpyxl.load_workbook(io.BytesIO(z.content),data_only=True)
-        for ws in wb:
-            if "5" in ws.title or "price" in ws.title.lower():
-                p("SHEET",ws.title)
-                for row in ws.iter_rows(values_only=True):
-                    if any(c is not None for c in row): p([c for c in row])
-r=get("https://www.cftc.gov/MarketReports/CottonOnCall/index.htm")
-if r is not None: 
-    x=re.sub(r"\s+"," ",re.sub("<.*?>"," ",r.text)); i=x.find("2026"); p("CFTC",r.status_code,x[max(0,i-300):i+900])
+
+seen={}
+def links(u,show=False):
+    r=get(u)
+    if r is None: return []
+    L=[(urljoin(r.url,h),re.sub(r"\s+"," ",re.sub("<.*?>","",t)).strip()) for h,t in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',r.text,re.S)]
+    n=0
+    for h,t in L:
+        if t.startswith("进口棉") : seen.setdefault(h,t); n+=1
+    p("PAGE",r.status_code,u,len(L),"links",n,"import-cotton")
+    if show:
+        for h,t in L[:140]:
+            if 1<len(t)<14: p("   ",t,h)
+    return L
+for u in ("https://www.sinotex.cn/news/","https://www.sinotex.cn/"): links(u,True)
+for u in ("https://www.sinotex.cn/news/subject/ShouChu/","https://www.sinotex.cn/news/subject/shouchu/index.asp","https://www.sinotex.cn/news/list.asp?keyword=%BD%F8%BF%DA%C3%DE","https://m.sinotex.cn/news/","https://www.168tex.com/","https://m.tnc.com.cn/info/list-034001-1.html"): links(u)
+for h,t in seen.items(): p("ART",t[:70],h)
+for u in list(seen)[:8]:
+    q=get(u)
+    if q is None: continue
+    x=re.sub(r"\s+"," ",re.sub("<.*?>"," ",re.sub(r"<(script|style).*?</\1>","",q.text,flags=re.S))); i=x.find("据"); p("BODY",u,x[max(0,i-150):i+1500]); time.sleep(2)

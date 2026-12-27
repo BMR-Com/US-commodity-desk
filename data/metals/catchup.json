@@ -1,30 +1,5 @@
 [
  {
-  "at": "2026-11-29 21:22 UTC",
-  "late": [
-   "CFTC COT, positions date (gold, silver, copper, aluminum MWP)",
-   "CFTC COT, positions date (platinum, palladium)"
-  ],
-  "needs_mac": [
-   "NYMEX platinum and palladium warehouse stocks (via Mac collector)",
-   "COMEX warehouse stocks (CME daily reports; via Mac collector)"
-  ],
-  "last_run": {
-   "id": 46262915736,
-   "conclusion": "success",
-   "at": "2026-11-29T12:44:20Z"
-  },
-  "action": "reran metals.yml (dispatch 204)",
-  "rerun": {
-   "id": 46311821300,
-   "conclusion": "success"
-  },
-  "late_after": [
-   "CFTC COT, positions date (gold, silver, copper, aluminum MWP)",
-   "CFTC COT, positions date (platinum, palladium)"
-  ]
- },
- {
   "at": "2026-11-30 14:24 UTC",
   "late": [
    "CFTC COT, positions date (gold, silver, copper, aluminum MWP)",
@@ -947,6 +922,31 @@
   "action": "reran metals.yml (dispatch 204)",
   "rerun": {
    "id": 52119997769,
+   "conclusion": "success"
+  },
+  "late_after": [
+   "GLD option chain (Yahoo; archived each evening)",
+   "SLV option chain (Yahoo; archived each evening)"
+  ]
+ },
+ {
+  "at": "2026-12-27 14:45 UTC",
+  "late": [
+   "GLD option chain (Yahoo; archived each evening)",
+   "SLV option chain (Yahoo; archived each evening)"
+  ],
+  "needs_mac": [
+   "NYMEX platinum and palladium warehouse stocks (via Mac collector)",
+   "COMEX warehouse stocks (CME daily reports; via Mac collector)"
+  ],
+  "last_run": {
+   "id": 52119997769,
+   "conclusion": "success",
+   "at": "2026-12-27T14:14:39Z"
+  },
+  "action": "reran metals.yml (dispatch 204)",
+  "rerun": {
+   "id": 52124855437,
    "conclusion": "success"
   },
   "late_after": [

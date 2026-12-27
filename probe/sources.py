@@ -38,15 +38,18 @@ def links(u,show=False):
             if 1<len(t)<14: p("   ",t,h)
     return L
 
-links("https://m.sinotex.cn/news/",True)
-for u in ("http://www.sinotex.cn/news/News.asp?Channel=MHHQ","https://www.sinotex.cn/news/News.asp?Channel=MHHQ&page=2","https://www.sinotex.cn/news/Html/mianhua-info/mianhuaxianhuo/","https://www.sinotex.cn/news/Html/mianhua-info/meimianxianhuo/","https://www.sinotex.cn/news/Html/mianhua-info/shouchu/","https://www.sinotex.cn/News/oldnews.html","https://www.sinotex.cn/news/Newest.asp","https://m.sinotex.cn/news/list.asp?channel=MHHQ","https://m.sinotex.cn/news/?page=2"):
-    L=links(u); 
-    for h,t in L:
-        if re.search("下一页|末页|尾页",t): p("   NEXT",t,h)
-for h,t in seen.items(): p("ART",t[:70],h)
-for ty in ("quarterlyTotalRevenue","quarterlyInventory,quarterlyTotalRevenue","quarterlyInventory,quarterlyTotalRevenue,annualInventory,annualTotalRevenue","quarterlyOperatingRevenue"):
-  for sym in ("SBUX","9983.T"):
-    try:
-        r=S.get(f"https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{sym}?symbol={sym}&type={ty}&period1=1262304000&period2={int(time.time())}",timeout=40)
-        p("YH",sym,ty,r.status_code,[(x["meta"]["type"][0],len([y for y in x.get(x["meta"]["type"][0],[]) or [] if y])) for x in r.json()["timeseries"]["result"]])
-    except Exception as e: p("YH",sym,ty,repr(e)[:200])
+
+from urllib.parse import quote
+for pg in range(1,9):
+    links(f"https://m.sinotex.cn/news/?page={pg}&keyword={quote('进口棉：')}"); time.sleep(1)
+p("FOUND",len(seen))
+for u,t in list(seen.items())[:90]:
+    q=get(u)
+    if q is None: continue
+    x=re.sub(r"\s+"," ",re.sub("<.*?>"," ",re.sub(r"<(script|style).*?</\1>","",q.text,flags=re.S)))
+    d=re.search(r"20\d\d/\d+/\d+",x); p("##",d and d.group(0),t[:50],u)
+    for c in re.split("[。；]",x):
+        if "美分" in c and "基差" in c: p("   ",c.strip()[:420])
+    time.sleep(1)
+r=get("https://www.ers.usda.gov/publications/116025"); p("REL",re.findall(r'href="([^"]*)"[^>]*>\s*(Cotton and Wool Outlook: [^<]+)<',r.text)[:12])
+r=get("https://www.ers.usda.gov/publications"); p("PUBS",r.status_code,re.findall(r'href="([^"]*)"[^>]*>\s*(Cotton and Wool Outlook: [^<]+)<',r.text)[:5])

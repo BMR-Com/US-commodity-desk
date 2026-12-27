@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T22:09",
+ "generated": "2026-12-27T01:13",
  "regime": "ELEVATED",
  "action": "Cold-pattern signals are present but the models have not turned colder yet. Keep shorts small and in options; switch to HIGH if the 2-3 day trend or weeks 3-4 turn cold.",
  "cold_checks_on": 2,
@@ -7,174 +7,174 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -15.1 HDD on matched dates (\u2248+24 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -12.6 HDD on matched dates (\u2248+20 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -10.2 HDD",
+   "text": "\u2026and over ~24h: -10.1 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -7.1 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -7.2 HDD/day vs normal",
    "role": "trigger"
   },
   {
    "key": "wk34",
    "on": false,
-   "text": "weeks 3-4 extended models -20 HDD/week vs normal",
+   "text": "weeks 3-4 extended models -19 HDD/week vs normal",
    "role": "trigger"
   },
   {
    "key": "ao",
    "on": true,
-   "text": "GEFS AO week 2 -1.03 (now +1.33)",
+   "text": "GEFS AO week 2 -1.13 (now +1.33)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": true,
-   "text": "GEFS PNA week 2 +0.57 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.66 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +29.0 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +29.4 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
  "trend_24h": {
-  "avg_hdd": -10.2,
+  "avg_hdd": -10.1,
   "bcf": -16,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -5.5,
-    "days": 9,
+    "hdd": -4.8,
+    "days": 8,
     "vs_run": "2026-12-25T20:40"
    },
    "ECMWF ENS": {
-    "hdd": -20.6,
-    "days": 14,
+    "hdd": -25.1,
+    "days": 13,
     "vs_run": "2026-12-25T20:40"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -4.6,
-    "days": 14,
+    "hdd": -0.4,
+    "days": 13,
     "vs_run": "2026-12-25T20:40"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -15.1,
-  "bcf": -24,
+  "avg_hdd": -12.6,
+  "bcf": -20,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -21.3,
-    "days": 8,
-    "vs_run": "2026-12-24T06:47"
+    "hdd": -21.5,
+    "days": 7,
+    "vs_run": "2026-12-24T20:47"
    },
    "ECMWF ENS": {
-    "hdd": -19.0,
+    "hdd": -11.0,
     "days": 12,
-    "vs_run": "2026-12-24T06:47"
+    "vs_run": "2026-12-24T20:47"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -5.1,
+    "hdd": -5.3,
     "days": 12,
-    "vs_run": "2026-12-24T06:47"
+    "vs_run": "2026-12-24T20:47"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -7.12,
+  "avg_per_day": -7.17,
   "by_model": {
-   "GEFS (GFS ensemble)": -7.13,
-   "ECMWF ENS": -5.27,
-   "ECMWF AIFS ENS": -8.95
+   "GEFS (GFS ensemble)": -6.84,
+   "ECMWF ENS": -6.68,
+   "ECMWF AIFS ENS": -7.99
   }
  },
  "extended": {
-  "wk34_avg": -19.5,
+  "wk34_avg": -18.7,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
-     "from": "2027-01-09",
-     "to": "2027-01-15",
-     "mean": -35.2,
-     "p10": -65.5,
-     "p90": -10.1,
-     "share_cold": 0.032,
+     "from": "2027-01-10",
+     "to": "2027-01-16",
+     "mean": -29.9,
+     "p10": -63.7,
+     "p90": 3.9,
+     "share_cold": 0.161,
      "chg_24h": null
     },
     "wk4": {
-     "from": "2027-01-16",
-     "to": "2027-01-22",
-     "mean": -26.6,
-     "p10": -64.5,
-     "p90": 16.7,
+     "from": "2027-01-17",
+     "to": "2027-01-23",
+     "mean": -25.0,
+     "p10": -61.3,
+     "p90": 13.5,
      "share_cold": 0.194,
      "chg_24h": null
     }
    },
    "ECMWF extended (EC46)": {
     "wk3": {
-     "from": "2027-01-09",
-     "to": "2027-01-15",
-     "mean": -13.8,
-     "p10": -45.5,
-     "p90": 14.3,
-     "share_cold": 0.275,
+     "from": "2027-01-10",
+     "to": "2027-01-16",
+     "mean": -9.4,
+     "p10": -48.4,
+     "p90": 28.9,
+     "share_cold": 0.373,
      "chg_24h": null
     },
     "wk4": {
-     "from": "2027-01-16",
-     "to": "2027-01-22",
-     "mean": -6.1,
-     "p10": -48.8,
-     "p90": 31.3,
-     "share_cold": 0.49,
+     "from": "2027-01-17",
+     "to": "2027-01-23",
+     "mean": -11.0,
+     "p10": -54.7,
+     "p90": 26.3,
+     "share_cold": 0.314,
      "chg_24h": null
     },
     "wk5": {
-     "from": "2027-01-23",
-     "to": "2027-01-29",
-     "mean": 14.1,
-     "p10": -15.3,
-     "p90": 51.0,
-     "share_cold": 0.608,
+     "from": "2027-01-24",
+     "to": "2027-01-30",
+     "mean": -4.3,
+     "p10": -41.0,
+     "p90": 32.9,
+     "share_cold": 0.431,
      "chg_24h": null
     }
    },
    "ECMWF seasonal (SEAS5)": {
     "wk3": {
-     "from": "2027-01-09",
-     "to": "2027-01-15",
-     "mean": -21.3,
-     "p10": -53.5,
-     "p90": 7.5,
-     "share_cold": 0.216,
+     "from": "2027-01-10",
+     "to": "2027-01-16",
+     "mean": -17.0,
+     "p10": -57.6,
+     "p90": 20.3,
+     "share_cold": 0.314,
      "chg_24h": null
     },
     "wk4": {
-     "from": "2027-01-16",
-     "to": "2027-01-22",
-     "mean": -13.9,
-     "p10": -56.0,
-     "p90": 25.9,
-     "share_cold": 0.373,
+     "from": "2027-01-17",
+     "to": "2027-01-23",
+     "mean": -19.6,
+     "p10": -68.3,
+     "p90": 19.7,
+     "share_cold": 0.255,
      "chg_24h": null
     },
     "wk5": {
-     "from": "2027-01-23",
-     "to": "2027-01-29",
-     "mean": 6.1,
-     "p10": -24.8,
-     "p90": 41.0,
-     "share_cold": 0.588,
+     "from": "2027-01-24",
+     "to": "2027-01-30",
+     "mean": -12.6,
+     "p10": -50.2,
+     "p90": 25.4,
+     "share_cold": 0.353,
      "chg_24h": null
     }
    }
@@ -183,20 +183,20 @@
  "teleconnections": {
   "ao": {
    "now": 1.33,
-   "wk2_mean": -1.03,
+   "wk2_mean": -1.13,
    "min": -1.42
   },
   "nao": {
    "now": 0.66,
-   "wk2_mean": 0.31,
+   "wk2_mean": 0.23,
    "min": 0.11
   },
   "pna": {
    "now": 0.15,
-   "wk2_mean": 0.57,
+   "wk2_mean": 0.66,
    "min": -0.2
   },
-  "u10_min": 29.0,
+  "u10_min": 29.4,
   "ssw": false
  },
  "positioning": {
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk ELEVATED (2 of 7 cold-risk checks on; managed money net -210,694 (5th pct of 3 yrs, +29,258 in 4 wks)). GEFS AO week 2 -1.03 (now +1.33); GEFS PNA week 2 +0.57 (western ridge / eastern trough). Cold-pattern signals are present but the models have not turned colder yet. Keep shorts small and in options; switch to HIGH if the 2-3 day trend or weeks 3-4 turn cold."
+ "read": "NG weather/positioning: squeeze risk ELEVATED (2 of 7 cold-risk checks on; managed money net -210,694 (5th pct of 3 yrs, +29,258 in 4 wks)). GEFS AO week 2 -1.13 (now +1.33); GEFS PNA week 2 +0.66 (western ridge / eastern trough). Cold-pattern signals are present but the models have not turned colder yet. Keep shorts small and in options; switch to HIGH if the 2-3 day trend or weeks 3-4 turn cold."
 }

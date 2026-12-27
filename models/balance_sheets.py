@@ -349,6 +349,8 @@ def foreign_demand(key, ex, u):
             pass
         comp = ("Brazil", "Africa", "Australia")
         d_b, d_r = sum(ee.get(c, 0) for c in comp) * share, sum(ea.get(c, 0) for c in comp) * share
+        if not np.isfinite([ee.get("USA", 0), ea.get("USA", 0), d_b, d_r]).all():
+            raise ValueError("India's figures are incomplete")      # run without India rather than not at all
         notes = json.loads((ROOT / "data" / "india" / "notes.json").read_text()) if (ROOT / "data" / "india" / "notes.json").exists() else {}
         return {"base": round(ee.get("USA", 0) + d_b, 2), "bear": round(ea.get("USA", 0) + d_r, 2), "direct_base": ee.get("USA", 0), "direct_bear": ea.get("USA", 0),
                 "displaced_base": round(d_b, 2), "displaced_bear": round(d_r, 2), "us_share": round(share, 3), "waiver_to": notes.get("duty_expected_until", "2026-12-31")}

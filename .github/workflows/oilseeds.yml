@@ -27,6 +27,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/grains/raw/fats_oils data/south_america data/grains/derived/pack.json
           git diff --cached --quiet && exit 0
           git commit -q -m "data: oilseeds monthly $(date -u +%F)"

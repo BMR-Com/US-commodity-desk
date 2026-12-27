@@ -73,6 +73,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/contracts data/ohlc data/price_archive/ohlc data/technicals data/seasonal data/basis data/grains/raw/agtransport data/dairy/derived/dairy_arb.json data/dairy/derived/dairy_lab.json data/dairy/derived/dairy_ideas.json data/dairy/derived/playbook.json data/livestock/derived/meats_lab.json data/livestock/derived/playbook_hogs.json data/livestock/derived/playbook_cattle.json data/specs data/lab_export data/grains/derived/rv.json data/summary/sheet.json data/research data/ai
           git diff --cached --quiet && exit 0
           git commit -q -m "data: per-contract futures history $(date -u +%F)"

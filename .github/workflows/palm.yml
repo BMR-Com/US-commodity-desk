@@ -43,6 +43,7 @@ jobs:
         if: always()
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/palm; for f in data/contracts/FCPO.csv data/ohlc/FCPO.csv data/price_archive/ohlc/FCPO.csv data/technicals/FCPO.json data/seasonal data/specs/calendar.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -q -m "data: palm oil $(date -u +%F)"

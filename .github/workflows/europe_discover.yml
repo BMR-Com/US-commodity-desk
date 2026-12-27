@@ -13,6 +13,7 @@ jobs:
       - run: python -W ignore pipelines/eu_taxud.py discover || true
       - run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/europe/taxud_discover.json; git diff --cached --quiet && exit 0
           git commit -q -m "data: TAXUD discovery"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 8; done

@@ -34,6 +34,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/markets data/macro
           git diff --cached --quiet && exit 0
           git commit -q -m "markets: snapshot $(TZ=America/New_York date +%F' '%H:%M) ET"

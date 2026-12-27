@@ -40,6 +40,7 @@ jobs:
         name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/overview/notes.json data/overview/overview.json data/insight/insight.json data/overview/alert_state.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Overview backup read $(TZ=America/Chicago date +'%F %H:%M') CT (bot)"

@@ -30,6 +30,7 @@ jobs:
         if: always()
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           for p in data/metals/catchup.json data/metals/status.json data/metals/release_calendar.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           git diff --cached --quiet && exit 0
           git commit -q -m "metals catch-up: check $(date -u +%F' '%H:%M)"

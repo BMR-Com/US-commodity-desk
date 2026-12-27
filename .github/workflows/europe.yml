@@ -21,6 +21,7 @@ jobs:
       - name: TAXUD exports/imports (commit after each product so a long backfill keeps its progress)
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           save() { git add data/europe data/grains/derived/pack.json; git diff --cached --quiet && return 0
             git commit -q -m "data: EU cereal trade $1 $(date -u +%F)"
             for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && return 0; git rebase --abort 2>/dev/null || true; sleep 8; done; echo "::warning::push failed"; }

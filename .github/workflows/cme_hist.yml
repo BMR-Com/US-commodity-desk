@@ -25,6 +25,7 @@ jobs:
       - name: commit
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/ams/cme_daily_dairy_hist
           git diff --cached --quiet && exit 0
           git commit -q -m "data: CME daily cash dairy history (DMN weekly recap) $(date -u +%F)"

@@ -64,6 +64,7 @@ jobs:
         if: always()
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/metals
           for s in GC SI HG ALI AUP PL PA; do for f in data/contracts/$s.csv data/ohlc/$s.csv data/price_archive/ohlc/$s.csv data/technicals/$s.json data/seasonal/$s.json data/cot/${s}_fo.csv data/cot/${s}_fut.csv data/cot_desk/$s.json; do [ -e "$f" ] && git add "$f"; done; done
           for f in data/seasonal/summary.json data/specs/calendar.json data/specs/specs.json data/grains/derived/rv.json data/vol/vol.json; do [ -e "$f" ] && git add "$f"; done

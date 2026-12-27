@@ -21,6 +21,7 @@ jobs:
         run: |
           python pipelines/crop_progress.py CORN
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/grains
           git diff --cached --quiet || { git commit -q -m "data: grains crop progress $C $(date -u +%F)"; for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }; }
       - name: crop progress SOYBEANS
@@ -29,6 +30,7 @@ jobs:
         run: |
           python pipelines/crop_progress.py SOYBEANS
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/grains
           git diff --cached --quiet || { git commit -q -m "data: grains crop progress $C $(date -u +%F)"; for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }; }
       - name: crop progress WHEAT
@@ -37,5 +39,6 @@ jobs:
         run: |
           python pipelines/crop_progress.py WHEAT
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/grains
           git diff --cached --quiet || { git commit -q -m "data: grains crop progress $C $(date -u +%F)"; for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }; }

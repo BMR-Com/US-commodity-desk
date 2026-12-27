@@ -27,6 +27,7 @@ jobs:
         if: always()
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/energy/outlook
           git diff --cached --quiet && exit 0
           git commit -q -m "energy outlook: EIA forecasts, LNG capacity, pipelines $(date -u +%F)"

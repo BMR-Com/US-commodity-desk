@@ -160,8 +160,11 @@ DUE = {"WPIC Platinum Quarterly (quarter covered)": _wpic_due, "Johnson Matthey 
        "abrdn PPLT ounces held (SEC 10-Q/10-K, quarter end)": _sec_due("PPLT"), "abrdn PALL ounces held (SEC 10-Q/10-K, quarter end)": _sec_due("PALL")}
 
 
+HOL = ["2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]   # US market holidays
+
+
 def bd_between(a, b):
-    return int(np.busday_count(a, b))
+    return int(np.busday_count(a, b, holidays=HOL))
 
 
 def status():

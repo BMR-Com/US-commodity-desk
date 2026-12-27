@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T01:13",
+ "generated": "2026-12-27T09:44",
  "regime": "ELEVATED",
  "action": "Cold-pattern signals are present but the models have not turned colder yet. Keep shorts small and in options; switch to HIGH if the 2-3 day trend or weeks 3-4 turn cold.",
  "cold_checks_on": 2,
@@ -7,25 +7,25 @@
   {
    "key": "trend72",
    "on": false,
-   "text": "15-day ensembles colder over 2-3 days: -12.6 HDD on matched dates (\u2248+20 Bcf)",
+   "text": "15-day ensembles colder over 2-3 days: -14.7 HDD on matched dates (\u2248+24 Bcf)",
    "role": "trigger"
   },
   {
    "key": "trend24",
    "on": false,
-   "text": "\u2026and over ~24h: -10.1 HDD",
+   "text": "\u2026and over ~24h: -6.2 HDD",
    "role": "trigger"
   },
   {
    "key": "back_end",
    "on": false,
-   "text": "back end of the 15-day window (last 5 days) -7.2 HDD/day vs normal",
+   "text": "back end of the 15-day window (last 5 days) -7.3 HDD/day vs normal",
    "role": "trigger"
   },
   {
    "key": "wk34",
    "on": false,
-   "text": "weeks 3-4 extended models -19 HDD/week vs normal",
+   "text": "weeks 3-4 extended models -17 HDD/week vs normal",
    "role": "trigger"
   },
   {
@@ -43,80 +43,80 @@
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +29.4 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +30.2 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
  "trend_24h": {
-  "avg_hdd": -10.1,
-  "bcf": -16,
+  "avg_hdd": -6.2,
+  "bcf": -10,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -4.8,
-    "days": 8,
-    "vs_run": "2026-12-25T20:40"
+    "hdd": 6.0,
+    "days": 9,
+    "vs_run": "2026-12-26T06:43"
    },
    "ECMWF ENS": {
-    "hdd": -25.1,
+    "hdd": -8.4,
     "days": 13,
-    "vs_run": "2026-12-25T20:40"
+    "vs_run": "2026-12-26T06:43"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -0.4,
+    "hdd": -16.3,
     "days": 13,
-    "vs_run": "2026-12-25T20:40"
+    "vs_run": "2026-12-26T06:43"
    }
   }
  },
  "trend_72h": {
-  "avg_hdd": -12.6,
-  "bcf": -20,
+  "avg_hdd": -14.7,
+  "bcf": -24,
   "by_model": {
    "GEFS (GFS ensemble)": {
-    "hdd": -21.5,
+    "hdd": -21.1,
     "days": 7,
     "vs_run": "2026-12-24T20:47"
    },
    "ECMWF ENS": {
-    "hdd": -11.0,
+    "hdd": -11.2,
     "days": 12,
     "vs_run": "2026-12-24T20:47"
    },
    "ECMWF AIFS ENS": {
-    "hdd": -5.3,
+    "hdd": -11.8,
     "days": 12,
     "vs_run": "2026-12-24T20:47"
    }
   }
  },
  "back_end": {
-  "avg_per_day": -7.17,
+  "avg_per_day": -7.33,
   "by_model": {
-   "GEFS (GFS ensemble)": -6.84,
+   "GEFS (GFS ensemble)": -6.81,
    "ECMWF ENS": -6.68,
-   "ECMWF AIFS ENS": -7.99
+   "ECMWF AIFS ENS": -8.49
   }
  },
  "extended": {
-  "wk34_avg": -18.7,
+  "wk34_avg": -17.3,
   "by_model": {
    "GEFS 35-day": {
     "wk3": {
      "from": "2027-01-10",
      "to": "2027-01-16",
-     "mean": -29.9,
-     "p10": -63.7,
-     "p90": 3.9,
-     "share_cold": 0.161,
+     "mean": -21.3,
+     "p10": -51.7,
+     "p90": 4.6,
+     "share_cold": 0.226,
      "chg_24h": null
     },
     "wk4": {
      "from": "2027-01-17",
      "to": "2027-01-23",
-     "mean": -25.0,
-     "p10": -61.3,
-     "p90": 13.5,
-     "share_cold": 0.194,
+     "mean": -25.7,
+     "p10": -64.0,
+     "p90": 8.6,
+     "share_cold": 0.161,
      "chg_24h": null
     }
    },
@@ -196,7 +196,7 @@
    "wk2_mean": 0.66,
    "min": -0.2
   },
-  "u10_min": 29.4,
+  "u10_min": 30.2,
   "ssw": false
  },
  "positioning": {

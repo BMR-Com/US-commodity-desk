@@ -30,6 +30,7 @@ C = {
         dict(sym="MZW", name="Micro wheat", ex="CBOT", code="MZW", size="500 bu", quote="¢/bu", tick="0.50¢ = $2.50", usd=5, price="ZW", months="as wheat", settle="Cash-settled", options="No"),
         dict(sym="KE", name="KC HRW wheat", ex="CBOT", code="KW", size="5,000 bu", quote="¢/bu", tick="0.25¢ = $12.50", usd=50, price="KE", months="Mar, May, Jul, Sep, Dec", settle="Physical", options="Yes"),
         dict(sym="MKC", name="Mini KC HRW wheat", ex="CBOT", code="MKC", size="1,000 bu", quote="¢/bu", tick="0.125¢ = $1.25", usd=10, price="KE", months="as KC wheat", settle="Physical", options="No"),
+        dict(sym="ZR", name="Rough rice", ex="CBOT", code="14", size="2,000 cwt", quote="$/cwt", tick="$0.005 = $10", usd=2000, price="ZR", months="Jan, Mar, May, Jul, Sep, Nov", settle="Physical (warehouse receipts, eastern Arkansas)", options="Yes, thin"),
     ],
     "cotton": [
         dict(sym="CT", name="Cotton No. 2", ex="ICE US", code=None, size="50,000 lb", quote="¢/lb", tick="0.01¢ = $5", usd=500, price="CT", months="Mar, May, Jul, Oct, Dec", settle="Physical (certificated cotton at ICE warehouses)", options="Yes", margin_note="ICE margin: see ICE Clear US (risk-based, not published as a flat rate)"),

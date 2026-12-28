@@ -175,6 +175,7 @@ MKT = {
     "ZL": ("Soybean oil", cbot_grain, "FHKNQUVZ", "physical", "As corn."),
     "ZW": ("Chicago wheat", cbot_grain, "HKNUZ", "physical", "As corn."),
     "KE": ("KC wheat", cbot_grain, "HKNUZ", "physical", "As corn."),
+    "ZR": ("Rough rice", cbot_grain, "FHKNUX", "physical", "Thin market: roll with limit orders two to three weeks before first position day."),
     "CT": ("Cotton No. 2", ice_cotton, "HKNVZ", "physical", "Exit or roll before first notice day; open interest and liquidity move to the next month 1-3 weeks earlier."),
     "LE": ("Live cattle", cme_le, "GJMQVZ", "physical", "Speculators exit before the contract month: from its first business day, longs can be assigned live cattle."),
     "GF": ("Feeder cattle", cme_gf, "FHJKQUVX", "cash", "No delivery: can be held to final cash settlement on the CME Feeder Cattle Index; liquidity thins in the last week."),

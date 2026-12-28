@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CME = ROOT / "data" / "cme"
 CODES = "FGHJKMNQUVXZ"
 MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-EXCH = {s: "CBOT" for s in ("ZC", "ZS", "ZM", "ZL", "ZW", "KE")}
+EXCH = {s: "CBOT" for s in ("ZC", "ZS", "ZM", "ZL", "ZW", "KE", "ZR")}
 
 
 def main():

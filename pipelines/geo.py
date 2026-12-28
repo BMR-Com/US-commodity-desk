@@ -26,7 +26,7 @@ COMMS = {
     "corn": ("Corn", "1005"), "soybeans": ("Oilseed, Soybean", "1201"), "meal": ("Meal, Soybean", "2304"), "oil": ("Oil, Soybean", "1507"),
     "wheat": ("Wheat", "1001"), "cotton": ("Cotton", "5201"), "pork": ("Meat, Swine", "0203"), "beef": ("Meat, Beef and Veal", "0201,0202"),
     "cheese": ("Dairy, Cheese", "0406"), "butter": ("Dairy, Butter", "0405"), "nfdm": ("Dairy, Milk, Nonfat Dry", "040210"),
-    "milk": ("Dairy, Milk, Fluid", None), "sorghum": ("Sorghum", "1007"), "palm": ("Oil, Palm", "1511"),
+    "milk": ("Dairy, Milk, Fluid", None), "sorghum": ("Sorghum", "1007"), "palm": ("Oil, Palm", "1511"), "rice": ("Rice, Milled", "1006"),
 }
 ATTRS = ["Production", "Exports", "Imports", "Domestic Consumption", "Domestic Use", "Beginning Stocks", "Ending Stocks", "TY Exports", "TY Imports", "Area Harvested", "Yield",
          "Total Supply", "Feed Dom. Consumption", "Crush", "Cow Milk Production", "Fluid Use Dom. Consum.",
@@ -142,6 +142,7 @@ NASS_Q = {  # key: list of query dicts; first that returns data wins
     "corn": [dict(commodity_desc="CORN", short_desc="CORN, GRAIN - PRODUCTION, MEASURED IN BU", reference_period_desc="YEAR", agg_level_desc="STATE")],
     "soybeans": [dict(commodity_desc="SOYBEANS", short_desc="SOYBEANS - PRODUCTION, MEASURED IN BU", reference_period_desc="YEAR", agg_level_desc="STATE")],
     "wheat": [dict(commodity_desc="WHEAT", short_desc="WHEAT - PRODUCTION, MEASURED IN BU", reference_period_desc="YEAR", agg_level_desc="STATE")],
+    "rice": [dict(commodity_desc="RICE", short_desc="RICE - PRODUCTION, MEASURED IN CWT", reference_period_desc="YEAR", agg_level_desc="STATE")],
     "sorghum": [dict(commodity_desc="SORGHUM", short_desc="SORGHUM, GRAIN - PRODUCTION, MEASURED IN BU", reference_period_desc="YEAR", agg_level_desc="STATE")],
 }
 

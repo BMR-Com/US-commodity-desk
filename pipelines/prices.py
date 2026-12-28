@@ -17,7 +17,7 @@ SYMS = {  # desk symbol: (exchange, TradingView root candidates)
     "GNF": ("CME", ["GNF"]), "DY": ("CME", ["DY"]),
     "HE": ("CME", ["HE"]), "LE": ("CME", ["LE"]), "GF": ("CME", ["GF"]),
     "ZC": ("CBOT", ["ZC"]), "ZS": ("CBOT", ["ZS"]), "ZM": ("CBOT", ["ZM"]), "ZL": ("CBOT", ["ZL"]),
-    "ZW": ("CBOT", ["ZW"]), "KE": ("CBOT", ["KE"]),
+    "ZW": ("CBOT", ["ZW"]), "KE": ("CBOT", ["KE"]), "ZR": ("CBOT", ["ZR"]),
 }
 
 if __name__ == "__main__":

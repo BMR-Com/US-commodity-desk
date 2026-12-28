@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-SYMS = ["HE", "LE", "GF", "DC", "GDK", "CSC", "CB", "GNF", "DY", "ZC", "ZS", "ZM", "ZL", "ZW", "KE"]
+SYMS = ["HE", "LE", "GF", "DC", "GDK", "CSC", "CB", "GNF", "DY", "ZC", "ZS", "ZM", "ZL", "ZW", "KE", "ZR"]
 CODES = "FGHJKMNQUVXZ"
 H = [10, 20, 40, 60, 120]
 

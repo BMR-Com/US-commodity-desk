@@ -1,0 +1,37 @@
+name: rice_once
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q pandas numpy scipy requests ./vendor/tvdatafeed websocket-client
+      - run: |
+          curl -s "https://publicreporting.cftc.gov/resource/72hh-3qpy.json?\$select=distinct%20cftc_contract_market_code,contract_market_name&\$where=contract_market_name%20like%20%27%25RICE%25%27" | head -c 600
+          python pipelines/cot.py ZR
+        env: {COT_WAIT: '0'}
+        continue-on-error: true
+      - run: python pipelines/contracts.py ZR
+        continue-on-error: true
+      - run: python pipelines/ohlc.py ZR
+        continue-on-error: true
+      - run: python -c "import re;s=open('pipelines/prices.py').read().replace('in SYMS.items():','in [(\"ZR\",SYMS[\"ZR\"])]:');exec(compile(s.replace('__file__','\"pipelines/prices.py\"'),'p','exec'))"
+        continue-on-error: true
+      - run: python -c "import sys;sys.path.insert(0,'pipelines');import grains_trade as g;g.ESR_COMMODITIES={k:v for k,v in g.ESR_COMMODITIES.items() if k.startswith('rice')};g.export_sales()"
+        continue-on-error: true
+        env: {FAS_API_KEY: '${{ secrets.FAS_API_KEY }}'}
+      - run: python pipelines/crop_progress.py RICE
+        continue-on-error: true
+        env: {NASS_API_KEY: '${{ secrets.NASS_API_KEY }}', CP_MAX_BATCHES: '60', CP_FIRST_YEAR: '2000'}
+      - run: python pipelines/geo.py psd comtrade nass
+        continue-on-error: true
+        env: {NASS_API_KEY: '${{ secrets.NASS_API_KEY }}'}
+      - run: |
+          git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          python3 pipelines/keep_good.py
+          git add data; git commit -qm "data: rough rice backfill [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 6; done

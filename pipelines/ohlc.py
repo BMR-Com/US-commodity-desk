@@ -17,13 +17,13 @@ from contracts import SPEC, CODES  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ohlc"
 N_ACTIVE = {"DC": 6, "GDK": 6, "CSC": 6, "CB": 6, "GNF": 6, "DY": 6, "HE": 5, "LE": 5, "GF": 5,
-            "ZC": 5, "ZS": 6, "ZM": 6, "ZL": 6, "ZW": 5, "KE": 5, "CT": 5, "NG": 8, "CL": 8, "HO": 6, "RB": 6, "FCPO": 6,
+            "ZC": 5, "ZS": 6, "ZM": 6, "ZL": 6, "ZW": 5, "KE": 5, "ZR": 5, "CT": 5, "NG": 8, "CL": 8, "HO": 6, "RB": 6, "FCPO": 6,
             "GC": 6, "SI": 5, "HG": 5, "ALI": 8, "AUP": 8, "PL": 4, "PA": 4}
 
 
 def last_trade_guess(sym, y, m):
     """Rough last trading day, only used to decide which contracts are still live."""
-    if sym in ("ZC", "ZS", "ZM", "ZL", "ZW", "KE"):
+    if sym in ("ZC", "ZS", "ZM", "ZL", "ZW", "KE", "ZR"):
         return pd.Timestamp(y, m, 14)
     if sym == "CT":
         return pd.Timestamp(y, m, 8)        # ~17 business days before month end

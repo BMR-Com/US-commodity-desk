@@ -21,7 +21,7 @@ H = {"User-Agent": "Mozilla/5.0 (BMR-Com research; github actions)"}
 CODES = {  # CFTC contract market codes
     "DC": "052641", "GDK": "052644", "GNF": "052642", "DY": "052645", "CB": "050642", "CSC": "063642",
     "HE": "054642", "LE": "057642", "GF": "061641",
-    "ZC": "002602", "ZS": "005602", "ZM": "026603", "ZL": "007601", "ZW": "001602", "KE": "001612",
+    "ZC": "002602", "ZS": "005602", "ZM": "026603", "ZL": "007601", "ZW": "001602", "KE": "001612", "ZR": "039601",
     "CT": "033661",
     "NG": "023651", "CL": "067651", "HO": "022651", "RB": "111659",
     # metals desk: COMEX gold, silver, copper, aluminum Midwest premium (AUP; COMEX aluminum ALI 191691 is reported

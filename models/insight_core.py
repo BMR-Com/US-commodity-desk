@@ -117,7 +117,7 @@ def headline(F):
 
 
 RECUR = re.compile(r"weekly export sales|on-call|Commitments|\bCOT\b|Index rebalance|BCOM|rig count|first notice|last trading day|NDPSR", re.I)
-SHORT = {"SB": "sugar", "KC": "coffee", "ZC": "corn", "ZS": "soybeans", "ZM": "soybean meal", "ZL": "soybean oil", "ZW": "Chicago wheat", "KE": "Kansas wheat", "HE": "hogs", "LE": "live cattle", "GF": "feeder cattle", "DC": "Class III milk", "GDK": "Class IV milk",
+SHORT = {"SB": "sugar", "KC": "coffee", "ZC": "corn", "ZS": "soybeans", "ZM": "soybean meal", "ZL": "soybean oil", "ZW": "Chicago wheat", "KE": "Kansas wheat", "ZR": "rice", "HE": "hogs", "LE": "live cattle", "GF": "feeder cattle", "DC": "Class III milk", "GDK": "Class IV milk",
          "FCPO": "palm oil", "NG": "natural gas", "CL": "crude oil", "HO": "ULSD", "RB": "gasoline", "GC": "gold", "SI": "silver", "HG": "copper", "ALI": "aluminum", "PL": "platinum", "PA": "palladium"}
 
 

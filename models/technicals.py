@@ -253,7 +253,7 @@ def fade_flag(h, w=None, dp=2):
 
 def swing_check(h, tf):
     """Last two highs and last two lows with RSI and MACD at each: is the newer swing backed by momentum? Description only."""
-    c = h.Close; n = len(c); L, conf, gap, mx, fresh = (4, 2, 5, 40, 10) if tf == "W" else (3, 2, 4, 45, 25)
+    c = h.Close; n = len(c); L, conf, gap, mx, fresh = (4, 2, 5, 40, 8) if tf == "W" else (3, 2, 4, 45, 25)
     if n < 60:
         return None
     r = rsi(c); m = ema(c, 12) - ema(c, 26); v = np.log(c.where(c > 0)).diff().abs().rolling(20, min_periods=10).mean(); out = {}
@@ -269,7 +269,7 @@ def swing_check(h, tf):
         near = lambda s, i: float((sgn * s.iloc[max(0, i - 1):i + 2]).max()) * sgn
         ext = lambda i: float(X.iloc[max(0, i - 1):i + 2].max() if sgn > 0 else X.iloc[max(0, i - 1):i + 2].min())
         A, B = ({"d": h.index[i].strftime("%Y-%m-%d"), "px": round(ext(i), 4), "rsi": round(near(r, i), 1) if near(r, i) == near(r, i) else None, "macd": round(near(m, i), 4)} for i in (a, b))
-        far = P.iloc[b] > P.iloc[a]; close = P.iloc[a] - P.iloc[b] <= 1.5 * u * (1 if tf == "W" else 1.6)
+        far = P.iloc[b] > P.iloc[a]; close = P.iloc[a] - P.iloc[b] <= u * (1 if tf == "W" else 1.5)
         weak = A["rsi"] is not None and B["rsi"] is not None and sgn * (A["rsi"] - B["rsi"]) >= 4 and sgn * (A["macd"] - B["macd"]) > 0 and sgn * (near(r, a) - 50) >= 8
         st = ("divergence" if weak else "backed") if far else ("retest" if weak else "even") if close else "lower"
         if P.iloc[b + 1:].max() > P.iloc[b]:

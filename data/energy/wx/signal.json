@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T22:45",
+ "generated": "2026-12-28T01:14",
  "regime": "ELEVATED",
  "action": "Cold-pattern signals are present but the models have not turned colder yet. Keep shorts small and in options; switch to HIGH if the 2-3 day trend or weeks 3-4 turn cold.",
  "cold_checks_on": 2,
@@ -31,13 +31,13 @@
   {
    "key": "ao",
    "on": true,
-   "text": "GEFS AO week 2 -1.52 (now +2.72)",
+   "text": "GEFS AO week 2 -1.48 (now +2.72)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": true,
-   "text": "GEFS PNA week 2 +0.82 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.91 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
@@ -183,17 +183,17 @@
  "teleconnections": {
   "ao": {
    "now": 2.72,
-   "wk2_mean": -1.52,
+   "wk2_mean": -1.48,
    "min": -1.88
   },
   "nao": {
    "now": 1.31,
-   "wk2_mean": 0.12,
+   "wk2_mean": 0.08,
    "min": -0.11
   },
   "pna": {
    "now": 0.02,
-   "wk2_mean": 0.82,
+   "wk2_mean": 0.91,
    "min": -0.13
   },
   "u10_min": 29.8,
@@ -208,10 +208,10 @@
   "pct_all": 3.7
  },
  "price": {
-  "date": "2026-12-24",
-  "last": 3.444,
-  "chg_5d_pct": -4.5,
-  "rsi14": 44.9
+  "date": "2026-12-27",
+  "last": 2.988,
+  "chg_5d_pct": -16.3,
+  "rsi14": 35.9
  },
  "exit_when": [
   "Two consecutive model cycles not colder on matched dates (24h trend \u2264 0) AND weeks 3-4 no longer colder than normal",
@@ -220,5 +220,5 @@
  ],
  "bcf_per_hdd": 1.6,
  "note": "Rules of thumb, not fitted. signal_hist.json keeps every reading so the rules can be scored against what price did next.",
- "read": "NG weather/positioning: squeeze risk ELEVATED (2 of 7 cold-risk checks on; managed money net -210,694 (5th pct of 3 yrs, +29,258 in 4 wks)). GEFS AO week 2 -1.52 (now +2.72); GEFS PNA week 2 +0.82 (western ridge / eastern trough). Cold-pattern signals are present but the models have not turned colder yet. Keep shorts small and in options; switch to HIGH if the 2-3 day trend or weeks 3-4 turn cold."
+ "read": "NG weather/positioning: squeeze risk ELEVATED (2 of 7 cold-risk checks on; managed money net -210,694 (5th pct of 3 yrs, +29,258 in 4 wks)). GEFS AO week 2 -1.48 (now +2.72); GEFS PNA week 2 +0.91 (western ridge / eastern trough). Cold-pattern signals are present but the models have not turned colder yet. Keep shorts small and in options; switch to HIGH if the 2-3 day trend or weeks 3-4 turn cold."
 }

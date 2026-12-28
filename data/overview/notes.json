@@ -1,39 +1,38 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Holiday premium is coming out: chances of rain for parts of Brazil after a hot, dry spell take away some of the weather risk that firmed corn last week. US export demand stays a support underneath.",
       "events": [
-        "Corn Edges Higher on Strong US Export Sales and Ethanol Output (Bloomberg.com, 2026-12-24)",
-        "Ag Market View for Dec 24.2026 (ADMIS, 2026-12-24)",
-        "Corn Ticking Slightly Higher on Christmas Eve Trade (Nasdaq, 2026-12-24)"
+        "Mar ~440 (-1.2%), through 441 support in early trade (CBOT)",
+        "Profit taking on Brazil rain chances (AgWeb)",
+        "Strong export sales and ethanol output kept corn firm into Christmas (Bloomberg)"
       ]
     },
     "soybeans": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "The weather premium from Brazil's dry spell is being trimmed on rain chances, and China demand is shaky after a US chip-export bill raised the risk of smaller purchases, despite a fresh 204k t Chinese buy last week.",
       "events": [
-        "Cattle Rally Into Christmas as Soybeans Fade on China Uncertainty (American Ag Network, 2026-12-24)",
-        "Soybeans Trading with Slight Christmas Eve Gains (Barchart.com, 2026-12-24)"
+        "Mar ~1,254 (-1.8%), below the 100-day fund trigger ~1,272 (CBOT)",
+        "China bought ~204k t of US beans on Dec 23 (CME Group)",
+        "Chinese purchase cuts feared after US Congress chip-export bill (Reuters)"
       ]
     },
     "meal": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Meal follows beans lower; record US meal exports and a crush running flat out keep plenty of product on offer, so the demand story is volume, not price.",
       "events": [
-        "ISA looks to grow overseas markets for surplus soybean meal (Brownfield Ag News, 2026-12-17)",
-        "US soybean meal exports reach new record volume (Michigan Farm News, 2026-12-17)"
+        "Mar ~339 (-1.9%), below the 100-day fund trigger 344.5 (CBOT)",
+        "US soybean meal exports at a record pace (Michigan Farm News)",
+        "Soybean group seeks new outlets for surplus meal (Brownfield)"
       ]
     },
     "oil": {
@@ -47,78 +46,78 @@
       ]
     },
     "wheat": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Nothing new on supply; a firm dollar (DXY ~106.4) and weaker row crops keep US wheat uncompetitive and pressing its lows.",
       "events": [
-        "Wheat Slipping Back to Start Christmas Eve Trade (Barchart.com, 2026-12-24)"
+        "Mar ~544 (-1.1%), near the 52-week low 540.75 (CBOT)",
+        "Dollar firm on Fed rate-hike bets (Reuters)",
+        "Wheat drifted lower into Christmas (Barchart)"
       ]
     },
     "kc": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Same drag as Chicago, with HRW making new lows; no new crop-condition or export news to change the picture.",
       "events": [
-        "Wheat Slipping Back to Start Christmas Eve Trade (Barchart.com, 2026-12-24)"
+        "KC Mar ~583.5 (-1.3%), through the 52-week low 584.75 (CBOT)",
+        "Dollar firm on Fed rate-hike bets (Reuters)"
       ]
     },
     "cotton": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "No fresh supply or demand news over the holiday; Thursday's slip in Mar came on soft export business. ICE certificated stock is flat near 49k bales, and with old-crop high grades in the pile that is not a comfortable cushion for longs into Mar first notice.",
       "events": [
-        "Legislative efforts to boost U.S. cotton demand to resume in 2027 (Brownfield Ag News, 2026-12-24)"
+        "Mar eased about 1.3% to ~88.3 on Dec 24, just under 88.6 resistance (ICE)",
+        "Front-month weakness tied to poor weekly export business (Barchart)",
+        "Push for new US cotton demand legislation set to resume in 2027 (Brownfield)"
       ]
     },
     "hogs": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "2 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "The quarterly Hogs and Pigs report showed more hogs than the trade wanted, which leans bearish into winter slaughter.",
       "events": [
-        "Hogs Fall into Christmas Weekend on Increased Hog Inventory (Nasdaq, 2026-12-24)",
-        "Hogs Fading Lower Following Increased Hog Inventory (Nasdaq, 2026-12-24)"
+        "Feb ~59.0 (-1.8%) on Dec 24 after the inventory report (Nasdaq)",
+        "Cold-storage data send mixed signals for protein demand (Citi via Investing.com)"
       ]
     },
     "cattle": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "5 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (1 supply-tight, 0 supply-loose, 4 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Supply stays tight, with the screwworm reappearance limiting Mexican feeder imports, while political pressure on beef prices from the White House adds headline risk for the rally and unsettles herd-rebuilding plans.",
       "events": [
-        "New World screwworm returns after six decades, reshaping the cattle trade for 2027 (AgroLatam, 2026-12-25)",
-        "Grains See Profit Taking on Brazil Rain Chances, China Trade Woes: Cattle Follow Higher Cash (AgWeb, 2026-12-24)",
-        "Cattle futures higher to finish the week (Brownfield Ag News, 2026-12-24)"
+        "Administration's beef price plans frustrate ranchers, complicate herd rebuilding (DTN)",
+        "New World screwworm reshapes the 2027 cattle trade (AgroLatam)",
+        "Cattle rallied into Christmas on firm cash (AgWeb, Brownfield)"
       ]
     },
     "feeders": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "5 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (1 supply-tight, 0 supply-loose, 4 up, 0 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Tight feeder supply with the Mexican border constrained remains supportive; cheaper corn this morning helps feeding margins.",
       "events": [
-        "New World screwworm returns after six decades, reshaping the cattle trade for 2027 (AgroLatam, 2026-12-25)",
-        "Grains See Profit Taking on Brazil Rain Chances, China Trade Woes: Cattle Follow Higher Cash (AgWeb, 2026-12-24)",
-        "Cattle futures higher to finish the week (Brownfield Ag News, 2026-12-24)"
+        "Mar ~324.9 (+1.4%) on Dec 24 (CME)",
+        "Screwworm keeps Mexican feeder supply out (AgroLatam)",
+        "Beef price policy talk complicates rebuilding (DTN)"
       ]
     },
     "class3": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Cheese and cash dairy stayed weak through the holiday week, with no sign yet of milk output slowing; Class III has made a new contract low.",
       "events": [
-        "Cash dairy markets close holiday week lower (Brownfield Ag News, 2026-12-24)"
+        "Jan ~15.78, below the 52-week low 15.80 (CME)",
+        "Cash dairy markets ended the holiday week lower (Brownfield)",
+        "Cold-storage report mixed for dairy (Citi via Investing.com)"
       ]
     },
     "class4": {
@@ -144,46 +143,46 @@
       ]
     },
     "natgas": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "A heavy weather-driven selloff takes Feb to a new 52-week low; on the global side Russia is rerouting LNG away from Europe ahead of the EU ban, which keeps US export demand firm but does not offset weak domestic heating load.",
       "events": [
-        "Mild Weather Trend to Resume (ADMIS, 2026-12-24)"
+        "Feb ~2.88 (-7.9%), below the 52-week low 2.988 (NYMEX)",
+        "Gas at a five-week low on milder weather (Trading Economics, ADMIS)",
+        "Russia to redirect LNG from Europe as EU ban nears (Reuters)"
       ]
     },
     "crude": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 1 down by keyword).",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "A short spike on the US strike on Cuba has faded; Cuba is not a supply source, and the bigger swing factor is the US push for direct talks with Iran, which eases Gulf risk premium.",
       "events": [
-        "Oil steady as Iran fears ease; crude set for 40% annual gain (Reuters, 2026-12-24)",
-        "Oil Futures End Mixed Ahead of Holiday Weekend (WSJ, 2026-12-24)",
-        "Gold Settles Higher as Oil Prices, Dollar Slip (WSJ, 2026-12-24)"
+        "Oil steadies after the spike on US strike on Cuba (Reuters)",
+        "US pushes for direct talks with Iran (OilPrice.com)",
+        "WTI Feb ~81, flat; Brent ~88.4 (NYMEX, ICE)"
       ]
     },
     "ulsd": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Diesel firms a little with crude risk headlines, but US distillate stocks rose last week, so supply is not the issue.",
       "events": [
-        "IAEA head satisfied with diesel supplies at Ukraine's Russian-held Zaporizhzhia nuclear plant (Reuters, 2026-12-23)",
-        "US crude stocks, gasoline and distillate inventories rise, the EIA says (Reuters, 2026-12-23)"
+        "Feb ~3.19, briefly above 3.1917 resistance early (NYMEX)",
+        "US distillate inventories rose (EIA via Reuters)",
+        "Oil steadies after Cuba strike spike (Reuters)"
       ]
     },
     "rbob": {
-      "date": "2026-12-25",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2026-12-28",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Nothing new for gasoline beyond the crude headlines; winter demand is seasonal and inventories built last week.",
       "events": [
-        "US crude stocks, gasoline and distillate inventories rise, the EIA says (Reuters, 2026-12-23)"
+        "Feb ~2.42, flat (NYMEX)",
+        "US gasoline inventories rose (EIA via Reuters)"
       ]
     },
     "gold": {
@@ -248,6 +247,5 @@
         "Gold will rally on currency debasement, silver set to outperform, PGM prices could rebound on supply dip – Sprott’s McIntyre (Kitco, 2026-12-23)"
       ]
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-25 16:48 CT: Claude's desk read had not run for 5+ hours."
+  }
 }

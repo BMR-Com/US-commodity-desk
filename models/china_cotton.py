@@ -667,6 +667,7 @@ def polyester_block(tv):
         return None
     w = tv.resample("W-FRI").last()
     w = w[w.index >= "2020-10-01"]
+    w[["CT1", "USDCNY"]] = w[["CT1", "USDCNY"]].ffill(limit=1)   # New York shut: use the last New York price
     w["ratio"] = w.CF1 / w.PF1
     w["pf_clb"] = c_lb(w.PF1, w.USDCNY.ffill())
     w["pf_clb_xvat"] = w.pf_clb / (1 + VAT)

@@ -283,11 +283,11 @@ def rice():
 
     def exports():
         x = P["esr"]; g = x["vs5"] / 100
-        return f("exports", "Export sales", g / .3, .9, f"US export sales run {abs(g) * 100:.0f}% {side(g, 'ahead of', 'behind')} the five-year average", f"US rice sales have reached {x['commit']:,.0f} thousand tonnes this season, {abs(g) * 100:.0f}% {side(g, 'above', 'below')} the five-year average and {abs(x['yoy'])}% {side(x['yoy'], 'above', 'below')} last year.", "ri-ex")
+        return f("exports", "Export sales", g / .3, .9, f"US export sales run {abs(g) * 100:.0f}% {side(g, 'ahead of', 'behind')} the five-year average", f"US rice sales have reached {x['commit']:,.0f} thousand tonnes this season, {abs(g) * 100:.0f}% {side(g, 'above', 'below')} the five-year average and {abs(x['yoy']):.0f}% {side(x['yoy'], 'above', 'below')} last year.", "ri-ex")
 
     def asia():
         x = P["asia"]; g = x["prem"] - x["avg"]
-        return f("asia", "US price against Asia", -g / 40, 1.0, f"US rice is {'unusually dear' if g > 10 else 'unusually cheap' if g < -10 else 'normally priced'} against Asian rice", f"US futures stood {abs(x['prem'])}% {side(x['prem'], 'above', 'below')} Thai rice on a milled basis, against a usual {x['avg']}%." + (" That draws in imports and costs export buyers." if g > 10 else ""), "ri-px")
+        return f("asia", "US price against Asia", -g / 40, 1.0, f"US rice is {'unusually dear' if g > 10 else 'unusually cheap' if g < -10 else 'normally priced'} against Asian rice", f"US futures stood {abs(x['prem']):.0f}% {side(x['prem'], 'above', 'below')} Thai rice on a milled basis. They are usually {abs(x['avg']):.0f}% {side(x['avg'], 'above', 'below')}." + (" That draws in imports and costs export buyers." if g > 10 else ""), "ri-px")
 
     def world():
         w = next(z for z in P["world"] if z["r"] == "World Less China")["end"]; g = w[1] / w[0] - 1
@@ -295,7 +295,7 @@ def rice():
 
     def fair():
         x = P["fair"]; g = -x["gap"]
-        return f("fair", "Value against stocks", g / 40, .6, f"futures are {abs(g):.0f}% {side(-g, 'above', 'below')} what US stocks usually imply", f"In past seasons stocks this size went with futures near ${x['v']:.2f}, {abs(g):.0f}% {side(g, 'above', 'below')} the market. It is a loose guide.", "ri-px")
+        return f("fair", "Value against stocks", g / 40, .6, f"futures are {abs(g):.0f}% {side(-g, 'above', 'below')} what US stocks usually imply", f"In past seasons stocks this size went with futures near ${x['v']:.2f}. The market is {abs(g):.0f}% {side(-g, 'above', 'below')} that, though the link is loose.", "ri-px")
 
     def nino():
         e = (((J("data/enso/enso.json") or {}).get("notes") or {}).get("timing") or {}).get("rows", {}); a, b = e.get("Rice|India") or {}, e.get("Rice|Southeast Asia") or {}

@@ -433,6 +433,77 @@
 }
 ]
 },
+"ZR": {
+"name": "Rough rice",
+"settle": "physical",
+"roll": "Thin market: roll with limit orders two to three weeks before first position day.",
+"rule": "CBOT grains: LTD = business day before the 15th; FND = last business day of the prior month; FPD = the business day before FND (two business days before the delivery month). Longs must be out before FPD to avoid delivery.",
+"contracts": [
+{
+"contract": "ZRF2027",
+"month": "2027-01",
+"fpd": "2026-12-30",
+"fnd": "2026-12-31",
+"ltd": "2027-01-14",
+"out_by": "2026-12-29",
+"days_to_out": 1
+},
+{
+"contract": "ZRH2027",
+"month": "2027-03",
+"fpd": "2027-02-25",
+"fnd": "2027-02-26",
+"ltd": "2027-03-12",
+"out_by": "2027-02-24",
+"days_to_out": 39
+},
+{
+"contract": "ZRK2027",
+"month": "2027-05",
+"fpd": "2027-04-29",
+"fnd": "2027-04-30",
+"ltd": "2027-05-14",
+"out_by": "2027-04-28",
+"days_to_out": 83
+},
+{
+"contract": "ZRN2027",
+"month": "2027-07",
+"fpd": "2027-06-29",
+"fnd": "2027-06-30",
+"ltd": "2027-07-14",
+"out_by": "2027-06-28",
+"days_to_out": 124
+},
+{
+"contract": "ZRU2027",
+"month": "2027-09",
+"fpd": "2027-08-30",
+"fnd": "2027-08-31",
+"ltd": "2027-09-14",
+"out_by": "2027-08-27",
+"days_to_out": 167
+},
+{
+"contract": "ZRX2027",
+"month": "2027-11",
+"fpd": "2027-10-28",
+"fnd": "2027-10-29",
+"ltd": "2027-11-12",
+"out_by": "2027-10-27",
+"days_to_out": 209
+},
+{
+"contract": "ZRF2028",
+"month": "2028-01",
+"fpd": "2027-12-29",
+"fnd": "2027-12-30",
+"ltd": "2028-01-14",
+"out_by": "2027-12-28",
+"days_to_out": 251
+}
+]
+},
 "CT": {
 "name": "Cotton No. 2",
 "settle": "physical",
@@ -1876,6 +1947,13 @@
 "exact": 60,
 "offsets_business_days": {
 "0": 60
+}
+},
+"ZR": {
+"checked": 72,
+"exact": 72,
+"offsets_business_days": {
+"0": 72
 }
 },
 "CT": {

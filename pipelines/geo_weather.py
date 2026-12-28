@@ -57,7 +57,7 @@ R = [
     ("cn_sd", "Jinan, Shandong", "China", 36.65, 117.0, ["wheat", "corn", "pork"], "10-01", "winter wheat / summer corn"),
     ("cn_xj", "Aksu, Xinjiang", "China", 41.17, 80.26, ["cotton"], "04-01", "irrigated cotton: heat and water supply matter, rain little"),
     # Rice
-    ("us_ar", "Stuttgart, eastern Arkansas", "United States", 34.50, -91.55, ["rice"], "04-01", "half the US crop; the futures delivery area"),
+    ("us_ar", "Stuttgart, eastern Arkansas", "United States", 34.50, -91.55, ["rice"], "04-01", "nearly half the US crop; the futures delivery area"),
     ("in_pb", "Ludhiana, Punjab", "India", 30.90, 75.85, ["rice"], "06-01", "irrigated rice for state stocks and export"),
     ("in_wb", "Bardhaman, West Bengal", "India", 23.24, 87.87, ["rice"], "06-01", "rain-fed rice: the monsoon decides it"),
     ("th_ct", "Nakhon Sawan, Thailand", "Thailand", 15.70, 100.12, ["rice"], "05-01", "wet season May to October; dry-season crop needs reservoir water"),

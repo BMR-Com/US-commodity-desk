@@ -26,7 +26,7 @@ def api(p):
 
 
 def census(kind, start):
-    """USDA's trade service (US Census data), partner by partner and month by month; stored months stay, the last four are read again"""
+    """USDA's trade service (US Census data), partner by partner and month by month; stored months stay, the last four are read again (a refused month is retried next run)"""
     p = D / f"census_{kind}.csv"; old = {(r["time"], r["hs"], r["name"]): r for r in csv.DictReader(open(p))} if p.exists() else {}; done = {(r["time"], r["name"]) for r in old.values()}
     L = {(c.get("countryName") or c.get("countryDescription") or "").strip(): c["countryCode"].strip() for c in api("countries") or []}; desc = {}
     for c in api("commodities") or []:
@@ -36,9 +36,9 @@ def census(kind, start):
     while (y, m) >= start:
         M.append((y, m)); m -= 1
         if m == 0: y, m = y - 1, 12
-    J = [(n, L.get(n), y, m) for n in PART[kind] for i, (y, m) in enumerate(M) if L.get(n) and (i < 5 or (f"{y}-{m:02d}", n) not in done)]; shown = 0
+    J = [(n, L.get(n), y, m) for n in PART[kind] for i, (y, m) in enumerate(M) if L.get(n) and (1 <= i < 5 or (f"{y}-{m:02d}", n) not in done)]; shown = 0
     print("partners missing", [n for n in PART[kind] if n not in L], "calls", len(J)); from concurrent.futures import ThreadPoolExecutor
-    for (n, c, y, m), j in zip(J, ThreadPoolExecutor(6).map(lambda q: api(f"census{kind.title()}/partnerCode/{q[1]}/year/{q[2]}/month/{q[3]:02d}"), J)):
+    for (n, c, y, m), j in zip(J, ThreadPoolExecutor(3).map(lambda q: api(f"census{kind.title()}/partnerCode/{q[1]}/year/{q[2]}/month/{q[3]:02d}"), J)):
         for x in j or []:
             h = str(x.get("hS10Code") or x.get("hs10Code") or "")
             if not h.startswith("1006"): continue
@@ -82,7 +82,7 @@ def quotes(back):
 
 
 if __name__ == "__main__":
-    for k in ("imports", "exports"):
+    for k in ("imports",):
         try: census(k, (2019, 8))
         except Exception as e: print(k, "failed", type(e).__name__, str(e)[:200])
     quotes(int(sys.argv[1]) if len(sys.argv) > 1 else 3)

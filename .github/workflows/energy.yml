@@ -24,6 +24,10 @@ jobs:
         continue-on-error: true
         env: {EIA_API_KEY: '${{ secrets.EIA_API_KEY }}'}
         run: python -u pipelines/energy_eia.py
+      - name: EIA biofuel series (copied by the Biofuels Desk)
+        continue-on-error: true
+        env: {EIA_API_KEY: '${{ secrets.EIA_API_KEY }}'}
+        run: python -u pipelines/biofuels_eia.py
       - name: prices and ETF option chains (yfinance, Stooq fallback)
         continue-on-error: true
         run: |

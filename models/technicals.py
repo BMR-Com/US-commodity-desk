@@ -216,6 +216,41 @@ def swings(h, look=5, n=6):
     return res, sup
 
 
+def fade_flag(h, w=None, dp=2):
+    """Momentum warning: the last two rallies of an outright contract, compared. Set when the second high came with clearly
+    lower RSI and MACD and the price has since slipped under its 20-day average. Description only, not a forecast."""
+    c, H, L = h.Close, h.High, h.Low
+    if len(c) < 120:
+        return None
+    r = rsi(c); m = ema(c, 12) - ema(c, 26); g = ema(m, 9); a = atr(h); n = len(c)
+    for sgn, side in ((1, "bear"),):   # rallies only; (-1, "bull") gives the mirror for sell-offs
+        E = H if sgn > 0 else -L; O = L if sgn > 0 else -H; C = sgn * c; R = r if sgn > 0 else 100 - r; M = sgn * m
+        pk = [i for i in range(max(3, n - 50), n - 2) if E.iloc[i] == E.iloc[max(0, i - 3):i + 4].max()]
+        near = lambda s, i: float(s.iloc[max(0, i - 2):i + 2].max())          # oscillator at the rally, not only on the day of the high
+        for j in range(len(pk) - 1, 0, -1):
+            y = pk[j]; xs = [x for x in pk[:j] if y - x >= 4]
+            if not xs or n - 1 - y > 15:
+                continue
+            x = max(xs, key=lambda k: E.iloc[k]); A = float(a.iloc[x]); mid = O.iloc[x:y + 1]
+            if E.iloc[x] - mid.min() < 1.5 * A or abs(E.iloc[y] - E.iloc[x]) > 1.5 * A and E.iloc[y] < E.iloc[x]:
+                continue
+            if E.iloc[y + 1:].max() > E.iloc[y] or near(R, x) < 65 or near(R, y) > near(R, x) - 5 or near(M, y) >= near(M, x) or near(M, x) <= 0:
+                continue
+            if not (sgn * (m.iloc[-1] - g.iloc[-1]) < 0 and C.iloc[-1] < C.iloc[-20:].mean()):
+                continue
+            d = lambda i: h.index[i].strftime("%Y-%m-%d"); q = lambda v: round(float(v) * sgn, 4)
+            osc = lambda i: {"d": d(i), "px": q(E.iloc[i]), "rsi": round(near(R, i) if sgn > 0 else 100 - near(R, i), 1), "macd": round(near(M, i) * sgn, 4)}
+            o = {"side": side, "kind": "divergence" if E.iloc[y] > E.iloc[x] else "retest", "a": osc(x), "b": osc(y), "mid": q(mid.min()), "mid_d": mid.idxmin().strftime("%Y-%m-%d"),
+                 "off": q(max(E.iloc[x], E.iloc[y])), "s20": round(float(c.iloc[-20:].mean()), 4), "s50": round(float(c.iloc[-50:].mean()), 4), "rsi": round(float(r.iloc[-1]), 1), "last": float(c.iloc[-1]), "broke": bool(C.iloc[-1] < mid.min())}
+            if w is not None and len(w) > 60:                                   # the same check on the weekly chart: the last two large swings
+                wr = rsi(w.Close); W = w.High if sgn > 0 else -w.Low; WR = wr if sgn > 0 else 100 - wr; k = len(w)
+                p = [i for i in range(k - 40, k) if W.iloc[i] == W.iloc[max(0, i - 6):i + 7].max()]
+                if len(p) >= 2:
+                    o["weekly"] = [{"d": w.index[i].strftime("%Y-%m-%d"), "px": q(W.iloc[i]), "rsi": round(float(WR.iloc[max(0, i - 1):i + 2].max()) if sgn > 0 else 100 - float(WR.iloc[max(0, i - 1):i + 2].max()), 1)} for i in p[-3:]]
+            return o
+    return None
+
+
 def analyse(h, label, spread=False, u="¢", dp=2):
     c = h.Close
     last, prev = float(c.iloc[-1]), float(c.iloc[-2])
@@ -274,7 +309,7 @@ def analyse(h, label, spread=False, u="¢", dp=2):
              + (f"; weekly {rt_w['overall'].lower()}." if rt_w else "."))
     return {"last": last, "chg": last - prev, "returns": ret, "spread": spread, "trend": trend, "rsi": r, "atr": a, "adx": float(ad.iloc[-1]),
             "hi52": hi52, "lo52": lo52, "fib": fib, "resistance": res, "support": sup, "pivots": pivots(h),
-            "rating_daily": rt_d, "rating_weekly": rt_w, "text": t, "date": h.index[-1].strftime("%Y-%m-%d")}
+            "flag": None if spread or label.startswith("Continuous") else fade_flag(h, w, dp), "rating_daily": rt_d, "rating_weekly": rt_w, "text": t, "date": h.index[-1].strftime("%Y-%m-%d")}
 
 
 # ───────── seasonality & percentiles from per-contract closes ─────────

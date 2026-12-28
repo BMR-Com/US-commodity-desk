@@ -62,6 +62,7 @@ const Shell = (() => {
       const read = X ? (t && X.tabs && X.tabs[t]) || (/(outlook|^$)/.test(t) ? '' : null) : null;
       return `<div class="mkh" style="--mk:${color(m.sym)}"><div class="mkh-a"><h1>${tick(m.sym)}${esc(m.name)}</h1><div class="mkh-p"><b>${n(p.last, p.dp)}</b> <span class="note">${esc(p.unit || '')} · ${esc(p.contract || '')}</span></div><div class="mkh-c">${pct(p.chg_1w, 'week')}${pct(p.chg_1m, 'month')}</div>${range(m)}</div>
         <div class="mkh-b"><span class="vb ${m.shade}">${esc(cap(m.view))}</span>${meter('Fundamentals', pp.fundamental)}${meter('Technicals', pp.technical)}${meter('Fund flows', pp.cot)}${meter('Season', pp.seasonal)}</div>
+        ${m.flag ? `<p style="margin:8px 0 0;font-size:13px;line-height:1.45"><b style="color:var(--dn)">⚑ Red flag for bulls.</b> The rally to ${n(m.flag.b.px, p.dp)} came with RSI ${m.flag.b.rsi.toFixed(0)}, against ${m.flag.a.rsi.toFixed(0)} at ${n(m.flag.a.px, p.dp)}, and MACD has turned down. ${n(m.flag.mid, p.dp)}, the low between the two, ${m.flag.broke ? 'has just given way' : 'is the level to hold'}; a close above ${n(m.flag.off, p.dp)} cancels the warning.</p>` : ''}
         ${read ? `<p class="lead">${esc(read)}</p>` : ''}</div>`; }).join('') : (P ? `<div class="ph"><h1>${S.map(tick).join('')}${esc(P[0])}</h1></div>` : '');
   }
 

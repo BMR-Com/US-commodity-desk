@@ -115,7 +115,11 @@ def tech(sym):
     txt = (f"{a['trend'].capitalize()} trend; daily rating {ctx['rd'].lower()}, weekly {ctx['rw'].lower()}. RSI {a['rsi']:.0f}"
            f"{' (oversold)' if a['rsi'] < 30 else ' (overbought)' if a['rsi'] > 70 else ''}, ADX {a['adx']:.0f}"
            f"{' (trending)' if a['adx'] > 25 else ' (range-bound)' if a['adx'] < 20 else ''}.")
-    return {"score": round(sc, 2), "text": txt, "contract": s["label"], "last": a["last"], "unit": u, "dp": dp,
+    fl = a.get("flag")
+    if fl and fl.get("side") == "bear":
+        txt += (f" Red flag for bulls: the rally to {fl['b']['px']:.{dp}f} came with RSI {fl['b']['rsi']:.0f}, against {fl['a']['rsi']:.0f} at {fl['a']['px']:.{dp}f}; "
+                f"{fl['mid']:.{dp}f}, the low between them, {'has just given way' if fl['broke'] else 'is the level to hold'}, and a close above {fl['off']:.{dp}f} cancels it.")
+    return {"score": round(sc, 2), "text": txt, "contract": s["label"], "last": a["last"], "unit": u, "dp": dp, "flag": fl if fl and fl.get("side") == "bear" else None,
             "chg_1w": r.get("1w"), "chg_1m": r.get("1m"),
             "levels": {"support": [round(x, dp) for x in sup], "resistance": [round(x, dp) for x in res],
                        "lo52": round(a["lo52"], dp) if a.get("lo52") else None, "hi52": round(a["hi52"], dp) if a.get("hi52") else None}}
@@ -511,7 +515,7 @@ def build(key, sym, name, group):
             "parts": parts, "price": T and {k: T[k] for k in ("contract", "last", "unit", "dp", "chg_1w", "chg_1m")},
             "fundamental": F, "fair": fair, "events": ev, "headlines": events(key), "notes_date": n.get("date"), "notes_by": n.get("by") or "claude",
             "technical": T and {"text": T["text"], "score": T["score"]}, "levels": T and T["levels"],
-            "anchors": anchors(sym, T, fair), "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts,
+            "anchors": anchors(sym, T, fair), "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts, "flag": (T or {}).get("flag"),
             "optsig": (lambda o: o and {"lean": o["idea"]["lean"], "structure": o["idea"]["structure"], "asof": o["asof"], "signals": [a["text"].split(":")[0] for a in o["active"]]})(OPTSIG.get(sym))}
 
 

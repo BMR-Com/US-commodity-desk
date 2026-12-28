@@ -104,10 +104,15 @@ const Tech = (() => {
         vs.setData(B.map((b, i) => ({ time: b.time, value: b.volume, color: (i && b.close < B[i - 1].close) ? C.cdn + '66' : C.cup + '66' }))); }
       const pane = (title, fn) => { const wrap = document.createElement('div'); wrap.innerHTML = `<div class="pane-title">${title}</div><div class="sub-pane"></div>`; R('panes').appendChild(wrap);
         const c = LightweightCharts.createChart(wrap.querySelector('.sub-pane'), chartOpts(140, W)); st.charts.push(c); fn(c); return c; };
+      // momentum warning: a red line joins the two rally highs on price, RSI and MACD (daily view)
+      const fl = st.tf === 'D' ? FL() : null, ix = d => B.findIndex(b => b.time === d);
+      const mark = (c, get) => { if (!fl) return; const at = d => { const i = ix(d); let k = i; for (let j = Math.max(0, i - 2); j <= Math.min(B.length - 1, i + 1); j++) if (get(j) > get(k)) k = j; return k; };
+        const p = [at(fl.a.d), at(fl.b.d)]; if (p[0] < 0 || p[1] <= p[0]) return; const s = lineS(c, C.down, 2, { lastValueVisible: false }); s.setData(p.map(i => ({ time: B[i].time, value: get(i) }))); s.setMarkers(p.map(i => ({ time: B[i].time, position: 'aboveBar', color: C.down, shape: 'circle', size: 0.6 }))); };
+      if (fl) { const s = lineS(main, C.down, 2, { lastValueVisible: false }); s.setData([fl.a, fl.b].map(x => ({ time: x.d, value: x.px }))); cs.createPriceLine({ price: fl.mid, color: C.down, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: 'Low between rallies' }); }
       const lvl = (s, vals) => vals.forEach(v => s.createPriceLine({ price: v, color: C.muted, lineWidth: 1, lineStyle: 2, axisLabelVisible: false }));
-      if (on.rsi) pane('RSI 14', c => { const s = lineS(c, PAL[6], 1.5, { lastValueVisible: true }); s.setData(pts(B, rsi(Cl))); lvl(s, [30, 50, 70]); });
+      if (on.rsi) pane('RSI 14', c => { const s = lineS(c, PAL[6], 1.5, { lastValueVisible: true }); s.setData(pts(B, rsi(Cl))); lvl(s, [30, 50, 70]); mark(c, i => rsi(Cl)[i]); });
       if (on.macd) pane('MACD 12,26,9', c => { const m = macd(Cl); const h = c.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false }); h.setData(B.map((b, i) => ({ time: b.time, value: m.hist[i], color: m.hist[i] >= 0 ? C.cup + '99' : C.cdn + '99' })));
-        lineS(c, PAL[0], 1.5, { lastValueVisible: true }).setData(pts(B, m.line)); lineS(c, PAL[1]).setData(pts(B, m.sig)); });
+        lineS(c, PAL[0], 1.5, { lastValueVisible: true }).setData(pts(B, m.line)); lineS(c, PAL[1]).setData(pts(B, m.sig)); mark(c, i => m.line[i]); });
       if (on.stoch) pane('Stochastic 14,3,3', c => { const s = stoch(H, L, Cl); const a = lineS(c, PAL[0], 1.5, { lastValueVisible: true }); a.setData(pts(B, s.k)); lineS(c, PAL[1]).setData(pts(B, s.d)); lvl(a, [20, 80]); });
       if (on.adx) pane('ADX / +DI / −DI 14', c => { const a = adx(H, L, Cl); const s = lineS(c, C.text, 1.5, { lastValueVisible: true }); s.setData(pts(B, a.adx)); lineS(c, PAL[2]).setData(pts(B, a.pdi)); lineS(c, PAL[7]).setData(pts(B, a.mdi)); lvl(s, [20, 25]); });
       if (on.atr) pane(`ATR 14 (${st.D.unit})`, c => { lineS(c, PAL[3], 1.5, { lastValueVisible: true }).setData(pts(B, rma(trueRange(H, L, Cl), 14))); });
@@ -128,6 +133,21 @@ const Tech = (() => {
       R('tnote').textContent = st.D.note;
     }
 
+    const FL = () => { const f = st.S.analysis && st.S.analysis.flag; return f && f.side === 'bear' ? f : null; };
+    const fday = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    function flagBox() {
+      const F = FL(); if (!F) return '';
+      const f = v => (+v).toFixed(st.D.dp), wk = F.weekly || [], down = wk.length > 1 && wk.every((x, i) => !i || x.rsi < wk[i - 1].rsi);
+      return `<div style="border:1px solid #e9b9b4;border-left:5px solid ${C.down};background:#fdf3f2;border-radius:8px;padding:10px 14px;margin:10px 0">
+        <b style="color:${C.down}">Red flag for bulls: the last rally had less force</b>
+        <table style="margin:8px 0"><tr><th>Rally high</th><th>Price</th><th>RSI</th><th>MACD</th></tr>${[F.a, F.b].map(x => `<tr><td>${fday(x.d)}</td><td>${f(x.px)}</td><td>${x.rsi.toFixed(0)}</td><td>${x.macd.toFixed(2)}</td></tr>`).join('')}</table>
+        <ul class="read"><li>${F.kind === 'divergence' ? 'The second high was higher, but RSI and MACD were lower. That is a bearish divergence.' : 'The second high was a little lower, with RSI and MACD clearly lower. That is a failed retest: buyers came back with less strength.'}</li>
+        ${down ? `<li>The weekly chart agrees. Weekly RSI peaked at ${wk.map(x => `${x.rsi.toFixed(0)} (${fday(x.d)}, ${f(x.px)})`).join(', then ')}.</li>` : ''}
+        <li>MACD is below its signal line and price is under the 20-day average (${f(F.s20)}). The low between the two rallies, <b>${f(F.mid)}</b>, ${F.broke ? 'has just given way on a close' : 'is still holding'}.</li>
+        <li><b>Confirms the warning:</b> closes below ${f(F.mid)}. The next marker is the 50-day average at ${f(F.s50)}. <b>Cancels it:</b> a close above ${f(F.off)}.</li></ul>
+        <p class="note" style="margin:4px 0 0">This shows fading momentum. It is not a sell signal without price confirmation.</p></div>`;
+    }
+
     function renderSide() {
       const A = st.S.analysis, r = A.returns || {}, dp = st.D.dp, u = st.D.unit;
       const pc = v => v == null ? '–' : `<span class="pill ${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${A.spread ? v.toFixed(dp) : v.toFixed(1) + '%'}</span>`;
@@ -138,7 +158,7 @@ const Tech = (() => {
       R('summary').innerHTML = `<h3>Technical summary · ${st.S.label}</h3><div class="big">${A.last.toFixed(dp)} <span class="u">${u}</span> <span class="pill ${A.chg >= 0 ? 'up' : 'down'}">${A.chg >= 0 ? '+' : ''}${A.chg.toFixed(dp)}</span></div>
         <div class="note">as of ${A.date} · 1w ${pc(r['1w'])} 1m ${pc(r['1m'])} 3m ${pc(r['3m'])} YTD ${pc(r.ytd)}</div>
         <div class="gauge">${g(['Daily', rd.overall || '–'])}${g(['Weekly', rw.overall || '–'])}${g(['Trend', A.trend])}</div>
-        <ul class="read">${A.text.map(t => `<li>${t}</li>`).join('')}</ul>
+        ${flagBox()}<ul class="read">${A.text.map(t => `<li>${t}</li>`).join('')}</ul>
         <details><summary>Moving averages — daily (${cnt(rd.ma_counts)})</summary><table><tr><th>MA</th><th>Value</th><th>Signal</th></tr>${(rd.ma_detail || []).map(x => `<tr><td>${x[0]}</td><td>${(+x[1]).toFixed(dp)}</td>${sig(x[2])}</tr>`).join('')}</table></details>
         <details><summary>Oscillators — daily (${cnt(rd.osc_counts)})</summary><table><tr><th>Oscillator</th><th>Value</th><th>Signal</th></tr>${(rd.osc_detail || []).map(x => `<tr><td>${x[0]}</td><td>${x[1] == null ? '–' : x[1]}</td>${sig(x[2])}</tr>`).join('')}</table></details>`;
       const P = A.pivots || {}, fb = A.fib || {}, f = v => v == null ? '–' : (+v).toFixed(dp);

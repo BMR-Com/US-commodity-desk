@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28 14:00 UTC",
- "by": "claude",
+ "updated": "2026-12-28 19:47 UTC",
+ "by": "bot",
  "views": {
   "corn": {
    "view": "bearish",
@@ -95,7 +95,7 @@
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.29
+   "score": -0.25
   },
   "silver": {
    "view": "mildly bearish",
@@ -105,17 +105,17 @@
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.52
+   "score": -0.51
   },
   "aluminum": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.09
+   "score": -0.17
   },
   "platinum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.05
+   "score": -0.06
   },
   "palladium": {
    "view": "neutral",
@@ -125,110 +125,51 @@
  },
  "alerts": {
   "corn": [
-   {
-    "text": "Broke below support at 441.00",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Broke below support at 441.00"
   ],
   "soybeans": [
-   {
-    "text": "Broke below the fund sell trigger (100-day average) 1,272.06",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Broke below the fund sell trigger (100-day average) 1,272.06"
   ],
   "meal": [
-   {
-    "text": "Broke below the fund sell trigger (100-day average) 344.5",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Broke below the fund sell trigger (100-day average) 344.5"
   ],
   "oil": [],
-  "wheat": [],
+  "wheat": [
+   "Broke below support at 540.75",
+   "Broke below the 52-wk low 540.75"
+  ],
   "kc": [
-   {
-    "text": "Broke below support at 590.25",
-    "side": "dn",
-    "kind": "break"
-   },
-   {
-    "text": "Broke below support at 584.75",
-    "side": "dn",
-    "kind": "break"
-   },
-   {
-    "text": "Broke below the 52-wk low 584.75",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Broke below support at 590.25",
+   "Broke below support at 584.75",
+   "Broke below the 52-wk low 584.75"
   ],
   "rice": [],
   "cotton": [
-   {
-    "text": "Broke below the fund sell trigger 85.99 (TradingView 07:55 CT, Mar ~84.37)",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Broke below the fund sell trigger (100-day average) 85.99"
   ],
-  "hogs": [],
+  "hogs": [
+   "Broke below support at 58.550"
+  ],
   "cattle": [],
   "feeders": [],
   "class3": [
-   {
-    "text": "Broke below the 52-wk low 15.80",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Broke below the 52-wk low 15.80"
   ],
   "class4": [],
   "palm": [],
   "natgas": [
-   {
-    "text": "Broke below support at 3.001",
-    "side": "dn",
-    "kind": "break"
-   },
-   {
-    "text": "Broke below support at 2.988",
-    "side": "dn",
-    "kind": "break"
-   },
-   {
-    "text": "Broke below the 52-wk low 2.988",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Broke below support at 3.001",
+   "Broke below support at 2.988",
+   "Broke below the 52-wk low 2.988"
   ],
   "crude": [],
-  "ulsd": [
-   {
-    "text": "Broke above resistance at 3.1917",
-    "side": "up",
-    "kind": "break"
-   }
-  ],
+  "ulsd": [],
   "rbob": [],
   "gold": [],
   "silver": [],
   "copper": [],
   "aluminum": [
-   {
-    "text": "Broke below support at 2,626.5",
-    "side": "dn",
-    "kind": "break"
-   },
-   {
-    "text": "Broke below support at 2,583.0",
-    "side": "dn",
-    "kind": "break"
-   },
-   {
-    "text": "Broke below the 52-wk low 2,624.5",
-    "side": "dn",
-    "kind": "break"
-   }
+   "Holding below the 52-wk low 2,564.8"
   ],
   "platinum": [],
   "palladium": []

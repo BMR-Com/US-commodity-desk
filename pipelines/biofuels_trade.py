@@ -51,7 +51,7 @@ def main():
         key = f"{y}-{m:02d}"
         if d["done"].get(key) and (y, m) not in months[:3]:
             continue
-        if time.time() - t0 > 780:
+        if time.time() - t0 > 600:
             print("time is up; the next run carries on"); break
         by, n = {k: {} for k in HS}, 0
         for w, c in code.items():
@@ -64,16 +64,20 @@ def main():
                         print(json.dumps(r)[:400]); shown += 1
                     by[want[h]][w] = by[want[h]].get(w, 0) + float(r.get("quantity1") or 0)
         print(key, n, {k: round(sum(v.values()) / 1e6, 1) for k, v in by.items()}, flush=True)
-        if n < 1000:
+        if n < 30000:          # a supplier did not answer: leave the month for the next run
             continue
         d["done"][key] = 1
         for k, v in by.items():
             if v:
                 d["series"].setdefault(k, {})[key] = {"total": round(sum(v.values()) / 1e6, 2), "by": {c: round(x / 1e6, 2) for c, x in sorted(v.items(), key=lambda q: -q[1])[:8]}}
-    d["series"] = {k: dict(sorted(v.items())) for k, v in d["series"].items()}; a = [max(v) for v in d["series"].values() if v]
-    if not a:
+        save(d)
+    if not any(d["series"].values()):
         sys.exit("no rows")
-    d["asof"] = max(a); OUT.write_text(json.dumps(d, separators=(",", ":")))
+
+
+def save(d):
+    d["series"] = {k: dict(sorted(v.items())) for k, v in d["series"].items()}
+    d["asof"] = max(max(v) for v in d["series"].values() if v); OUT.write_text(json.dumps(d, separators=(",", ":")))
 
 
 if __name__ == "__main__":

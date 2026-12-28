@@ -14,7 +14,7 @@ jobs:
         env:
           AMS_API_KEY: ${{ secrets.AMS_API_KEY }}
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
-          USDA_API_KEY: ${{ secrets.USDA_API_KEY }}
+          USDA_API_KEY: ${{ secrets.FAS_API_KEY }}
       - if: always()
         run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com

@@ -46,6 +46,7 @@ const Cattle = (() => {
       $('#ofmF').textContent = fp.toFixed(1); $('#ofmL').textContent = lp.toFixed(1); $('#ofmC').textContent = cp.toFixed(2);
       $('#ofmM').innerHTML = sgn(rev - cost, 0); $('#ofmB').textContent = '$' + (cost / 14).toFixed(2); };
     $$('#cBody input').forEach(i => i.oninput = calc); calc();
+    if (typeof Eudr !== 'undefined') Eudr.add($('#cBody'), 'beef');
   }
 
   function sd() {

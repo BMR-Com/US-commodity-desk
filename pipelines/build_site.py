@@ -10,7 +10,7 @@ To put something back on the site, delete its line from site_exclude.txt.
 
 Usage: python pipelines/build_site.py [--check]    (--check: list what would be left off, copy nothing)
 """
-import fnmatch, os, shutil, sys
+import fnmatch, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +29,8 @@ def excluded_paths():
 
 def main():
     check = "--check" in sys.argv
+    if not check:   # export shares for the EU deforestation section; a failure keeps the committed file
+        subprocess.run([sys.executable, str(ROOT / "models/eudr.py")], check=False)
     ex = excluded_paths()
     kept = left = 0
     kept_bytes = left_bytes = 0

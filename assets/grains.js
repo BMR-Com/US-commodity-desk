@@ -226,6 +226,7 @@ const Grains = (() => {
       ${c.crush ? '<div class="card" style="margin-top:12px" id="gCrush"></div>' : ''}`;
     whatIf(c, it, su, u.cur);
     if (c.crush) crushCalc();
+    if (typeof Eudr !== 'undefined' && ['soybeans', 'meal', 'oil'].includes(com)) Eudr.add(el('#gBody'), com);
   }
   function whatIf(c, it, su, my) {
     const v = k => it[k]?.value;

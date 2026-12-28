@@ -197,6 +197,7 @@ const Palm = (() => {
         <p><b>World, yearly.</b> USDA balances by country show where supply and use are changing: Indonesian biodiesel use, Indian and Chinese imports, and the stocks-to-use ratio of palm oil and of all vegetable oils together.</p>
         <p><b>Price.</b> Palm is compared with soybean oil and with gasoil, and against a simple fit on soybean oil and Malaysian stocks.</p></div>
     </div>`);
+    if (typeof Eudr !== 'undefined') Eudr.add($('#poBody'), 'palm');
   }
   return { show };
 })();

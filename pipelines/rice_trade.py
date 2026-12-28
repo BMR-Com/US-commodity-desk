@@ -1,36 +1,54 @@
-"""Rice trade detail: US imports and exports by type and country (US Census, HS 1006, monthly) and the export price quotes USDA prints
+"""Rice trade detail: US imports and exports by type and country (US Census data from USDA's trade service, HS 1006, monthly) and the export price quotes USDA prints
 each month in "Grain: World Markets and Trade" (US, Thai, Vietnamese, Pakistani, Indian, Uruguayan). Keeps what is stored when a source fails."""
-import csv, io, re, sys, time
+import csv, io, os, re, sys, time
 from datetime import date
 from pathlib import Path
 import requests
 
 D = Path(__file__).resolve().parent.parent / "data/rice/raw"; D.mkdir(parents=True, exist_ok=True); H = {"User-Agent": "Mozilla/5.0 (BMR-Com research; github actions)"}
-B = "https://api.census.gov/data/timeseries/intltrade/"; T = date.today()
+T = date.today()
 
 
-def census(kind, com, lab, qty, val, unit):
-    p = D / f"census_{kind}.csv"; old = {}
-    if p.exists():
-        for r in csv.DictReader(open(p)): old[(r["time"], r["hs"], r["cty"])] = r
-    y0 = 2015 if not old else T.year - 1; n = 0
-    for y in range(y0, T.year + 1):
-        u = f"{B}{kind}/hs?get={com},{lab},CTY_CODE,CTY_NAME,{qty},{unit},{val}&COMM_LVL=HS10&{com}=1006*&time=from+{y}-01+to+{y}-12"
-        try: r = requests.get(u, headers=H, timeout=180)
-        except Exception as e: print(kind, y, type(e).__name__); continue
-        if r.status_code != 200: print(kind, y, "HTTP", r.status_code, r.text[:160].replace("\n", " ")); continue
-        try: J = r.json()
-        except Exception: print(kind, y, "not json", r.text[:200]); continue
-        h = J[0]; ix = {k: h.index(k) for k in h}
-        for x in J[1:]:
-            g = lambda k: x[ix[k]]; c = g("CTY_CODE")
-            if not re.fullmatch(r"[1-9]\d{3}", c or ""): continue          # single countries only, no groups or the total
-            old[(g("time"), g(com), c)] = {"time": g("time"), "hs": g(com), "desc": g(lab), "cty": c, "name": g("CTY_NAME"), "qty": g(qty), "unit": g(unit), "val": g(val)}; n += 1
-        print(kind, y, len(J) - 1); time.sleep(1)
-    if n:
+PART = {"imports": ["Thailand", "India", "Pakistan", "Vietnam", "Italy", "Spain", "Brazil", "Uruguay", "Paraguay", "Argentina", "China", "Guyana", "Cambodia", "Canada"], "exports": ["Mexico", "Haiti", "Honduras", "Guatemala", "Colombia", "Canada"]}
+KEY = os.environ.get("USDA_API_KEY", "")
+
+
+def api(p):
+    for i in range(3):
+        try:
+            r = requests.get("https://api.fas.usda.gov/api/gats/" + p, headers={"X-Api-Key": KEY, "Accept": "application/json"}, timeout=60)
+            if r.status_code == 200: return r.json()
+            if r.status_code == 404: return []
+            print(p, r.status_code)
+        except requests.RequestException as e: print(p, type(e).__name__)
+        time.sleep(3 * (i + 1))
+    return None
+
+
+def census(kind, start):
+    """USDA's trade service (US Census data), partner by partner and month by month; stored months stay, the last four are read again"""
+    p = D / f"census_{kind}.csv"; old = {(r["time"], r["hs"], r["name"]): r for r in csv.DictReader(open(p))} if p.exists() else {}; done = {(r["time"], r["name"]) for r in old.values()}
+    L = {(c.get("countryName") or c.get("countryDescription") or "").strip(): c["countryCode"].strip() for c in api("countries") or []}; desc = {}
+    for c in api("commodities") or []:
+        h = str(c.get("hS10Code") or c.get("hs10Code") or "")
+        if h.startswith("1006"): desc[h] = (c.get("commodityDescription") or c.get("commodityName") or "").strip()
+    print(kind, "rice codes", len(desc)); M, y, m = [], T.year, T.month
+    while (y, m) >= start:
+        M.append((y, m)); m -= 1
+        if m == 0: y, m = y - 1, 12
+    J = [(n, L.get(n), y, m) for n in PART[kind] for i, (y, m) in enumerate(M) if L.get(n) and (i < 5 or (f"{y}-{m:02d}", n) not in done)]; shown = 0
+    print("partners missing", [n for n in PART[kind] if n not in L], "calls", len(J)); from concurrent.futures import ThreadPoolExecutor
+    for (n, c, y, m), j in zip(J, ThreadPoolExecutor(6).map(lambda q: api(f"census{kind.title()}/partnerCode/{q[1]}/year/{q[2]}/month/{q[3]:02d}"), J)):
+        for x in j or []:
+            h = str(x.get("hS10Code") or x.get("hs10Code") or "")
+            if not h.startswith("1006"): continue
+            if shown < 2: print(x); shown += 1
+            k = f"{y}-{m:02d}"; old[(k, h, n)] = {"time": k, "hs": h, "desc": desc.get(h, ""), "name": n, "qty": x.get("quantity1"), "val": x.get("value"), "unit": x.get("unitId1") or ""}
+        if j and not any(k[0] == f"{y}-{m:02d}" and k[2] == n for k in old): old[(f"{y}-{m:02d}", "", n)] = {"time": f"{y}-{m:02d}", "hs": "", "desc": "none", "name": n, "qty": 0, "val": 0, "unit": ""}
+    if old:
         with open(p, "w", newline="") as f:
-            w = csv.DictWriter(f, ["time", "hs", "desc", "cty", "name", "qty", "unit", "val"]); w.writeheader(); [w.writerow(old[k]) for k in sorted(old)]
-    print(kind, "rows", len(old))
+            w = csv.DictWriter(f, ["time", "hs", "desc", "name", "qty", "unit", "val"]); w.writeheader(); [w.writerow(old[k]) for k in sorted(old)]
+    print(kind, "rows", len(old), max((k[0] for k in old), default=""))
 
 
 ORG = {"U.S.": "us", "Thai": "th", "Vietnamese": "vn", "Vietnam": "vn", "Pakistani": "pk", "Pakistan": "pk", "Indian": "in", "Uruguayan": "uy", "Uruguay": "uy"}
@@ -64,6 +82,7 @@ def quotes(back):
 
 
 if __name__ == "__main__":
-    census("imports", "I_COMMODITY", "I_COMMODITY_LDESC", "GEN_QY1_MO", "GEN_VAL_MO", "UNIT_QY1")
-    census("exports", "E_COMMODITY", "E_COMMODITY_LDESC", "QTY_1_MO", "ALL_VAL_MO", "UNIT_QY1")
+    for k in ("imports", "exports"):
+        try: census(k, (2019, 8))
+        except Exception as e: print(k, "failed", type(e).__name__, str(e)[:200])
     quotes(int(sys.argv[1]) if len(sys.argv) > 1 else 3)

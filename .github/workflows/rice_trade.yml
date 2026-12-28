@@ -8,13 +8,14 @@ concurrency: {group: rice-trade}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install -q requests pypdf pandas numpy
       - run: python pipelines/rice_trade.py ${{ inputs.back || '3' }}
+        env: {USDA_API_KEY: '${{ secrets.FAS_API_KEY }}'}
       - run: python -W ignore models/rice.py
         continue-on-error: true
       - run: |

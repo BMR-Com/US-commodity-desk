@@ -75,13 +75,18 @@ const GrainPack = (() => {
         <div class="card"><h2>Barge rates by river point, ${P.barge.as_of}</h2><div class="tbl"><table class="plain"><tr><th class="l">Point</th><th>% of tariff</th><th>¢/bu</th><th>5-yr average, same week</th><th>Difference</th></tr>${P.barge.rows.map(r => `<tr><td class="l">${r[0]}</td>${r[2] == null ? '<td colspan="4">closed for winter</td>' : `<td>${fmt(r[1], 0)}</td><td>${fmt(r[2], 1)}</td><td>${fmt(r[3], 1)}</td><td>${sgn(r[2] - r[3], 1)}</td>`}</tr>`).join('')}</table></div>
           <p class="note keep">Dear freight widens the gap between the Gulf and the farm: Gulf corn bids tend to rise while Iowa and Illinois bids ease. It explains part of a basis move as it happens; it does not lead it.</p></div>
       </div>` : ''}
+      ${P.lag ? `<div class="card"><h2>USDA moves foreign crop numbers in steps</h2>
+        <p>After USDA changes a foreign crop number, its next change goes the same way ${P.lag.tot.abroad.production[0]}% of the time, against ${P.lag.tot.us.production[0]}% for US crops. The first change of a season is a weaker signal than one already running.</p>
+        <div class="ctrls">${btns('lg', [['production', 'Crops'], ['exports', 'Exports']], 'production')}</div>
+        <div class="grid g2"><div>${cv('gpLag', 'tall')}</div><div class="tbl" id="gpLagT"></div></div>
+        <p class="note keep">USDA monthly balance sheets since 2010; changes under 0.5% are left out. It describes how USDA revises, and it has not been tested as a price signal.</p></div>` : ''}
       <div class="card"><h2>World corn export availability (PSD, MMT)</h2><div class="tbl" id="gpWC"></div>${cv('gpWCy', 'short')}<p class="note">USDA PSD exports by each country's local marketing year (the report uses a common Sep/Aug year). Line: y/y change in world imports excluding the EU and China.</p></div>
       <div class="card"><h2>World wheat balance (PSD, MMT)</h2><div class="ctrls">${btns('ww', Object.keys(P.world.wheat.years).map(k => [k, k]), Object.keys(P.world.wheat.years).at(-1))}</div><div class="tbl" id="gpWW"></div></div>
       <div class="card"><h2>Brazil exports (Comex Stat, MMT)</h2><div class="grid g2"><div><h3>Corn by month, Sep/Aug season</h3>${cv('gpBRc')}</div><div><h3>Soybeans by month, calendar year</h3>${cv('gpBRs')}</div></div></div>
       <div id="gpRUE" class="grid" style="gap:12px"></div>
       <div id="gpSoyCx" class="grid" style="gap:12px"></div>
       ${card('Not replicated (no public data in the desk yet)', `<ul class="read">${P.missing.map(m => `<li>${m}</li>`).join('')}</ul>`)}`;
-    stateMap(); history(); revisions(); sdTables(); exportsSec(); weekly(); cot(); curve(); mktSU(); spreads(); decdec(); basis(); barge(); world(); brazil(); ruEu(); soyComplex();
+    stateMap(); history(); revisions(); sdTables(); exportsSec(); weekly(); cot(); curve(); mktSU(); spreads(); decdec(); basis(); barge(); lag(); world(); brazil(); ruEu(); soyComplex();
   }
 
   function yieldTable(k) {
@@ -220,6 +225,17 @@ const GrainPack = (() => {
     chart('gpDec', { type: 'line', data: { datasets: ds }, options: { parsing: true, interaction: { mode: 'nearest', intersect: false },
       plugins: { legend: { labels: { filter: i => i.datasetIndex >= ds.length - 3, boxWidth: 10, font: { size: 10 } } } },
       scales: { x: { type: 'linear', title: { display: true, text: 'days to first-leg expiry' } }, y: { title: { display: true, text: 'cents' } } } } });
+  }
+
+  function lag() {
+    if (!P.lag) return;
+    const draw = w => {
+      const R = P.lag.rows.filter(r => r.what === w).sort((a, b) => b.same - a.same), nm = r => `${r.country.replace('European Union', 'EU')} ${r.crop.toLowerCase()}`;
+      chart('gpLag', { type: 'bar', data: { labels: R.map(nm), datasets: [{ label: 'After any change', data: R.map(r => r.same), backgroundColor: '#2471a3' }, { label: "After the season's first change", data: R.map(r => r.first), backgroundColor: '#aab7b8' }] },
+        options: { indexAxis: 'y', plugins: { legend: { labels: { boxWidth: 12 } } }, scales: { x: { min: 0, max: 100, title: { display: true, text: 'next change in the same direction, % (50 = coin flip)' } }, y: { ticks: { autoSkip: false, font: { size: 10 } } } } } });
+      $('#gpLagT').innerHTML = `<table class="plain"><tr><th class="l">${R[0].live.at(-1).my}, million t</th><th>First</th><th>Now</th><th>Last change</th><th class="l">Month</th><th>Next same way</th></tr>${R.map(r => { const l = r.live.at(-1); return `<tr><td class="l">${nm(r)}</td><td>${f1(l.first)}</td><td>${f1(l.now)}</td><td>${l.last == null ? '–' : sgn(l.last, 1)}</td><td class="l">${l.when ? MON[+l.when.slice(5) - 1] : 'no change yet'}</td><td>${l.last == null ? '–' : r.same + '%'}</td></tr>`; }).join('')}</table>`;
+    };
+    draw('production'); $$('[data-grp="lg"] button').forEach(b => b.addEventListener('click', () => { $$('[data-grp="lg"] button').forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.v); }));
   }
 
   function barge() {

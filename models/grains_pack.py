@@ -814,6 +814,56 @@ def barge():
                 prev=[[int(t.dayofyear), r1(v, 1)] for t, v in s[s.index.year == cy - 1].items()], rows=rows)
 
 
+LAG = [("Corn", "Corn", "corn", ["Brazil", "Argentina", "Ukraine", "European Union", "South Africa"]),
+       ("Soybeans", "Oilseed,_Soybean", "soybeans", ["Brazil", "Argentina", "Paraguay"]),
+       ("Wheat", "Wheat", "wheat", ["Russia", "Ukraine", "European Union", "Australia", "Argentina", "Canada"]),
+       ]
+
+
+def usda_lag():
+    """How USDA's crop and export numbers move: how often a change is followed by another the same way, by country
+    and for the US, plus where each current-season number stands."""
+    alias = {"European Union": ("European Union", "EU-27", "EU-27+UK")}
+    rows, tot = [], {}
+    for name, f, _, countries in LAG:
+        D = json.loads((ROOT / f"data/wasde/json/{f}.json").read_text())["data"]
+        S = {}
+        for k, v in D.items():
+            c, a, y = k.split("||")[:3]
+            a = a.lower()
+            c = next((n for n in countries + ["United States"] if c in alias.get(n, (n,))), None)
+            if c is None or a not in ("production", "exports"):
+                continue
+            for r in v:
+                if c != "United States" or "Metric" not in r["unit"]:
+                    S.setdefault((c, a, int(y[:4])), {})[(r["forecastYear"], r["forecastMonth"])] = r["value"]
+        for c in countries + ["United States"]:
+            for a in ("production", "exports"):
+                hit, one = [], []
+                for (c2, a2, y), d in S.items():
+                    if (c2, a2) != (c, a):
+                        continue
+                    ks = [k for k in sorted(d) if (k[0] - y) * 12 + k[1] <= 24]
+                    if len(ks) < 6 or ks[0] > (y, 7):
+                        continue
+                    v = [d[k] for k in ks]
+                    ch = [(i, v[i] / v[i - 1] - 1) for i in range(1, len(v)) if v[i - 1] and abs(v[i] / v[i - 1] - 1) > 0.005]
+                    hit += [np.sign(q[1]) == np.sign(p[1]) for p, q in zip(ch, ch[1:])]
+                    one += [np.sign(ch[1][1]) == np.sign(ch[0][1])] if len(ch) > 1 else []
+                g = tot.setdefault("us" if c == "United States" else "abroad", {}).setdefault(a, [])
+                g += hit
+                if c == "United States" or len(hit) < 20:
+                    continue
+                live = []
+                for y in sorted({k[2] for k in S if k[:2] == (c, a)})[-2:]:
+                    d = S[(c, a, y)]; ks = sorted(d); v = [d[k] for k in ks]
+                    ch = [(k, x - w) for k, x, w in zip(ks[1:], v[1:], v) if w and abs(x / w - 1) > 0.005]
+                    live.append(dict(my=f"{y}/{(y + 1) % 100:02d}", first=r1(v[0], 1), now=r1(v[-1], 1), last=r1(ch[-1][1], 1) if ch else None,
+                                     when=f"{ch[-1][0][0]}-{ch[-1][0][1]:02d}" if ch else None, path=[[f"{k[0]}-{k[1]:02d}", r1(x, 1)] for k, x in zip(ks, v)]))
+                rows.append(dict(crop=name, country=c, what=a, same=round(100 * float(np.mean(hit))), n=len(hit), first=round(100 * float(np.mean(one))), seasons=len(one), live=live))
+    return dict(rows=rows, tot={g: {a: [round(100 * float(np.mean(h))), len(h)] for a, h in x.items()} for g, x in tot.items()})
+
+
 def nth(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
@@ -964,6 +1014,10 @@ def main():
         pack["barge"] = barge()
     except Exception as e:
         print("barge", e)
+    try:
+        pack["lag"] = usda_lag()
+    except Exception as e:
+        print("usda_lag", e)
     try:
         pack["sa_soy"] = south_america_soy()
     except Exception as e:

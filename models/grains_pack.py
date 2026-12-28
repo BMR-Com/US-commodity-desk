@@ -788,6 +788,32 @@ def basis_band(key, label="Iowa interior"):
                 band=[[int(w) * 7] + [r1(v, 1) for v in r] for w, r in q.iterrows()], cur=by[yrs[-1]], cur_year=yrs[-1])
 
 
+TARIFF = {"Twin Cities": 6.19, "Mid-Mississippi": 5.32, "Lower Illinois": 4.64, "St. Louis": 3.99, "Cincinnati": 4.69,
+          "Lower Ohio": 4.46, "Cairo-Memphis": 3.14}   # 1976 benchmark tariff, US$ per short ton
+
+
+def barge():
+    """USDA weekly downbound barge rates: St. Louis in cents a bushel of corn against its season, and every river point."""
+    f = ROOT / "data/grains/raw/agtransport/barge_rates.csv"
+    b = pd.read_csv(f, parse_dates=["date"]).pivot_table(index="date", columns="location", values="rate")
+    c = b.apply(lambda x: x / 100 * TARIFF[x.name] * 56 / 2000 * 100)
+    s = c["St. Louis"].dropna()
+    cy = int(s.index[-1].year)
+    df = pd.DataFrame({"y": s.index.year, "w": (s.index.dayofyear - 1) // 7, "v": s.values})
+    q = df[df.y < cy].groupby("w").v.quantile([0.1, 0.3, 0.5, 0.7, 0.9]).unstack()
+    rows = []
+    for k in TARIFF:
+        x = c[k].dropna()
+        d = x.index[-1]
+        if (s.index[-1] - d).days > 21:      # the upper river closes for winter
+            rows.append([k, None, None, None]); continue
+        h = [x[(x.index >= t - pd.Timedelta(days=10)) & (x.index <= t + pd.Timedelta(days=10))].mean() for t in (d - pd.DateOffset(years=i) for i in range(1, 6))]
+        rows.append([k, r1(b[k].dropna().iloc[-1], 0), r1(x.iloc[-1], 1), r1(float(np.nanmean(h)), 1)])
+    return dict(as_of=str(s.index[-1].date()), cur_year=cy, band=[[int(w) * 7] + [r1(v, 1) for v in r] for w, r in q.iterrows()],
+                cur=[[int(t.dayofyear), r1(v, 1)] for t, v in s[s.index.year == cy].items()],
+                prev=[[int(t.dayofyear), r1(v, 1)] for t, v in s[s.index.year == cy - 1].items()], rows=rows)
+
+
 def nth(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
@@ -934,6 +960,10 @@ def main():
         print("eu_trade", e)
     pack["brazil"] = brazil_corn()
     pack["basis"] = {k: basis_band(k) for k in ("corn", "soybeans")}
+    try:
+        pack["barge"] = barge()
+    except Exception as e:
+        print("barge", e)
     try:
         pack["sa_soy"] = south_america_soy()
     except Exception as e:

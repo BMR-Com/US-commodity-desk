@@ -70,13 +70,18 @@ const GrainPack = (() => {
         <div class="card"><h2>${Cn}: ${c === 'corn' ? 'December/December' : 'November/November'} spread by year</h2>${cv('gpDec', 'tall')}<p class="note">Old-crop minus new-crop same-month contract, x-axis = days to the first leg's expiry. Thick black = median of completed years.</p></div>
         <div class="card"><h2>${Cn}: Iowa interior basis vs history</h2>${cv('gpBasis', 'tall')}<p class="note">USDA AgTransport weekly bids (cents/bu vs nearby). Bands: 10–90th and 30–70th percentile of earlier seasons, by day of season.</p></div>
       </div>
+      ${P.barge ? `<div class="grid g2">
+        <div class="card"><h2>River freight: St. Louis barge rate (cents a bushel)</h2>${cv('gpBarge', 'tall')}<p class="note">USDA weekly rate for the coming week, converted to cents a bushel of corn. Bands: 10–90th and 30–70th percentile since 2004, by day of year.</p></div>
+        <div class="card"><h2>Barge rates by river point, ${P.barge.as_of}</h2><div class="tbl"><table class="plain"><tr><th class="l">Point</th><th>% of tariff</th><th>¢/bu</th><th>5-yr average, same week</th><th>Difference</th></tr>${P.barge.rows.map(r => `<tr><td class="l">${r[0]}</td>${r[2] == null ? '<td colspan="4">closed for winter</td>' : `<td>${fmt(r[1], 0)}</td><td>${fmt(r[2], 1)}</td><td>${fmt(r[3], 1)}</td><td>${sgn(r[2] - r[3], 1)}</td>`}</tr>`).join('')}</table></div>
+          <p class="note keep">Dear freight widens the gap between the Gulf and the farm: Gulf corn bids tend to rise while Iowa and Illinois bids ease. It explains part of a basis move as it happens; it does not lead it.</p></div>
+      </div>` : ''}
       <div class="card"><h2>World corn export availability (PSD, MMT)</h2><div class="tbl" id="gpWC"></div>${cv('gpWCy', 'short')}<p class="note">USDA PSD exports by each country's local marketing year (the report uses a common Sep/Aug year). Line: y/y change in world imports excluding the EU and China.</p></div>
       <div class="card"><h2>World wheat balance (PSD, MMT)</h2><div class="ctrls">${btns('ww', Object.keys(P.world.wheat.years).map(k => [k, k]), Object.keys(P.world.wheat.years).at(-1))}</div><div class="tbl" id="gpWW"></div></div>
       <div class="card"><h2>Brazil exports (Comex Stat, MMT)</h2><div class="grid g2"><div><h3>Corn by month, Sep/Aug season</h3>${cv('gpBRc')}</div><div><h3>Soybeans by month, calendar year</h3>${cv('gpBRs')}</div></div></div>
       <div id="gpRUE" class="grid" style="gap:12px"></div>
       <div id="gpSoyCx" class="grid" style="gap:12px"></div>
       ${card('Not replicated (no public data in the desk yet)', `<ul class="read">${P.missing.map(m => `<li>${m}</li>`).join('')}</ul>`)}`;
-    stateMap(); history(); revisions(); sdTables(); exportsSec(); weekly(); cot(); curve(); mktSU(); spreads(); decdec(); basis(); world(); brazil(); ruEu(); soyComplex();
+    stateMap(); history(); revisions(); sdTables(); exportsSec(); weekly(); cot(); curve(); mktSU(); spreads(); decdec(); basis(); barge(); world(); brazil(); ruEu(); soyComplex();
   }
 
   function yieldTable(k) {
@@ -215,6 +220,21 @@ const GrainPack = (() => {
     chart('gpDec', { type: 'line', data: { datasets: ds }, options: { parsing: true, interaction: { mode: 'nearest', intersect: false },
       plugins: { legend: { labels: { filter: i => i.datasetIndex >= ds.length - 3, boxWidth: 10, font: { size: 10 } } } },
       scales: { x: { type: 'linear', title: { display: true, text: 'days to first-leg expiry' } }, y: { title: { display: true, text: 'cents' } } } } });
+  }
+
+  function barge() {
+    const B = P.barge; if (!B) return;
+    const xy = i => B.band.map(r => ({ x: r[0], y: r[i] })), ln = a => a.map(([x, v]) => ({ x, y: v }));
+    chart('gpBarge', { type: 'line', data: { datasets: [
+      { label: '90th', data: xy(5), borderWidth: 0, backgroundColor: 'rgba(93,173,226,.25)', fill: '+3', pointRadius: 0 },
+      { label: '70th', data: xy(4), borderWidth: 0, backgroundColor: 'rgba(36,113,163,.35)', fill: '+1', pointRadius: 0 },
+      { label: '30th', data: xy(2), borderWidth: 0, pointRadius: 0 },
+      { label: '10th', data: xy(1), borderWidth: 0, pointRadius: 0 },
+      { label: 'Median', data: xy(3), borderColor: '#1b2631', borderWidth: 1.6, pointRadius: 0 },
+      { label: `${B.cur_year - 1}`, data: ln(B.prev), borderColor: '#1e8449', borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0 },
+      { label: `${B.cur_year}`, data: ln(B.cur), borderColor: '#c0392b', borderWidth: 2.4, pointRadius: 0 }] },
+      options: { interaction: { mode: 'nearest', axis: 'x', intersect: false }, plugins: { legend: { labels: { filter: i => i.datasetIndex >= 4, boxWidth: 12 } } },
+        scales: { x: { type: 'linear', min: 0, max: 365, ticks: { stepSize: 30.4, callback: v => MON[Math.min(11, Math.round(v / 30.4))] } }, y: { min: 0, title: { display: true, text: '¢/bu' } } } } });
   }
 
   function basis() {

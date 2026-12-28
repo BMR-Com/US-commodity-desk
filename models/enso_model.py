@@ -229,6 +229,29 @@ def outlook(cpc, notes):
     return f
 
 
+STATES = [("Rio Grande do Sul", ["RS"]), ("Paraná", ["PR"]), ("Mato Grosso", ["MT"]), ("Goiás", ["GO"]), ("Bahia and the north-east frontier", ["MA", "TO", "PI", "BA"]), ("Brazil", None)]
+
+
+def brazil_states(ev):
+    """Brazil soybean yield by state against its own 11-year centred median, by ENSO outcome, 1986 on (Conab)."""
+    f = D.parent / "south_america" / "conab_state_history.csv"
+    if not f.exists():
+        return None
+    c = pd.read_csv(f); c["y"] = c.ano_agricola.str[:4].astype(int)
+    c = c[(c["product"] == "soybeans") & (c.y < ev[-1]["year"])]
+    ph = {e["year"]: ("nino" if e["phase"] == "El Niño" and e["strength"] != "weak" else "nina" if e["phase"] == "La Niña" else "other") for e in ev}
+    rows = []
+    for name, ufs in STATES:
+        d = (c if ufs is None else c[c.uf.isin(ufs)]).groupby("y")[["area_plantada_mil_ha", "producao_mil_t"]].sum()
+        y = d.producao_mil_t / d.area_plantada_mil_ha
+        a = (100 * (y / y.rolling(11, center=True, min_periods=6).median() - 1)).dropna(); a = a[a.index >= 1986]
+        k = a.index.map(ph.get)
+        rows.append({"state": name, "share": None if ufs is None else round(100 * d.producao_mil_t.iloc[-1] / c[c.y == d.index[-1]].producao_mil_t.sum()),
+                     **{g: {"median": round(float(a[k == g].median()), 1), "worst": round(float(a[k == g].min())), "below": int((a[k == g] < -2).sum()), "n": int((k == g).sum())} for g in ("nino", "other", "nina")},
+                     "strong": [[e["label"], round(float(a[e["year"]]), 1)] for e in ev if e["year"] in a.index and e["phase"] == "El Niño" and e["strength"] in ("strong", "very strong")]})
+    return rows
+
+
 def main():
     o = load_oni(); ev = events(o)
     wk = pd.read_csv(D / "nino_weekly.csv") if (D / "nino_weekly.csv").exists() else None
@@ -266,7 +289,7 @@ def main():
         "events": ev,
         "peaks": sorted([{"label": e["label"], "peak": e["peak"]} for e in strong_nino], key=lambda e: -e["peak"]),
         "analogs": [e["label"] for e in analog],
-        "yields": y, "prices": p, "paths": paths, "natgas_winter": ng, "notes": notes,
+        "brazil_states": brazil_states(ev), "yields": y, "prices": p, "paths": paths, "natgas_winter": ng, "notes": notes,
         "method": ["ENSO year July–June; events by NOAA's rule (ONI beyond ±0.5°C for five overlapping seasons); strength by peak ONI",
                    "Yield: USDA PSD yield (production where yield is not reported) against its own 11-year centred median, market year of the event and the year after",
                    "Price: World Bank monthly price, June of the event year to the next June, and the year after; median across events against the median of all years"],

@@ -63,6 +63,7 @@ jobs:
         continue-on-error: true
         run: |
           python pipelines/agtransport_basis.py || echo "::warning::agtransport_basis failed"
+          python pipelines/barge_rates.py || echo "::warning::barge_rates failed"
           python -W ignore models/basis_desk.py || echo basis_desk >> "$RUNNER_TEMP/failed"
       - name: contract specs (value per contract at today's price, margins)
         continue-on-error: true

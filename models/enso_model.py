@@ -229,6 +229,32 @@ def outlook(cpc, notes):
     return f
 
 
+def vietnam(o):
+    """Central Highlands rain against its long-run median in each El Niño since 1982: the May-October growing season of
+    the event year and the February-April flowering window after it, split by whether the event had begun by June."""
+    rr = pd.read_csv(D / "rain_regions.csv")
+    x = rr[rr.region == "Vietnam Central Highlands"].set_index(["year", "month"]).mm_day
+    win = lambda ms, k: pd.Series({y: np.mean([x.get((y + k, m), np.nan) for m in ms]) for y in range(1950, int(rr.year.max()) + 1)}).dropna()
+    W = {"grow": win(range(5, 11), 0), "flower": win((2, 3, 4), 1)}
+    P = {k: 100 * (s / s[s.index < 2026].median() - 1) for k, s in W.items()}
+    a = o.assign(m=o.season.map(SEAS.index) + 1).sort_values(["year", "m"]).reset_index(drop=True)
+    rows, i = [], 0
+    while i < len(a):
+        j = i
+        while j < len(a) and round(a.anom[j], 1) >= 0.5:
+            j += 1
+        if j - i >= 5:
+            q = a.iloc[i:j]; pk = q.loc[q.anom.idxmax()]
+            y = int(pk.year) if pk.m >= 6 else int(pk.year) - 1
+            if y >= 1982:
+                rows.append({"label": f"{y}-{str(y + 1)[2:]}", "start": [int(q.year.iloc[0]), int(q.m.iloc[0])], "early": bool(q.year.iloc[0] < y or q.m.iloc[0] <= 6),
+                             **{k: None if y not in P[k].index else round(float(P[k][y])) for k in P}})
+        i = max(j, i + 1)
+    done = [r for r in rows if r["flower"] is not None]
+    g = lambda e, k: (lambda v: {"dry": sum(t < 0 for t in v), "n": len(v), "median": round(float(np.median(v)))})([r[k] for r in done if r["early"] == e])
+    return {"events": rows, "split": {n: {k: g(e, k) for k in P} for n, e in (("early", True), ("late", False))}}
+
+
 STATES = [("Rio Grande do Sul", ["RS"]), ("Paraná", ["PR"]), ("Mato Grosso", ["MT"]), ("Goiás", ["GO"]), ("Bahia and the north-east frontier", ["MA", "TO", "PI", "BA"]), ("Brazil", None)]
 
 
@@ -289,7 +315,7 @@ def main():
         "events": ev,
         "peaks": sorted([{"label": e["label"], "peak": e["peak"]} for e in strong_nino], key=lambda e: -e["peak"]),
         "analogs": [e["label"] for e in analog],
-        "brazil_states": brazil_states(ev), "yields": y, "prices": p, "paths": paths, "natgas_winter": ng, "notes": notes,
+        "brazil_states": brazil_states(ev), "vietnam": vietnam(o), "yields": y, "prices": p, "paths": paths, "natgas_winter": ng, "notes": notes,
         "method": ["ENSO year July–June; events by NOAA's rule (ONI beyond ±0.5°C for five overlapping seasons); strength by peak ONI",
                    "Yield: USDA PSD yield (production where yield is not reported) against its own 11-year centred median, market year of the event and the year after",
                    "Price: World Bank monthly price, June of the event year to the next June, and the year after; median across events against the median of all years"],

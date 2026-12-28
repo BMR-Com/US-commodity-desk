@@ -27,34 +27,50 @@ def get(p):
     return None
 
 
+PARTNERS = ["Canada", "Mexico", "Argentina", "Brazil", "Uruguay", "Australia", "New Zealand", "China", "Korea, South", "Malaysia", "Indonesia", "Singapore", "Thailand", "Vietnam", "Taiwan", "Japan",
+            "India", "Netherlands", "Germany", "Spain", "Belgium", "France", "Poland", "Italy", "United Kingdom", "Ireland", "Denmark", "Turkey", "Saudi Arabia", "Colombia", "Guatemala", "Honduras", "Costa Rica", "Ecuador"]
+
+
 def main():
+    """The service answers by partner and month, so the main suppliers are read one by one; the total is theirs, not the world's."""
     if not KEY:
         sys.exit("no USDA_API_KEY")
-    d = json.loads(OUT.read_text()) if OUT.exists() else {"unit": "1000 t", "series": {}}
-    C = {c["countryCode"]: (c.get("countryName") or c.get("countryDescription") or c["countryCode"]).strip().title() for c in get("countries") or []}
-    print("countries", len(C)); t = dt.date.today(); shown = 0
-    months = [(y, m) for y in range(2023, t.year + 1) for m in range(1, 13) if (y, m) < (t.year, t.month)]
-    for k, codes in HS.items():
-        S = d["series"].setdefault(k, {})
-        for y, m in months:
-            key = f"{y}-{m:02d}"
-            if key in S and (y, m) not in months[-5:]:
-                continue
-            by, ok = {}, True
-            for h in codes:
-                j = get(f"censusImports/commodityCode/{h}/year/{y}/month/{m:02d}")
-                if j is None:
-                    ok = False; break
-                if j and shown < 2:
-                    print(json.dumps(j[0])[:400]); shown += 1
-                for r in j:
-                    c = C.get(r.get("countryCode"), r.get("countryCode")); by[c] = by.get(c, 0) + float(r.get("quantity1") or 0)
-            tot = sum(by.values())
-            if ok and tot > 0:
-                top = sorted(by.items(), key=lambda x: -x[1])[:8]
-                S[key] = {"total": round(tot / 1e6, 2), "by": {c: round(v / 1e6, 2) for c, v in top}}
-        d["series"][k] = dict(sorted(S.items())); print(k, len(S), list(d["series"][k].items())[-1:] )
-    a = [max(v) for v in d["series"].values() if v]
+    d = json.loads(OUT.read_text()) if OUT.exists() else {"unit": "1000 t", "scope": "main suppliers", "series": {}, "done": {}}
+    name = lambda c: (c.get("countryName") or c.get("countryDescription") or "").strip()
+    L = [(name(c), c["countryCode"].strip()) for c in get("countries") or []]; code = {}
+    for w in PARTNERS:
+        m = [c for n, c in L if n.lower().replace("(*)", "").strip() == w.lower()] or [c for n, c in L if n.lower().startswith(w.lower())]
+        if m:
+            code[w] = m[0]
+        else:
+            print("no code for", w)
+    print(len(code), code); t = dt.date.today(); t0 = time.time()
+    months = [(y, m) for y in range(2024, t.year + 1) for m in range(1, 13) if (y, m) < (t.year, t.month)][::-1]
+    want = {h: k for k, v in HS.items() for h in v}; shown = 0
+    for y, m in months:
+        key = f"{y}-{m:02d}"
+        if d["done"].get(key) and (y, m) not in months[:3]:
+            continue
+        if time.time() - t0 > 780:
+            print("time is up; the next run carries on"); break
+        by, n = {k: {} for k in HS}, 0
+        for w, c in code.items():
+            j = get(f"censusImports/partnerCode/{c}/year/{y}/month/{m:02d}") or []
+            n += len(j)
+            for r in j:
+                h = str(r.get("hS10Code") or r.get("commodityCode") or "").strip()
+                if h in want:
+                    if shown < 1:
+                        print(json.dumps(r)[:400]); shown += 1
+                    by[want[h]][w] = by[want[h]].get(w, 0) + float(r.get("quantity1") or 0)
+        print(key, n, {k: round(sum(v.values()) / 1e6, 1) for k, v in by.items()}, flush=True)
+        if n < 1000:
+            continue
+        d["done"][key] = 1
+        for k, v in by.items():
+            if v:
+                d["series"].setdefault(k, {})[key] = {"total": round(sum(v.values()) / 1e6, 2), "by": {c: round(x / 1e6, 2) for c, x in sorted(v.items(), key=lambda q: -q[1])[:8]}}
+    d["series"] = {k: dict(sorted(v.items())) for k, v in d["series"].items()}; a = [max(v) for v in d["series"].values() if v]
     if not a:
         sys.exit("no rows")
     d["asof"] = max(a); OUT.write_text(json.dumps(d, separators=(",", ":")))

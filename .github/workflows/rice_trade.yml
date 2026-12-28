@@ -1,0 +1,23 @@
+name: rice trade
+# US rice imports and exports by type (Census, about the 5th) and USDA's export price quotes (with the monthly supply report)
+on:
+  workflow_dispatch: {inputs: {back: {default: '3'}}}
+  schedule: [{cron: '47 19 6,9,12,14 * *'}]
+permissions: {contents: write, actions: write}
+concurrency: {group: rice-trade}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q requests pypdf pandas numpy
+      - run: python pipelines/rice_trade.py ${{ inputs.back || '3' }}
+      - run: python -W ignore models/rice.py
+        continue-on-error: true
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add data/rice; git commit -qm "rice: trade by type, export quotes $(date -u +%F)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs && git push -q && break; sleep 8; done

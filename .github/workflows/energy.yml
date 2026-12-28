@@ -30,7 +30,7 @@ jobs:
         run: python -u pipelines/biofuels_eia.py
       - name: US imports of biofuel feedstocks (copied by the Biofuels Desk; days 6-12 of the month, or by hand)
         continue-on-error: true
-        env: {USDA_API_KEY: '${{ secrets.USDA_API_KEY }}'}
+        env: {USDA_API_KEY: '${{ secrets.FAS_API_KEY }}'}
         run: |
           d=$(date -u +%-d); if [ "$EVT" != "schedule" ] || { [ $d -ge 6 ] && [ $d -le 12 ]; } || [ ! -f data/energy/biofuels_trade.json ]; then timeout 900 python -u pipelines/biofuels_trade.py; fi
       - name: prices and ETF option chains (yfinance, Stooq fallback)

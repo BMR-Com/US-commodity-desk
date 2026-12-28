@@ -105,10 +105,10 @@ const Tech = (() => {
       const pane = (title, fn) => { const wrap = document.createElement('div'); wrap.innerHTML = `<div class="pane-title">${title}</div><div class="sub-pane"></div>`; R('panes').appendChild(wrap);
         const c = LightweightCharts.createChart(wrap.querySelector('.sub-pane'), chartOpts(140, W)); st.charts.push(c); fn(c); return c; };
       // momentum warning: a red line joins the two rally highs on price, RSI and MACD (daily view)
-      const fl = st.tf === 'D' ? FL() : null, ix = d => B.findIndex(b => b.time === d);
-      const mark = (c, get) => { if (!fl) return; const at = d => { const i = ix(d); let k = i; for (let j = Math.max(0, i - 2); j <= Math.min(B.length - 1, i + 1); j++) if (get(j) > get(k)) k = j; return k; };
-        const p = [at(fl.a.d), at(fl.b.d)]; if (p[0] < 0 || p[1] <= p[0]) return; const s = lineS(c, C.down, 2, { lastValueVisible: false }); s.setData(p.map(i => ({ time: B[i].time, value: get(i) }))); s.setMarkers(p.map(i => ({ time: B[i].time, position: 'aboveBar', color: C.down, shape: 'circle', size: 0.6 }))); };
-      if (fl) { const s = lineS(main, C.down, 2, { lastValueVisible: false }); s.setData([fl.a, fl.b].map(x => ({ time: x.d, value: x.px }))); cs.createPriceLine({ price: fl.mid, color: C.down, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: 'Low between rallies' }); }
+      const fl = st.tf === 'D' ? FL() : null, fc = fl && fl.side === 'bull' ? C.up : C.down, ix = d => B.findIndex(b => b.time === d);
+      const mark = (c, get) => { if (!fl) return; const at = d => { const i = ix(d); let k = i; for (let j = Math.max(0, i - 2); j <= Math.min(B.length - 1, i + 1); j++) if (fl.side === 'bear' ? get(j) > get(k) : get(j) < get(k)) k = j; return k; };
+        const p = [at(fl.a.d), at(fl.b.d)]; if (p[0] < 0 || p[1] <= p[0]) return; const s = lineS(c, fc, 2, { lastValueVisible: false }); s.setData(p.map(i => ({ time: B[i].time, value: get(i) }))); s.setMarkers(p.map(i => ({ time: B[i].time, position: fl.side === 'bear' ? 'aboveBar' : 'belowBar', color: fc, shape: 'circle', size: 0.6 }))); };
+      if (fl) { const s = lineS(main, fc, 2, { lastValueVisible: false }); s.setData([fl.a, fl.b].map(x => ({ time: x.d, value: x.px }))); cs.createPriceLine({ price: fl.mid, color: fc, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: fl.side === 'bear' ? 'Low between rallies' : 'High between sell-offs' }); }
       const lvl = (s, vals) => vals.forEach(v => s.createPriceLine({ price: v, color: C.muted, lineWidth: 1, lineStyle: 2, axisLabelVisible: false }));
       if (on.rsi) pane('RSI 14', c => { const s = lineS(c, PAL[6], 1.5, { lastValueVisible: true }); s.setData(pts(B, rsi(Cl))); lvl(s, [30, 50, 70]); mark(c, i => rsi(Cl)[i]); });
       if (on.macd) pane('MACD 12,26,9', c => { const m = macd(Cl); const h = c.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false }); h.setData(B.map((b, i) => ({ time: b.time, value: m.hist[i], color: m.hist[i] >= 0 ? C.cup + '99' : C.cdn + '99' })));
@@ -133,19 +133,30 @@ const Tech = (() => {
       R('tnote').textContent = st.D.note;
     }
 
-    const FL = () => { const f = st.S.analysis && st.S.analysis.flag; return f && f.side === 'bear' ? f : null; };
+    const FL = () => (st.S.analysis && st.S.analysis.flag) || null;
     const fday = d => new Date(d + 'T12:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     function flagBox() {
       const F = FL(); if (!F) return '';
-      const f = v => (+v).toFixed(st.D.dp), wk = F.weekly || [], down = wk.length > 1 && wk.every((x, i) => !i || x.rsi < wk[i - 1].rsi);
-      return `<div style="border:1px solid #e9b9b4;border-left:5px solid ${C.down};background:#fdf3f2;border-radius:8px;padding:10px 14px;margin:10px 0">
-        <b style="color:${C.down}">Red flag for bulls: the last rally had less force</b>
-        <table style="margin:8px 0"><tr><th>Rally high</th><th>Price</th><th>RSI</th><th>MACD</th></tr>${[F.a, F.b].map(x => `<tr><td>${fday(x.d)}</td><td>${f(x.px)}</td><td>${x.rsi.toFixed(0)}</td><td>${x.macd.toFixed(2)}</td></tr>`).join('')}</table>
-        <ul class="read"><li>${F.kind === 'divergence' ? 'The second high was higher, but RSI and MACD were lower. That is a bearish divergence.' : 'The second high was a little lower, with RSI and MACD clearly lower. That is a failed retest: buyers came back with less strength.'}</li>
-        ${down ? `<li>The weekly chart agrees. Weekly RSI peaked at ${wk.map(x => `${x.rsi.toFixed(0)} (${fday(x.d)}, ${f(x.px)})`).join(', then ')}.</li>` : ''}
-        <li>MACD is below its signal line and price is under the 20-day average (${f(F.s20)}). The low between the two rallies, <b>${f(F.mid)}</b>, ${F.broke ? 'has just given way on a close' : 'is still holding'}.</li>
-        <li><b>Confirms the warning:</b> closes below ${f(F.mid)}. The next marker is the 50-day average at ${f(F.s50)}. <b>Cancels it:</b> a close above ${f(F.off)}.</li></ul>
-        <p class="note" style="margin:4px 0 0">This shows fading momentum. It is not a sell signal without price confirmation.</p></div>`;
+      const b = F.side === 'bear', col = b ? C.down : C.up, hi = b ? 'high' : 'low', move = b ? 'rally' : 'sell-off';
+      const f = v => (+v).toFixed(st.D.dp), wk = F.weekly || [], down = wk.length > 1 && wk.every((x, i) => !i || (b ? x.rsi < wk[i - 1].rsi : x.rsi > wk[i - 1].rsi));
+      return `<div style="border:1px solid ${b ? '#e9b9b4' : '#b9d9c2'};border-left:5px solid ${col};background:${b ? '#fdf3f2' : '#f2f9f4'};border-radius:8px;padding:10px 14px;margin:10px 0">
+        <b style="color:${col}">Red flag for ${b ? 'bulls' : 'bears'}: the last ${move} had less force</b>
+        <table style="margin:8px 0"><tr><th>${b ? 'Rally high' : 'Sell-off low'}</th><th>Price</th><th>RSI</th><th>MACD</th></tr>${[F.a, F.b].map(x => `<tr><td>${fday(x.d)}</td><td>${f(x.px)}</td><td>${x.rsi.toFixed(0)}</td><td>${x.macd.toFixed(Math.max(2, st.D.dp))}</td></tr>`).join('')}</table>
+        <ul class="read"><li>${F.kind === 'divergence' ? `Price made a new ${hi}, but RSI and MACD did not follow. That is a ${b ? 'bearish' : 'bullish'} divergence.` : `Price came back close to the first ${hi} with weaker RSI and MACD. That is a failed retest: ${b ? 'buyers' : 'sellers'} returned with less strength.`}</li>
+        ${down ? `<li>The weekly chart agrees. Weekly RSI turned at ${wk.map(x => `${x.rsi.toFixed(0)} (${fday(x.d)}, ${f(x.px)})`).join(', then ')}.</li>` : ''}
+        <li>MACD is ${b ? 'below' : 'above'} its signal line and price is ${b ? 'under' : 'over'} the 20-day average (${f(F.s20)}). The ${b ? 'low' : 'high'} between the two, <b>${f(F.mid)}</b>, ${F.broke ? 'has given way on a close' : 'has not given way yet'}.</li>
+        <li><b>Confirms the warning:</b> closes ${b ? 'below' : 'above'} ${f(F.mid)}. The 50-day average is at ${f(F.s50)}. <b>Cancels it:</b> a close ${b ? 'above' : 'below'} ${f(F.off)}.</li></ul>
+        <p class="note" style="margin:4px 0 0">This shows fading momentum. It is not a trade signal without price confirmation.</p></div>`;
+    }
+    // last two highs and lows, daily and weekly, with RSI and MACD at each
+    function swingBox() {
+      const W = st.S.analysis.swing; if (!W) return '';
+      const f = v => (+v).toFixed(st.D.dp), rows = [], q = (x, d) => x == null ? '–' : (+x).toFixed(d);
+      const word = (s, up) => ({ divergence: [up ? 'Bearish divergence' : 'Bullish divergence', up ? 's' : 'b'], retest: ['Failed retest, momentum fading', up ? 's' : 'b'], backed: ['New ' + (up ? 'high' : 'low') + ', momentum agrees', up ? 'b' : 's'], even: ['Similar level, no clear fade', 'n'], lower: [up ? 'Well below the last high' : 'Well above the last low', 'n'], passed: ['Price has since gone beyond it', 'n'] })[s] || ['–', 'n'];
+      [['W', 'Weekly'], ['D', 'Daily']].forEach(([k, lab]) => ['highs', 'lows'].forEach(h => { const x = (W[k] || {})[h]; if (!x) return; const [t, c] = word(x.state, h === 'highs');
+        rows.push(`<div style="padding:7px 0;border-top:1px solid ${C.border}"><b>${lab} ${h}:</b> <span style="color:${c === 's' ? C.down : c === 'b' ? C.up : C.text2}${c === 'n' ? '' : ';font-weight:600'}">${t}</span><div style="font-size:12px;color:${C.muted}">${f(x.a.px)} → ${f(x.b.px)} · RSI ${q(x.a.rsi, 0)} → ${q(x.b.rsi, 0)} · MACD ${q(x.a.macd, 2)} → ${q(x.b.macd, 2)}</div></div>`); }));
+      return `<h3 style="margin-top:12px">RSI and MACD divergence check</h3>${rows.length ? rows.join('') : '<p class="note">No pair of recent highs or lows to compare.</p>'}
+        <p class="note">Compares the last two swing highs and lows. A higher high with weaker RSI and MACD is a bearish divergence; a lower low with stronger RSI and MACD is a bullish one. Read it as a caution on the trend; it needs price to confirm.</p>`;
     }
 
     function renderSide() {
@@ -159,7 +170,7 @@ const Tech = (() => {
         <div class="note">as of ${A.date} · 1w ${pc(r['1w'])} 1m ${pc(r['1m'])} 3m ${pc(r['3m'])} YTD ${pc(r.ytd)}</div>
         <div class="gauge">${g(['Daily', rd.overall || '–'])}${g(['Weekly', rw.overall || '–'])}${g(['Trend', A.trend])}</div>
         ${flagBox()}<ul class="read">${A.text.map(t => `<li>${t}</li>`).join('')}</ul>
-        <details><summary>Moving averages — daily (${cnt(rd.ma_counts)})</summary><table><tr><th>MA</th><th>Value</th><th>Signal</th></tr>${(rd.ma_detail || []).map(x => `<tr><td>${x[0]}</td><td>${(+x[1]).toFixed(dp)}</td>${sig(x[2])}</tr>`).join('')}</table></details>
+        ${swingBox()}<details><summary>Moving averages — daily (${cnt(rd.ma_counts)})</summary><table><tr><th>MA</th><th>Value</th><th>Signal</th></tr>${(rd.ma_detail || []).map(x => `<tr><td>${x[0]}</td><td>${(+x[1]).toFixed(dp)}</td>${sig(x[2])}</tr>`).join('')}</table></details>
         <details><summary>Oscillators — daily (${cnt(rd.osc_counts)})</summary><table><tr><th>Oscillator</th><th>Value</th><th>Signal</th></tr>${(rd.osc_detail || []).map(x => `<tr><td>${x[0]}</td><td>${x[1] == null ? '–' : x[1]}</td>${sig(x[2])}</tr>`).join('')}</table></details>`;
       const P = A.pivots || {}, fb = A.fib || {}, f = v => v == null ? '–' : (+v).toFixed(dp);
       let h = `<h3>Key levels</h3><table><tr><th></th><th>Weekly</th><th>Monthly</th></tr>`;

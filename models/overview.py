@@ -85,6 +85,26 @@ def word(s):
             "strongly bearish" if s <= -0.45 else "bearish" if s <= -0.2 else "mildly bearish" if s <= -0.07 else "neutral")
 
 
+def confirm(total, parts, T, C):
+    """A strong view needs fundamentals, technicals and fund flows all on its side. Each one missing lowers the ceiling by one step."""
+    if total is None or abs(total) < 0.07:
+        return total, None
+    s = 1 if total > 0 else -1; side = "bull" if s > 0 else "bear"; opp = "bear" if s > 0 else "bull"; g = []
+    f = parts.get("fundamental")
+    g.append(("Fundamentals", f is not None and s * f >= 0.15, "no fundamental read" if f is None else None if s * f >= 0.15 else "do not support it"))
+    t = parts.get("technical"); fl = (T or {}).get("flag") or {}; w = (((T or {}).get("swing") or {}).get("W") or {}).get("highs" if s > 0 else "lows") or {}
+    why = ("no chart read" if t is None else "the trend does not support it" if s * t < 0.15 else
+           f"the last {'rally' if s > 0 else 'sell-off'} had weaker RSI and MACD" if fl.get("side") == opp else
+           f"weekly RSI and MACD are fading at the {'highs' if s > 0 else 'lows'}" if w.get("state") in ("divergence", "retest") else None)
+    g.append(("Technicals", why is None, why))
+    c = parts.get("cot"); p3 = (C or {}).get("pct3")
+    why = ("no fund data" if c is None else "funds are not on that side" if s * c < 0.15 else
+           f"funds are already near their largest {'long' if s > 0 else 'short'} in three years" if p3 is not None and (p3 >= 90 if s > 0 else p3 <= 10) else None)
+    g.append(("Fund flows", why is None, why))
+    ok = sum(x[1] for x in g); cap = {3: 1.0, 2: 0.44, 1: 0.19, 0: 0.06}[ok]
+    return s * min(abs(total), cap), {"side": side, "ok": ok, "raw": round(total, 2), "gates": [{"name": a, "ok": bool(b), "why": y} for a, b, y in g]}
+
+
 def shade(s):
     if s is None:
         return "na"
@@ -116,10 +136,10 @@ def tech(sym):
            f"{' (oversold)' if a['rsi'] < 30 else ' (overbought)' if a['rsi'] > 70 else ''}, ADX {a['adx']:.0f}"
            f"{' (trending)' if a['adx'] > 25 else ' (range-bound)' if a['adx'] < 20 else ''}.")
     fl = a.get("flag")
-    if fl and fl.get("side") == "bear":
-        txt += (f" Red flag for bulls: the rally to {fl['b']['px']:.{dp}f} came with RSI {fl['b']['rsi']:.0f}, against {fl['a']['rsi']:.0f} at {fl['a']['px']:.{dp}f}; "
-                f"{fl['mid']:.{dp}f}, the low between them, {'has just given way' if fl['broke'] else 'is the level to hold'}, and a close above {fl['off']:.{dp}f} cancels it.")
-    return {"score": round(sc, 2), "text": txt, "contract": s["label"], "last": a["last"], "unit": u, "dp": dp, "flag": fl if fl and fl.get("side") == "bear" else None,
+    if fl:
+        txt += (f" Red flag for {'bulls' if fl['side'] == 'bear' else 'bears'}: the {'rally' if fl['side'] == 'bear' else 'sell-off'} to {fl['b']['px']:.{dp}f} came with RSI {fl['b']['rsi']:.0f}, against {fl['a']['rsi']:.0f} at {fl['a']['px']:.{dp}f}; "
+                f"{fl['mid']:.{dp}f}, the {'low' if fl['side'] == 'bear' else 'high'} between them, {'has just given way' if fl['broke'] else 'is the level to hold'}, and a close {'above' if fl['side'] == 'bear' else 'below'} {fl['off']:.{dp}f} cancels it.")
+    return {"score": round(sc, 2), "text": txt, "contract": s["label"], "last": a["last"], "unit": u, "dp": dp, "flag": fl, "swing": a.get("swing"),
             "chg_1w": r.get("1w"), "chg_1m": r.get("1m"),
             "levels": {"support": [round(x, dp) for x in sup], "resistance": [round(x, dp) for x in res],
                        "lo52": round(a["lo52"], dp) if a.get("lo52") else None, "hi52": round(a["hi52"], dp) if a.get("hi52") else None}}
@@ -502,6 +522,7 @@ def build(key, sym, name, group):
     parts = {"fundamental": F.get("score"), "technical": (T or {}).get("score"), "cot": (C or {}).get("score"), "seasonal": (S or {}).get("score")}
     have = {k: v for k, v in parts.items() if v is not None}
     total = sum(W[k] * v for k, v in have.items()) / sum(W[k] for k in have) if have else None
+    total, gate = confirm(total, parts, T, C)
     agree = None
     if have:
         sg = [math.copysign(1, v) for v in have.values() if abs(v) >= 0.1]
@@ -515,7 +536,7 @@ def build(key, sym, name, group):
             "parts": parts, "price": T and {k: T[k] for k in ("contract", "last", "unit", "dp", "chg_1w", "chg_1m")},
             "fundamental": F, "fair": fair, "events": ev, "headlines": events(key), "notes_date": n.get("date"), "notes_by": n.get("by") or "claude",
             "technical": T and {"text": T["text"], "score": T["score"]}, "levels": T and T["levels"],
-            "anchors": anchors(sym, T, fair), "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts, "flag": (T or {}).get("flag"),
+            "anchors": anchors(sym, T, fair), "vol": V, "seasonal": S, "cot": C, "live": live, "alerts": alerts, "flag": (T or {}).get("flag"), "gate": gate,
             "optsig": (lambda o: o and {"lean": o["idea"]["lean"], "structure": o["idea"]["structure"], "asof": o["asof"], "signals": [a["text"].split(":")[0] for a in o["active"]]})(OPTSIG.get(sym))}
 
 

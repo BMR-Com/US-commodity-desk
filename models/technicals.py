@@ -223,7 +223,7 @@ def fade_flag(h, w=None, dp=2):
     if len(c) < 120:
         return None
     r = rsi(c); m = ema(c, 12) - ema(c, 26); g = ema(m, 9); a = atr(h); n = len(c)
-    for sgn, side in ((1, "bear"),):   # rallies only; (-1, "bull") gives the mirror for sell-offs
+    for sgn, side in ((1, "bear"), (-1, "bull")):
         E = H if sgn > 0 else -L; O = L if sgn > 0 else -H; C = sgn * c; R = r if sgn > 0 else 100 - r; M = sgn * m
         pk = [i for i in range(max(3, n - 50), n - 2) if E.iloc[i] == E.iloc[max(0, i - 3):i + 4].max()]
         near = lambda s, i: float(s.iloc[max(0, i - 2):i + 2].max())          # oscillator at the rally, not only on the day of the high
@@ -249,6 +249,33 @@ def fade_flag(h, w=None, dp=2):
                     o["weekly"] = [{"d": w.index[i].strftime("%Y-%m-%d"), "px": q(W.iloc[i]), "rsi": round(float(WR.iloc[max(0, i - 1):i + 2].max()) if sgn > 0 else 100 - float(WR.iloc[max(0, i - 1):i + 2].max()), 1)} for i in p[-3:]]
             return o
     return None
+
+
+def swing_check(h, tf):
+    """Last two highs and last two lows with RSI and MACD at each: is the newer swing backed by momentum? Description only."""
+    c = h.Close; n = len(c); L, conf, gap, mx, fresh = (4, 2, 5, 40, 10) if tf == "W" else (3, 2, 4, 45, 25)
+    if n < 60:
+        return None
+    r = rsi(c); m = ema(c, 12) - ema(c, 26); v = np.log(c.where(c > 0)).diff().abs().rolling(20, min_periods=10).mean(); out = {}
+    for sgn, key in ((1, "highs"), (-1, "lows")):
+        P = sgn * np.log(c.where(c > 0)); X = h.High if sgn > 0 else h.Low
+        pk = [i for i in range(max(L, 26), n - conf) if P.iloc[i] == P.iloc[i - L:i + conf + 1].max()]
+        b = pk[-1] if pk else None; q = [i for i in pk if b is not None and gap <= b - i <= mx and n - 1 - b <= fresh]
+        if not q:
+            continue
+        a = max(q, key=lambda i: P.iloc[i]); u = float(v.iloc[a]) * 1.25
+        if not u > 0 or P.iloc[a] - P.iloc[a:b].min() < (2.5 if tf == "W" else 1.5) * u:
+            continue
+        near = lambda s, i: float((sgn * s.iloc[max(0, i - 1):i + 2]).max()) * sgn
+        ext = lambda i: float(X.iloc[max(0, i - 1):i + 2].max() if sgn > 0 else X.iloc[max(0, i - 1):i + 2].min())
+        A, B = ({"d": h.index[i].strftime("%Y-%m-%d"), "px": round(ext(i), 4), "rsi": round(near(r, i), 1) if near(r, i) == near(r, i) else None, "macd": round(near(m, i), 4)} for i in (a, b))
+        far = P.iloc[b] > P.iloc[a]; close = P.iloc[a] - P.iloc[b] <= 1.5 * u * (1 if tf == "W" else 1.6)
+        weak = A["rsi"] is not None and B["rsi"] is not None and sgn * (A["rsi"] - B["rsi"]) >= 4 and sgn * (A["macd"] - B["macd"]) > 0 and sgn * (near(r, a) - 50) >= 8
+        st = ("divergence" if weak else "backed") if far else ("retest" if weak else "even") if close else "lower"
+        if P.iloc[b + 1:].max() > P.iloc[b]:
+            st = "passed"            # price has since gone beyond the newer swing
+        out[key] = {"a": A, "b": B, "state": st}
+    return out or None
 
 
 def analyse(h, label, spread=False, u="¢", dp=2):
@@ -309,7 +336,7 @@ def analyse(h, label, spread=False, u="¢", dp=2):
              + (f"; weekly {rt_w['overall'].lower()}." if rt_w else "."))
     return {"last": last, "chg": last - prev, "returns": ret, "spread": spread, "trend": trend, "rsi": r, "atr": a, "adx": float(ad.iloc[-1]),
             "hi52": hi52, "lo52": lo52, "fib": fib, "resistance": res, "support": sup, "pivots": pivots(h),
-            "flag": None if spread or label.startswith("Continuous") else fade_flag(h, w, dp), "rating_daily": rt_d, "rating_weekly": rt_w, "text": t, "date": h.index[-1].strftime("%Y-%m-%d")}
+            "swing": None if spread or label.startswith("Continuous") else {"D": swing_check(h, "D"), "W": swing_check(w, "W")}, "flag": None if spread or label.startswith("Continuous") else fade_flag(h, w, dp), "rating_daily": rt_d, "rating_weekly": rt_w, "text": t, "date": h.index[-1].strftime("%Y-%m-%d")}
 
 
 # ───────── seasonality & percentiles from per-contract closes ─────────

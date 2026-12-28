@@ -89,6 +89,10 @@ def main():
                 out.append({"title": it["title"], "source": it.get("source"), "time": it["time"], "link": it.get("link")})
         return sorted(out, key=lambda x: x["time"], reverse=True)[:n]
 
+    try:   # one view everywhere: the overview's, which needs fundamentals, technicals and fund flows to agree before it says "strongly"
+        deskv = {m["sym"]: m for m in json.loads((ROOT / "data/overview/overview.json").read_text())["markets"] if not m.get("error")}
+    except Exception:
+        deskv = {}
     markets = []
     for r in sheet["rows"]:
         s = summ.get(r["sym"], {})
@@ -103,7 +107,7 @@ def main():
             "spread": r.get("spread"), "spread_v": r.get("spread_v"), "spread_read": r.get("spread_read"),
             "esr_pace": r.get("esr_pace"), "esr_norm": r.get("esr_norm"),   # commitment pace (shown as pace only)
             "esr_proj": r.get("esr_implied"), "esr_usda": r.get("esr_target"), "esr_unit": r.get("esr_unit"),   # desk export projection
-            "view": r.get("view"), "conviction": r.get("conviction"),
+            "view": (deskv.get(r["sym"]) or r).get("view"), "conviction": (deskv.get(r["sym"]) or r).get("conviction"),
             "technical": sentences(s.get("paras", {}).get("technical"), 3),
             "levels": sentences(re.sub(r"^.*?(Levels to watch:)", r"\1", s.get("paras", {}).get("outlook", ""), count=1), 2)
             if "Levels to watch" in s.get("paras", {}).get("outlook", "") else "",

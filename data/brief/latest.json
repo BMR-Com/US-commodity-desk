@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-28 11:42 UTC",
- "generated_et": "Mon Dec 28, 2026 06:42 AM ET",
+ "generated": "2026-12-28 11:48 UTC",
+ "generated_et": "Mon Dec 28, 2026 06:48 AM ET",
  "date": "2026-12-28",
- "prices_from": "2026-12-28 11:42 UTC",
+ "prices_from": "2026-12-28 11:48 UTC",
  "cme_oi_date": "20261224",
  "headlines": [
   "Biggest moves vs prior settle: Lean hogs -1.100 (-1.8%); Class III milk -0.25 (-1.6%); Feeder cattle +4.625 (+1.4%).",
@@ -619,14 +619,14 @@
    "sup": 18.825,
    "res": null,
    "cta_up": null,
-   "cta_dn": null,
+   "cta_dn": 19.2798,
    "hi52": 20.08,
    "lo52": 11.805,
    "atr": 0.331,
-   "mm_net": null,
-   "mm_chg": null,
-   "mm_pct3": null,
-   "driver": null,
+   "mm_net": 4286.0,
+   "mm_chg": 387.0,
+   "mm_pct3": 97.8,
+   "driver": "short covering",
    "spread": null,
    "spread_v": null,
    "spread_read": null,
@@ -635,11 +635,15 @@
    "esr_proj": null,
    "esr_usda": null,
    "esr_unit": null,
-   "view": null,
-   "conviction": null,
+   "view": "bullish",
+   "conviction": "high",
    "technical": "",
    "levels": "",
    "flags": [
+    {
+     "tilt": "bear",
+     "text": "Funds near a 10-yr long extreme (99th pct)"
+    },
     {
      "tilt": "bear",
      "text": "RSI 72: overbought"
@@ -820,7 +824,14 @@
     "vol": 44293,
     "report": "PRELIMINARY"
    },
-   "news": []
+   "news": [
+    {
+     "title": "Trump's Beef Price Plans Frustrate Ranchers, Complicate Cattle Herd Rebuilding",
+     "source": "DTN Progressive Farmer",
+     "time": "2026-12-28T10:50Z",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZGhPb3U2eDZVWElMMGh2T1dUMGRoc1hGZGNwMFpKVms4SG1ucndnMlVVMS1HTnA0SlRzcDN0XzVEODM2ekQ3OTJEcXRQYy1HdWJVdHZ4YlRHS1Zzb3B2RTU1T1AwRWdZcnZBUWpKOFV4OEtSY0psT3lNaDFoTnRwY0N4enJpVGVRMUx0TU8xNVhZN1pVOEItUzJiS0JmdlpoVkpBN09RSXBfRE4yYzcxMV81SVk?oc=5"
+    }
+   ]
   },
   {
    "sym": "GF",
@@ -869,7 +880,14 @@
     "vol": 14914,
     "report": "PRELIMINARY"
    },
-   "news": []
+   "news": [
+    {
+     "title": "Trump's Beef Price Plans Frustrate Ranchers, Complicate Cattle Herd Rebuilding",
+     "source": "DTN Progressive Farmer",
+     "time": "2026-12-28T10:50Z",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZGhPb3U2eDZVWElMMGh2T1dUMGRoc1hGZGNwMFpKVms4SG1ucndnMlVVMS1HTnA0SlRzcDN0XzVEODM2ekQ3OTJEcXRQYy1HdWJVdHZ4YlRHS1Zzb3B2RTU1T1AwRWdZcnZBUWpKOFV4OEtSY0psT3lNaDFoTnRwY0N4enJpVGVRMUx0TU8xNVhZN1pVOEItUzJiS0JmdlpoVkpBN09RSXBfRE4yYzcxMV81SVk?oc=5"
+    }
+   ]
   },
   {
    "sym": "DC",
@@ -1056,7 +1074,7 @@
  "macro": {
   "view": "mixed",
   "score": -1,
-  "summary": "Macro backdrop for ags: mixed (score -1 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl 0; risk +; energy 0; china 0; breadth \u2212. Strongest ag/soft over the month: Coffee +10.7%; weakest: KC wheat -8.4%. Key releases ahead: US FOMC Meeting Minutes (12-30 2:00 PM ET).",
+  "summary": "Macro backdrop for ags: mixed (score -1 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar \u2212; brl 0; risk +; energy 0; china 0; breadth \u2212. Strongest ag/soft over the month: Coffee +10.7%; weakest: KC wheat -8.3%. Key releases ahead: US FOMC Meeting Minutes (12-30 2:00 PM ET).",
   "sections": [
    {
     "title": "Rates",
@@ -1066,7 +1084,7 @@
    {
     "title": "Dollar & farm currencies",
     "score": -1,
-    "text": "Dollar index 106.40 (+2.3% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.652 (+0.0% in a month): little changed. USD/CNY 6.672 (+0.1%); USD/MXN 19.96 (+1.3%)."
+    "text": "Dollar index 106.41 (+2.3% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.644 (-0.1% in a month): little changed. USD/CNY 6.672 (+0.1%); USD/MXN 19.95 (+1.3%)."
    },
    {
     "title": "Risk appetite",
@@ -1076,7 +1094,7 @@
    {
     "title": "Energy",
     "score": 0,
-    "text": "WTI 81.17 $/bbl (-1.0% in a month), Brent 88.62, ULSD 3.218 $/gal (-11.4%), natural gas 2.92 (-6.1%). Crude little changed on the month. "
+    "text": "WTI 81.20 $/bbl (-0.9% in a month), Brent 88.55, ULSD 3.217 $/gal (-11.4%), natural gas 2.91 (-6.2%). Crude little changed on the month. "
    },
    {
     "title": "China & industrial demand",
@@ -1094,11 +1112,11 @@
  "macro_numbers": [
   {
    "name": "S&P 500 futures",
-   "last": 7456.25,
-   "d1": -0.507055409147017,
-   "m1": 1.0879880694143251,
+   "last": 7454.5,
+   "d1": -0.5304066450945721,
+   "m1": 1.0642624728850247,
    "kind": "price",
-   "time": "2026-12-28 11:30 UTC"
+   "time": "2026-12-28 11:36 UTC"
   },
   {
    "name": "S&P 500",
@@ -1110,11 +1128,11 @@
   },
   {
    "name": "VIX",
-   "last": 17.15,
-   "d1": 15.721999683910347,
-   "m1": -27.971438955590024,
+   "last": 17.14,
+   "d1": 15.654523299255029,
+   "m1": -28.01343811654885,
    "kind": "price",
-   "time": "2026-12-28 11:26 UTC"
+   "time": "2026-12-28 11:31 UTC"
   },
   {
    "name": "US 10-year",
@@ -1126,19 +1144,19 @@
   },
   {
    "name": "US dollar index",
-   "last": 106.397,
-   "d1": 0.3177469820514256,
-   "m1": 2.2949695363366107,
+   "last": 106.405,
+   "d1": 0.3252898824702033,
+   "m1": 2.3026611042970657,
    "kind": "price",
-   "time": "2026-12-28 11:31 UTC"
+   "time": "2026-12-28 11:36 UTC"
   },
   {
    "name": "EUR/USD",
-   "last": 1.068,
-   "d1": 0.05023537235602227,
-   "m1": -2.6624756602771082,
+   "last": 1.0679,
+   "d1": 0.04086737278932162,
+   "m1": -2.671589660683449,
    "kind": "price",
-   "time": "2026-12-28 11:40 UTC"
+   "time": "2026-12-28 11:46 UTC"
   },
   {
    "name": "USD/BRL",
@@ -1146,7 +1164,7 @@
    "d1": 0.11160321254393146,
    "m1": 0.02123735119463621,
    "kind": "price",
-   "time": "2026-12-28 11:38 UTC"
+   "time": "2026-12-28 11:46 UTC"
   },
   {
    "name": "USD/CNY",
@@ -1154,47 +1172,47 @@
    "d1": -0.49663237998143206,
    "m1": 0.11854690316663863,
    "kind": "price",
-   "time": "2026-12-28 11:40 UTC"
+   "time": "2026-12-28 11:44 UTC"
   },
   {
    "name": "WTI crude",
-   "last": 81.17,
-   "d1": 0.29655219809614497,
-   "m1": -0.9638837155896418,
+   "last": 81.2,
+   "d1": 0.3336212699939223,
+   "m1": -0.9272804940973156,
    "kind": "price",
-   "time": "2026-12-28 11:30 UTC"
+   "time": "2026-12-28 11:36 UTC"
   },
   {
    "name": "Natural gas",
-   "last": 2.915,
-   "d1": -6.720000000000004,
-   "m1": -6.088920295688183,
+   "last": 2.912,
+   "d1": -6.816,
+   "m1": -6.18556977737359,
    "kind": "price",
-   "time": "2026-12-28 11:30 UTC"
+   "time": "2026-12-28 11:36 UTC"
   },
   {
    "name": "Gold",
-   "last": 3611.2,
-   "d1": -0.9734815489952031,
-   "m1": -1.561946299577488,
+   "last": 3611.4,
+   "d1": -0.9679971383587782,
+   "m1": -1.5564944800327107,
    "kind": "price",
-   "time": "2026-12-28 11:30 UTC"
+   "time": "2026-12-28 11:36 UTC"
   },
   {
    "name": "Copper",
-   "last": 5.4815,
-   "d1": -0.5803974314534277,
-   "m1": -2.124812151450395,
+   "last": 5.4835,
+   "d1": -0.544122834146632,
+   "m1": -2.0891010549080047,
    "kind": "price",
-   "time": "2026-12-28 11:30 UTC"
+   "time": "2026-12-28 11:34 UTC"
   },
   {
    "name": "S&P GSCI",
-   "last": 631.668,
-   "d1": -0.1788855585975635,
-   "m1": -3.7648930038971073,
+   "last": 631.41,
+   "d1": -0.2196567351109957,
+   "m1": -3.804199502888661,
    "kind": "price",
-   "time": "2026-12-28 11:40 UTC"
+   "time": "2026-12-28 11:46 UTC"
   }
  ],
  "econ": [],

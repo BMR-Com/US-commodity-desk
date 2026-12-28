@@ -1,6 +1,6 @@
-# Morning brief · Mon Dec 28, 2026 06:42 AM ET
+# Morning brief · Mon Dec 28, 2026 06:48 AM ET
 
-Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-28 11:42 UTC). CME open interest from 20261224. Research only, not investment advice.
+Prices: Yahoo Finance (CBOT/CME ~10 min delayed, ICE ~30 min), front contracts, last vs prior settle (indicative before the open; data 2026-12-28 11:48 UTC). CME open interest from 20261224. Research only, not investment advice.
 
 ## Key points
 
@@ -44,16 +44,16 @@ Inflation: CPI 3.7% y/y (2026-11), core 2.9%; core 3-month annualized 3.6%; core
 
 ## Macro outlook and what it means for ags
 
-Macro backdrop for ags: mixed (score -1 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl 0; risk +; energy 0; china 0; breadth −. Strongest ag/soft over the month: Coffee +10.7%; weakest: KC wheat -8.4%. Key releases ahead: US FOMC Meeting Minutes (12-30 2:00 PM ET).
+Macro backdrop for ags: mixed (score -1 across rates, dollar, Brazil real, risk, energy, China, breadth). rates 0; dollar −; brl 0; risk +; energy 0; china 0; breadth −. Strongest ag/soft over the month: Coffee +10.7%; weakest: KC wheat -8.3%. Key releases ahead: US FOMC Meeting Minutes (12-30 2:00 PM ET).
 
 - **Rates**: US 10-year 5.04% (+13 bp in a month), 2-year 4.85% (+22 bp); 2s10s curve +19 bp (-9 bp in a month). Yields are little changed on the month. T-bill yield 4.33% sets the cost of carrying inventory.
-- **Dollar & farm currencies**: Dollar index 106.40 (+2.3% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.652 (+0.0% in a month): little changed. USD/CNY 6.672 (+0.1%); USD/MXN 19.96 (+1.3%).
+- **Dollar & farm currencies**: Dollar index 106.41 (+2.3% in a month, +8.3% YTD). A stronger dollar makes US grain, oilseeds, cotton and meat dearer abroad. USD/BRL 5.644 (-0.1% in a month): little changed. USD/CNY 6.672 (+0.1%); USD/MXN 19.95 (+1.3%).
 - **Risk appetite**: S&P 500 +3.2% in a month (+8.6% YTD); VIX 17.1. Risk-on backdrop: supportive for index and trend-following flows into commodities. 
-- **Energy**: WTI 81.17 $/bbl (-1.0% in a month), Brent 88.62, ULSD 3.218 $/gal (-11.4%), natural gas 2.92 (-6.1%). Crude little changed on the month. 
+- **Energy**: WTI 81.20 $/bbl (-0.9% in a month), Brent 88.55, ULSD 3.217 $/gal (-11.4%), natural gas 2.91 (-6.2%). Crude little changed on the month. 
 - **China & industrial demand**: Copper -2.1% in a month, Shanghai Composite -1.5%, Hang Seng -1.4%, yuan -0.1% vs USD. Mixed China signals. 
 - **Commodity breadth**: 10 of 33 commodities trade above their 50-day average (30%); S&P GSCI -3.8% in a month; gold -1.6%. 
 
-Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,456.250 (-0.51% d/d); S&P 500 7,430.930 (+0.71% d/d); VIX 17.150 (+15.72% d/d); US 10-year 5.028 (+0 bp d/d); US dollar index 106.397 (+0.32% d/d); EUR/USD 1.068 (+0.05% d/d); USD/BRL 5.652 (+0.11% d/d); USD/CNY 6.672 (-0.50% d/d); WTI crude 81.170 (+0.30% d/d); Natural gas 2.915 (-6.72% d/d); Gold 3,611.200 (-0.97% d/d); Copper 5.481 (-0.58% d/d); S&P GSCI 631.668 (-0.18% d/d).
+Cross-market (Yahoo Finance, delayed): S&P 500 futures 7,454.500 (-0.53% d/d); S&P 500 7,430.930 (+0.71% d/d); VIX 17.140 (+15.65% d/d); US 10-year 5.028 (+0 bp d/d); US dollar index 106.405 (+0.33% d/d); EUR/USD 1.068 (+0.04% d/d); USD/BRL 5.644 (-0.03% d/d); USD/CNY 6.672 (-0.50% d/d); WTI crude 81.200 (+0.33% d/d); Natural gas 2.912 (-6.82% d/d); Gold 3,611.400 (-0.97% d/d); Copper 5.484 (-0.54% d/d); S&P GSCI 631.410 (-0.22% d/d).
 
 _Directional channels from macro to ag prices are standard relationships, not signals tested on this desk; use as context._
 
@@ -67,7 +67,7 @@ _Directional channels from macro to ag prices are standard relationships, not si
 | Soybean oil | Mar 27 | 58.62 | +0.13 (+0.2%) | +0.2% | -0.3% | Sell | 45 | 58.06 | 61.45 | -3,503 (+1,495) | -1,581 | strongly bearish |
 | Chicago wheat | Mar 27 | 549.75 | -3.50 (-0.6%) | -0.5% | -6.7% | Sell | 34 | 540.75 | 592.50 | -81,876 (+4,287) | -3,271 | bearish |
 | KC HRW wheat | Mar 27 | 591.50 | -5.75 (-1.0%) | -0.8% | -6.4% | Strong sell | 34 | 590.25 | 608.50 | -46,174 (-4,120) | -1,613 | bearish |
-| Rough rice | Mar 27 | 20.06 | +0.20 (+1.0%) | +4.3% | +4.2% | Strong buy | 72 | 18.82 | – | – | -21 | – |
+| Rough rice | Mar 27 | 20.06 | +0.20 (+1.0%) | +4.3% | +4.2% | Strong buy | 72 | 18.82 | – | 4,286 (+387) | -21 | bullish |
 | Cotton | Mar 27 | 88.19 | -1.26 (-1.4%) | -1.6% | +7.5% | Neutral | 51 | 83.40 | 88.60 | 87,739 (+1,925) | – | mildly bullish |
 | Lean hogs | Feb 27 | 59.000 | -1.100 (-1.8%) | +2.0% | +4.6% | Sell | 48 | 58.550 | 60.775 | -43,003 (+1,470) | +417 | mildly bearish |
 | Live cattle | Feb 27 | 226.700 | +2.375 (+1.1%) | +3.4% | -1.4% | Strong buy | 58 | 226.175 | 227.750 | 35,479 (+538) | -351 | bullish |
@@ -109,8 +109,8 @@ Flags: Funds near a 10-yr short extreme (8th pct); Realized vol low (20%, 14th p
 Research signals: trend long 1.6x for 40% vol (12m excess +2%); carry -7.1%/yr (52nd percentile for the month); IV-RV +5.6. Choppy: 3-month variance ratio 0.84 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Fat right tail: options price a 21% rally 2.1x as likely as a lognormal at ATM vol.
 - [What domestic demand means for corn, soybeans and wheat prices](https://news.google.com/rss/articles/CBMiogFBVV95cUxQNk1RQjNiQzhURXBwUW1zVENLX2k0UzhzdzdpTFpoMWo3R3RUQ281a2ZDR1R5bXFtUVNiYlkzVzdpbnhMeDFmQkNDVWNlSjJGUjhuOVQzRWN2aDRpMVVnaGQydWlvZmJvTTJuOF9RbmNqNE1haXAxWF9uUmNTX0R4WW1RSTVFM1dldFRnUDJHdGM2OERFWmdHX2hMeXU5V1habnc?oc=5) · Farm Progress
 
-**Rough rice** (Mar 27, no view).
-Flags: RSI 72: overbought.
+**Rough rice** (Mar 27, bullish).
+Flags: Funds near a 10-yr long extreme (99th pct); RSI 72: overbought.
 Next catalyst: NASS Crop Production 2027-01-12.
 
 ### Cotton
@@ -128,9 +128,11 @@ Research signals: trend short 1.3x for 40% vol (12m excess -40%); carry -88.7%/y
 
 **Live cattle** (Feb 27, bullish). Feb 27 trades at 226.700 ¢/lb (+3.4% on the week, -1.4% on the month), in a mixed trend: the daily rating is strong buy and the weekly strong buy. RSI is 58 and ADX 21 (weak trend). Nearest support 226.175, resistance 227.750; 52-week range 212.750–245.900. Levels to watch: a close above 227.879 (60-day momentum flip) would bring trend-follower buying; below 225.795 (250-day momentum flip) adds selling; the 226.175–227.750 band is the immediate range. Next catalysts: USDA weekly export sales Dec 31; USDA weekly export sales Jan 7; USDA WASDE Jan 12.
 Research signals: trend long 2.7x for 40% vol (12m excess +0%); carry -8.1%/yr (60th percentile for the month); IV-RV -1.4. Choppy: 3-month variance ratio 0.81 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Jumpy trend: most of the move came on a few days (high information discreteness), which tends to fade sooner (Da-Gurun-Warachka). Fat left tail: options price a 10% drop 2.1x as likely as a lognormal at ATM vol.
+- [Trump's Beef Price Plans Frustrate Ranchers, Complicate Cattle Herd Rebuilding](https://news.google.com/rss/articles/CBMitAFBVV95cUxQZGhPb3U2eDZVWElMMGh2T1dUMGRoc1hGZGNwMFpKVms4SG1ucndnMlVVMS1HTnA0SlRzcDN0XzVEODM2ekQ3OTJEcXRQYy1HdWJVdHZ4YlRHS1Zzb3B2RTU1T1AwRWdZcnZBUWpKOFV4OEtSY0psT3lNaDFoTnRwY0N4enJpVGVRMUx0TU8xNVhZN1pVOEItUzJiS0JmdlpoVkpBN09RSXBfRE4yYzcxMV81SVk?oc=5) · DTN Progressive Farmer
 
 **Feeder cattle** (Mar 27, mildly bullish). Mar 27 trades at 324.900 ¢/lb (+4.1% on the week, -1.4% on the month), in a down trend: the daily rating is buy and the weekly neutral. RSI is 55 and ADX 17 (range-bound). Nearest support 321.150, resistance 333.725; 52-week range 293.500–361.600. Levels to watch: a close above 326.362 (50-day average) would bring trend-follower buying; below 319.546 (100-day average) adds selling; the 321.150–333.725 band is the immediate range. Next catalysts: Cattle on Feed Jan 22; Feeder cattle Jan 27: last trading day (settles to CME Feeder Index) Jan 28; Cattle on Feed Feb 19.
 Research signals: trend long 2.3x for 40% vol (12m excess +4%); carry +8.1%/yr (75th percentile for the month); IV-RV -5.7. Choppy: 3-month variance ratio 0.75 < 1 (mean reversion), trend signals whipsaw here (Dao-Bouchaud). Fat left tail: options price a 8% drop 2.2x as likely as a lognormal at ATM vol.
+- [Trump's Beef Price Plans Frustrate Ranchers, Complicate Cattle Herd Rebuilding](https://news.google.com/rss/articles/CBMitAFBVV95cUxQZGhPb3U2eDZVWElMMGh2T1dUMGRoc1hGZGNwMFpKVms4SG1ucndnMlVVMS1HTnA0SlRzcDN0XzVEODM2ekQ3OTJEcXRQYy1HdWJVdHZ4YlRHS1Zzb3B2RTU1T1AwRWdZcnZBUWpKOFV4OEtSY0psT3lNaDFoTnRwY0N4enJpVGVRMUx0TU8xNVhZN1pVOEItUzJiS0JmdlpoVkpBN09RSXBfRE4yYzcxMV81SVk?oc=5) · DTN Progressive Farmer
 
 ### Dairy
 

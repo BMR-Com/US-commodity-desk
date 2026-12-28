@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US Commodity Desk · BMR-Com</title>
-<meta name="description" content="BMR-Com research desk for US commodity futures: grains and oilseeds, livestock, dairy, palm oil, energy and metals. The case for each market, balance sheets, weather, fund positions, spreads and tested rules. Research use only.">
+<meta name="description" content="BMR-Com research desk for US commodity futures: grains, rice and oilseeds, livestock, dairy, palm oil, energy and metals. The case for each market, balance sheets, weather, fund positions, spreads and tested rules. Research use only.">
 <link rel="stylesheet" href="assets/style.css?v=20261228d">
 <link rel="stylesheet" href="assets/esr.css?v=20261228d">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -23,6 +23,7 @@
   <button data-c="hogs">Hogs</button>
   <button data-c="cattle">Cattle</button>
   <button data-c="dairy">Milk</button>
+  <button data-c="rice">Rice</button>
   <button data-c="palm">Palm oil</button>
   <button data-c="energy">Energy</button>
   <button data-c="metals">Metals</button>
@@ -233,6 +234,7 @@
 
 </main>
 </section>
+<section id="rice" style="display:none"></section>
 <section id="palm" style="display:none"></section>
 <section id="energy" style="display:none"></section>
 <section id="metals" style="display:none"></section>
@@ -258,7 +260,7 @@ const COMMON = [CHART, LWC, 'specs', 'playbook', 'tech', 'cotdesk', 'intel', 'op
 const PARTS = {
   overview: ['heat', 'intel', 'overview', 'front'], optsig: ['playbook', 'optsig', 'ideas'], sheet: ['rv'],
   grains: [...COMMON, 'esr', 'wasde', 'fsa_acres', 'grains_pack', 'crop_est', 'india_wheat', 'eudr', 'grains'], hogs: [...COMMON, 'hogs'], cattle: [...COMMON, 'eudr', 'cattle'], dairy: [...COMMON, 'dairylab', 'dairy'],
-  palm: [...COMMON, 'eudr', 'palm'], metals: [...COMMON, 'metals'], energy: [...COMMON, 'options', 'energy_geo', 'energy_infra', 'energy_ng', 'energy_oil', 'energy_hedge', 'energy_desk'],
+  rice: [...COMMON, 'rice'], palm: [...COMMON, 'eudr', 'palm'], metals: [...COMMON, 'metals'], energy: [...COMMON, 'options', 'energy_geo', 'energy_infra', 'energy_ng', 'energy_oil', 'energy_hedge', 'energy_desk'],
   markets: [CHART, 'markets'], enso: [CHART, 'enso'], flows: [CHART, 'index_flows'], seasonal: [CHART, LWC, 'optsig', 'tech', 'seasonal'], basis: [CHART, 'basis'], signals: [CHART, 'signals'], backtest: [CHART, 'backtest'],
   options: [CHART, 'options'], primer: [], cotfull: []
 };
@@ -273,19 +275,19 @@ if (/^#(ct-|cotton)/.test(location.hash)) location.replace(SOFTS + location.hash
 window.DESK = { heat: { url: 'data/south_america/heat/heat.json', tabs: { ZS: '#g/sa', ZC: '#g/sa', ZM: '#g/sa' } },
   name: 'US Commodity Desk', cards: 6,
   board: { 'Grains & oilseeds': 'Grains and oilseeds', Cotton: 'Livestock, milk, palm oil and cotton', Livestock: 'Livestock, milk, palm oil and cotton', Dairy: 'Livestock, milk, palm oil and cotton', 'Vegetable oils': 'Livestock, milk, palm oil and cotton' },
-  groups: [['Today', ['overview', 'optsig']], ['Grains and oilseeds', ['ZC', 'ZS', 'ZM', 'ZL', 'ZW', 'KE', 'sa', 'sum']], ['Livestock, milk, palm oil', ['HE', 'LE', 'DC', 'FCPO']], ['Energy', ['NG', 'CL', 'HO', 'RB']], ['Metals', ['GC', 'SI', 'HG', 'ALI', 'PL', 'PA']], ['Softs desk', ['CT']],
+  groups: [['Today', ['overview', 'optsig']], ['Grains and oilseeds', ['ZC', 'ZS', 'ZM', 'ZL', 'ZW', 'KE', 'ZR', 'sa', 'sum']], ['Livestock, milk, palm oil', ['HE', 'LE', 'DC', 'FCPO']], ['Energy', ['NG', 'CL', 'HO', 'RB']], ['Metals', ['GC', 'SI', 'HG', 'ALI', 'PL', 'PA']], ['Softs desk', ['CT']],
     ['Across markets', ['markets', 'sheet', 'enso', 'cotfull', 'flows', 'seasonal', 'basis']], ['Tests and tools', ['signals', 'backtest', 'options', 'primer']]],
   // one sidebar line per market: section, link base, tab it opens on, name
   mk: { ZC: { c: 'grains', base: '#g/corn/', t: 'g-outlook', n: 'Corn' }, ZS: { c: 'grains', base: '#g/soybeans/', t: 'g-outlook', n: 'Soybeans' }, ZM: { c: 'grains', base: '#g/meal/', t: 'g-outlook', n: 'Soybean meal' }, ZL: { c: 'grains', base: '#g/oil/', t: 'g-outlook', n: 'Soybean oil' },
-    ZW: { c: 'grains', base: '#g/wheat/', t: 'g-outlook', n: 'Chicago wheat' }, KE: { c: 'grains', base: '#g/kc/', t: 'g-outlook', n: 'Kansas wheat' }, sa: { c: 'grains', base: '#g/', t: 'sa', n: 'Brazil and Argentina', plain: 1 }, sum: { c: 'grains', base: '#g/', t: 'summary', n: 'Grains side by side', plain: 1 },
+    ZW: { c: 'grains', base: '#g/wheat/', t: 'g-outlook', n: 'Chicago wheat' }, KE: { c: 'grains', base: '#g/kc/', t: 'g-outlook', n: 'Kansas wheat' }, ZR: { c: 'rice', base: '#', t: 'ri-outlook', n: 'Rice' }, sa: { c: 'grains', base: '#g/', t: 'sa', n: 'Brazil and Argentina', plain: 1 }, sum: { c: 'grains', base: '#g/', t: 'summary', n: 'Grains side by side', plain: 1 },
     HE: { c: 'hogs', base: '#', t: 'h-outlook', n: 'Hogs' }, LE: { c: 'cattle', base: '#', t: 'c-outlook', n: 'Cattle' }, DC: { c: 'dairy', base: '#', t: 'd-outlook', n: 'Milk' }, FCPO: { c: 'palm', base: '#', t: 'po-outlook', n: 'Palm oil' },
     NG: { c: 'energy', base: '#energy/ng/', t: 'outlook', n: 'Natural gas' }, CL: { c: 'energy', base: '#energy/cl/', t: 'outlook', n: 'WTI crude' }, HO: { c: 'energy', base: '#energy/ho/', t: 'outlook', n: 'ULSD' }, RB: { c: 'energy', base: '#energy/rb/', t: 'outlook', n: 'Gasoline' },
     GC: { c: 'metals', base: '#metals/gc/', t: 'outlook', n: 'Gold' }, SI: { c: 'metals', base: '#metals/si/', t: 'outlook', n: 'Silver' }, HG: { c: 'metals', base: '#metals/hg/', t: 'outlook', n: 'Copper' }, ALI: { c: 'metals', base: '#metals/ali/', t: 'outlook', n: 'Aluminum' },
     PL: { c: 'metals', base: '#metals/pl/', t: 'outlook', n: 'Platinum' }, PA: { c: 'metals', base: '#metals/pa/', t: 'outlook', n: 'Palladium' }, CT: { url: SOFTS + '#ct-outlook', n: 'Cotton' } },
-  sym: { hogs: ['HE'], cattle: ['LE', 'GF'], dairy: ['DC', 'GDK'], palm: ['FCPO'] }, short: {},
-  lower: { ZW: 'Chicago wheat', KE: 'Kansas wheat', CL: 'WTI crude', HO: 'ULSD', DC: 'Class III milk', GDK: 'Class IV milk', NG: 'natural gas' },
+  sym: { hogs: ['HE'], cattle: ['LE', 'GF'], dairy: ['DC', 'GDK'], palm: ['FCPO'], rice: ['ZR'] }, short: {},
+  lower: { ZW: 'Chicago wheat', KE: 'Kansas wheat', ZR: 'rice', CL: 'WTI crude', HO: 'ULSD', DC: 'Class III milk', GDK: 'Class IV milk', NG: 'natural gas' },
   // #summary was the old landing page
-  route: h => h === '#overview' || h === '#summary' ? 'overview' : h === '#ideas' ? 'optsig' : /^#g(\/|-|$)/.test(h) ? 'grains' : /^#h-/.test(h) ? 'hogs' : /^#c-/.test(h) ? 'cattle' : /^#d-/.test(h) ? 'dairy' : /^#po-/.test(h) ? 'palm'
+  route: h => h === '#overview' || h === '#summary' ? 'overview' : h === '#ideas' ? 'optsig' : /^#g(\/|-|$)/.test(h) ? 'grains' : /^#h-/.test(h) ? 'hogs' : /^#c-/.test(h) ? 'cattle' : /^#d-/.test(h) ? 'dairy' : /^#po-/.test(h) ? 'palm' : /^#ri-/.test(h) ? 'rice'
     : /^#energy/.test(h) || /^#e-(primer|sd|geo|charts|seas|news)$/.test(h) ? 'energy' : /^#metals/.test(h) ? 'metals' : h.startsWith('#cot/') || h === '#cot' ? 'cotfull' : h.startsWith('#bt-') ? 'backtest' : (h.match(/^#(primer|options|seasonal|enso|flows|markets|sheet|basis|signals|backtest)/) || [])[1],
   pages: { overview: ['US commodities today', ''], optsig: ['Trade ideas', 'Every live idea from the desk’s tested rules, and the weekly read of options and open interest.'], '#g/sa': ['Brazil and Argentina', 'The competing crops: estimates, progress, weather and shipments.'], '#g/summary': ['Grains side by side', 'Yields, balance sheets, exports and spreads for corn, soybeans and wheat on one page.'],
     markets: ['Markets and macro', 'Rates, the dollar, equities and every commodity, and what each means for the desk’s markets.'], sheet: ['Trader sheet', 'Curve and carry, a normal day in dollars per contract, and the usual move on the next report.'], enso: ['El Niño and La Niña', 'Where the event stands, where it is heading, and what it does to each crop.'],
@@ -296,7 +298,7 @@ DESK.home = Object.fromEntries(Object.entries(DESK.mk).filter(([, k]) => !k.plai
 <script src="assets/lib.js?v=20261228d"></script>
 <script src="assets/shell.js?v=20261228d"></script>
 <script>
-const SECTIONS = ['overview', 'optsig', 'grains', 'hogs', 'cattle', 'dairy', 'palm', 'energy', 'metals', 'markets', 'sheet', 'enso', 'cotfull', 'flows', 'seasonal', 'basis', 'signals', 'backtest', 'options', 'primer'];
+const SECTIONS = ['overview', 'optsig', 'grains', 'hogs', 'cattle', 'dairy', 'rice', 'palm', 'energy', 'metals', 'markets', 'sheet', 'enso', 'cotfull', 'flows', 'seasonal', 'basis', 'signals', 'backtest', 'options', 'primer'];
 // COT (full): the CFTC positioning desk (cot/index.html) in a frame; #cot/<tab or ticker> deep-links
 const CotFull = {
   show() {
@@ -320,7 +322,7 @@ window.addEventListener('message', e => {
   if (pf && e.source === pf.contentWindow && e.data && e.data.primerTab) history.replaceState(null, '', '#primer/' + e.data.primerTab);
 });
 const SHOW = {
-  overview: () => Overview.show(), optsig: () => Ideas.show(), grains: () => Grains.show(), hogs: () => Hogs.show(), cattle: () => Cattle.show(), palm: () => Palm.show(), energy: () => Energy.show(), metals: () => Metals.show(),
+  overview: () => Overview.show(), optsig: () => Ideas.show(), grains: () => Grains.show(), hogs: () => Hogs.show(), cattle: () => Cattle.show(), palm: () => Palm.show(), rice: () => Rice.show(), energy: () => Energy.show(), metals: () => Metals.show(),
   dairy: () => Dairy.show(), markets: () => Markets.show(), sheet: () => { history.replaceState(null, '', '#sheet'); $('#sheet').innerHTML = '<div class="wrap"><div class="card" id="shB"></div></div>'; return RVView.sheet($('#shB')); }, enso: () => Enso.show('#enso', { group: 'Grains' }), cotfull: () => CotFull.show(),
   flows: () => IndexFlows.show('#flows', { pick: 'ZC', focus: 'Grains & oilseeds', groups: ['Grains & oilseeds', 'Livestock', 'Energy', 'Metals', 'Softs'] }), seasonal: () => Seasonal.show(), basis: () => Basis.show(), signals: () => Signals.show(), backtest: () => Backtest.show(), options: () => Options.show(), primer: () => Primer.show() };
 $$('nav.comm button[data-c]').forEach(b => b.onclick = async () => {

@@ -3,8 +3,8 @@
 const CotDesk = (() => {
   const SUM = { p: null };
   const cache = {};
-  const NAMES = { CC: 'Cocoa', KC: 'Coffee C', SB: 'Sugar No. 11', CT: 'Cotton', ZC: 'Corn', ZS: 'Soybeans', ZW: 'Chicago wheat', KE: 'KC wheat', ZM: 'Meal', ZL: 'Oil', HE: 'Lean hogs', LE: 'Live cattle', GF: 'Feeder cattle', DC: 'Class III', GDK: 'Class IV', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey' };
-  const GROUP = { CC: 'softs', KC: 'softs', SB: 'softs', CT: 'softs', ZC: 'grains', ZS: 'grains', ZM: 'grains', ZL: 'grains', ZW: 'grains', KE: 'grains', HE: 'livestock', LE: 'livestock', GF: 'livestock', DC: 'dairy', GDK: 'dairy', CSC: 'dairy', CB: 'dairy', GNF: 'dairy', DY: 'dairy' };
+  const NAMES = { CC: 'Cocoa', KC: 'Coffee C', SB: 'Sugar No. 11', CT: 'Cotton', ZC: 'Corn', ZS: 'Soybeans', ZW: 'Chicago wheat', KE: 'KC wheat', ZR: 'Rice', ZM: 'Meal', ZL: 'Oil', HE: 'Lean hogs', LE: 'Live cattle', GF: 'Feeder cattle', DC: 'Class III', GDK: 'Class IV', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey' };
+  const GROUP = { CC: 'softs', KC: 'softs', SB: 'softs', CT: 'softs', ZC: 'grains', ZS: 'grains', ZM: 'grains', ZL: 'grains', ZW: 'grains', KE: 'grains', ZR: 'grains', HE: 'livestock', LE: 'livestock', GF: 'livestock', DC: 'dairy', GDK: 'dairy', CSC: 'dairy', CB: 'dairy', GNF: 'dairy', DY: 'dairy' };
   const k = v => v == null ? '–' : Math.round(v).toLocaleString();
   const sk = v => v == null ? '–' : `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${v > 0 ? '+' : ''}${Math.round(v).toLocaleString()}</span>`;
   const usd = (v, sign) => { if (v == null) return '–'; const x = Math.abs(v), s = v < 0 ? '−' : (sign ? '+' : ''); return s + '$' + (x >= 1e9 ? (x / 1e9).toFixed(2) + 'bn' : x >= 1e6 ? (x / 1e6).toFixed(0) + 'm' : (x / 1e3).toFixed(0) + 'k'); };
@@ -14,7 +14,7 @@ const CotDesk = (() => {
   const px = (v, dp) => v == null ? '–' : (+v).toLocaleString('en-US', { minimumFractionDigits: dp ?? (Math.abs(v) < 10 ? 3 : Math.abs(v) < 1000 ? 2 : 0), maximumFractionDigits: dp ?? (Math.abs(v) < 10 ? 3 : Math.abs(v) < 1000 ? 2 : 0) }).replace('-', '−');
   const heat = v => v == null ? '' : v >= 90 ? 'background:#d8efdf' : v <= 10 ? 'background:#f8dcd8' : '';
   const chip = s => s === 1 ? '<span class="cd-chip cd-up">▲ long</span>' : s === -1 ? '<span class="cd-chip cd-dn">▼ short</span>' : '<span class="cd-chip">– flat</span>';
-  const DP = { CT: 2, SB: 2, KC: 2, CC: 0, ZC: 2, ZS: 2, ZW: 2, KE: 2, ZM: 1, ZL: 2, HE: 3, LE: 3, GF: 3, DC: 2, GDK: 2, CSC: 3, CB: 2, GNF: 2, DY: 2, CL: 2, NG: 3, HO: 4, RB: 4, GC: 1, SI: 2, HG: 4, AUP: 4, PL: 1, PA: 1, FCPO: 0 };
+  const DP = { CT: 2, SB: 2, KC: 2, CC: 0, ZC: 2, ZS: 2, ZW: 2, KE: 2, ZR: 3, ZM: 1, ZL: 2, HE: 3, LE: 3, GF: 3, DC: 2, GDK: 2, CSC: 3, CB: 2, GNF: 2, DY: 2, CL: 2, NG: 3, HO: 4, RB: 4, GC: 1, SI: 2, HG: 4, AUP: 4, PL: 1, PA: 1, FCPO: 0 };
 
   function mount(root, syms) {
     const st = { sym: syms[0], range: 156, chartMode: 'mm', charts: {} };
@@ -90,7 +90,7 @@ const CotDesk = (() => {
       if (T) {
         const nx = T.next || {};
         R('cta').innerHTML = `<div class="grid g3" style="gap:6px">${kpi('Trend score', (T.score > 0 ? '+' : '') + T.score.toFixed(2), T.score >= 0.75 ? 'all signals long' : T.score <= -0.75 ? 'all signals short' : 'mixed signals')}
-          ${kpi('MM vs trend-implied', sk(T.gap_lots), `actual ${k(T.mm_now)} vs implied ${k(T.implied_mm)}`)}${kpi('Flow per signal flip', `${k(Math.abs(T.beta_lots) / 2)} lots`, `≈ ${usd(Math.abs(T.beta_lots) / 2 * T.front_close * ({ ZC: 50, ZS: 50, ZW: 50, KE: 50, ZM: 100, ZL: 600, HE: 400, LE: 400, GF: 500, DC: 2000, GDK: 2000, CSC: 20000, CB: 200, GNF: 440, DY: 440, CT: 500, SB: 1120, KC: 375, CC: 10, CL: 1000, NG: 10000, HO: 42000, RB: 42000, GC: 100, SI: 5000, HG: 25000, ALI: 25, AUP: 55116, PL: 50, PA: 100 }[st.sym]))} within ~2 weeks`)}</div>
+          ${kpi('MM vs trend-implied', sk(T.gap_lots), `actual ${k(T.mm_now)} vs implied ${k(T.implied_mm)}`)}${kpi('Flow per signal flip', `${k(Math.abs(T.beta_lots) / 2)} lots`, `≈ ${usd(Math.abs(T.beta_lots) / 2 * T.front_close * ({ ZC: 50, ZS: 50, ZW: 50, KE: 50, ZR: 2000, ZM: 100, ZL: 600, HE: 400, LE: 400, GF: 500, DC: 2000, GDK: 2000, CSC: 20000, CB: 200, GNF: 440, DY: 440, CT: 500, SB: 1120, KC: 375, CC: 10, CL: 1000, NG: 10000, HO: 42000, RB: 42000, GC: 100, SI: 5000, HG: 25000, ALI: 25, AUP: 55116, PL: 50, PA: 100 }[st.sym]))} within ~2 weeks`)}</div>
           <p><b>Next trigger up:</b> ${nx.up ? `${px(nx.up.lvl, dp)} (${nx.up.name}, ${pc(nx.up.pct)} / ${nx.up.atr?.toFixed(1)} ATR)` : '–'} · <b>down:</b> ${nx.dn ? `${px(nx.dn.lvl, dp)} (${nx.dn.name}, ${pc(nx.dn.pct)} / ${Math.abs(nx.dn.atr ?? 0).toFixed(1)} ATR)` : '–'}</p>
           ${show ? '' : `<p class="note" style="color:#7a5000">Trend explains little of fund positioning here (R² ${T.r2.toFixed(2)}): treat the CTA levels as indicative only.</p>`}
           <p class="note">Score = average sign of 20/60/120/250-day returns on the roll-adjusted front month (+1 all up, −1 all down). Fit over the last 5 years: managed-money net vs score R² ${T.r2.toFixed(2)}; 2-week flow vs 2-week score change correlation ${T.r_flow?.toFixed(2) ?? '–'}. Managed money includes discretionary funds, so this is the trend-following component, not CTA books directly.</p>`;

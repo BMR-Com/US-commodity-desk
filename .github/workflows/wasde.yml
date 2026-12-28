@@ -29,7 +29,7 @@ jobs:
       - name: rebuild WASDE models
         run: |
           fail=""
-          for m in wasde_store wasde_cotton_brief grains_wasde grains_esr_brief grains_wasde_brief balance_sheets dairy_sd grains_pack summary outlook_brief; do
+          for m in wasde_store wasde_cotton_brief grains_wasde grains_esr_brief grains_wasde_brief balance_sheets dairy_sd grains_pack rice summary outlook_brief; do
             python -W ignore models/$m.py > /tmp/$m.log 2>&1 || { fail="$fail $m"; tail -20 /tmp/$m.log; }
           done
           echo "$fail" > /tmp/failed_models

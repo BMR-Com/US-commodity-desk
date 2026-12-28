@@ -163,7 +163,7 @@ const Enso = (() => {
     'cc-wx': ['Cocoa', ['Côte d\'Ivoire / Ghana', 'Ecuador']],
     // commodity desk tabs
     'enso-corn': ['Corn', ['United States', 'Argentina', 'South Africa']], 'enso-soy': ['Soybeans', ['Argentina', 'Brazil south', 'Brazil centre-north', 'United States']], 'enso-wheat': ['Wheat', ['Australia', 'Argentina', 'United States (HRW)', 'India', 'Canada / Russia / EU']],
-    'enso-meal': ['Fishmeal', ['Peru']], 'enso-palm': ['Palm oil', ['Malaysia', 'Indonesia']], 'enso-ng': ['Natural gas', ['United States']]
+    'enso-meal': ['Fishmeal', ['Peru']], 'enso-rice': ['Rice', ['India', 'Southeast Asia']], 'enso-palm': ['Palm oil', ['Malaysia', 'Indonesia']], 'enso-ng': ['Natural gas', ['United States']]
   };
   function strip(el, tab, link) {
     if (!el) return; el.dataset.enso = tab; const m = MAP[tab]; if (!m) return;      // a newer tab in the same element cancels this one

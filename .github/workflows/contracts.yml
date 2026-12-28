@@ -22,7 +22,7 @@ jobs:
       - run: pip install -q pandas numpy requests ./vendor/tvdatafeed websocket-client
       - run: python pipelines/contracts.py HE LE GF DC
       - run: python pipelines/contracts.py GDK CSC CB GNF DY
-      - run: python pipelines/contracts.py ZC ZS ZM ZL ZW KE
+      - run: python pipelines/contracts.py ZC ZS ZM ZL ZW KE ZR
       - run: python pipelines/contracts.py CT
       - run: python pipelines/contracts.py NG CL HO RB
         continue-on-error: true
@@ -56,6 +56,9 @@ jobs:
       - name: contract calendar (notice and last trading days, roll-by dates)
         continue-on-error: true
         run: python -W ignore models/contract_calendar.py || echo contract_calendar >> "$RUNNER_TEMP/failed"
+      - name: rice page
+        continue-on-error: true
+        run: python -W ignore models/rice.py || echo rice >> "$RUNNER_TEMP/failed"
       - name: seasonality for every market (seasonal trades, heat maps, seasonal charts)
         continue-on-error: true
         run: python -W ignore models/seasonal_desk.py || echo seasonal_desk >> "$RUNNER_TEMP/failed"
@@ -75,7 +78,7 @@ jobs:
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
           python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
-          git add data/contracts data/ohlc data/price_archive/ohlc data/technicals data/seasonal data/basis data/grains/raw/agtransport data/dairy/derived/dairy_arb.json data/dairy/derived/dairy_lab.json data/dairy/derived/dairy_ideas.json data/dairy/derived/playbook.json data/livestock/derived/meats_lab.json data/livestock/derived/playbook_hogs.json data/livestock/derived/playbook_cattle.json data/specs data/lab_export data/grains/derived/rv.json data/summary/sheet.json data/research data/ai
+          git add data/rice data/contracts data/ohlc data/price_archive/ohlc data/technicals data/seasonal data/basis data/grains/raw/agtransport data/dairy/derived/dairy_arb.json data/dairy/derived/dairy_lab.json data/dairy/derived/dairy_ideas.json data/dairy/derived/playbook.json data/livestock/derived/meats_lab.json data/livestock/derived/playbook_hogs.json data/livestock/derived/playbook_cattle.json data/specs data/lab_export data/grains/derived/rv.json data/summary/sheet.json data/research data/ai
           git diff --cached --quiet && exit 0
           git commit -q -m "data: per-contract futures history $(date -u +%F)"
           for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 5; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }

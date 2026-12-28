@@ -269,6 +269,43 @@ def milk(cls):
     return F
 
 
+# ---------------------------------------------------------------- rice
+def rice():
+    F, P = [], J("data/rice/rice.json") or {}; L = P.get("lg") or {}; r = lambda k, i=-1: L["rows"][k][i]
+
+    def stocks():
+        v, a = P["su"]["v"][-1], P["su"]["avg10"]; g = v / a - 1
+        return f("stocks", "US long-grain stocks", -g / .45, 1.4, f"US long-grain stocks are {side(g, 'ample', 'tight')}", f"USDA sees long-grain stocks at {r('end'):.0f} million cwt next summer, {v:.0f}% of use against a ten-year average of {a:.0f}%.", "ri-sd")
+
+    def crop():
+        g = r("prod") / r("prod", -2) - 1
+        return f("crop", "US long-grain crop", -g / .3, 1.0, f"the US long-grain crop {side(g, 'grew', 'shrank')} {abs(g) * 100:.0f}%", f"The {P['cur']} long-grain crop is {r('prod'):.0f} million cwt, {abs(g) * 100:.0f}% {side(g, 'more', 'less')} than last year.", "ri-crop")
+
+    def exports():
+        x = P["esr"]; g = x["vs5"] / 100
+        return f("exports", "Export sales", g / .3, .9, f"US export sales run {abs(g) * 100:.0f}% {side(g, 'ahead of', 'behind')} the five-year average", f"US rice sales have reached {x['commit']:,.0f} thousand tonnes this season, {abs(g) * 100:.0f}% {side(g, 'above', 'below')} the five-year average and {abs(x['yoy'])}% {side(x['yoy'], 'above', 'below')} last year.", "ri-ex")
+
+    def asia():
+        x = P["asia"]; g = x["prem"] - x["avg"]
+        return f("asia", "US price against Asia", -g / 40, 1.0, f"US rice is {'unusually dear' if g > 10 else 'unusually cheap' if g < -10 else 'normally priced'} against Asian rice", f"US futures stood {abs(x['prem'])}% {side(x['prem'], 'above', 'below')} Thai rice on a milled basis, against a usual {x['avg']}%." + (" That draws in imports and costs export buyers." if g > 10 else ""), "ri-px")
+
+    def world():
+        w = next(z for z in P["world"] if z["r"] == "World Less China")["end"]; g = w[1] / w[0] - 1
+        return f("world", "World stocks", -g / .08, .7, f"stocks outside China are {side(g, 'rising', 'falling')}", f"USDA has stocks outside China at {w[1]:.0f} million tonnes, {abs(w[1] - w[0]):.1f} million {side(g, 'more', 'less')} than last season.", "ri-world")
+
+    def fair():
+        x = P["fair"]; g = -x["gap"]
+        return f("fair", "Value against stocks", g / 40, .6, f"futures are {abs(g):.0f}% {side(-g, 'above', 'below')} what US stocks usually imply", f"In past seasons stocks this size went with futures near ${x['v']:.2f}, {abs(g):.0f}% {side(g, 'above', 'below')} the market. It is a loose guide.", "ri-px")
+
+    def nino():
+        e = (((J("data/enso/enso.json") or {}).get("notes") or {}).get("timing") or {}).get("rows", {}); a, b = e.get("Rice|India") or {}, e.get("Rice|Southeast Asia") or {}
+        if a.get("k") != 1: return None
+        c = (a.get("fc") or [{}])[0]; t = f"El Niño weakens the monsoon. The desk has India's {c['label']} rice crop {abs(c['change']):.0f}% smaller" if c.get("change") is not None else "El Niño weakens the monsoon in India"
+        return f("nino", "El Niño", .5, .8, "El Niño is cutting Asian rice crops", t + (", and Southeast Asia's dry-season crop is growing now." if b.get("k") == 1 else "."), "ri-geo")
+    for g in (stocks, crop, exports, asia, world, fair, nino): safe(F, g)
+    return F
+
+
 # ---------------------------------------------------------------- palm oil
 def palm():
     F, P = [], J("data/palm/palm.json") or {}
@@ -473,14 +510,14 @@ def cotton():
     return [dict(q) for q in _ct]
 
 
-FUND = {**{s: (lambda s=s: grain(s)) for s in GR}, "CT": cotton, "HE": hogs, "LE": cattle, "GF": feeders, "DC": lambda: milk("III"), "GDK": lambda: milk("IV"), "FCPO": palm,
+FUND = {**{s: (lambda s=s: grain(s)) for s in GR}, "CT": cotton, "HE": hogs, "LE": cattle, "GF": feeders, "DC": lambda: milk("III"), "GDK": lambda: milk("IV"), "FCPO": palm, "ZR": rice,
         "NG": natgas, "CL": crude, "HO": lambda: product("HO"), "RB": lambda: product("RB"), **{s: (lambda k=k, s=s: metal(k, s)) for k, s in (("gold", "GC"), ("silver", "SI"), ("copper", "HG"), ("aluminum", "ALI"), ("platinum", "PL"), ("palladium", "PA"))}}
 def fund_factors(sym): return FUND[sym]() if sym in FUND else []
 
 
 def _t(a, b, c): return {"funds": a, "trend": b, "season": c}
 TABS = {**{s: _t(f"g/{GR[s][0]}/g-flows", f"g/{GR[s][0]}/g-outlook", f"g/{GR[s][0]}/g-seas") for s in GR}, "CT": _t(SOFTS + "ct-flows", SOFTS + "ct-outlook", SOFTS + "ct-seas"), "HE": _t("h-flows", "h-outlook", "h-seas"), "LE": _t("c-flows", "c-outlook", "c-seas"),
-        "GF": _t("c-flows", "c-outlook", "c-seas"), "DC": _t("d-flows", "d-outlook", "d-seas"), "GDK": _t("d-flows", "d-outlook", "d-seas"), "FCPO": _t("po-px", "po-outlook", "po-seas"),
+        "GF": _t("c-flows", "c-outlook", "c-seas"), "DC": _t("d-flows", "d-outlook", "d-seas"), "GDK": _t("d-flows", "d-outlook", "d-seas"), "ZR": _t("ri-flows", "ri-outlook", "ri-seas"), "FCPO": _t("po-px", "po-outlook", "po-seas"),
         **{s: _t(f"energy/{s.lower()}/flows", f"energy/{s.lower()}/outlook", f"energy/{s.lower()}/seas") for s in ("NG", "CL", "HO", "RB")}, **{s: _t(f"metals/{s.lower()}/flows", f"metals/{s.lower()}/outlook", f"metals/{s.lower()}/seas") for s in ("GC", "SI", "HG", "ALI", "PL", "PA")}}
 
 

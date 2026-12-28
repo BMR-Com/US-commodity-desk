@@ -8,7 +8,7 @@ const Tech = (() => {
   let on = {}; Object.keys(OV).forEach(k => on[k] = !!OV[k][1]); Object.keys(OSC).forEach(k => on[k] = !!OSC[k][1]);
   try { const s = JSON.parse(localStorage.getItem('ags_tech_on') || 'null'); if (s) on = Object.assign(on, s); } catch (e) {}
   const save = () => { try { localStorage.setItem('ags_tech_on', JSON.stringify(on)); } catch (e) {} };
-  const NAMES = { CT: 'Cotton', SB: 'Sugar', KC: 'Coffee', CC: 'Cocoa', NG: 'Natural gas', CL: 'WTI crude', HO: 'ULSD', RB: 'Gasoline', GC: 'Gold', SI: 'Silver', HG: 'Copper', ALI: 'Aluminum', PL: 'Platinum', PA: 'Palladium', FCPO: 'Palm oil', ZC: 'Corn', ZS: 'Soybeans', ZW: 'Chicago wheat', KE: 'KC wheat', ZM: 'Soybean meal', ZL: 'Soybean oil', HE: 'Lean hogs', LE: 'Live cattle', GF: 'Feeder cattle', DC: 'Class III milk', GDK: 'Class IV milk', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey' };
+  const NAMES = { CT: 'Cotton', SB: 'Sugar', KC: 'Coffee', CC: 'Cocoa', NG: 'Natural gas', CL: 'WTI crude', HO: 'ULSD', RB: 'Gasoline', GC: 'Gold', SI: 'Silver', HG: 'Copper', ALI: 'Aluminum', PL: 'Platinum', PA: 'Palladium', FCPO: 'Palm oil', ZC: 'Corn', ZS: 'Soybeans', ZW: 'Chicago wheat', KE: 'KC wheat', ZR: 'Rice', ZM: 'Soybean meal', ZL: 'Soybean oil', HE: 'Lean hogs', LE: 'Live cattle', GF: 'Feeder cattle', DC: 'Class III milk', GDK: 'Class IV milk', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey' };
   const cache = {};
   let uid = 0;
 

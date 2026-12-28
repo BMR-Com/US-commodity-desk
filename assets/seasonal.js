@@ -48,9 +48,9 @@ function szChips(el, items, cur, cb, label) {
   $$('button', el).forEach(b => b.onclick = () => cb(b.dataset.k));
 }
 // short market names, and the Seasonality tab of a market
-const szName = (s, n) => ({ SB: 'Sugar', KC: 'Coffee', CC: 'Cocoa', CT: 'Cotton', LE: 'Live cattle', HE: 'Lean hogs', DC: 'Class III milk', NG: 'Natural gas', HO: 'ULSD', RB: 'Gasoline', CL: 'WTI crude', KE: 'Kansas wheat', FCPO: 'Palm oil' })[s] || String(n || s).replace(/ \(.*\)$/, '');
+const szName = (s, n) => ({ SB: 'Sugar', KC: 'Coffee', CC: 'Cocoa', CT: 'Cotton', LE: 'Live cattle', HE: 'Lean hogs', DC: 'Class III milk', NG: 'Natural gas', HO: 'ULSD', RB: 'Gasoline', CL: 'WTI crude', KE: 'Kansas wheat', ZR: 'Rice', FCPO: 'Palm oil' })[s] || String(n || s).replace(/ \(.*\)$/, '');
 function szHome(s) {
-  if (['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY'].includes(s)) return '#d-seas'; if (s === 'FCPO') return '#po-seas';
+  if (['DC', 'GDK', 'CSC', 'CB', 'GNF', 'DY'].includes(s)) return '#d-seas'; if (s === 'FCPO') return '#po-seas'; if (s === 'ZR') return '#ri-seas';
   const k = ((window.DESK || {}).mk || {})[s], own = { CT: '#ct-seas', SB: '#su-seas', KC: '#kc-seas', CC: '#cc-seas' }[s];
   return !k ? own || '#seasonal' : k.url ? k.url.replace('outlook', 'seas') : k.base + k.t.replace('outlook', 'seas');
 }
@@ -247,7 +247,7 @@ function TechStudyView(root, p) {
 
 const MktStudy = (() => {
   let uid = 0;
-  const NAMES = { CC: 'Cocoa', KC: 'Coffee', SB: 'Sugar', ZC: 'Corn', ZS: 'Soybeans', ZM: 'Meal', ZL: 'Soy oil', ZW: 'Chicago wheat', KE: 'KC wheat', CT: 'Cotton', LE: 'Live cattle', GF: 'Feeder cattle', HE: 'Lean hogs',
+  const NAMES = { CC: 'Cocoa', KC: 'Coffee', SB: 'Sugar', ZC: 'Corn', ZS: 'Soybeans', ZM: 'Meal', ZL: 'Soy oil', ZW: 'Chicago wheat', KE: 'KC wheat', ZR: 'Rice', CT: 'Cotton', LE: 'Live cattle', GF: 'Feeder cattle', HE: 'Lean hogs',
     DC: 'Class III', GDK: 'Class IV', CSC: 'Cheese', CB: 'Butter', GNF: 'NFDM', DY: 'Dry whey', CL: 'WTI crude', NG: 'Natural gas', HO: 'ULSD', RB: 'RBOB', FCPO: 'Palm oil', GC: 'Gold', SI: 'Silver', HG: 'Copper', ALI: 'Aluminum', PL: 'Platinum', PA: 'Palladium' };
   // Full sub-tab: picker (several symbols) → seasonality + technical studies.
   function mount(el, syms) {
@@ -286,7 +286,7 @@ const Seasonal = (() => {
     const old = (location.hash.match(/^#seasonal\/(\w+)/) || [])[1], el = document.getElementById('seasonal'); if (old && szHome(old) !== '#seasonal') { location.hash = szHome(old); return; }
     history.replaceState(null, '', '#seasonal'); el.innerHTML = '<div class="wrap"><div class="card"><p class="note">Loading…</p></div></div>';
     const [S, O] = await Promise.all([SzData.summary().catch(() => null), Shell.overview()]); if (!S) { el.innerHTML = '<div class="wrap"><div class="card"><p class="note">Could not load the seasonal data.</p></div></div>'; return; }
-    const ORD = 'ZC ZS ZM ZL ZW KE CT SB KC CC LE GF HE DC GDK CSC CB GNF DY CL NG HO RB FCPO GC SI HG ALI PL PA'.split(' '), M = S.markets.slice().sort((a, b) => ORD.indexOf(a.sym) - ORD.indexOf(b.sym)).filter(m => m.months && (m.sym !== 'CT' || !(((window.DESK || {}).mk || {}).CT || {}).url)), as = M.map(m => m.as_of).sort().pop(), c0 = +as.slice(5, 7) - 1, late = +as.slice(8) >= 15, C = [...Array(12)].map((_, i) => MON[(c0 + i) % 12]), nx = C[late ? 1 : 0], full = Object.fromEntries(MON.map(m => [m, szMonth(m)]));
+    const ORD = 'ZC ZS ZM ZL ZW KE ZR CT SB KC CC LE GF HE DC GDK CSC CB GNF DY CL NG HO RB FCPO GC SI HG ALI PL PA'.split(' '), M = S.markets.slice().sort((a, b) => ORD.indexOf(a.sym) - ORD.indexOf(b.sym)).filter(m => m.months && (m.sym !== 'CT' || !(((window.DESK || {}).mk || {}).CT || {}).url)), as = M.map(m => m.as_of).sort().pop(), c0 = +as.slice(5, 7) - 1, late = +as.slice(8) >= 15, C = [...Array(12)].map((_, i) => MON[(c0 + i) % 12]), nx = C[late ? 1 : 0], full = Object.fromEntries(MON.map(m => [m, szMonth(m)]));
     const view = s => { const m = ((O && O.markets) || []).find(x => x.sym === s); return m && m.view ? `<span class="vb ${m.shade}">${esc(m.view[0].toUpperCase() + m.view.slice(1))}</span>` : ''; };
     const K = M.map(m => ({ m, x: m.months[nx] })).filter(k => k.x && k.x.n >= 12), up = K.filter(k => k.x.avg > 0 && k.x.hit >= 60).sort((a, b) => b.x.hit - a.x.hit || b.x.avg - a.x.avg)[0], dn = K.filter(k => k.x.avg < 0 && k.x.hit <= 40).sort((a, b) => a.x.hit - b.x.hit || a.x.avg - b.x.avg)[0];
     const say = (k, w) => `${w} for ${nm(k.m).replace(/^(?!WTI|ULSD|Class|Chicago|Kansas)./, c => c.toLowerCase())} (${k.x.avg > 0 ? 'up' : 'down'} in ${k.x.avg > 0 ? k.x.hit : 100 - k.x.hit}% of years, ${szF(k.x.avg, 1)}% on average)`;

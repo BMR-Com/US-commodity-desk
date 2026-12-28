@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
 OUT = D / "brief"
 ET = ZoneInfo("America/New_York")
-NEWS_TAGS = {"ZC": ["corn"], "ZS": ["soybeans", "south_america"], "ZM": ["meal"], "ZL": ["oil"], "ZW": ["wheat"], "KE": ["wheat"],
+NEWS_TAGS = {"ZC": ["corn"], "ZS": ["soybeans", "south_america"], "ZM": ["meal"], "ZL": ["oil"], "ZW": ["wheat"], "KE": ["wheat"], "ZR": ["rice"],
              "CT": ["cotton"], "HE": ["hogs"], "LE": ["cattle"], "GF": ["cattle"], "DC": ["dairy"], "GDK": ["dairy"]}
 GROUPS = [("grains", "Grains & oilseeds"), ("softs", "Cotton"), ("livestock", "Livestock"), ("dairy", "Dairy")]
 CT_OFF = {"CT": -1}  # calendar times are CT; ET = CT + 1h

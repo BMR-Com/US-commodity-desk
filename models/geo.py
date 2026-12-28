@@ -58,6 +58,7 @@ PAGES = {
     "butter": ("butter", "Butter", [], "milk", "milk"),
     "nfdm": ("nfdm", "Nonfat dry milk", [], "milk", "milk"),
     "palm": ("palm", "Palm oil", [], None, "palm"),
+    "rice": ("rice", "Rice", ["rice_all"], "rice", "rice"),
 }
 
 LINKS_COMMON = [

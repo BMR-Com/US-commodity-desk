@@ -32,7 +32,7 @@ if SOFTS:
     GROUPS = [("Softs", [("cotton", "CT", "Cotton"), ("sugar", "SB", "Sugar No. 11"), ("coffee", "KC", "Coffee C"), ("cocoa", "CC", "Cocoa")])]
 else:
     GROUPS = [("Grains & oilseeds", [("corn", "ZC", "Corn"), ("soybeans", "ZS", "Soybeans"), ("meal", "ZM", "Soybean meal"), ("oil", "ZL", "Soybean oil"),
-                                     ("wheat", "ZW", "Chicago wheat"), ("kc", "KE", "Kansas wheat")]),
+                                     ("wheat", "ZW", "Chicago wheat"), ("kc", "KE", "Kansas wheat"), ("rice", "ZR", "Rough rice")]),
               ("Cotton", [("cotton", "CT", "Cotton")]),
               ("Livestock", [("hogs", "HE", "Lean hogs"), ("cattle", "LE", "Live cattle"), ("feeders", "GF", "Feeder cattle")]),
               ("Dairy", [("class3", "DC", "Class III milk"), ("class4", "GDK", "Class IV milk")]),
@@ -40,7 +40,7 @@ else:
               ("Energy", [("natgas", "NG", "Natural gas"), ("crude", "CL", "WTI crude"), ("ulsd", "HO", "ULSD"), ("rbob", "RB", "Gasoline")]),
               ("Metals", [("gold", "GC", "Gold"), ("silver", "SI", "Silver"), ("copper", "HG", "Copper"), ("aluminum", "ALI", "Aluminum"),
                           ("platinum", "PL", "Platinum"), ("palladium", "PA", "Palladium")])]
-NEWS_TAG = {"corn": "corn", "soybeans": "soybeans", "meal": "meal", "oil": "oil", "wheat": "wheat", "kc": "wheat", "cotton": "cotton", "hogs": "hogs",
+NEWS_TAG = {"corn": "corn", "soybeans": "soybeans", "meal": "meal", "oil": "oil", "wheat": "wheat", "kc": "wheat", "rice": "rice", "cotton": "cotton", "hogs": "hogs",
             "cattle": "cattle", "feeders": "cattle", "class3": "dairy", "class4": "dairy", "palm": "oil", "natgas": "natgas", "crude": "crude",
             "ulsd": "products", "rbob": "products", "sugar": "sugar", "coffee": "coffee", "cocoa": "cocoa",
             "gold": "gold", "silver": "silver", "copper": "copper", "aluminum": "aluminum", "platinum": "platinum", "palladium": "palladium"}
@@ -411,6 +411,12 @@ def palm_fund():
     return sc, txt, fit
 
 
+def rice_fund():
+    r = J("rice/rice.json") or {}; q = r.get("fair")
+    if not q: return None, None, None
+    return None, None, {"value": q["v"], "unit": "$/cwt", "gap_pct": round(100 * (q["v"] / r["px"]["last"] - 1), 1), "score": None, "text": f"US long-grain stocks have gone with futures near ${q['v']:.2f}; the market is at ${r['px']['last']:.2f}. A loose guide: a typical miss is {q['se']:.0f}%."}
+
+
 def metals_fund(key):
     m = ((J("metals/metals.json") or {}).get("metals") or {}).get(key)
     if not m or m.get("error"):
@@ -426,7 +432,7 @@ def metals_fund(key):
 
 
 # ───────── price map: the levels that matter around today's price ─────────
-FAIR_NAME = {"ZC": "Fair on USDA stocks", "ZS": "Fair on USDA stocks", "ZW": "Fair on USDA stocks", "KE": "Fair on USDA stocks", "NG": "Fair on storage", "GC": "Fair on yields, dollar", "FCPO": "Fair on stocks"}
+FAIR_NAME = {"ZC": "Fair on USDA stocks", "ZS": "Fair on USDA stocks", "ZW": "Fair on USDA stocks", "KE": "Fair on USDA stocks", "ZR": "Fair on USDA stocks", "NG": "Fair on storage", "GC": "Fair on yields, dollar", "FCPO": "Fair on stocks"}
 
 
 def softs_anchors():
@@ -483,6 +489,8 @@ def fundamental(key, sym, T):
         score, txt, fair = energy_fund(key)
     elif key == "palm":
         score, txt, fair = palm_fund()
+    elif key == "rice":
+        score, txt, fair = rice_fund()
     elif key in ("gold", "silver", "copper", "aluminum", "platinum", "palladium"):
         score, txt, fair = metals_fund(key)
     elif sm:

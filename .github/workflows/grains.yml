@@ -70,6 +70,7 @@ jobs:
         env: {NASS_API_KEY: '${{ secrets.NASS_API_KEY }}', CP_MAX_BATCHES: '2000', C: 'BARLEY'}
         run: |
           python pipelines/crop_progress.py BARLEY
+          CP_FIRST_YEAR=2000 python pipelines/crop_progress.py RICE
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
           python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
           git add data/grains

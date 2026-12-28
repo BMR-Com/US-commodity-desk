@@ -3,7 +3,7 @@
 // after it renders: friendly dates, long method notes folded behind "Notes and sources".
 const Shell = (() => {
   const D = window.DESK, esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const C = { CT: '#3f6ea8', SB: '#3c8d5a', KC: '#7a4a26', CC: '#b0552f', ZC: '#b8860b', ZS: '#6f8f2f', ZM: '#8b7a3a', ZL: '#a88a1c', ZW: '#a8742f', KE: '#8f5a24', HE: '#b8606f', LE: '#8c4b3a', GF: '#a8674f', DC: '#4f7fae', GDK: '#7a9ab8',
+  const C = { CT: '#3f6ea8', SB: '#3c8d5a', KC: '#7a4a26', CC: '#b0552f', ZC: '#b8860b', ZS: '#6f8f2f', ZM: '#8b7a3a', ZL: '#a88a1c', ZW: '#a8742f', KE: '#8f5a24', ZR: '#5d8a72', HE: '#b8606f', LE: '#8c4b3a', GF: '#a8674f', DC: '#4f7fae', GDK: '#7a9ab8',
     FCPO: '#c46a2a', NG: '#2f7fb5', CL: '#444b52', HO: '#86592c', RB: '#a33b55', GC: '#a8831c', SI: '#7c8791', HG: '#b0653a', ALI: '#74838e', PL: '#5f7687', PA: '#75708f' };
   const color = s => C[s] || 'var(--acc)', tick = s => `<i class="tk" style="--c:${color(s)}">${esc(s === 'FCPO' ? 'PO' : s === 'GDK' ? 'IV' : s)}</i>`;
 
@@ -17,6 +17,7 @@ const Shell = (() => {
     gTabs: grain('g-'), hTabs: grain('h-'), cTabs: grain('c-'), dTabs: grain('d-'),
     eTabs: [['Outlook', ['outlook', 'seas', 'news']], ['Weather and stocks', ['weather', 'storage', 'model', 'stocks']], ['Supply and demand', ['sd', 'refining', 'prod', 'lng', 'pipes']], ['Positions and spreads', ['flows', 'rv', 'prodhedge', 'custhedge']], ['Reference', ['primer', 'geo']]],
     mtTabs: [['Outlook', ['outlook', 'seas', 'news']], ['Prices', ['px', 'etf']], ['Supply and demand', ['sd']], ['Fund positions', ['flows']], ['Reference', ['primer', 'status']]],
+    riTabs: [['Outlook', ['ri-outlook', 'ri-seas']], ['Supply and demand', ['ri-sd', 'ri-crop', 'ri-world', 'ri-ex']], ['Prices', ['ri-px']], ['Fund positions', ['ri-flows']], ['Reference', ['ri-primer', 'ri-geo']]],
     poTabs: [['Outlook', ['po-outlook', 'po-seas']], ['Supply and demand', ['po-sd', 'po-ex', 'po-wasde']], ['Prices and spreads', ['po-px']], ['Reference', ['po-primer', 'po-geo']]]
   };
   const NAMES = { geo: 'Origins and weather', flows: 'Fund positions', rv: 'Spreads and vol', seas: 'Seasonality and patterns', reports: 'Research reports', deliv: 'Deliveries', certs: 'Certified stocks' };

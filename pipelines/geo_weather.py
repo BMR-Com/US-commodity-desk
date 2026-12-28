@@ -56,6 +56,12 @@ R = [
     ("cn_hn", "Zhengzhou, Henan", "China", 34.75, 113.62, ["wheat", "corn", "pork"], "10-01", "winter wheat / summer corn"),
     ("cn_sd", "Jinan, Shandong", "China", 36.65, 117.0, ["wheat", "corn", "pork"], "10-01", "winter wheat / summer corn"),
     ("cn_xj", "Aksu, Xinjiang", "China", 41.17, 80.26, ["cotton"], "04-01", "irrigated cotton: heat and water supply matter, rain little"),
+    # Rice
+    ("us_ar", "Stuttgart, eastern Arkansas", "United States", 34.50, -91.55, ["rice"], "04-01", "half the US crop; the futures delivery area"),
+    ("in_pb", "Ludhiana, Punjab", "India", 30.90, 75.85, ["rice"], "06-01", "irrigated rice for state stocks and export"),
+    ("in_wb", "Bardhaman, West Bengal", "India", 23.24, 87.87, ["rice"], "06-01", "rain-fed rice: the monsoon decides it"),
+    ("th_ct", "Nakhon Sawan, Thailand", "Thailand", 15.70, 100.12, ["rice"], "05-01", "wet season May to October; dry-season crop needs reservoir water"),
+    ("vn_mk", "Can Tho, Mekong Delta", "Vietnam", 10.03, 105.77, ["rice"], "11-15", "winter-spring crop, the main export crop; salt water intrudes in dry years"),
     # Palm oil: Malaysia and Indonesia (yields respond to rainfall with a 6-24 month lag; floods disrupt harvesting)
     ("my_sb", "Lahad Datu, Sabah", "Malaysia", 5.03, 118.33, ["palm"], "01-01", "oil palm, East Malaysia"),
     ("my_jh", "Kluang, Johor", "Malaysia", 2.03, 103.32, ["palm"], "01-01", "oil palm, Peninsular Malaysia"),

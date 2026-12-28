@@ -37,6 +37,7 @@ jobs:
           python -W ignore models/grains_pack.py || true
           python -W ignore models/grains_esr_brief.py || echo grains_esr_brief >> "$RUNNER_TEMP/failed"
           python -W ignore models/balance_sheets.py || true
+          python -W ignore models/rice.py || echo rice >> "$RUNNER_TEMP/failed"
           python -W ignore models/cotton_price_outlook.py || true
           python -W ignore models/grains_wasde_brief.py || echo grains_wasde_brief >> "$RUNNER_TEMP/failed"
           python -W ignore models/trader_sheet.py || true
@@ -47,7 +48,7 @@ jobs:
         run: |
           git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
           python3 pipelines/keep_good.py   # an empty or cut-short file never replaces good data
-          git add data/grains data/summary data/brief data/derived/balance_sheets.json data/derived/outlook_brief.json data/derived/ct_price_outlook.json data/derived/ct_price_outlook_eval.json
+          git add data/rice data/grains data/summary data/brief data/derived/balance_sheets.json data/derived/outlook_brief.json data/derived/ct_price_outlook.json data/derived/ct_price_outlook_eval.json
           git diff --cached --quiet && exit 0
           git commit -q -m "data: grains trade $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep 8; done; [ -n "$ok" ] || { echo "::error::push failed"; exit 1; }

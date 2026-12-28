@@ -17,7 +17,7 @@ const Shell = (() => {
     gTabs: grain('g-'), hTabs: grain('h-'), cTabs: grain('c-'), dTabs: grain('d-'),
     eTabs: [['Outlook', ['outlook', 'seas', 'news']], ['Weather and stocks', ['weather', 'storage', 'model', 'stocks']], ['Supply and demand', ['sd', 'refining', 'prod', 'lng', 'pipes']], ['Positions and spreads', ['flows', 'rv', 'prodhedge', 'custhedge']], ['Reference', ['primer', 'geo']]],
     mtTabs: [['Outlook', ['outlook', 'seas', 'news']], ['Prices', ['px', 'etf']], ['Supply and demand', ['sd']], ['Fund positions', ['flows']], ['Reference', ['primer', 'status']]],
-    riTabs: [['Outlook', ['ri-outlook', 'ri-seas']], ['Supply and demand', ['ri-sd', 'ri-crop', 'ri-world', 'ri-ex']], ['Prices', ['ri-px']], ['Fund positions', ['ri-flows']], ['Reference', ['ri-primer', 'ri-geo']]],
+    riTabs: [['Outlook', ['ri-outlook', 'ri-seas']], ['Supply and demand', ['ri-sd', 'ri-crop', 'ri-world', 'ri-why', 'ri-ex']], ['Prices', ['ri-px']], ['Fund positions', ['ri-flows']], ['Reference', ['ri-primer', 'ri-geo']]],
     poTabs: [['Outlook', ['po-outlook', 'po-seas']], ['Supply and demand', ['po-sd', 'po-ex', 'po-wasde']], ['Prices and spreads', ['po-px']], ['Reference', ['po-primer', 'po-geo']]]
   };
   const NAMES = { geo: 'Origins and weather', flows: 'Fund positions', rv: 'Spreads and vol', seas: 'Seasonality and patterns', reports: 'Research reports', deliv: 'Deliveries', certs: 'Certified stocks' };

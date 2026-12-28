@@ -33,6 +33,47 @@ def us_table(d, k, n=4):
     return {"years": ys, "rows": rows, "chg": chg, "wasde": int(w), "label": str(x[x.WasdeNumber == w].ReportDate.iloc[-1])}, hist
 
 
+def why(o, H, d):
+    """why US long grain is dear while Asia is well supplied: where the short crop was absorbed, price gaps with duty, next season's balance"""
+    L, SU = o["lg"], o["su"]; r = lambda k, i=-1: L["rows"][k][i]; w = {}
+    w["absorb"] = {"crop": R(r("prod") - r("prod", -2)), "beg": R(r("beg") - r("beg", -2)), "imp": R(r("imp") - r("imp", -2)), "dom": R(r("dom", -2) - r("dom")), "exp": R(r("exp", -2) - r("exp")), "end": R(r("end", -2) - r("end"))}
+    need = SU["avg10"] / 100 * r("use") - r("end"); W = {z["r"]: z for z in o["world"]}; kt = need / CWT_T * MILL * 1e3; ix = W["India"]["exp"][1] * 1e3
+    w["need"] = {"cwt": R(need), "kt": R(kt, 0), "india_pct": R(100 * kt / ix, 1), "us_world": R(100 * W["United States"]["prod"][1] / W["World"]["prod"][1], 1), "us_exp": R(100 * W["United States"]["exp"][1] / W["World"]["exp"][1], 0), "india_exp": R(100 * W["India"]["exp"][1] / W["World"]["exp"][1], 0), "imp_share": R(100 * r("imp") / r("dom"), 0), "imp_share0": R(100 * r("imp", -4) / r("dom", -4), 0)}
+    # USDA's monthly export quotes, $ a tonne milled; a figure far from its neighbours is a misread and is dropped
+    p = OUT / "raw/fob_quotes.csv"
+    if p.exists():
+        q = pd.read_csv(p).set_index("month").apply(pd.to_numeric, errors="coerce"); m = q.rolling(5, center=True, min_periods=2).median(); q = q.where((q / m - 1).abs() < .17)
+        wb = pd.read_csv(D / "enso/wb_prices.csv").set_index("month"); wt = pd.to_numeric(wb["Rice, Thai 5%"], errors="coerce").reindex(q.index); q["th"] = q["th"].where(~((q["th"] / wt - 1).abs() > .15))
+        for c in ("vn", "pk", "in"): q[c] = q[c].where(~(q[c] > q["th"] * 1.18))
+        z = q.dropna(subset=["us", "in"]); v = z.iloc[-1]; g = (q.us - q.th).dropna(); gi = (q.us - q["in"]).dropna(); ya = q.index[-1]; b = f"{int(ya[:4]) - 1}{ya[4:]}"
+        BASE = 14.0; DUTY = {"th": .125, "vn": .125, "in": .10, "pk": .10}          # 1.4 cents a kilo on milled rice, plus the duty by country in force since 24 July 2026
+        w["fob"] = {"m": list(q.index), "s": {c: [R(x, 0) for x in q[c]] for c in ("us", "th", "in", "uy")}, "asof": z.index[-1], "now": {c: R(v[c], 0) for c in q}, "yr": {c: R(q[c].get(b), 0) for c in q} if b in q.index else None, "duty": {c: R(v[c] * (1 + DUTY[c]) + BASE, 0) for c in DUTY if v[c] == v[c]}, "room": {c: R(v.us - v[c] * (1 + DUTY[c]) - BASE, 0) for c in DUTY if v[c] == v[c]}, "gap": R(v.us - v.th, 0), "gap_med": R(g.iloc[:-1].median(), 0), "gap_hi": R(g.iloc[:-1].max(), 0), "gap_in": R(v.us - v["in"], 0), "gap_in_med": R(gi.iloc[:-1].median(), 0)}
+    # imports by kind
+    p = OUT / "raw/census_imports.csv"
+    if p.exists():
+        c = pd.read_csv(p, dtype={"hs": str}); c = c[c.hs.notna() & (c.hs != "")]; c["desc"] = c.desc.fillna("").str.upper(); c["q"] = pd.to_numeric(c.qty, errors="coerce") / 1e6
+        c["k"] = np.select([c.desc.str.contains("JASMINE"), c.desc.str.contains("BASMATI"), c.desc.str.contains("BROKEN"), c.desc.str.contains("PARBOIL"), c.desc.str.contains("LONG")], ["Jasmine", "Basmati", "Broken", "Parboiled", "Other long grain"], "Other")
+        t = pd.to_datetime(c.time); c["my"] = t.dt.year + (t.dt.month >= 8); c["n"] = (t.dt.month - 8) % 12; my = int(c.my.max()); n = int(c[c.my == my].n.max()); P = c[c.n <= n].pivot_table(index="k", columns="my", values="q", aggfunc="sum").fillna(0); N = c[c.n <= n].pivot_table(index="name", columns="my", values="q", aggfunc="sum").fillna(0); ys = [y for y in P if y > my - 4]
+        w["imp"] = {"y": [f"{y - 1}/{y % 100:02d}" for y in ys], "to": MON[(7 + n) % 12], "kind": [[k] + [R(P.at[k, y]) for y in ys] for k in P[my].sort_values(ascending=False).index], "tot": [R(P[y].sum()) for y in ys], "from": [[k] + [R(N.at[k, y]) for y in ys] for k in N[my].sort_values(ascending=False).index[:6]]}
+    # next season: use follows supply (all seasons since 2008), so acreage decides stocks
+    q = H.T[["use", "end"]].dropna().astype(float); q["s"] = q.use + q.end; k, i = np.polyfit(q.s, q.use, 1); yl = float(H.loc["yield"].dropna().iloc[-5:].mean()) / 100; hv = r("prod") / (r("yield") or 0) * 100 if r("yield") else r("prod") / yl; imp = float(H.loc["imp"].dropna().iloc[-4:].mean()); C = []
+    for n, g in (("Small rise", .15), ("Middle case", .30), ("Large rise", .45)):
+        a = hv * (1 + g); S = r("end") + a * yl + imp; u = i + k * S; C.append({"n": n, "g": R(100 * g, 0), "ac": R(a, 2), "prod": R(a * yl, 0), "end": R(S - u, 0), "su": R(100 * (S - u) / u, 1)})
+    G = np.linspace(0, 1, 101); E = [(lambda S: 100 * (S - i - k * S) / (i + k * S))(r("end") + hv * (1 + g) * yl + imp) for g in G]; w["next"] = {"need": R(100 * float(np.interp(SU["avg10"], E, G)), 0), "cases": C, "avg": SU["avg10"], "now": SU["v"][-1], "yl": R(yl * 100, 0)}
+    c = pd.read_csv(D / "contracts/ZR.csv", parse_dates=["date"]); last = c.date.max(); M = "FGHJKMNQUVXZ"; x = c[c.date > last - pd.Timedelta(days=6)].sort_values("date").groupby("contract").close.last(); lab = sorted(x.index, key=lambda n: (int(n[3:]), n[2])); yy = max(last.year + (last.month >= 8), last.year)
+    X = lambda y, L_: c[(c.contract == f"ZR{L_}{y}") & (c.date <= last.replace(year=last.year - (yy - y)))].sort_values("date").close
+    inv = {y: float(X(y, "N").iloc[-1] - X(y, "U").iloc[-1]) for y in range(2007, yy + 1) if len(X(y, "N")) and len(X(y, "U"))}
+    w["curve"] = {"date": str(last.date()), "l": [f"{MON[M.index(n[2])]} {n[5:]}" for n in lab], "v": [R(x[n], 2) for n in lab], "jul": R(x.get(f"ZRN{yy}"), 2), "sep": R(x.get(f"ZRU{yy}"), 2), "nov": R(x.get(f"ZRX{yy}"), 2), "inv": R(inv.get(yy), 2), "rank": 1 + sum(v > inv[yy] for v in inv.values()) if yy in inv else None, "n": len(inv), "prev": R(max(v for y, v in inv.items() if y != yy), 2)}
+    # planted acreage in the southern states against the new-crop price of rice relative to soybeans
+    A = []
+    for f in sorted((D / "grains/raw/annual/rice").glob("*.csv.gz")): A.append(pd.read_csv(f, usecols=["short_desc", "agg_level_desc", "year", "state_alpha", "Value"]))
+    a = pd.concat(A); a["v"] = pd.to_numeric(a.Value.astype(str).str.replace(",", ""), errors="coerce"); a = a[(a.short_desc == "RICE - ACRES PLANTED") & (a.agg_level_desc == "STATE") & a.state_alpha.isin(["AR", "LA", "MO", "MS", "TX"])].groupby(["year", "state_alpha"]).v.last().unstack().sum(axis=1) / 1e6
+    b = pd.read_csv(D / "contracts/ZS.csv", parse_dates=["date"]); sx = b[(b.contract == f"ZSX{yy}")].sort_values("date").close.iloc[-1]; F = lambda z, n, y: z[(z.contract == n) & (z.date.dt.year == y) & z.date.dt.month.isin([1, 2])].close.mean()
+    rt = {y: F(c, f"ZRX{y}", y) / F(b, f"ZSX{y}", y) * 100 for y in range(2008, yy) if F(c, f"ZRX{y}", y) == F(c, f"ZRX{y}", y)}
+    w["acres"] = {"y": list(rt), "ratio": [R(v, 2) for v in rt.values()], "ac": [R(a.get(y), 2) for y in rt], "now": R(w["curve"]["nov"] / sx * 100, 2), "med": R(np.median(list(rt.values())), 2), "last": R(rt.get(yy - 1), 2), "best": R(100 * max(a[y] / a[y - 1] - 1 for y in rt if y in a.index and y - 1 in a.index), 0), "soy": R(sx / 100, 2)}
+    return w
+
+
 def main():
     d = usda(); lg, H = us_table(d, "lg"); al, _ = us_table(d, "all"); cur = lg["years"][-1]; last = lg["years"][-2]; o = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "cur": cur, "last": last, "label": lg["label"], "lg": lg, "all": al}
     su = (100 * H.loc["end"] / H.loc["use"]).dropna(); o["su"] = {"y": list(su.index), "v": [R(v) for v in su], "price": [R(H.at["price", y], 2) for y in su.index], "avg10": R(su.iloc[-11:-1].mean()), "rank": int((su < su.iloc[-1]).sum()) + 1, "n": len(su)}
@@ -93,6 +134,8 @@ def main():
             z = t[t.unit_desc == u].dropna(subset=["v"]); C.setdefault(nm, {})[yr] = [[int(pd.Timestamp(w_).dayofyear), R(v, 0)] for w_, v in z.groupby("week_ending").v.last().items()]
         z = t[t.unit_desc.isin(["PCT GOOD", "PCT EXCELLENT"])]; C.setdefault("ge", {})[yr] = [[int(pd.Timestamp(w_).dayofyear), R(v, 0)] for w_, v in z.groupby("week_ending").v.sum().items()]
     o["crop"] = C or None
+    try: o["why"] = why(o, H, d)
+    except Exception as e: print("why failed", type(e).__name__, e); o["why"] = (json.loads((OUT / "rice.json").read_text()) if (OUT / "rice.json").exists() else {}).get("why")
     OUT.mkdir(parents=True, exist_ok=True); (OUT / "rice.json").write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")))
     print(json.dumps({k: v for k, v in o.items() if k in ("su", "miss", "px", "fair", "esr", "states")} | {"asia": {k: v for k, v in o.get("asia", {}).items() if not isinstance(v, list)}}, indent=0, default=str)[:6000])
 

@@ -1,198 +1,183 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "5 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Monday's selloff priced the end of a Chinese feed-grain purchase package, which removes a source of extra corn and sorghum demand; Tuesday's China soybean buying has steadied the complex but does not restore that corn demand.",
       "events": [
-        "Soybeans and Corn Slide as Wheat Hits New Contract Lows | Monday, Dec. 28, 2026 (Successful Farming, 2026-12-28)",
-        "Corn Falling on Monday (Barchart.com, 2026-12-28)",
-        "What domestic demand means for corn, soybeans and wheat prices (Farm Progress, 2026-12-28)"
+        "ADMIS: China's package of US feed-grain purchases is off (ADMIS)",
+        "Corn slides Monday with soybeans and wheat on trade fears (Barchart, Successful Farming)",
+        "China resumes large US soybean purchases (Reuters)"
       ]
     },
     "soybeans": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "8 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 5 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "The trade scare looks overdone for beans: China booked more than 700 thousand tonnes overnight and is close to its 25 million tonne purchase target, US inspections are running near double a year ago, and dryness in parts of Brazil under El Niño is adding weather risk to the competing crop.",
       "events": [
-        "Soybeans, Grains Tumble as US Chip Curbs Risk China Retaliation (Bloomberg.com, 2026-12-28)",
-        "China Purchase Package of US Feed Grains Now Dead (ADMIS, 2026-12-28)",
-        "Soybeans and Corn Slide as Wheat Hits New Contract Lows | Monday, Dec. 28, 2026 (Successful Farming, 2026-12-28)"
-      ]
+        "China scoops up US soybeans, nearing its 25 Mt target (Reuters, AgroLatam)",
+        "US soybean export inspections nearly double a year ago (Brownfield)",
+        "Brazil soybean stress builds as El Niño peaks (American Ag Network, World Grain)"
+      ],
+      "fund_score": 0.25
     },
     "meal": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "No new headlines for this market in the last 76 hours.",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "No meal-specific news; renewed Chinese bean buying keeps US crush and exports busy, and the meal surplus from record crushing still caps rallies.",
       "events": [
-        "Mar ~339 (-1.9%), below the 100-day fund trigger 344.5 (CBOT)",
-        "US soybean meal exports at a record pace (Michigan Farm News)",
-        "Soybean group seeks new outlets for surplus meal (Brownfield)"
+        "China resumes large US soybean purchases (Reuters)",
+        "US soybean meal exports at a record pace (Michigan Farm News)"
       ]
     },
     "oil": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-17",
-      "fundamental": "No new headlines for this market in the last 76 hours.",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Firmer crude on fresh Hormuz tanker attacks helps biofuel margins at the edge; no new US biofuel policy news since last week.",
       "events": [
-        "Make It Grain: Biofuel Demand Could Bring New Revenue Opportunities in 2027, CoBank Economist Says (RFD-TV, 2026-12-23)"
+        "Fresh tanker attacks in the Strait of Hormuz lift oil (OilPrice)",
+        "Biofuel demand seen as a 2027 revenue source for growers (RFD-TV)"
       ]
     },
     "wheat": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "2 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "No new supply news; Monday's contract lows came from the China trade remark spilling over from soybeans and corn, and Tuesday's bounce follows the soy rebound.",
       "events": [
-        "Soybeans and Corn Slide as Wheat Hits New Contract Lows | Monday, Dec. 28, 2026 (Successful Farming, 2026-12-28)",
-        "What domestic demand means for corn, soybeans and wheat prices (Farm Progress, 2026-12-28)"
+        "Wheat hits new contract lows Monday (Successful Farming, Barchart)",
+        "Grains steady overnight after China soybean buying (Reuters)"
       ]
     },
     "kc": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "2 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "No new Plains crop or export news; KC moved with Chicago to a new 52-week low on Monday on trade fears and is bouncing with the complex.",
       "events": [
-        "Soybeans and Corn Slide as Wheat Hits New Contract Lows | Monday, Dec. 28, 2026 (Successful Farming, 2026-12-28)",
-        "What domestic demand means for corn, soybeans and wheat prices (Farm Progress, 2026-12-28)"
+        "Wheat hits new contract lows Monday (Successful Farming, Barchart)",
+        "Grains steady overnight after China soybean buying (Reuters)"
       ]
     },
     "cotton": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "2 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Monday's limit-down move was about export demand, not the crop: the President's remark that farm trade with China is finished put old-crop Mar/May sales at risk. Tuesday's report that China is still booking US soybeans softens that read, and no export cancellations have shown up yet, so the commitments lead over last year stands for now.",
       "events": [
-        "Cotton Falling the Limit on Trump Comments (Nasdaq, 2026-12-28)",
-        "Grain, Cotton Futures Hit Hard as Trump Says U.S. Ag Trade with China Is ‘Dead’ (Barchart.com, 2026-12-28)"
+        "Cotton hits the daily limit lower on Trump's China trade comments (Barchart, Nasdaq)",
+        "China still buying US soybeans, close to its 25 Mt target, which eases fears of a total trade freeze (Reuters)",
+        "Push in Congress for more US cotton demand to resume in 2027 (Brownfield)"
       ]
     },
     "hogs": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "8 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 1 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "USDA's quarterly Hogs and Pigs count came in larger than the trade expected, pointing to more hogs in the first half of 2027, and the Philippines kept its pork import ban with only limited exemptions, a small export negative.",
       "events": [
-        "Philippines extends pork import ban, allows limited exemptions (Reuters, 2026-12-28)",
-        "A Bearish Surprise for Hog Markets (farmdoc daily, 2026-12-28)",
-        "Lean Hog Prices Are Hit by a Surprisingly Bearish USDA Hogs and Pigs Report (Barchart.com, 2026-12-28)"
+        "Bearish surprise in USDA Hogs and Pigs report (farmdoc daily, Barchart)",
+        "Philippines extends pork import ban with limited exemptions (Reuters)",
+        "USDA to change hog market reports as producer losses deepen (Farm Progress)"
       ]
     },
     "cattle": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "5 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "USDA cut its 2027 cattle price projections and ADMIS expects demand for high-priced beef cuts to soften, a demand-side caution against still-tight supply; cash trade was mixed after the holiday.",
       "events": [
-        "Demand for Expensive Beef Cuts to Drop (ADMIS, 2026-12-28)",
-        "Cattle Showing Mixed Monday Trade (Nasdaq, 2026-12-28)",
-        "Cattle Traders Look to Come Back from Long Weekend (Nasdaq, 2026-12-28)"
+        "USDA lowers 2027 cattle price projections (American Ag Network)",
+        "Demand for expensive beef cuts expected to drop (ADMIS)",
+        "Mixed showlist and boxed beef after the long weekend (Brownfield)"
       ]
     },
     "feeders": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "5 headlines in the last 76 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Same beef-demand caution as live cattle, partly offset for feeders by cheaper corn after Monday's grain selloff.",
       "events": [
-        "Demand for Expensive Beef Cuts to Drop (ADMIS, 2026-12-28)",
-        "Cattle Showing Mixed Monday Trade (Nasdaq, 2026-12-28)",
-        "Cattle Traders Look to Come Back from Long Weekend (Nasdaq, 2026-12-28)"
+        "USDA lowers 2027 cattle price projections (American Ag Network)",
+        "Corn falls on trade fears, easing feed costs (Barchart)"
       ]
     },
     "class3": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "1 headline in the last 76 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Milk output growth is running ahead of dairy demand into 2027 and CME cash cheese stayed mixed, so no relief for Class III yet.",
       "events": [
-        "Milk Production is on a Collision Course with Dairy Demand in 2027 (Dairy Herd, 2026-12-28)"
+        "Milk production on a collision course with demand in 2027 (Dairy Herd)",
+        "CME cash dairy prices mixed (Brownfield)"
       ]
     },
     "class4": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "1 headline in the last 76 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 0 up, 0 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Same supply growth backdrop as Class III; cash butter and powder mixed, with no new export news.",
       "events": [
-        "Milk Production is on a Collision Course with Dairy Demand in 2027 (Dairy Herd, 2026-12-28)"
+        "Milk production on a collision course with demand in 2027 (Dairy Herd)",
+        "CME cash dairy prices mixed (Brownfield)"
       ]
     },
     "palm": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-16",
-      "fundamental": "No new headlines for this market in the last 76 hours.",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "No new Malaysian export or output data; firmer crude and steadier soyoil give mild support.",
       "events": [
-        "Palm front month ~4,510 (+1.1%) (Bursa)",
-        "Soyoil +3% (CBOT)",
-        "Crude +3.5% on tanker attacks (Reuters)"
+        "Crude firmer on Hormuz tanker attacks (OilPrice)",
+        "Soyoil edges higher with the soy complex (CBOT)"
       ]
     },
     "natgas": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "8 headlines in the last 76 hours; the news flow has no clear supply or demand signal, price reports mixed (0 supply-tight, 0 supply-loose, 1 up, 1 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "US weather still rules: warmer outlooks pushed futures to new lows. Abroad the picture is tighter, with the EU ban on Russian LNG arriving with storage at a five-year low and another Qatari LNG carrier hit in Hormuz, which supports US export demand at the margin.",
       "events": [
-        "U.S. Natural Gas Futures Extend Weather-Driven Losses (WSJ, 2026-12-28)",
-        "U.S. Natural Gas Futures Fall on Warmer Weather Forecasts (WSJ, 2026-12-28)",
-        "Russia to redirect LNG supplies away from Europe as EU ban looms (Reuters, 2026-12-28)"
+        "US natural gas sinks on warmer weather outlook (WSJ)",
+        "Europe's Russian LNG ban arrives with storage at a five-year low (OilPrice, Reuters)",
+        "Another Qatari LNG carrier hit in the Strait of Hormuz (OilPrice)"
       ]
     },
     "crude": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "8 headlines in the last 76 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported lower (4 supply-tight, 0 supply-loose, 1 up, 4 down by keyword).",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Supply risk rose again overnight with fresh tanker attacks in Hormuz, after the market shrugged off the US strike on Cuba on Monday; the US strategic reserve is at its lowest since 1982, leaving less buffer.",
       "events": [
-        "Oil prices edge lower, shaking off US strike on Cuba (Reuters, 2026-12-28)",
-        "Oil Prices Turn Lower (WSJ, 2026-12-28)",
-        "Oil Futures Fall as Market Shrugs Off U.S. Strike on Cuba (WSJ, 2026-12-28)"
-      ]
+        "Oil rises as fresh tanker attacks hit Hormuz shipping (OilPrice)",
+        "Oil settles lower Monday, shrugging off US strike on Cuba (Reuters, WSJ)",
+        "US strategic reserve at lowest since 1982 (OilPrice)"
+      ],
+      "fund_score": 0.2
     },
     "ulsd": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "No new headlines for this market in the last 76 hours.",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Follows crude on the Hormuz attacks; distillate stocks rose last week, so the product itself is not tight.",
       "events": [
-        "Feb ~3.19, briefly above 3.1917 resistance early (NYMEX)",
-        "US distillate inventories rose (EIA via Reuters)",
-        "Oil steadies after Cuba strike spike (Reuters)"
+        "Oil rises on fresh Hormuz tanker attacks (OilPrice)",
+        "US distillate inventories rose (EIA via Reuters)"
       ]
     },
     "rbob": {
-      "date": "2026-12-28",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-28",
-      "fundamental": "No new headlines for this market in the last 76 hours.",
+      "date": "2026-12-29",
+      "by": "claude",
+      "time": "07:50 CT",
+      "fundamental": "Follows crude higher; gasoline stocks are building in the winter lull, so no product-specific support.",
       "events": [
-        "Feb ~2.42, flat (NYMEX)",
+        "Oil rises on fresh Hormuz tanker attacks (OilPrice)",
         "US gasoline inventories rose (EIA via Reuters)"
       ]
     },
@@ -267,6 +252,5 @@
       "fundamental": "No new headlines for this market in the last 76 hours.",
       "events": []
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-28 16:48 CT: Claude's desk read had not run for 5+ hours."
+  }
 }

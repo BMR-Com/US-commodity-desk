@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-29 22:49 UTC",
- "by": "bot",
+ "updated": "2026-12-30 13:44 UTC",
+ "by": "claude",
  "views": {
   "corn": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.44
+   "score": -0.45
   },
   "soybeans": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.36
+   "score": 0.41
   },
   "meal": {
    "view": "mildly bearish",
@@ -50,17 +50,17 @@
   "cattle": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.15
+   "score": 0.09
   },
   "feeders": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.01
+   "score": -0.05
   },
   "class3": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.67
+   "score": -0.68
   },
   "class4": {
    "view": "mildly bullish",
@@ -80,7 +80,7 @@
   "crude": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.08
+   "score": -0.09
   },
   "ulsd": {
    "view": "bearish",
@@ -90,12 +90,12 @@
   "rbob": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.0
+   "score": 0.06
   },
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.41
+   "score": -0.38
   },
   "silver": {
    "view": "bearish",
@@ -105,22 +105,22 @@
   "copper": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.57
+   "score": -0.58
   },
   "aluminum": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.11
+   "score": -0.12
   },
   "platinum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.05
+   "score": -0.03
   },
   "palladium": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.27
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.19
   }
  },
  "alerts": {
@@ -130,25 +130,38 @@
   "oil": [],
   "wheat": [],
   "kc": [],
-  "rice": [],
-  "cotton": [],
+  "rice": [
+   "Broke above the 52-wk high 20.100"
+  ],
+  "cotton": [
+   "Broke above the fund buy trigger (200-day average) 83.12"
+  ],
   "hogs": [],
   "cattle": [],
-  "feeders": [],
+  "feeders": [
+   "Broke above resistance at 321.500"
+  ],
   "class3": [],
   "class4": [],
   "palm": [],
   "natgas": [],
-  "crude": [],
-  "ulsd": [],
+  "crude": [
+   "Broke below support at 78.10"
+  ],
+  "ulsd": [
+   "Broke below support at 3.0816",
+   "Broke below support at 3.0681"
+  ],
   "rbob": [],
   "gold": [],
-  "silver": [
-   "Broke above resistance at 41.335",
-   "Broke above resistance at 41.390"
+  "silver": [],
+  "copper": [
+   "Broke above resistance at 5.4810",
+   "Broke above resistance at 5.5015"
   ],
-  "copper": [],
-  "aluminum": [],
+  "aluminum": [
+   "Broke above resistance at 2,584.8"
+  ],
   "platinum": [],
   "palladium": []
  },
@@ -195,6 +208,7 @@
   "2026-12-17 07:50 CT: natgas Jan ~3.75 (-3.8%) below S1 3.863 on mild forecasts; WTI ~80.6 (+2.9%) on tanker attacks; views meal -> bearish, soyoil -> bearish, Class IV -> mildly bullish, RBOB -> neutral, silver -> strongly bearish, palladium -> mildly bearish",
   "2026-12-28 07:45 CT: natgas Feb ~2.88 (-7.9%) new 52-wk low; KC wheat Mar ~583.5 new 52-wk low; Class III Jan ~15.78 new 52-wk low; soybeans Mar ~1,254 (-1.8%) and meal ~339 below 100-day fund triggers; corn Mar ~440 below 441; ULSD briefly above 3.1917; oil steady after US strike on Cuba spike (Reuters); views cotton, hogs, natgas, silver, palladium rebased by the strong-needs-agreement rule",
   "2026-12-28 08:00 CT: softs selloff on the Monday open (TradingView, 10-min delayed): cotton Mar ~84.37 (-4.3%) below 85.99 fund trigger; sugar Mar ~17.13 (-2.1%) below 17.22/17.23 and the 200-day; coffee Mar ~286.6 (-2.2%) below 291.95/289.3; cocoa Mar ~5,595 (-1.7%) below 5,634. The intraday feed (markets.json) was still on Dec 24 quotes.",
-  "2026-12-29 07:50 CT: China buying US soybeans again, near 25 Mt target (Reuters), beans Mar ~1,258 (+0.4%), view bullish -> mildly bullish; cotton view mildly bullish -> neutral (Mar ~83.5); copper ~5.489 above 5.481 and aluminum ~2,612 above 2,584.8; WTI ~80.3 (+0.5%) on fresh Hormuz tanker attacks."
+  "2026-12-29 07:50 CT: China buying US soybeans again, near 25 Mt target (Reuters), beans Mar ~1,258 (+0.4%), view bullish -> mildly bullish; cotton view mildly bullish -> neutral (Mar ~83.5); copper ~5.489 above 5.481 and aluminum ~2,612 above 2,584.8; WTI ~80.3 (+0.5%) on fresh Hormuz tanker attacks.",
+  "2026-12-30 07:45 CT: WTI Feb ~76.8 (-2.7%) below 78.10 on a big API crude build despite Houthi attacks; ULSD Feb ~3.061 below 3.0816/3.0681; cotton Mar ~83.3 above the 200-day 83.12; feeders Mar ~321.6 above 321.5 (Tuesday quote); rice above 52-wk high 20.10; copper ~5.507 above 5.4810/5.5015; aluminum ~2,591 above 2,584.8; palladium ~885.5 (-4%), view bearish -> mildly bearish."
  ]
 }

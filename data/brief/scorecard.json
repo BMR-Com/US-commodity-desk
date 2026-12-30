@@ -1,80 +1,80 @@
 {
- "generated": "2026-12-29 11:43 UTC",
+ "generated": "2026-12-30 11:45 UTC",
  "first_call": "2026-10-21",
- "last_call": "2026-12-29",
- "calls_logged": 746,
+ "last_call": "2026-12-30",
+ "calls_logged": 759,
  "calls_scored": {
-  "1d": 629,
-  "5d": 575,
-  "20d": 257
+  "1d": 641,
+  "5d": 586,
+  "20d": 261
  },
  "min_eff": 10,
  "method": "Each call is marked against the same contract's settlements (data/contracts/<SYM>.csv, final close =\n   settlement) 1, 5 and 20 trading days later, starting with the settle of the call day (calls are made before the\n   open). Entry = the price in the brief. Weekend/holiday briefs that repeat the prior call (same contract, same\n   price) are dropped so a call is not counted twice. Results go to data/brief/scorecard.json:\n   - desk view and technical rating: hit rate on directional calls, the base rate (share of that market's h-day moves in the\n     called direction over the 3 years before logging began, i.e. what always calling that direction would score), edge = hit - base, average\n     signed move in % and in ATRs, an overlap-adjusted t-stat, and the rank correlation of view strength with the move;\n   - support/resistance: share of calls where no settle broke the level within 5 days;\n   - trend-follower triggers: signed move after the price is through a trigger;\n   - macro score: correlation of the score with the average ag move (in ATRs) over the next 5 days.\n   Overlapping windows and same-day calls: n_eff = distinct call dates / horizon (conservative: it ignores the\n   diversification across markets on the same day). Groups with n_eff < 10 are marked \"too few\"; read nothing into them.",
  "view": {
   "all": {
    "1d": {
-    "n": 544,
-    "n_eff": 59.0,
+    "n": 556,
+    "n_eff": 60.0,
     "too_few": false,
-    "hit": 54.8,
-    "base": 48.4,
-    "edge": 6.3,
-    "avg_pct": 0.16,
-    "avg_atr": 0.07,
-    "t": 0.97,
-    "rank_ic": 0.072
+    "hit": 54.1,
+    "base": 48.5,
+    "edge": 5.7,
+    "avg_pct": 0.14,
+    "avg_atr": 0.06,
+    "t": 0.86,
+    "rank_ic": 0.063
    },
    "5d": {
-    "n": 498,
-    "n_eff": 10.6,
+    "n": 508,
+    "n_eff": 10.8,
     "too_few": false,
-    "hit": 58.2,
+    "hit": 58.3,
     "base": 49.8,
-    "edge": 8.4,
-    "avg_pct": 0.72,
+    "edge": 8.5,
+    "avg_pct": 0.71,
     "avg_atr": 0.29,
     "t": 0.81,
-    "rank_ic": 0.067
+    "rank_ic": 0.059
    },
    "20d": {
-    "n": 217,
+    "n": 221,
     "n_eff": 1.8,
     "too_few": true,
-    "hit": 64.5,
+    "hit": 64.3,
     "base": 52.4,
-    "edge": 12.1,
-    "avg_pct": 2.26,
-    "avg_atr": 0.95,
+    "edge": 11.9,
+    "avg_pct": 2.21,
+    "avg_atr": 0.94,
     "t": 0.45,
-    "rank_ic": 0.161
+    "rank_ic": 0.169
    }
   },
   "by_market": {
    "ZW": {
     "name": "Chicago wheat",
     "1d": {
-     "n": 54,
-     "n_eff": 54.0,
+     "n": 55,
+     "n_eff": 55.0,
      "too_few": false,
-     "hit": 63.0,
+     "hit": 61.8,
      "base": 51.8,
-     "edge": 11.2,
-     "avg_pct": 0.48,
-     "avg_atr": 0.2,
-     "t": 3.77,
-     "rank_ic": -0.065
+     "edge": 10.1,
+     "avg_pct": 0.44,
+     "avg_atr": 0.18,
+     "t": 3.3,
+     "rank_ic": -0.035
     },
     "5d": {
-     "n": 50,
-     "n_eff": 10.0,
+     "n": 51,
+     "n_eff": 10.2,
      "too_few": false,
-     "hit": 92.0,
+     "hit": 90.2,
      "base": 52.1,
-     "edge": 39.9,
-     "avg_pct": 2.06,
+     "edge": 38.1,
+     "avg_pct": 2.05,
      "avg_atr": 0.83,
-     "t": 4.43,
-     "rank_ic": -0.01
+     "t": 4.49,
+     "rank_ic": -0.008
     },
     "20d": {
      "n": 23,
@@ -92,28 +92,28 @@
    "DC": {
     "name": "Class III milk",
     "1d": {
-     "n": 44,
-     "n_eff": 44.0,
+     "n": 45,
+     "n_eff": 45.0,
      "too_few": false,
-     "hit": 52.3,
+     "hit": 53.3,
      "base": 42.2,
-     "edge": 10.1,
+     "edge": 11.1,
      "avg_pct": 0.17,
      "avg_atr": 0.11,
-     "t": 1.42,
-     "rank_ic": -0.005
+     "t": 1.45,
+     "rank_ic": 0.005
     },
     "5d": {
-     "n": 39,
-     "n_eff": 7.8,
+     "n": 40,
+     "n_eff": 8.0,
      "too_few": true,
-     "hit": 56.4,
+     "hit": 57.5,
      "base": 49.9,
-     "edge": 6.5,
-     "avg_pct": 0.74,
-     "avg_atr": 0.42,
-     "t": 1.17,
-     "rank_ic": -0.158
+     "edge": 7.6,
+     "avg_pct": 0.85,
+     "avg_atr": 0.49,
+     "t": 1.28,
+     "rank_ic": -0.128
     },
     "20d": {
      "n": 8,
@@ -143,55 +143,55 @@
      "rank_ic": 0.115
     },
     "5d": {
-     "n": 26,
-     "n_eff": 5.2,
+     "n": 27,
+     "n_eff": 5.4,
      "too_few": true,
-     "hit": 50.0,
+     "hit": 51.9,
      "base": 48.8,
-     "edge": 1.2,
-     "avg_pct": 0.04,
-     "avg_atr": 0.07,
-     "t": 0.05,
-     "rank_ic": -0.305
+     "edge": 3.1,
+     "avg_pct": 0.18,
+     "avg_atr": 0.22,
+     "t": 0.2,
+     "rank_ic": -0.297
     },
     "20d": {
-     "n": 17,
-     "n_eff": 0.8,
+     "n": 18,
+     "n_eff": 0.9,
      "too_few": true,
-     "hit": 70.6,
+     "hit": 72.2,
      "base": 52.5,
-     "edge": 18.0,
-     "avg_pct": 1.13,
-     "avg_atr": 1.19,
-     "t": 0.64,
-     "rank_ic": 0.071
+     "edge": 19.7,
+     "avg_pct": 1.26,
+     "avg_atr": 1.33,
+     "t": 0.7,
+     "rank_ic": 0.179
     }
    },
    "ZC": {
     "name": "Corn",
     "1d": {
-     "n": 56,
-     "n_eff": 56.0,
+     "n": 57,
+     "n_eff": 57.0,
      "too_few": false,
-     "hit": 62.5,
+     "hit": 61.4,
      "base": 49.6,
-     "edge": 12.9,
-     "avg_pct": 0.19,
-     "avg_atr": 0.11,
-     "t": 1.54,
-     "rank_ic": -0.198
+     "edge": 11.8,
+     "avg_pct": 0.16,
+     "avg_atr": 0.09,
+     "t": 1.22,
+     "rank_ic": -0.208
     },
     "5d": {
-     "n": 52,
-     "n_eff": 10.4,
+     "n": 53,
+     "n_eff": 10.6,
      "too_few": false,
-     "hit": 61.5,
+     "hit": 62.3,
      "base": 50.0,
-     "edge": 11.5,
-     "avg_pct": 0.87,
+     "edge": 12.3,
+     "avg_pct": 0.86,
      "avg_atr": 0.47,
-     "t": 1.44,
-     "rank_ic": -0.499
+     "t": 1.45,
+     "rank_ic": -0.496
     },
     "20d": {
      "n": 23,
@@ -209,55 +209,55 @@
    "CT": {
     "name": "Cotton",
     "1d": {
-     "n": 52,
-     "n_eff": 52.0,
+     "n": 53,
+     "n_eff": 53.0,
      "too_few": false,
-     "hit": 57.7,
-     "base": 49.7,
-     "edge": 7.9,
-     "avg_pct": -0.12,
-     "avg_atr": -0.04,
-     "t": -0.55,
-     "rank_ic": 0.032
+     "hit": 56.6,
+     "base": 49.8,
+     "edge": 6.8,
+     "avg_pct": -0.14,
+     "avg_atr": -0.05,
+     "t": -0.68,
+     "rank_ic": 0.031
     },
     "5d": {
-     "n": 46,
-     "n_eff": 9.2,
+     "n": 47,
+     "n_eff": 9.4,
      "too_few": true,
-     "hit": 52.2,
+     "hit": 51.1,
      "base": 49.6,
-     "edge": 2.5,
-     "avg_pct": 0.74,
-     "avg_atr": 0.37,
-     "t": 0.58,
-     "rank_ic": 0.097
+     "edge": 1.5,
+     "avg_pct": 0.57,
+     "avg_atr": 0.29,
+     "t": 0.43,
+     "rank_ic": 0.053
     },
     "20d": {
-     "n": 19,
-     "n_eff": 0.9,
+     "n": 20,
+     "n_eff": 1.0,
      "too_few": true,
-     "hit": 31.6,
-     "base": 55.5,
-     "edge": -23.9,
-     "avg_pct": -3.55,
-     "avg_atr": -1.98,
-     "t": -0.49,
-     "rank_ic": -0.493
+     "hit": 30.0,
+     "base": 54.9,
+     "edge": -24.9,
+     "avg_pct": -3.58,
+     "avg_atr": -1.99,
+     "t": -0.51,
+     "rank_ic": -0.501
     }
    },
    "GF": {
     "name": "Feeder cattle",
     "1d": {
-     "n": 31,
-     "n_eff": 31.0,
+     "n": 32,
+     "n_eff": 32.0,
      "too_few": false,
-     "hit": 32.3,
-     "base": 50.4,
-     "edge": -18.1,
-     "avg_pct": -0.36,
-     "avg_atr": -0.21,
-     "t": -1.78,
-     "rank_ic": -0.225
+     "hit": 31.2,
+     "base": 50.6,
+     "edge": -19.3,
+     "avg_pct": -0.37,
+     "avg_atr": -0.22,
+     "t": -1.92,
+     "rank_ic": -0.239
     },
     "5d": {
      "n": 30,
@@ -287,28 +287,28 @@
    "KE": {
     "name": "KC HRW wheat",
     "1d": {
-     "n": 57,
-     "n_eff": 57.0,
+     "n": 58,
+     "n_eff": 58.0,
      "too_few": false,
-     "hit": 63.2,
+     "hit": 62.1,
      "base": 52.8,
-     "edge": 10.3,
-     "avg_pct": 0.4,
-     "avg_atr": 0.17,
-     "t": 3.1,
-     "rank_ic": -0.189
+     "edge": 9.2,
+     "avg_pct": 0.37,
+     "avg_atr": 0.15,
+     "t": 2.81,
+     "rank_ic": -0.187
     },
     "5d": {
-     "n": 53,
-     "n_eff": 10.6,
+     "n": 54,
+     "n_eff": 10.8,
      "too_few": false,
-     "hit": 83.0,
+     "hit": 83.3,
      "base": 53.4,
-     "edge": 29.6,
-     "avg_pct": 1.71,
-     "avg_atr": 0.69,
-     "t": 3.21,
-     "rank_ic": 0.158
+     "edge": 29.9,
+     "avg_pct": 1.73,
+     "avg_atr": 0.7,
+     "t": 3.3,
+     "rank_ic": 0.134
     },
     "20d": {
      "n": 24,
@@ -326,28 +326,28 @@
    "HE": {
     "name": "Lean hogs",
     "1d": {
-     "n": 49,
-     "n_eff": 49.0,
+     "n": 50,
+     "n_eff": 50.0,
      "too_few": false,
-     "hit": 55.1,
+     "hit": 54.0,
      "base": 44.2,
-     "edge": 10.9,
-     "avg_pct": 0.49,
+     "edge": 9.8,
+     "avg_pct": 0.47,
      "avg_atr": 0.2,
-     "t": 1.47,
-     "rank_ic": -0.029
+     "t": 1.44,
+     "rank_ic": -0.005
     },
     "5d": {
-     "n": 43,
-     "n_eff": 8.6,
+     "n": 44,
+     "n_eff": 8.8,
      "too_few": true,
-     "hit": 60.5,
+     "hit": 61.4,
      "base": 44.4,
-     "edge": 16.1,
-     "avg_pct": 1.97,
-     "avg_atr": 0.87,
-     "t": 1.22,
-     "rank_ic": 0.193
+     "edge": 17.0,
+     "avg_pct": 2.01,
+     "avg_atr": 0.88,
+     "t": 1.27,
+     "rank_ic": 0.167
     },
     "20d": {
      "n": 22,
@@ -365,16 +365,16 @@
    "LE": {
     "name": "Live cattle",
     "1d": {
-     "n": 40,
-     "n_eff": 40.0,
+     "n": 41,
+     "n_eff": 41.0,
      "too_few": false,
-     "hit": 50.0,
-     "base": 49.2,
-     "edge": 0.8,
+     "hit": 48.8,
+     "base": 49.4,
+     "edge": -0.6,
      "avg_pct": -0.1,
      "avg_atr": -0.08,
-     "t": -0.8,
-     "rank_ic": -0.014
+     "t": -0.82,
+     "rank_ic": -0.019
     },
     "5d": {
      "n": 39,
@@ -385,34 +385,34 @@
      "edge": -13.2,
      "avg_pct": -1.23,
      "avg_atr": -0.98,
-     "t": -1.63,
-     "rank_ic": -0.441
+     "t": -1.64,
+     "rank_ic": -0.443
     },
     "20d": {
-     "n": 27,
+     "n": 28,
      "n_eff": 1.4,
      "too_few": true,
-     "hit": 11.1,
-     "base": 52.5,
-     "edge": -41.4,
-     "avg_pct": -1.72,
-     "avg_atr": -1.36,
+     "hit": 10.7,
+     "base": 52.9,
+     "edge": -42.2,
+     "avg_pct": -1.67,
+     "avg_atr": -1.32,
      "t": -1.31,
-     "rank_ic": -0.604
+     "rank_ic": -0.559
     }
    },
    "ZR": {
     "name": "Rough rice",
     "1d": {
-     "n": 1,
-     "n_eff": 1.0,
+     "n": 2,
+     "n_eff": 2.0,
      "too_few": true,
-     "hit": 0.0,
+     "hit": 50.0,
      "base": 47.0,
-     "edge": -47.0,
-     "avg_pct": -1.02,
-     "avg_atr": -0.62,
-     "t": null,
+     "edge": 3.0,
+     "avg_pct": -0.02,
+     "avg_atr": -0.01,
+     "t": -0.02,
      "rank_ic": null
     },
     "5d": {
@@ -429,28 +429,28 @@
    "ZM": {
     "name": "Soybean meal",
     "1d": {
-     "n": 40,
-     "n_eff": 40.0,
+     "n": 41,
+     "n_eff": 41.0,
      "too_few": false,
-     "hit": 50.0,
-     "base": 49.1,
-     "edge": 0.9,
-     "avg_pct": 0.04,
-     "avg_atr": 0.02,
-     "t": 0.2,
-     "rank_ic": 0.082
+     "hit": 48.8,
+     "base": 49.2,
+     "edge": -0.5,
+     "avg_pct": 0.02,
+     "avg_atr": 0.0,
+     "t": 0.08,
+     "rank_ic": 0.064
     },
     "5d": {
-     "n": 38,
-     "n_eff": 7.6,
+     "n": 39,
+     "n_eff": 7.8,
      "too_few": true,
-     "hit": 39.5,
-     "base": 49.7,
-     "edge": -10.3,
-     "avg_pct": 0.04,
-     "avg_atr": 0.03,
-     "t": 0.03,
-     "rank_ic": -0.107
+     "hit": 38.5,
+     "base": 49.6,
+     "edge": -11.1,
+     "avg_pct": -0.03,
+     "avg_atr": -0.01,
+     "t": -0.02,
+     "rank_ic": -0.113
     },
     "20d": {
      "n": 10,
@@ -468,28 +468,28 @@
    "ZL": {
     "name": "Soybean oil",
     "1d": {
-     "n": 48,
-     "n_eff": 48.0,
+     "n": 49,
+     "n_eff": 49.0,
      "too_few": false,
-     "hit": 50.0,
+     "hit": 49.0,
      "base": 49.5,
-     "edge": 0.5,
-     "avg_pct": 0.23,
-     "avg_atr": 0.11,
-     "t": 1.28,
-     "rank_ic": -0.029
+     "edge": -0.5,
+     "avg_pct": 0.21,
+     "avg_atr": 0.1,
+     "t": 1.21,
+     "rank_ic": -0.059
     },
     "5d": {
-     "n": 44,
-     "n_eff": 8.8,
+     "n": 45,
+     "n_eff": 9.0,
      "too_few": true,
-     "hit": 61.4,
+     "hit": 62.2,
      "base": 48.9,
-     "edge": 12.5,
-     "avg_pct": 0.97,
-     "avg_atr": 0.5,
-     "t": 0.93,
-     "rank_ic": -0.349
+     "edge": 13.3,
+     "avg_pct": 0.96,
+     "avg_atr": 0.49,
+     "t": 0.94,
+     "rank_ic": -0.352
     },
     "20d": {
      "n": 16,
@@ -507,67 +507,67 @@
    "ZS": {
     "name": "Soybeans",
     "1d": {
-     "n": 42,
-     "n_eff": 42.0,
+     "n": 43,
+     "n_eff": 43.0,
      "too_few": false,
-     "hit": 52.4,
+     "hit": 53.5,
      "base": 49.3,
-     "edge": 3.1,
-     "avg_pct": 0.09,
-     "avg_atr": 0.06,
-     "t": 0.66,
-     "rank_ic": -0.045
+     "edge": 4.2,
+     "avg_pct": 0.1,
+     "avg_atr": 0.07,
+     "t": 0.76,
+     "rank_ic": -0.043
     },
     "5d": {
-     "n": 38,
-     "n_eff": 7.6,
+     "n": 39,
+     "n_eff": 7.8,
      "too_few": true,
-     "hit": 55.3,
+     "hit": 53.8,
      "base": 49.3,
-     "edge": 6.0,
-     "avg_pct": 0.64,
-     "avg_atr": 0.44,
-     "t": 0.85,
-     "rank_ic": 0.143
+     "edge": 4.6,
+     "avg_pct": 0.56,
+     "avg_atr": 0.38,
+     "t": 0.76,
+     "rank_ic": 0.11
     },
     "20d": {
-     "n": 15,
+     "n": 16,
      "n_eff": 0.8,
      "too_few": true,
-     "hit": 86.7,
+     "hit": 87.5,
      "base": 48.0,
-     "edge": 38.7,
-     "avg_pct": 2.79,
-     "avg_atr": 1.89,
-     "t": 1.34,
-     "rank_ic": -0.532
+     "edge": 39.5,
+     "avg_pct": 2.64,
+     "avg_atr": 1.79,
+     "t": 1.26,
+     "rank_ic": -0.533
     }
    }
   },
   "by_view": {
    "strongly bearish": {
     "1d": {
-     "n": 79,
-     "n_eff": 49.0,
+     "n": 82,
+     "n_eff": 50.0,
      "too_few": false,
-     "hit": 55.7,
-     "base": 50.7,
-     "edge": 5.0,
-     "avg_pct": 0.2,
-     "avg_atr": 0.09,
-     "t": 1.51,
+     "hit": 54.9,
+     "base": 50.6,
+     "edge": 4.3,
+     "avg_pct": 0.17,
+     "avg_atr": 0.07,
+     "t": 1.24,
      "rank_ic": null
     },
     "5d": {
-     "n": 74,
-     "n_eff": 9.0,
+     "n": 75,
+     "n_eff": 9.2,
      "too_few": true,
-     "hit": 71.6,
+     "hit": 72.0,
      "base": 51.2,
-     "edge": 20.4,
-     "avg_pct": 1.13,
+     "edge": 20.8,
+     "avg_pct": 1.12,
      "avg_atr": 0.48,
-     "t": 1.9,
+     "t": 1.91,
      "rank_ic": null
     },
     "20d": {
@@ -585,27 +585,27 @@
    },
    "bearish": {
     "1d": {
-     "n": 221,
-     "n_eff": 57.0,
+     "n": 224,
+     "n_eff": 58.0,
      "too_few": false,
-     "hit": 62.0,
-     "base": 47.9,
-     "edge": 14.1,
-     "avg_pct": 0.33,
-     "avg_atr": 0.16,
-     "t": 1.91,
+     "hit": 61.2,
+     "base": 48.0,
+     "edge": 13.2,
+     "avg_pct": 0.31,
+     "avg_atr": 0.15,
+     "t": 1.78,
      "rank_ic": null
     },
     "5d": {
-     "n": 204,
-     "n_eff": 10.6,
+     "n": 207,
+     "n_eff": 10.8,
      "too_few": false,
-     "hit": 60.8,
+     "hit": 60.9,
      "base": 49.3,
-     "edge": 11.5,
-     "avg_pct": 1.12,
-     "avg_atr": 0.5,
-     "t": 1.2,
+     "edge": 11.6,
+     "avg_pct": 1.14,
+     "avg_atr": 0.51,
+     "t": 1.23,
      "rank_ic": null
     },
     "20d": {
@@ -623,27 +623,27 @@
    },
    "mildly bearish": {
     "1d": {
-     "n": 86,
-     "n_eff": 46.0,
+     "n": 87,
+     "n_eff": 47.0,
      "too_few": false,
-     "hit": 51.2,
-     "base": 47.7,
-     "edge": 3.5,
+     "hit": 50.6,
+     "base": 47.6,
+     "edge": 3.0,
      "avg_pct": 0.21,
-     "avg_atr": 0.09,
-     "t": 1.17,
+     "avg_atr": 0.08,
+     "t": 1.15,
      "rank_ic": null
     },
     "5d": {
-     "n": 79,
-     "n_eff": 8.6,
+     "n": 81,
+     "n_eff": 8.8,
      "too_few": true,
-     "hit": 68.4,
-     "base": 48.1,
-     "edge": 20.2,
-     "avg_pct": 0.75,
-     "avg_atr": 0.32,
-     "t": 0.95,
+     "hit": 69.1,
+     "base": 48.2,
+     "edge": 21.0,
+     "avg_pct": 0.81,
+     "avg_atr": 0.35,
+     "t": 1.03,
      "rank_ic": null
     },
     "20d": {
@@ -661,27 +661,27 @@
    },
    "mildly bullish": {
     "1d": {
-     "n": 52,
-     "n_eff": 31.0,
+     "n": 55,
+     "n_eff": 32.0,
      "too_few": false,
-     "hit": 40.4,
-     "base": 48.1,
-     "edge": -7.7,
-     "avg_pct": -0.35,
-     "avg_atr": -0.19,
-     "t": -1.58,
+     "hit": 38.2,
+     "base": 48.5,
+     "edge": -10.3,
+     "avg_pct": -0.37,
+     "avg_atr": -0.21,
+     "t": -1.76,
      "rank_ic": null
     },
     "5d": {
-     "n": 49,
-     "n_eff": 5.8,
+     "n": 51,
+     "n_eff": 6.0,
      "too_few": true,
-     "hit": 40.8,
-     "base": 53.1,
-     "edge": -12.3,
-     "avg_pct": -0.6,
-     "avg_atr": -0.5,
-     "t": -0.42,
+     "hit": 41.2,
+     "base": 52.8,
+     "edge": -11.6,
+     "avg_pct": -0.56,
+     "avg_atr": -0.43,
+     "t": -0.4,
      "rank_ic": null
     },
     "20d": {
@@ -699,15 +699,15 @@
    },
    "bullish": {
     "1d": {
-     "n": 66,
-     "n_eff": 31.0,
+     "n": 68,
+     "n_eff": 32.0,
      "too_few": false,
-     "hit": 57.6,
+     "hit": 58.8,
      "base": 48.0,
-     "edge": 9.6,
-     "avg_pct": 0.17,
-     "avg_atr": 0.1,
-     "t": 0.95,
+     "edge": 10.9,
+     "avg_pct": 0.19,
+     "avg_atr": 0.11,
+     "t": 1.08,
      "rank_ic": null
     },
     "5d": {
@@ -723,15 +723,15 @@
      "rank_ic": null
     },
     "20d": {
-     "n": 30,
+     "n": 33,
      "n_eff": 0.8,
      "too_few": true,
-     "hit": 53.3,
+     "hit": 54.5,
      "base": 54.8,
-     "edge": -1.5,
-     "avg_pct": 0.68,
-     "avg_atr": 0.54,
-     "t": 0.22,
+     "edge": -0.2,
+     "avg_pct": 0.73,
+     "avg_atr": 0.6,
+     "t": 0.24,
      "rank_ic": null
     }
    },
@@ -749,27 +749,27 @@
      "rank_ic": null
     },
     "5d": {
-     "n": 31,
-     "n_eff": 3.8,
+     "n": 33,
+     "n_eff": 4.0,
      "too_few": true,
-     "hit": 38.7,
+     "hit": 36.4,
      "base": 48.9,
-     "edge": -10.1,
-     "avg_pct": -0.16,
-     "avg_atr": -0.07,
-     "t": -0.1,
+     "edge": -12.5,
+     "avg_pct": -0.45,
+     "avg_atr": -0.21,
+     "t": -0.27,
      "rank_ic": null
     },
     "20d": {
-     "n": 2,
+     "n": 3,
      "n_eff": 0.1,
      "too_few": true,
      "hit": 0.0,
-     "base": 45.8,
-     "edge": -45.8,
-     "avg_pct": -0.98,
-     "avg_atr": -0.6,
-     "t": -3.57,
+     "base": 45.1,
+     "edge": -45.1,
+     "avg_pct": -1.99,
+     "avg_atr": -1.12,
+     "t": -1.13,
      "rank_ic": null
     }
    }
@@ -778,54 +778,54 @@
  "rating": {
   "all": {
    "1d": {
-    "n": 578,
-    "n_eff": 59.0,
+    "n": 590,
+    "n_eff": 60.0,
     "too_few": false,
-    "hit": 53.6,
+    "hit": 53.1,
     "base": 48.2,
-    "edge": 5.4,
-    "avg_pct": 0.12,
-    "avg_atr": 0.06,
-    "t": 0.78,
-    "rank_ic": 0.029
+    "edge": 4.8,
+    "avg_pct": 0.11,
+    "avg_atr": 0.05,
+    "t": 0.71,
+    "rank_ic": 0.017
    },
    "5d": {
-    "n": 532,
-    "n_eff": 10.8,
+    "n": 542,
+    "n_eff": 11.0,
     "too_few": false,
-    "hit": 55.3,
+    "hit": 55.4,
     "base": 49.2,
-    "edge": 6.1,
+    "edge": 6.2,
     "avg_pct": 0.48,
-    "avg_atr": 0.14,
+    "avg_atr": 0.15,
     "t": 0.52,
-    "rank_ic": -0.003
+    "rank_ic": -0.007
    },
    "20d": {
-    "n": 239,
-    "n_eff": 1.7,
+    "n": 243,
+    "n_eff": 1.8,
     "too_few": true,
-    "hit": 57.7,
+    "hit": 57.6,
     "base": 51.1,
-    "edge": 6.6,
-    "avg_pct": 1.85,
+    "edge": 6.5,
+    "avg_pct": 1.82,
     "avg_atr": 0.67,
     "t": 0.37,
-    "rank_ic": 0.11
+    "rank_ic": 0.116
    }
   },
   "by_rating": {
    "strong sell": {
     "1d": {
-     "n": 145,
-     "n_eff": 54.0,
+     "n": 150,
+     "n_eff": 55.0,
      "too_few": false,
-     "hit": 53.8,
+     "hit": 52.7,
      "base": 48.3,
-     "edge": 5.5,
-     "avg_pct": 0.22,
-     "avg_atr": 0.11,
-     "t": 1.13,
+     "edge": 4.4,
+     "avg_pct": 0.17,
+     "avg_atr": 0.09,
+     "t": 0.91,
      "rank_ic": null
     },
     "5d": {
@@ -855,27 +855,27 @@
    },
    "sell": {
     "1d": {
-     "n": 264,
-     "n_eff": 56.0,
+     "n": 268,
+     "n_eff": 57.0,
      "too_few": false,
-     "hit": 58.7,
+     "hit": 58.2,
      "base": 49.0,
-     "edge": 9.7,
-     "avg_pct": 0.23,
-     "avg_atr": 0.11,
-     "t": 1.49,
+     "edge": 9.2,
+     "avg_pct": 0.22,
+     "avg_atr": 0.1,
+     "t": 1.47,
      "rank_ic": null
     },
     "5d": {
-     "n": 247,
-     "n_eff": 10.4,
+     "n": 252,
+     "n_eff": 10.6,
      "too_few": false,
-     "hit": 63.2,
+     "hit": 63.5,
      "base": 49.5,
-     "edge": 13.7,
-     "avg_pct": 0.86,
-     "avg_atr": 0.35,
-     "t": 0.96,
+     "edge": 14.0,
+     "avg_pct": 0.89,
+     "avg_atr": 0.36,
+     "t": 1.0,
      "rank_ic": null
     },
     "20d": {
@@ -893,39 +893,39 @@
    },
    "buy": {
     "1d": {
-     "n": 117,
-     "n_eff": 49.0,
+     "n": 120,
+     "n_eff": 50.0,
      "too_few": false,
-     "hit": 47.9,
-     "base": 46.4,
-     "edge": 1.5,
+     "hit": 47.5,
+     "base": 46.6,
+     "edge": 0.9,
      "avg_pct": -0.12,
      "avg_atr": -0.07,
-     "t": -0.77,
+     "t": -0.76,
      "rank_ic": null
     },
     "5d": {
-     "n": 103,
-     "n_eff": 9.0,
+     "n": 107,
+     "n_eff": 9.2,
      "too_few": true,
-     "hit": 36.9,
-     "base": 49.0,
-     "edge": -12.1,
-     "avg_pct": -0.47,
-     "avg_atr": -0.38,
-     "t": -0.53,
+     "hit": 37.4,
+     "base": 49.1,
+     "edge": -11.7,
+     "avg_pct": -0.51,
+     "avg_atr": -0.37,
+     "t": -0.57,
      "rank_ic": null
     },
     "20d": {
-     "n": 39,
+     "n": 42,
      "n_eff": 1.1,
      "too_few": true,
-     "hit": 28.2,
+     "hit": 31.0,
      "base": 54.4,
-     "edge": -26.2,
-     "avg_pct": -0.86,
-     "avg_atr": -0.54,
-     "t": -0.45,
+     "edge": -23.5,
+     "avg_pct": -0.71,
+     "avg_atr": -0.42,
+     "t": -0.37,
      "rank_ic": null
     }
    },
@@ -943,27 +943,27 @@
      "rank_ic": null
     },
     "5d": {
-     "n": 44,
-     "n_eff": 5.8,
+     "n": 45,
+     "n_eff": 6.0,
      "too_few": true,
-     "hit": 34.1,
+     "hit": 33.3,
      "base": 50.2,
-     "edge": -16.1,
-     "avg_pct": -0.51,
-     "avg_atr": -0.36,
-     "t": -0.37,
+     "edge": -16.8,
+     "avg_pct": -0.54,
+     "avg_atr": -0.39,
+     "t": -0.41,
      "rank_ic": null
     },
     "20d": {
-     "n": 15,
-     "n_eff": 0.6,
+     "n": 16,
+     "n_eff": 0.7,
      "too_few": true,
      "hit": 0.0,
-     "base": 54.2,
-     "edge": -54.2,
-     "avg_pct": -2.83,
-     "avg_atr": -1.81,
-     "t": -1.85,
+     "base": 53.5,
+     "edge": -53.5,
+     "avg_pct": -2.9,
+     "avg_atr": -1.83,
+     "t": -1.93,
      "rank_ic": null
     }
    }
@@ -980,7 +980,7 @@
    "avg_pct": -0.05,
    "avg_atr": -0.0,
    "t": -0.26,
-   "rank_ic": -0.01
+   "rank_ic": -0.009
   },
   "5d": {
    "n": 56,
@@ -995,46 +995,46 @@
    "rank_ic": 0.011
   },
   "20d": {
-   "n": 24,
+   "n": 25,
    "n_eff": 0.8,
    "too_few": true,
-   "hit": 41.7,
+   "hit": 44.0,
    "base": 48.5,
-   "edge": -6.8,
-   "avg_pct": -0.08,
-   "avg_atr": 0.03,
-   "t": -0.02,
-   "rank_ic": -0.042
+   "edge": -4.5,
+   "avg_pct": -0.06,
+   "avg_atr": 0.04,
+   "t": -0.01,
+   "rank_ic": -0.031
   }
  },
  "levels": {
   "support": {
-   "n": 534,
-   "n_eff": 10.8,
+   "n": 544,
+   "n_eff": 11.0,
    "too_few": false,
-   "held_5d": 46.3,
+   "held_5d": 46.0,
    "avg_dist_atr": 1.13
   },
   "resistance": {
-   "n": 571,
-   "n_eff": 10.8,
+   "n": 582,
+   "n_eff": 11.0,
    "too_few": false,
-   "held_5d": 73.4,
+   "held_5d": 73.5,
    "avg_dist_atr": 1.65
   }
  },
  "macro": {
-  "n_days": 54,
-  "n_eff": 10.8,
+  "n_days": 55,
+  "n_eff": 11.0,
   "too_few": false,
-  "corr_5d": -0.46,
+  "corr_5d": -0.464,
   "avg_move_atr_when": {
    "positive": null,
    "zero": -1.43,
-   "negative": -0.2
+   "negative": -0.21
   }
  },
  "by_market_rows": [],
  "weak": [],
- "line": "Desk-view track record (5-day, 498 directional calls since 2026-10-21): hit 58.2% vs base 49.8%, avg +0.72% in the called direction (t 0.81)."
+ "line": "Desk-view track record (5-day, 508 directional calls since 2026-10-21): hit 58.3% vs base 49.8%, avg +0.71% in the called direction (t 0.81)."
 }

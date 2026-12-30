@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-30 13:44 UTC",
- "by": "claude",
+ "updated": "2026-12-30 19:46 UTC",
+ "by": "bot",
  "views": {
   "corn": {
    "view": "bearish",
@@ -10,7 +10,7 @@
   "soybeans": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.41
+   "score": 0.42
   },
   "meal": {
    "view": "mildly bearish",
@@ -80,7 +80,7 @@
   "crude": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.09
+   "score": -0.08
   },
   "ulsd": {
    "view": "bearish",
@@ -95,49 +95,56 @@
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.38
+   "score": -0.42
   },
   "silver": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.42
+   "score": -0.36
   },
   "copper": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.58
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.44
   },
   "aluminum": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.12
+   "score": -0.13
   },
   "platinum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.03
+   "score": -0.06
   },
   "palladium": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.19
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.37
   }
  },
  "alerts": {
   "corn": [],
   "soybeans": [],
-  "meal": [],
-  "oil": [],
+  "meal": [
+   "Broke below the fund sell trigger (50-day average) 339.9"
+  ],
+  "oil": [
+   "Broke below support at 58.06"
+  ],
   "wheat": [],
   "kc": [],
-  "rice": [
-   "Broke above the 52-wk high 20.100"
-  ],
+  "rice": [],
   "cotton": [
+   "Broke above resistance at 83.38",
+   "Broke above resistance at 83.45",
    "Broke above the fund buy trigger (200-day average) 83.12"
   ],
   "hogs": [],
-  "cattle": [],
+  "cattle": [
+   "Broke above resistance at 226.600",
+   "Broke above resistance at 226.625"
+  ],
   "feeders": [
    "Broke above resistance at 321.500"
   ],
@@ -153,14 +160,14 @@
    "Broke below support at 3.0681"
   ],
   "rbob": [],
-  "gold": [],
-  "silver": [],
-  "copper": [
-   "Broke above resistance at 5.4810",
-   "Broke above resistance at 5.5015"
+  "gold": [
+   "Broke below support at 3,538.4"
   ],
+  "silver": [],
+  "copper": [],
   "aluminum": [
-   "Broke above resistance at 2,584.8"
+   "Broke below support at 2,583.0",
+   "Broke below support at 2,581.2"
   ],
   "platinum": [],
   "palladium": []

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31 13:50 UTC",
- "by": "claude",
+ "updated": "2026-12-31 19:47 UTC",
+ "by": "bot",
  "views": {
   "corn": {
    "view": "bearish",
@@ -10,7 +10,7 @@
   "soybeans": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.3
+   "score": 0.38
   },
   "meal": {
    "view": "neutral",
@@ -18,9 +18,9 @@
    "score": 0.03
   },
   "oil": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.52
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.39
   },
   "wheat": {
    "view": "bearish",
@@ -35,12 +35,12 @@
   "rice": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.37
+   "score": 0.43
   },
   "cotton": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.02
+   "score": -0.0
   },
   "hogs": {
    "view": "mildly bearish",
@@ -53,9 +53,9 @@
    "score": 0.18
   },
   "feeders": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.07
+   "view": "bullish",
+   "shade": "bull2",
+   "score": 0.22
   },
   "class3": {
    "view": "strongly bearish",
@@ -63,9 +63,9 @@
    "score": -0.58
   },
   "class4": {
-   "view": "mildly bullish",
-   "shade": "bull1",
-   "score": 0.08
+   "view": "neutral",
+   "shade": "neutral",
+   "score": 0.02
   },
   "palm": {
    "view": "neutral",
@@ -78,61 +78,54 @@
    "score": -0.44
   },
   "crude": {
-   "view": "mildly bearish",
-   "shade": "bear1",
-   "score": -0.08
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.12
   },
   "ulsd": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.27
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.19
   },
   "rbob": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": -0.03
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.13
   },
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.42
+   "score": -0.37
   },
   "silver": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.43
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.19
   },
   "copper": {
-   "view": "strongly bearish",
-   "shade": "bear3",
-   "score": -0.59
+   "view": "bearish",
+   "shade": "bear2",
+   "score": -0.3
   },
   "aluminum": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.07
+   "score": -0.17
   },
   "platinum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.06
+   "score": 0.07
   },
   "palladium": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.44
+   "view": "mildly bearish",
+   "shade": "bear1",
+   "score": -0.19
   }
  },
  "alerts": {
   "corn": [],
-  "soybeans": [
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above resistance at 1,268.50",
-    "new": true
-   }
-  ],
+  "soybeans": [],
   "meal": [],
   "oil": [],
   "wheat": [],
@@ -140,70 +133,24 @@
   "rice": [],
   "cotton": [],
   "hogs": [],
-  "cattle": [],
-  "feeders": [],
+  "cattle": [
+   "Broke above the fund buy trigger (20-day breakout high) 228.175"
+  ],
+  "feeders": [
+   "Holding above the fund buy trigger (20-day breakout high) 326.075"
+  ],
   "class3": [],
   "class4": [],
   "palm": [],
-  "natgas": [],
-  "crude": [
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above resistance at 77.50",
-    "new": true
-   },
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above resistance at 78.71",
-    "new": true
-   }
+  "natgas": [
+   "Broke below the 52-wk low 2.685"
   ],
+  "crude": [],
   "ulsd": [],
-  "rbob": [
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above the fund buy trigger (120-day momentum flip) 2.4536",
-    "new": true
-   }
-  ],
+  "rbob": [],
   "gold": [],
-  "silver": [
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above resistance at 41.335",
-    "new": true
-   },
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above resistance at 41.390",
-    "new": true
-   }
-  ],
-  "copper": [
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above resistance at 5.4810",
-    "new": true
-   },
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above resistance at 5.5015",
-    "new": true
-   },
-   {
-    "kind": "break",
-    "side": "up",
-    "text": "Broke above the fund buy trigger (20-day momentum flip) 5.6705",
-    "new": true
-   }
-  ],
+  "silver": [],
+  "copper": [],
   "aluminum": [],
   "platinum": [],
   "palladium": []

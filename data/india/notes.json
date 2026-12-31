@@ -32,6 +32,130 @@
  },
  "duty_expected_until": "2027-06-30",
  "duty_status": "confirmed, Notification 48/2026-Customs",
+ "official": {
+  "source": "Ministry of Agriculture and Farmers Welfare, first advance estimates",
+  "date": "2026-11-26",
+  "season": "2026-27",
+  "lakh": 248.66,
+  "yield_kg_ha": 367,
+  "prev_final_lakh": 280.06,
+  "prev_first_lakh": 292.15,
+  "cocpc_prev_lakh": 290.24,
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2342093"
+ },
+ "first_estimate_record": {
+  "seasons": 15,
+  "median_abs_miss_pct": 2.4,
+  "too_high": 8,
+  "too_low": 7,
+  "big_misses_high": 4,
+  "big_misses": 5,
+  "worst_high": "2021-22 +16.4%, 2018-19 +15.8%",
+  "worst_low": "2019-20 -10.5%",
+  "late_release_misses": "2023-24 -2.7%, 2024-25 +0.7%, 2025-26 +4.3%",
+  "final_range_lakh": [
+   238.4,
+   255.6
+  ],
+  "note": "First advance estimate vs the Ministry's final, 2010-11 to 2025-26 (2011-12 missing). COCPC's first number has matched the Ministry's since 2022."
+ },
+ "cai_first": {
+  "lakh": 280.0,
+  "date": "2026-11-14",
+  "opening": 72.88,
+  "imports": 65.0,
+  "consumption": 365.0,
+  "exports": 12.0,
+  "closing": 40.88
+ },
+ "demand": [
+  {
+   "h": "Mill use",
+   "t": "Official 2025-26 use was 336 lakh bales; the southern mills put it at 340 and see 350–360 for 2026-27, CAI 365, USDA about 339. Our central case is **+3% (about 346 lakh)**; CAI's 365 needs everything below to go right."
+  },
+  {
+   "h": "Exports of yarn and apparel",
+   "t": "April–October 2026: textiles and apparel $21.5bn (+5.5%), cotton yarn, fabric and made-ups $7.5bn (+11.8%), apparel $8.6bn (−3.0%). October alone +26%, partly a low base after the 2025 US tariffs. Lint near ₹68,000/candy against flat yarn prices is squeezing spinning margins."
+  },
+  {
+   "h": "Bangladesh",
+   "t": "Wage strikes (hundreds of factories shut in November; minimum wage raised 36%) and a gas shortage that shut over 900 textile mills in August are cutting Bangladesh's own spinning and pushing some garment orders to India (Tiruppur). Limits: Bangladesh still bars Indian yarn through land ports (sea only), its LDC trade preferences now run to 2029, and its total exports are still growing (+5% July–November). USDA cut Bangladesh's 2026/27 imports to 7.2m bales."
+  },
+  {
+   "h": "Trade deals",
+   "t": "**UK**: in force since July 15, 2026, zero duty on Indian textiles and apparel. **EU**: signing planned for December 16; the 11–12% EU apparel duty goes to zero only once it takes effect, expected in 2027. **Australia**: the 51,000 t duty-free cotton quota is fully used every year (98–99%). **US**: the US charges 10% on Indian goods now; a proposed Section 301 tariff of up to 25% (17% with a deal) is open for comment to January 5; the interim deal is unsigned, but garments made from US cotton would enter the US duty-free. Oman (June) and New Zealand (October) deals are also in force."
+  },
+  {
+   "h": "Import duty",
+   "t": "The 11% duty waiver now runs to June 30, 2027 (Notification 48/2026-Customs, December 31). The mills (SIMA) had asked for five years without duty and the textile industry (CITI) for a waiver until domestic supply meets demand. SIMA expected 15–20 lakh bales of duty-free imports in October–December."
+  },
+  {
+   "h": "Arrivals and CCI",
+   "t": "Kapas is trading 10–20% above the support price in Gujarat, Karnataka and Madhya Pradesh and up to ₹9,300–10,600 a quintal in Telangana, so CCI has bought little; arrivals by mid-November were about 45% behind last year. Slow arrivals with kapas over MSP are what a short crop looks like at the farm gate, even while lint is held down by imported stocks and weak spinning margins."
+  }
+ ],
+ "arrivals_points": [
+  {
+   "season": "2026-27",
+   "date": "2026-10-09",
+   "lakh": 5.0,
+   "source": "CAI daily news (13 Oct 2026)"
+  },
+  {
+   "season": "2026-27",
+   "date": "2026-11-15",
+   "lakh": 30.0,
+   "source": "trade estimate reported in CAI daily news (Raichur sourcing agent), about 45% behind last year"
+  },
+  {
+   "season": "2025-26",
+   "date": "2025-11-15",
+   "lakh": 55.0,
+   "source": "same report, last year's figure"
+  }
+ ],
+ "arrivals_finals": {
+  "2022-23": 318.9,
+  "2023-24": 325.29,
+  "2024-25": 312.4,
+  "2025-26": 325.69
+ },
+ "arrivals_hist_extra": [
+  {
+   "season": "2022-23",
+   "date": "2022-10-31",
+   "lakh": null
+  },
+  {
+   "season": "2022-23",
+   "date": "2022-11-30",
+   "lakh": 50.29
+  },
+  {
+   "season": "2022-23",
+   "date": "2022-12-31",
+   "lakh": 80.13
+  },
+  {
+   "season": "2022-23",
+   "date": "2023-01-31",
+   "lakh": 115.7
+  },
+  {
+   "season": "2022-23",
+   "date": "2023-02-28",
+   "lakh": 154.84
+  }
+ ],
+ "ici": {
+  "announced": "2026-12",
+  "t": [
+   "The Cotton Association of India (CAI) has launched the **India Cotton Index**, a single daily benchmark price for Indian cotton, alongside the Cotlook A Index, Brazil's CEPEA/ESALQ, China's CCIndex and Karachi's spot index.",
+   "Basis: CAI's ICS-105 Fine grade, 29 mm staple (about USDA Middling), covering growths that make up roughly 86% of India's crop. Published as one price in rupees per candy (356 kg) with its day-on-day change, and in US cents/lb.",
+   "Timing: about 5 pm IST Monday–Saturday (not 2nd/4th Saturdays or CAI holidays), after the RBI's FX reference rate, in the CAI rate sheet, on caionline.in and in CAI's weekly publication.",
+   "What it adds: until now the trade's Indian reference was Shankar-6 (Gujarat ICS-105 29 mm) alone. A crop-weighted index is a better read of India's price against ICE and other origins, and a cleaner basis for import/export parity — and a possible base for future Indian cotton derivatives."
+  ]
+ },
  "expected_imports_lakh": 95,
  "expected_imports_source": "Textile commissioner's committee, 2026-27 imports",
  "us_share_realised_pct": 18.0,

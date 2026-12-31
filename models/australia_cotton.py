@@ -351,13 +351,22 @@ def main():
         # normal for the September window comes from the same 1991-2020 seasons
         rfa, _ = rain_features(R, list(range(NORMAL[0], NORMAL[1] + 1)) + [cs], ad)
         pl_ab = rfa[cs]["plant_pct"]
-        d_la = ba[1] * (math.log(cur["gl"]) - math.log(gl_ab)) + ba[2] * (cur["plant"] - pl_ab)
+        # dams always fall through the irrigation season, so water is compared with the ten-season average for the same date;
+        # a report dated December or later already knows what was planted: only yield moves after it
+        def norm(d_):
+            v = [sum(value_on(S[k], d_.replace(year=d_.year - i, day=min(d_.day, 28))) or 0 for k in dams) / 1000 for i in range(1, 11)]
+            v = [x for x in v if x > 0]
+            return float(np.mean(v)) if v else None
+        n_now, n_ab = norm(TODAY), norm(ad)
+        planted = ad >= date(int(season_label(cs)[:4]), 12, 1)
+        w_ = (math.log(cur["gl"] / n_now) - math.log(gl_ab / n_ab)) if n_now and n_ab else 0.0
+        d_la = 0.0 if planted else ba[1] * w_ + ba[2] * (cur["plant"] - pl_ab)
         y_ab = ab["lint_kt"] * 1e6 / BALE_KG / (ab["area_kha"] * 1000)
         d_y = by[2] * (cur["plant"] - pl_ab)
         area_a = ab["area_kha"] * math.exp(d_la)
         yld_a = y_ab + d_y
         anch = {"from": f"ABARES {ab['date']}", "abares_area_kha": ab["area_kha"], "abares_m480": ab["lint_kt"] / BALE_KG, "abares_yield_bpha": y_ab,
-                "gl_then": gl_ab, "gl_now": cur["gl"], "plant_then_pct": pl_ab, "plant_now_pct": cur["plant"],
+                "gl_then": gl_ab, "gl_now": cur["gl"], "gl_then_pct": 100 * gl_ab / n_ab if n_ab else None, "gl_now_pct": 100 * cur["gl"] / n_now if n_now else None, "planted": planted, "plant_then_pct": pl_ab, "plant_now_pct": cur["plant"],
                 "area_change_pct": 100 * (math.exp(d_la) - 1), "yield_change_bpha": d_y, "area_kha": area_a, "yield_bpha": yld_a, "m480": area_a * yld_a / 1000,
                 "lint_kt": area_a * yld_a * BALE_KG / 1000, "coef": {"area_per_log_gl": ba[1], "area_per_rain_pt": ba[2], "yield_per_rain_pt": by[2]}}
     P["statistical"] = {k: P[k] for k in ("m480", "lo_m480", "hi_m480", "lint_kt", "area_kha", "yield_bpha", "yield_kg_ha")}
@@ -371,19 +380,19 @@ def main():
 
     # brief
     def f2(x): return f"{x:.2f}"
-    ab = next((o for o in others if o["source"] == "ABARES" and o["region"] == "Australia"), None)
+    ab = next((o for o in sorted(others, key=lambda o: o["date"], reverse=True) if o["source"] == "ABARES" and o["region"] == "Australia"), None)
     ca = next((o for o in others if o["source"] == "Cotton Australia"), None)
     us = next((o for o in others if o["source"] == "USDA"), None)
-    cmp_ = "; ".join(f"{o['source']} {f2(o['m480'])} m ({o['date']})" for o in (ab, ca, us) if o and o.get("m480"))
+    cmp_ = "; ".join(f"{o['source']} {f2(o['m480'])} m ({o['date']})" for o in (ab, next((o for o in others if "Shippers" in o["source"]), None), ca, us) if o and o.get("m480"))
     dr = P["drivers"]
     north = [x for x in rtab if x["north"] and x["since_aug_pct"] is not None]
     wet = sorted(north, key=lambda x: -x["since_aug_pct"])
     brief = [
         {"h": "Bottom line", "t": f"Desk estimate for {P['season']}: **{f2(P['m480'])} m bales** ({P['lint_kt']:.0f} kt lint) from about {P['area_kha']:.0f} kha at {P['yield_bpha']:.1f} bales/ha; "
               f"range {f2(P['lo_m480'])}–{f2(P['hi_m480'])}. Last season {f2(P['last_m480']) if P['last_m480'] else '–'} m. Others: {cmp_ or 'none recorded'}."},
-        ({"h": "Since ABARES", "t": f"Starting from {anch['from']} ({anch['abares_area_kha']:.0f} kha, {f2(anch['abares_m480'])} m bales): water in the model's dams went from {anch['gl_then']:.0f} to {anch['gl_now']:.0f} GL and rain since 1 August "
-              f"from {anch['plant_then_pct']:.0f}% to {anch['plant_now_pct']:.0f}% of average. On past seasons' sensitivities that is {anch['area_change_pct']:+.0f}% area and {anch['yield_change_bpha']:+.2f} bales/ha "
-              f"(wetter starts bring in lower-yielding dryland), so **{anch['area_kha']:.0f} kha, {f2(anch['m480'])} m bales**. The statistical model alone, which does not see allocations or planting intentions, says "
+        ({"h": "Since ABARES", "t": f"Starting from {anch['from']} ({anch['abares_area_kha']:.0f} kha, {f2(anch['abares_m480'])} m bales): water in the model's dams went from {anch['gl_then_pct'] or 0:.0f}% to {anch['gl_now_pct'] or 0:.0f}% of the ten-season average for the date and rain since 1 August "
+              f"from {anch['plant_then_pct']:.0f}% to {anch['plant_now_pct']:.0f}% of average. " + ("Planting was done by then, so only yield moves: " if anch['planted'] else f"On past seasons' sensitivities that is {anch['area_change_pct']:+.0f}% area and ") + f"{anch['yield_change_bpha']:+.2f} bales/ha, "
+              f"so **{anch['area_kha']:.0f} kha, {f2(anch['m480'])} m bales**. The statistical model alone, which does not see allocations or planting intentions, says "
               f"{f2(P['statistical']['m480'])} m ({f2(P['statistical']['lo_m480'])}–{f2(P['statistical']['hi_m480'])})."} if anch else None),
         {"h": "Water", "t": f"The {len(dams)} dams in the model hold **{dr['gl']:.0f} GL** today vs {dr['gl_last']:.0f} GL a year ago and a {dr['gl_avg10']:.0f} GL ten-season average for this date. "
               "Irrigated area follows water in storage more than anything else: the area model's first variable."} if dr["gl"] and dr["gl_last"] and dr["gl_avg10"] else {"h": "Water", "t": "Storage data incomplete."},

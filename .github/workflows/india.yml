@@ -27,8 +27,15 @@ jobs:
         timeout-minutes: 22
         env: {CAI_START: '2016-10-01', CAI_MAX: '1500', CAI_SECS: '1200'}
         run: python pipelines/india_cai.py
-      - name: India crop model and page data
-        run: '[ -f models/india_cotton.py ] && python -W ignore models/india_cotton.py || true'
+      # One India crop and trade model: it runs on the softs desk (BMR-Com/Brazil--trade, india.yml) with arrivals, state areas and rain.
+      # This desk copies the result, so both show the same numbers. A failed or thin copy leaves the last good file in place.
+      - name: India crop and trade numbers from the softs desk
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/BMR-Com/Brazil--trade.git src
+          (cd src && git sparse-checkout set --no-cone /data/india/india.json /data/india/model_eval.json /data/india/notes.json)
+          python3 -c "import json; d=json.load(open('src/data/india/india.json')); assert d['projection']['lakh'] > 100 and d['desk_balance'] and d['origins']"
+          cp src/data/india/india.json src/data/india/model_eval.json src/data/india/notes.json data/india/
+          rm -rf src
       - name: commit
         if: always()
         run: |

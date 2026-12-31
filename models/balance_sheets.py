@@ -352,6 +352,11 @@ def foreign_demand(key, ex, u):
         if not np.isfinite([ee.get("USA", 0), ea.get("USA", 0), d_b, d_r]).all():
             raise ValueError("India's figures are incomplete")      # run without India rather than not at all
         notes = json.loads((ROOT / "data" / "india" / "notes.json").read_text()) if (ROOT / "data" / "india" / "notes.json").exists() else {}
+        # base case: US sales to India at the share the US actually won last season (customs), not the share of past waiver windows,
+        # until US commitments to India show more; the all-season case keeps the window share as the upper end
+        rs, sc_ = notes.get("us_share_realised_pct"), (O.get("split") or {})
+        if rs and sc_.get("expected") and sc_.get("notified"):
+            ee = {**ee, "USA": round(max(0.0, min(ee.get("USA", 0), sum(sc_["expected"].values()) * rs / 100 - sc_["notified"].get("USA", 0))), 2)}
         return {"base": round(ee.get("USA", 0) + d_b, 2), "bear": round(ea.get("USA", 0) + d_r, 2), "direct_base": ee.get("USA", 0), "direct_bear": ea.get("USA", 0),
                 "displaced_base": round(d_b, 2), "displaced_bear": round(d_r, 2), "us_share": round(share, 3), "waiver_to": notes.get("duty_expected_until", "2026-12-31")}
     except Exception as e:
@@ -365,7 +370,7 @@ PIPELINE = {"cotton": 1.5}     # m bales: working stocks the trade needs; US end
 def simulate(u, prod, base_ex, theta, foreign, exp_miss_pct, bounds, tc, pipe, key, pt=None, n=20000, seed=7):
     """Monte Carlo of the crop and the export programme.
     Crop ~ normal around the base case with sd = half the bullish-bearish crop band, clipped to USDA's historical post-October revisions.
-    Exports = base view + price response (theta x crop surprise) + foreign demand (cotton: India's duty path drawn 25/50/25 for duty back
+    Exports = base view + price response (theta x crop surprise) + foreign demand (cotton: India's demand drawn 25/50/25: half the base, base, all season; formerly duty back
     in November / waiver to December / waiver all season) + noise with sd = the typical miss of the base export view at this week.
     Ending stocks = USDA's + pass-through x (exports - USDA) + pass-through x (crop - USDA) (pt, from pass_through); the rest of the
     change goes to domestic use ("dom"). Exports are capped by the trade ceiling and rationed so stocks stay above the pipeline minimum.
@@ -386,7 +391,7 @@ def simulate(u, prod, base_ex, theta, foreign, exp_miss_pct, bounds, tc, pipe, k
     ex = base_ex + theta * (crop - mu) + rng.normal(0, em * base_ex, n)
     if foreign:
         k = rng.choice(3, n, p=[0.25, 0.5, 0.25])
-        ex += np.select([k == 0, k == 1, k == 2], [0.0, foreign["base"], foreign["bear"]])
+        ex += np.select([k == 0, k == 1, k == 2], [0.5 * foreign["base"], foreign["base"], foreign["bear"]])
     if tc and tc.get("cap") is not None:
         ex = np.minimum(ex, tc["cap"])
     other_use = sum(u.get(k_) or 0 for k_ in (("Domestic use",) if key != "soybeans" else ("Crush", "Seed & residual")))
@@ -555,7 +560,7 @@ def build():
         if foreign:
             ex["base"] += foreign["base"]; ex["bear"] += foreign["bear"]
             esrc += (f". India: base adds {foreign['base']:.2f} m bales (its duty waiver to {foreign['waiver_to']}: {foreign['direct_base']:.2f} direct, plus {foreign['displaced_base']:.2f} of demand it pushes to the US by buying Brazilian, African and Australian cotton); "
-                     f"waiver all season adds {foreign['bear']:.2f} m (lower prices win more sales); the simulation draws the duty path (25% back in November, 50% to December, 25% all season). "
+                     f"waiver all season adds {foreign['bear']:.2f} m (lower prices win more sales); the simulation draws the duty path (25% half the base demand, 50% base, 25% all season). "
                      f"China's yarn imports already show in Vietnam and Pakistan sales, so they are not added again")
         tc = trade_cap(key, cur, b, cfgs.get(key)) if not product else None
         floor = float(hist_end[hist_end.index < cur].min()) if len(hist_end[hist_end.index < cur]) else None

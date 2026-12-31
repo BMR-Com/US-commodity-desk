@@ -141,64 +141,64 @@
 "route": "natural-gas/pri/fut",
 "id": "RNGWHHD",
 "how": "id found",
-"rows": 2249,
-"last": "2026-12-22"
+"rows": 2253,
+"last": "2026-12-29"
 },
 "crude": {
 "label": "Crude stocks, ex-SPR",
 "route": "petroleum/stoc/wstk",
 "id": "WCESTUS1",
 "how": "id found",
-"rows": 2308,
-"last": "2026-12-18"
+"rows": 2309,
+"last": "2026-12-25"
 },
 "spr": {
 "label": "SPR crude stocks",
 "route": "petroleum/stoc/wstk",
 "id": "WCSSTUS1",
 "how": "id found",
-"rows": 2308,
-"last": "2026-12-18"
+"rows": 2309,
+"last": "2026-12-25"
 },
 "cushing": {
 "label": "Cushing crude stocks",
 "route": "petroleum/stoc/wstk",
 "id": "W_EPC0_SAX_YCUOK_MBBL",
 "how": "id found",
-"rows": 1185,
-"last": "2026-12-18"
+"rows": 1186,
+"last": "2026-12-25"
 },
 "gaso": {
 "label": "Gasoline stocks",
 "route": "petroleum/stoc/wstk",
 "id": "WGTSTUS1",
 "how": "id found",
-"rows": 1929,
-"last": "2026-12-18"
+"rows": 1930,
+"last": "2026-12-25"
 },
 "dist": {
 "label": "Distillate stocks",
 "route": "petroleum/stoc/wstk",
 "id": "WDISTUS1",
 "how": "id found",
-"rows": 2308,
-"last": "2026-12-18"
+"rows": 2309,
+"last": "2026-12-25"
 },
 "jet": {
 "label": "Jet fuel stocks",
 "route": "petroleum/stoc/wstk",
 "id": "WKJSTUS1",
 "how": "id found",
-"rows": 2308,
-"last": "2026-12-18"
+"rows": 2309,
+"last": "2026-12-25"
 },
 "prod": {
 "label": "Crude production",
 "route": "petroleum/sum/sndw",
 "id": "WCRFPUS2",
 "how": "id found",
-"rows": 2291,
-"last": "2026-12-18"
+"rows": 2292,
+"last": "2026-12-25"
 },
 "imp": {
 "label": "Crude imports",
@@ -221,32 +221,32 @@
 "route": "petroleum/pnp/wiup",
 "id": "WCRRIUS2",
 "how": "id found",
-"rows": 2308,
-"last": "2026-12-18"
+"rows": 2309,
+"last": "2026-12-25"
 },
 "util": {
 "label": "Refinery utilization",
 "route": "petroleum/pnp/wiup",
 "id": "WPULEUS3",
 "how": "id found",
-"rows": 1886,
-"last": "2026-12-18"
+"rows": 1887,
+"last": "2026-12-25"
 },
 "demGaso": {
 "label": "Gasoline supplied",
 "route": "petroleum/cons/wpsup",
 "id": "WGFUPUS2",
 "how": "id found",
-"rows": 1872,
-"last": "2026-12-18"
+"rows": 1873,
+"last": "2026-12-25"
 },
 "demDist": {
 "label": "Distillate supplied",
 "route": "petroleum/cons/wpsup",
 "id": "WDIUPUS2",
 "how": "id found",
-"rows": 1872,
-"last": "2026-12-18"
+"rows": 1873,
+"last": "2026-12-25"
 },
 "demJet": {
 "label": "Jet fuel supplied",
@@ -261,8 +261,8 @@
 "route": "petroleum/pri/spt",
 "id": "RWTC",
 "how": "id found",
-"rows": 2249,
-"last": "2026-12-22"
+"rows": 2253,
+"last": "2026-12-29"
 },
 "brent": {
 "label": "Brent spot",
@@ -333,16 +333,16 @@
 "route": "petroleum/sum/sndw",
 "id": "WDIRPUS2",
 "how": "id found",
-"rows": 2308,
-"last": "2026-12-18"
+"rows": 2309,
+"last": "2026-12-25"
 },
 "gasoProd": {
 "label": "Gasoline production",
 "route": "petroleum/sum/sndw",
 "id": "WGFRPUS2",
 "how": "id found",
-"rows": 2308,
-"last": "2026-12-18"
+"rows": 2309,
+"last": "2026-12-25"
 },
 "distExp": {
 "label": "Distillate exports",
@@ -357,8 +357,8 @@
 "route": "petroleum/sum/sndw",
 "id": "W_EPM0F_EEX_NUS-Z00_MBBLD",
 "how": "name matched",
-"rows": 864,
-"last": "2026-12-18"
+"rows": 865,
+"last": "2026-12-25"
 },
 "distImp": {
 "label": "Distillate imports",
@@ -377,5 +377,5 @@
 "last": "2026-12-18"
 }
 },
-"generated": "2026-12-30 16:01 UTC"
+"generated": "2026-12-31 00:12 UTC"
 }

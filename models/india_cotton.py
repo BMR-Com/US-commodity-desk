@@ -361,11 +361,15 @@ def import_scenarios(T, season, notes):
     if ext >= f"{y0 + 1}-03-01":
         done = sum(mon[m] for m in months if m in mon); hi = sc["all_year"]["m480"]
         off_ = (notes or {}).get("expected_imports_lakh")
-        tgt = min(hi, max(sc["notified"]["m480"], off_ * LAKH170_TO_M480)) if off_ else hi
-        base_p = sc["all_year"]["path"]; k_ = (tgt - done) / max(hi - done, 1e-9)
-        sc["expected"]["path"] = [round(v if m in mon else v * k_, 2) for m, v in zip(months, base_p)]
+        # the official figure is for India's October-September season; this path is USDA's August-July year: add this August-September
+        # (customs, or the pace if not reported) and take off next August-September at the pace of the duty then in force
+        first2 = sum(mon.get(m, fp) for m in months[:2]); next2 = sum(fp if is_free(f"{y0 + 1}-{q}", ext) else dp for q in ("08", "09"))
+        tgt = min(hi, max(sc["notified"]["m480"], off_ * LAKH170_TO_M480 + first2 - next2)) if off_ else hi
+        todo = [m for m in months if m not in mon]; dut = [m for m in todo if not is_free(m, ext)]
+        pace_ = (tgt - done - dp * len(dut)) / max(len(todo) - len(dut), 1)
+        sc["expected"]["path"] = [round(mon[m] if m in mon else dp if m in dut else pace_, 2) for m in months]
         sc["expected"]["m480"] = round(tgt, 2)
-        sc["expected"]["label"] = f"Duty-free to {ext} ({(notes or {}).get('duty_status', 'expected')})" + (f", at the official committee's {off_} lakh bales" if off_ else "")
+        sc["expected"]["label"] = f"Duty-free to {ext} ({(notes or {}).get('duty_status', 'expected')})" + (f", at the official committee's {off_} lakh bales for October-September, put on the August-July year" if off_ else "")
     return {"months": months, "free_pace": round(fp, 2), "duty_pace": round(dp, 2), "reported": [m for m in months if m in mon], "scenarios": sc}
 
 

@@ -286,7 +286,7 @@ def season_trade(T, key, start=10):
     return out
 
 
-DUTY_FREE = [("2000-01-01", "2021-02-01"), ("2022-04-14", "2022-10-31"), ("2025-08-19", "2025-12-31"), ("2026-06-01", "2026-10-31")]   # 11% duty otherwise (notified)
+DUTY_FREE = [("2000-01-01", "2021-02-01"), ("2022-04-14", "2022-10-31"), ("2025-08-19", "2025-12-31"), ("2026-06-01", "2027-06-30")]   # 11% duty otherwise (notified)
 
 
 DUTY_DEFAULT_UNTIL = "2026-12-31"   # assumed end of the current waiver when data/india/notes.json gives none
@@ -311,11 +311,14 @@ def until_label(notes):
     return ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(e[5:7]) - 1]
 
 
+REF_END = "2026-10-31"   # reference case for the extra-demand figures: duty back when the first 2026 notification ended
+
+
 def is_free(ym, extra_until=None):
+    """Duty-free month as notified; extra_until replaces the end of the latest window (scenarios)."""
     d = f"{ym}-15"
-    if any(a <= d <= b for a, b in DUTY_FREE):
-        return True
-    return bool(extra_until) and DUTY_FREE[-1][1] < d <= extra_until
+    a0, b0 = DUTY_FREE[-1]
+    return any(a <= d <= b for a, b in DUTY_FREE[:-1]) or a0 <= d <= (extra_until or b0)
 
 
 def import_scenarios(T, season, notes):
@@ -347,10 +350,10 @@ def import_scenarios(T, season, notes):
             out.append(round(v, 2)); tot += v
         return round(tot, 2), out
     ext = (notes or {}).get("duty_expected_until", DUTY_DEFAULT_UNTIL)
-    sc = {"notified": {"label": f"Duty back after {DUTY_FREE[-1][1]} (original notification), no rush"},
+    sc = {"notified": {"label": f"Reference: had the duty returned after {REF_END}"},
           "expected": {"label": f"Duty-free to {ext} ({(notes or {}).get('duty_status', 'expected')}), a rush before the deadline, then duty"},
           "all_year": {"label": "Duty-free all season (short crop keeps the waiver going)"}}
-    sc["notified"]["m480"], sc["notified"]["path"] = path(None, False)
+    sc["notified"]["m480"], sc["notified"]["path"] = path(REF_END, False)
     sc["expected"]["m480"], sc["expected"]["path"] = path(ext, True)
     sc["all_year"]["m480"], sc["all_year"]["path"] = path(f"{y0 + 1}-07-31", False)
     # a waiver that runs nearly the whole season: the deadline rush only borrows from the months left, so it cannot beat the all-season case;
@@ -446,7 +449,7 @@ def origin_section(page):
     IS = (page.get("desk_balance") or {}).get("import_scenarios") or {}
     split = {}
     for k, sc in (IS.get("scenarios") or {}).items():
-        until = {"notified": None, "expected": (page.get("notes") or {}).get("duty_expected_until", DUTY_DEFAULT_UNTIL), "all_year": f"{y1 + 1}-07-31"}[k]
+        until = {"notified": REF_END, "expected": (page.get("notes") or {}).get("duty_expected_until", DUTY_DEFAULT_UNTIL), "all_year": f"{y1 + 1}-07-31"}[k]
         tot = {o: 0.0 for o in ORIGINS}
         for m, v in zip(IS["months"], sc["path"]):
             sh = share("free" if is_free(m, until) else "duty", int(m[5:]))
@@ -599,7 +602,7 @@ def brief(page, F):
         out.append({"h": "Government stocks (CCI)", "t": f"The Cotton Corporation of India bought {cci['procured']:.0f} lakh bales of the {cci['season']} crop at MSP and had sold {cci['sold']:.0f} lakh by {cci['as_of']}, "
                     f"leaving about {left:.0f} lakh ({m480(left):.1f} m bales); at its recent pace of about {cci['weekly']:.1f} lakh a week the reserve is close to empty, so carry-in stocks sit with mills and traders, not the government. "
                     f"New-crop buying at the {page['prices'].get('msp', {}).get('kapas_medium', 0):,} rupee MSP started in October; with Shankar-6 above the MSP-implied lint cost, CCI should buy less than last season unless prices fall."})
-    out.append({"h": "For US cotton", "t": "A smaller Indian crop, duty-free imports (waiver expected through December) and Indian prices well above ICE all point to more Indian import demand in 2026-27 than USDA's number, with US and Brazilian cotton the main suppliers."})
+    out.append({"h": "For US cotton", "t": "A smaller Indian crop, duty-free imports (waiver to June 30, 2027) and Indian prices well above ICE all point to more Indian import demand in 2026-27 than USDA's number, with US and Brazilian cotton the main suppliers."})
     return out
 
 

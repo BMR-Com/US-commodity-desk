@@ -568,7 +568,7 @@ def brief(page, F):
                     + (f"; exports {ex['t']/1e3:.0f} kt ({ex['chg_pct']:+.0f}%)" if ex else "") + ". India has turned into a steady importer."})
     if X:
         M = page["prices"].get("msp") or {}
-        out.append({"h": "Price", "t": f"Shankar-6 ₹{X['rs_candy']:,}/candy = {X['clb']:.1f}¢/lb ({X['date']}), {X['premium_ice']:+.1f}¢ over ICE nearby and {X['chg_1y_pct']:+.0f}% on a year ago"
+        out.append({"h": "Price", "t": f"Shankar-6 ₹{X['rs_candy']:,}/candy = {X['clb']:.1f}¢/lb ({X['date']})" + (f", {X['premium_ice']:+.1f}¢ over ICE nearby" if X.get('premium_ice') is not None else "") + (f", {X['chg_1y_pct']:+.0f}% on a year ago" if X.get('chg_1y_pct') is not None else "")
                     + (f"; the MSP floor works out to about {M['lint_clb']:.0f}¢/lb lint, so CCI support sits just under the market" if M else "") + ". Indian cotton is dear against the world."})
     DB = page.get("desk_balance", {})
     c = DB.get("cases", {}).get("cocpc")

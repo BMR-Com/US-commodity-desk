@@ -237,7 +237,20 @@ def fx(_s=None):
     df = yf.download(["INR=X", "CT=F"], start="2016-01-01", progress=False, auto_adjust=False)["Close"]
     df = df.dropna(how="all")
     RAW.mkdir(parents=True, exist_ok=True)
-    df.round(4).to_csv(RAW / "fx_ct.csv", index_label="date")
+    import pandas as pd
+    f = RAW / "fx_ct.csv"
+    # Yahoo sometimes returns a whole column empty: keep earlier history and fill gaps from the desk's own closes.
+    if f.exists():
+        old = pd.read_csv(f, index_col=0, parse_dates=True)
+        df = df.combine_first(old) if len(df) else old
+    cf = ROOT / "data" / "markets" / "closes.csv"
+    if cf.exists():
+        c = pd.read_csv(cf, index_col=0, parse_dates=True)
+        for col in ("INR=X", "CT=F"):
+            if col in c:
+                df[col] = df[col].combine_first(c[col]) if col in df else c[col]
+    df = df.sort_index()
+    df.round(4).to_csv(f, index_label="date")
     print("fx/ICE rows", len(df), "through", df.index[-1].date())
 
 

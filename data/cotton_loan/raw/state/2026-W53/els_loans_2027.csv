@@ -1,0 +1,1126 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-US" xmlns="http://www.w3.org/1999/xhtml">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+<head>
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	<title>
+		Loan Summary - State Level
+	</title>
+	
+	<link href="/sorspub/global/theme/fsa-common.css" type="text/css" rel="stylesheet"/>
+	<link href="/sorspub/global/theme/fsa-internet-green.css" type="text/css" rel="stylesheet"/>
+	<link href="/sorspub/global/theme/sizing-left-sidebar-only.css" type="text/css" rel="stylesheet"/>
+	
+
+
+	
+
+	<link href="/sorspub/reporting/theme/reporting.css" type="text/css" rel="stylesheet"/>
+	<script src="/sorspub/reporting/js/reporting.js" type="text/javascript"></script>
+	<script src="/sorspub/livelist/js/livelist.js" type="text/javascript"></script>
+	<script src="/sorspub/livelist/js/multiselect.js" type="text/javascript"></script>
+	<script src="/sorspub/sors/js/sors.js" type="text/javascript"></script>
+	<script src="/sorspub/sors/js/forms.js" type="text/javascript"></script>
+</head>
+
+<body onload='afterLoadReport()'>
+
+
+<div id="accessibility">
+	<h1 class="accessibility">
+		Skip Links
+	</h1>
+	<a class="accessibility" href="#main-content">Jump to Main Content</a>
+	
+		<a class="accessibility" href="#left-sidebar"> 
+			
+			Jump to Reports Menu
+		</a>
+	
+	
+</div>
+
+<table id="page-layout">
+	
+	<col width="180px"/>
+	<col></col>
+	<col></col>
+	
+	
+	<tr id="top-section">
+		<td colspan="3" class="slimbox">
+
+			<h1 class="accessibility">
+				FSA Links
+			</h1>
+			
+			<!-- MASTHEAD GOES HERE START -->
+			
+
+
+			<table id="masthead">
+				<tr>
+					<td class="branding-area-left" style="background-image:url(/sorspub/global/images/masthead_banner.jpg);">
+						<div class="logo-area">
+							<a href="http://www.usda.gov/" target="_blank"><img src="/sorspub/global/images/USDA_logo.jpg" width="54px" height="39px" alt="USDA"/></a>
+							<a href="https://www.fsa.usda.gov" target="_blank"><img src="/sorspub/global/images/FSA_logo.jpg" width="72px" height="45px" alt="FSA"/></a>
+						</div>
+						<div class="text-brand-area">
+							<a href="https://www.fsa.usda.gov" target="_blank">
+								<span class="usda">United States Department of Agriculture</span>
+								<span class="fsa">Farm Service Agency</span>
+							</a>
+						</div>
+					</td>
+					<td class="branding-area-right" style="background-image:url(/sorspub/global/images/masthead_banner_right.jpg)">
+						<div class="masthead-top">
+							<img class="masthead-top-image" src="/sorspub/global/images/masthead_top_public.gif" width="17px" height="17px" alt=""/>
+							<div class="app-brand">
+								 State Office Reporting System
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+			<!-- MASTHEAD GOES HERE END -->
+
+			<!-- TOP NAVBAR GOES HERE START -->
+			
+
+<div id="menubar">
+	<table class="topnav">
+		<tr>
+			<td><a href="https://www.fsa.usda.gov">Home</a></td>
+			<td><a href="https://www.fsa.usda.gov/about-fsa/index">About FSA</a></td>
+			<td><a href="https://www.fsa.usda.gov/state-offices">State Offices</a></td>
+			<td><a href="https://www.fsa.usda.gov/news-room">News &amp; Events</a></td>
+			<td><a href="https://www.fsa.usda.gov/online-services/index">Online Services</a></td>
+			<td><a href="http://forms.sc.egov.usda.gov/" target="_blank">Forms</a></td>
+			<td><a href="https://www.fsa.usda.gov/help/fsa-help">Help</a></td>
+			<td><a href="https://www.fsa.usda.gov/contact-us">Contact Us</a></td>
+			<td><a href="https://www.fsa.usda.gov/spanishhomepage" target="_blank">En Espa&ntilde;ol</a></td>
+		</tr>
+	</table>
+</div>
+			<!-- TOP NAVBAR GOES HERE END -->
+
+		</td>
+	</tr>	
+	
+	<tr id="middle-left-section">
+		<td id="left-sidebar" rowspan="3">
+
+		
+			<h1 class="accessibility">Reports Menu</h1>
+			
+
+			<!-- LEFT SIDEBAR GOES HERE START -->
+			
+
+
+
+
+
+<div class="leftnav">
+	<div class="sidebar-top">
+		<img class="sidebar-top-image" src="/sorspub/global/images/sidebar_top.gif" alt="" width="14px" height="14px" />
+	</div>
+
+	<h2>Price Support Reports</h2>
+	<ul>
+		<li class="welcome">Welcome</li>
+	</ul>
+
+	<h2>Rate &amp; Price Reports</h2>
+	<ul>
+		<li>
+			<ul id=rate-price-menu>
+			
+				<li>
+					<a href="https://fcp-apps-fsa.fpac.usda.gov/acr/">Archived LDP/PCP</a> 
+				</li>
+			</ul>
+		</li>
+	</ul>
+
+	<h2>Official USDA Reports</h2>
+	<ul>
+		
+
+
+		
+		
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('official-weekly-menu')">Weekly</a>
+			<ul id="official-weekly-menu" style="display:none">
+			
+				
+				
+				
+				
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/official-psl61r-weekly">
+						Price Support Loan Activity (PSL-61R)
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+		
+
+
+		
+		
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('official-monthly-menu')">Monthly</a>
+			<ul id="official-monthly-menu" style="display:none">
+			
+				
+				
+				
+				
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/official-psl61r-monthly">
+						Price Support Loan Activity (PSL-61R)
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/official-fm222r-national">
+						US Summary of CCC Loans (FM-222R)
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/official-psl44r-wheat">
+						CCC Wheat Loans By Class (PSL-44R)
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/official-psl78r-rice">
+						CCC Rice Loans By Class (PSL-78R)
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/official-psl43r-cotton">
+						Warehouse Cotton Maturity (PSL-43R)
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+	</ul>
+
+	<h2>Activity</h2>
+	<ul>
+		
+
+
+		
+		
+			
+		
+		
+			
+		
+
+		<li>
+			<ul id="unofficial-cumulative-menu" style="">
+			
+				
+				
+				
+				
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/activity-yearly-cumulative">
+						Yearly Cumulative Activity
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+		
+
+
+		
+		
+		
+			
+		
+			
+				
+			
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('loan-summary-menu')">Loan Summary</a>
+			<ul id="loan-summary-menu" style="">
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-all-national">
+						Loan Summary - National
+					</a>
+				</li>
+			
+				
+				
+					
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="current-selection" href="/sorspub/reports/web/public/loan-all-state">
+						Loan Summary - State
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-all-county">
+						Loan Summary - County
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+		
+
+
+		
+		
+		
+			
+		
+			
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('loans-oustanding-menu')">Loans Outstanding</a>
+			<ul id="loans-oustanding-menu" style="display:none">
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-outstanding-national">
+						Loans Outstanding - National
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-outstanding-state">
+						Loans Outstanding - State
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-outstanding-county">
+						Loans Outstanding - County
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+		
+
+
+		
+		
+		
+			
+		
+			
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('loan-forfeitures-menu')">Loan Forfeitures</a>
+			<ul id="loan-forfeitures-menu" style="display:none">
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-forfeiture-national">
+						Loan Forfeitures - National
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-forfeiture-state">
+						Loan Forfeitures - State
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-forfeiture-county">
+						Loan Forfeitures - County
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+		
+
+
+		
+		
+		
+			
+		
+			
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('loan-maturity-menu')">Loan Maturity</a>
+			<ul id="loan-maturity-menu" style="display:none">
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-maturity-national">
+						Loan Maturity - National
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-maturity-state">
+						Loan Maturity - State
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/loan-maturity-county">
+						Loan Maturity - County
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+		
+
+
+		
+		
+		
+			
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('market-gain-menu')">Market Gain</a>
+			<ul id="market-gain-menu" style="display:none">
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/activity-gain-national-psl82r">
+						Market Gain (PSL-82R) - National
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/activity-gain-state-psl82r">
+						Market Gain (PSL-82R) - State
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+		
+
+
+		
+		
+		
+			
+		
+			
+		
+			
+		
+
+		<li><a href="javascript:toggleDisplay('ldp-menu')">LDP Summary</a>
+			<ul id="ldp-menu" style="display:none">
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/ldp-all-national">
+						LDP Summary - National
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/ldp-all-state">
+						LDP Summary - State
+					</a>
+				</li>
+			
+				
+				
+				
+				
+				
+					
+				
+				<li>
+					<a class="" href="/sorspub/reports/web/public/ldp-all-county">
+						LDP Summary - County
+					</a>
+				</li>
+			
+			</ul>
+		</li>
+
+	</ul>
+	
+	<div class="sidebar-bottom">
+		<img class="sidebar-bottom-image" src="/sorspub/global/images/sidebar_bottom_leftnav.gif" alt="" width="14px" height="14px" />
+	</div>
+</div>
+			<!-- LEFT SIDEBAR GOES HERE END -->
+		
+
+		</td>
+		<td id="title-area" colspan="2">
+
+			<!-- TITLE AREA GOES HERE START -->
+			
+
+
+
+
+
+			<h1 class="accessibility">
+				You Are Here
+			</h1>
+			<div class="breadcrumb">
+				
+
+		You are here: <a href="https://www.fsa.usda.gov">FSA Home</a>
+		/ <a href="https://www.fsa.usda.gov/programs-and-services">Programs</a>
+		/ <a href="https://www.fsa.usda.gov/programs-and-services/price-support/Index">Price Support</a>
+		/ <a href="https://www.fsa.usda.gov/programs-and-services/price-support/price-support-reports">Reports</a>
+		/
+				Loan Summary - State Level
+			</div>
+			<h1 class="titlebar">
+				Loan Summary - State Level
+			</h1>
+
+			<!-- TITLE AREA GOES HERE END -->
+
+		</td>
+	</tr>
+		
+	<tr id="middle-center-section">
+		<td id="main-content" class="main-content-width">
+
+			<!-- MAIN CONTENT GOES HERE START -->
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<form id="report-request" action="/sorspub/reports" method="POST"> 
+
+	 <input id="reportType" name="reportType" type="hidden" value="csv"/> 
+	 <input id="reportCatalogName" name="reportCatalogName" type="hidden" value="public"/> 
+	 <input id="reportName" name="reportName" type="hidden" value="loan-all-state"/> 
+	
+	<!-- Feedback section for Input Errors --> 
+	
+	
+
+	<!-- Feedback section for No Results -->
+	
+	
+		
+
+
+
+
+
+
+
+
+
+
+
+	<div id="report-feedback">
+		<h2 class="first">Feedback</h2>
+		<p class="messages-intro">
+			
+				<span class="warning emphasize">Warning:</span> No results found...
+			
+		</p>
+		<div class="messages">
+			<ul>
+				
+
+				
+				
+				
+				
+				
+  				      <li> You may change Search Parameters and try again. </li>
+				
+				
+			</ul>
+		</div>
+	</div>
+
+		
+	
+
+	<!-- Search Parameters section -->
+	<div id="report-parameters">
+	
+		
+
+
+
+
+
+		<h2 class="">
+			Search Parameters	&nbsp;
+
+			
+				<a class="help-icon" href="/sorspub/help/reports" target="_blank"><img src="/sorspub/global/images/help.gif" width="13px" height="13px" alt="Report Help"/></a>
+			
+
+			
+			
+		</h2>
+		
+		<table class="form">
+			
+			
+				
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+ 	
+
+			<tr>
+ 				<td class="label-column"><label for="cropYear">Crop Year:</label></td> 												
+  				<td>
+ 
+					<select id="cropYear" name="cropYear" onchange="changedCropYear()">
+ 						
+ 						
+						
+						<option value="2027" selected="selected">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option> 
+					</select>
+
+ 					
+				</td>
+				<td>				
+					
+						
+					
+				</td>
+				
+			</tr>
+			
+				
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+ 	
+
+			<tr>
+ 				<td class="label-column"><label for="commodity">Commodity:</label></td> 												
+  				<td>
+ 
+					<select id="commodity" name="commodity" onchange="changedCommodity()">
+ 						
+ 						
+							
+							<option value="0000">ALL</option>
+						
+						
+						<option value="2200">BARLEY</option><option value="7200">CANOLA</option><option value="5100">CHICKPEAS</option><option value="2000">CORN</option><option value="6000" selected="selected">COTTON-ELS</option><option value="6600">COTTON-SELS</option><option value="6300">COTTON-SUP</option><option value="6100">COTTON-UP</option><option value="8000">CRAMBE</option><option value="4600">DRY PEAS</option><option value="2500">FLAXSEED</option><option value="8204">HONEY</option><option value="4165">LENTILS</option><option value="4860">MOHAIR</option><option value="7600">MUSTARD</option><option value="2300">OATS</option><option value="4210">PEANUTS</option><option value="4870">PELTS</option><option value="7300">RAPESEED</option><option value="9500">RICE-ROUGH</option><option value="7400">SAFFLOWER</option><option value="6900">SESAME SEED</option><option value="2700">SORGHUM</option><option value="2600">SOYBEANS</option><option value="8312">SUGAR-BEET</option><option value="8306">SUGAR-IP BEET</option><option value="8305">SUGAR-IP CANE</option><option value="8301">SUGAR-RAW CANE</option><option value="7100">SUNFLOWER OIL</option><option value="7800">SUNFLOWER SEED</option><option value="2440">TRITICALE</option><option value="1000">WHEAT</option><option value="4850">WOOL</option> 
+					</select>
+
+ 					&nbsp;<button 
+ 							type="button"
+							onclick="openMultiselect('/sorspub/multi-lists/commodity', event)"  
+							title="Select Multiple Commodities"
+							class="side-button no-decoration"><img src="/sorspub/livelist/images/multi.gif" alt="Select Multiple Commodities" width="16px" height="16px" /></button>
+					
+				</td>
+				<td>				
+					
+						
+					
+				</td>
+				
+			</tr>
+			
+				
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+ 	
+
+			<tr>
+ 				<td class="label-column"><label for="state">State:</label></td> 												
+  				<td>
+ 
+					<select id="state" name="state" onchange="changedState()">
+ 						
+ 						
+							
+							<option value="00" selected="selected">ALL</option>
+						
+						
+						<option value="01">ALABAMA</option><option value="02">ALASKA</option><option value="60">AMERICAN SAMOA</option><option value="04">ARIZONA</option><option value="05">ARKANSAS</option><option value="06">CALIFORNIA</option><option value="08">COLORADO</option><option value="09">CONNECTICUT</option><option value="10">DELAWARE</option><option value="11">DISTRICT OF COLUMBIA</option><option value="12">FLORIDA</option><option value="13">GEORGIA</option><option value="14">GUAM</option><option value="15">HAWAII</option><option value="16">IDAHO</option><option value="17">ILLINOIS</option><option value="18">INDIANA</option><option value="19">IOWA</option><option value="20">KANSAS</option><option value="21">KENTUCKY</option><option value="22">LOUISIANA</option><option value="23">MAINE</option><option value="24">MARYLAND</option><option value="25">MASSACHUSETTS</option><option value="26">MICHIGAN</option><option value="64">MICRONESIA</option><option value="27">MINNESOTA</option><option value="28">MISSISSIPPI</option><option value="29">MISSOURI</option><option value="30">MONTANA</option><option value="31">NEBRASKA</option><option value="32">NEVADA</option><option value="33">NEW HAMPSHIRE</option><option value="34">NEW JERSEY</option><option value="35">NEW MEXICO</option><option value="36">NEW YORK</option><option value="69">NO. MARIANA IS.</option><option value="37">NORTH CAROLINA</option><option value="38">NORTH DAKOTA</option><option value="39">OHIO</option><option value="40">OKLAHOMA</option><option value="41">OREGON</option><option value="42">PENNSYLVANIA</option><option value="72">PUERTO RICO</option><option value="44">RHODE ISLAND</option><option value="45">SOUTH CAROLINA</option><option value="46">SOUTH DAKOTA</option><option value="47">TENNESSEE</option><option value="48">TEXAS</option><option value="49">UTAH</option><option value="50">VERMONT</option><option value="52">VIRGIN ISLANDS</option><option value="51">VIRGINIA</option><option value="53">WASHINGTON</option><option value="54">WEST VIRGINIA</option><option value="55">WISCONSIN</option><option value="56">WYOMING</option> 
+					</select>
+
+ 					&nbsp;<button 
+ 							type="button"
+							onclick="openMultiselect('/sorspub/multi-lists/state', event)"  
+							title="Select Multiple States"
+							class="side-button no-decoration"><img src="/sorspub/livelist/images/multi.gif" alt="Select Multiple States" width="16px" height="16px" /></button>
+					
+				</td>
+				<td>				
+					
+						
+					
+				</td>
+				
+			</tr>
+			
+				
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+
+		
+			<tr>
+ 				<td class="label-column"><label for="activityTypes">Activity Types:</label></td> 												
+				
+				<td>
+					<input id="activityTypes_formG" name="activityTypes" type="checkbox" value="formG" checked="checked"/><input type="hidden" name="_activityTypes" value="on"/>If cotton is selected, include LSA and CMA (Form G) 
+				</td>
+				<td>
+					
+					
+				</td>
+			</tr>
+		
+		
+			
+
+			
+
+
+			<tr>
+				<td></td>
+				<td colspan="2">
+					<button type="button" onclick="javascript:submitRequest('/sorspub/reports','web')" style="width:90px" title="Run report as a web page">Web Report</button> 
+					<button type="button" onclick="javascript:submitRequest('/sorspub/reports','pdf')" style="width:90px;margin-left:5px" title="Run report as a PDF">PDF Report</button>
+					<button type="button" onclick="javascript:submitRequest('/sorspub/reports','csv')" style="width:90px;margin-left:5px" title="Run report as a CSV">CSV Report</button>
+				</td>
+			</tr>
+
+		</table>
+		
+	</div>
+
+
+	<!-- Report Results section -->
+	
+	
+</form>
+			<!-- MAIN CONTENT GOES HERE END -->
+
+		</td>
+		<td id="right-sidebar">
+
+		
+
+		</td>
+	</tr>
+	
+		<tr id="middle-bottom-section">
+		<td id="main-content-footer" colspan="2">
+			<!-- SCREEN ID GOES HERE START -->
+			
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+	 
+
+			<div>
+				<a href="#top-section">Back to Top^</a>
+			</div>
+			<div>
+				Screen ID: SORSRPT/public/loan-all-state/01
+			</div>
+
+			<!-- SCREEN ID GOES HERE END -->
+		</td>
+	</tr>
+	
+	<tr id="bottom-section">
+		<td id="footer" colspan="3">
+
+			<!-- FOOTER GOES HERE START -->
+			
+
+			<h1 class="accessibility">
+				About This Site
+			</h1>
+			<div class="footer-text">
+				<a title="FSA - FSA Home" href="https://www.fsa.usda.gov">
+					FSA Home
+				</a>
+				|
+				<a title="FSA - USDA.gov" href="http://www.usda.gov/" target="_blank">
+					USDA.gov
+				</a>
+				|
+				<a title="Ask FSA" accesskey="7" href="http://askfsa.custhelp.com/" target="_blank">
+					Common Questions
+				</a>
+				|
+				<a title="Site Map" accesskey="3" href="https://www.fsa.usda.gov/help/site-map">
+					Site Map
+				</a>
+				|
+				<a title="Policies and Links" href="https://www.fsa.usda.gov/help/policies-and-links">
+					Policies and Links
+				</a>
+				<br />
+				<a title="FOIA" href="https://www.fsa.usda.gov/news-room/efoia/index">
+					FOIA
+				</a>
+				|
+				<a title="Accessibility Statement" accesskey="0" href="https://www.fsa.usda.gov/help/accessibility-statement">
+					Accessibility Statement
+				</a>
+				|
+				<a title="Privacy Policy" accesskey="8" href="https://www.fsa.usda.gov/help/privacy-policy">
+					Privacy Policy
+				</a>
+				|
+				<a title="Nondiscrimination Statement" href="https://www.fsa.usda.gov/help/nondiscrimination-statement">
+					Nondiscrimination Statement
+				</a>
+				|
+				<a title="Information Quality" href="https://www.fsa.usda.gov/help/information-quality">
+					Information Quality
+				</a>
+				|
+				<a title="USA.gov" href="https://www.usa.gov" target="_blank">
+					USA.gov
+				</a>
+				|
+				<a title="White House" href="https://www.whitehouse.gov" target="_blank">
+					White House
+				</a>
+			</div>
+			
+			<div class="footer-bottom">
+				<img class="footer-bottom-image" src="/sorspub/global/images/footer_bottom_public.gif" width="17px" height="17px" alt=""/>
+			</div>
+			<!-- FOOTER GOES HERE END -->
+
+		</td>
+	</tr>
+	
+</table>
+</body>
+</html>

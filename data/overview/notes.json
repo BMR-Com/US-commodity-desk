@@ -1,29 +1,25 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "about": "Own-words reads from the daily research task (ADMIS, Rabobank, Czapp and the news feed). fund_score: -1 bearish to +1 bullish, a judgement on the fundamental news only.",
   "markets": {
     "corn": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "6 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 2 up, 3 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Corn ended 2026 lower on the year against a gain in soybeans; no new export or Brazil crop data came out over the holiday, and CBOT is closed today.",
       "events": [
-        "Zuzolo: Market Is Too Pessimistic on Corn, Cattle Demand for 2027 (American Ag Network, 2026-12-31)",
-        "Corn and Beans Fade China Export Buys in Face of Strong Dollar, Brazil Rain (AgWeb, 2026-12-30)",
-        "Corn Holds Losses on Wednesday as Ethanol Grind Slips Back (Barchart.com, 2026-12-30)"
+        "Year-end review: beans up nearly $2 in 2026 while corn slipped (American Ag Network)",
+        "Strong dollar and Brazil rain cap export-driven rallies (AgWeb)"
       ]
     },
     "soybeans": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 5 up, 1 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Beans closed the year firmer on fresh export business and bean-oil strength tied to crude; Chinese buying remains the main support with no new flash sales since.",
       "events": [
-        "Mixed Start For Last Trading Day of The Year (ADMIS, 2026-12-31)",
-        "Soybeans Posting New Years Eve Gains, with Bean Oil Strength (Barchart.com, 2026-12-31)",
-        "Soybeans Posting Early Gains for the Final Day of 2026, with Bean Oil Strength (Nasdaq, 2026-12-31)"
+        "Soybeans post New Year's Eve gains on export business and bean oil (Nasdaq)",
+        "Mixed start to the final session of 2026 (ADMIS)"
       ]
     },
     "meal": {
@@ -38,26 +34,23 @@
       ]
     },
     "oil": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Bean oil rose with crude on the Iran strike reports, tightening its link to energy as a biofuel feedstock into 2027; no policy news on biofuel mandates over the holiday.",
       "events": [
-        "Crude jumps ~6% on Iran strike report (Reuters, WSJ)",
-        "Biofuel demand seen as a 2027 outlet for growers (RFD-TV)"
+        "Bean oil strength leads soybeans higher (Nasdaq)",
+        "Crude rebounds on talk of renewed US strikes on Iran (WSJ, Reuters)"
       ]
     },
     "wheat": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "6 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (1 supply-tight, 0 supply-loose, 2 up, 1 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Wheat slipped on the last session but still logged its first annual gain since 2022 on war-related supply disruption; nothing new on Black Sea exports over the holiday.",
       "events": [
-        "Wheat Set for First Annual Gain Since 2022 on War Disruptions (Bloomberg, 2026-12-31)",
-        "North Dakota Farmer Earns First National Wheat Yield Contest Win With 131-BPA Crop (DTN Progressive Farmer, 2026-12-31)",
-        "Wheat Futures at a Crossroads: Can 540 Hold While Funds Stay Short? (Barchart.com, 2026-12-31)"
+        "Wheat falls on final day of 2026 (Nasdaq)",
+        "Wheat set for first yearly gain since 2022 (Bloomberg)"
       ]
     },
     "kc": {
@@ -73,51 +66,43 @@
       ]
     },
     "cotton": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-30",
-      "fundamental": "3 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Old-crop Mar cotton finished the year flat near 84.3 in thin trade with no new data; exchanges are closed today.",
       "events": [
-        "Cotton Holding Mixed on New Years Eve Trade (Nasdaq, 2026-12-31)",
-        "Cotton Starting New Years Eve with Mixed Trade (Nasdaq, 2026-12-31)",
-        "Cotton Rallying Back on Wednesday (Nasdaq, 2026-12-30)"
+        "Cotton posts mixed trade to close the year (Barchart)"
       ]
     },
     "hogs": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "5 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 0 up, 2 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Weak cash hogs and pork cutout kept pressure on futures into year-end, partly offset by exports to Japan running ahead of last year.",
       "events": [
-        "Hogs Fading Lower to Round Out 2026 Trade (Nasdaq, 2026-12-31)",
-        "US pork exports to Japan stay ahead of last year (The Pig Site, 2026-12-31)",
-        "Hogs Look to Round Out 2026 Trade (Nasdaq, 2026-12-31)"
+        "Hogs end 2026 lower as cash and cutout stay weak (Nasdaq)",
+        "US pork exports to Japan ahead of last year (The Pig Site)"
       ]
     },
     "cattle": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Cash cattle traded higher at year-end and middle-meat demand improved, keeping the tight-supply story intact; a planned Amarillo plant expansion would add packing capacity later.",
       "events": [
-        "Independent Beef Plant on Hold as Ranchers Turn to Tyson (Bloomberg, 2026-12-30)",
-        "Middle Meat Demand Increases (ADMIS, 2026-12-31)",
-        "Cattle Rallying into Year End (Nasdaq, 2026-12-31)"
+        "Direct cattle trade develops at higher prices (Brownfield)",
+        "Middle meat demand increases (ADMIS)",
+        "Amarillo beef plant expansion could support cattle (RFD-TV)"
       ]
     },
     "feeders": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "8 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 2 up, 0 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Feeders followed live cattle higher on firm cash trade; USDA widened price protection for retained heifers, which supports herd rebuilding but keeps feeder supplies tight in the near term.",
       "events": [
-        "Independent Beef Plant on Hold as Ranchers Turn to Tyson (Bloomberg, 2026-12-30)",
-        "Middle Meat Demand Increases (ADMIS, 2026-12-31)",
-        "Cattle Rallying into Year End (Nasdaq, 2026-12-31)"
+        "USDA expands price insurance for retained beef heifers (RFD-TV)",
+        "Cattle rally into year-end (Nasdaq)"
       ]
     },
     "class3": {
@@ -154,50 +139,43 @@
       ]
     },
     "natgas": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "7 headlines in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported lower (0 supply-tight, 0 supply-loose, 1 up, 3 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Mild weather cut demand and the latest storage draw was smaller than expected, leaving gas lower for the year; the Russian LNG ban and Mexican demand growth are longer-run export supports.",
       "events": [
-        "U.S. Natural Gas Inventories Fall Less Than Expected (WSJ, 2026-12-31)",
-        "China’s LNG Imports Set For Eight-Year Low as War Curbs Demand (Bloomberg.com, 2026-12-31)",
-        "Mexico Natural Gas Demand Outlook Brightens With LNG Buildout Progressing (Natural Gas Intelligence, 2026-12-31)"
+        "US natural gas ends year lower on mild winter (WSJ)",
+        "Storage falls less than expected (WSJ)",
+        "Russian LNG ban set to reshape 2027 gas trade (NGI)"
       ]
     },
     "crude": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "8 headlines in the last 30 hours; the news flow leans supportive (supply risks or firm demand outnumber bearish supply news), prices mostly reported higher (5 supply-tight, 2 supply-loose, 5 up, 2 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Crude jumped about 6% on reports the US is weighing new strikes on Iran, on top of Houthi attacks on Saudi sites, adding a supply-risk premium at the start of 2027; against that, forecasters still see a well-supplied market next year.",
       "events": [
-        "Oil Prices Rebound As Trump Weighs Renewed Iran Strikes (WSJ, 2026-12-31)",
-        "Oil prices up over 5% after report that US is weighing new Iran strikes (Reuters, 2026-12-31)",
-        "Oil prices up 6% after report that US is weighing new Iran strikes (Reuters, 2026-12-31)"
+        "Oil rebounds as Trump weighs renewed Iran strikes (WSJ, Reuters)",
+        "Oil and copper jump on tariffs and Iran speculation (Reuters)"
       ],
-      "claude_fund_score": 0.3,
       "fund_score": 0.3
     },
     "ulsd": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "1 headline in the last 30 hours; the news flow has no clear supply or demand signal, prices mostly reported higher (0 supply-tight, 0 supply-loose, 1 up, 0 down by keyword).",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Diesel rose with crude on the Iran risk premium; no new distillate stock data over the holiday.",
       "events": [
-        "China's Diesel Exports Set for 40% Jump in January (Crude Oil Prices Today | OilPrice.com, 2026-12-30)"
+        "Oil futures bounce on Iran strike talk (WSJ)"
       ]
     },
     "rbob": {
-      "date": "2026-12-31",
-      "by": "bot",
-      "time": "16:48 CT",
-      "claude_date": "2026-12-31",
-      "fundamental": "No new headlines for this market in the last 30 hours.",
+      "date": "2027-01-01",
+      "by": "claude",
+      "time": "07:45 CT",
+      "fundamental": "Gasoline followed crude higher on Middle East supply risk; seasonal demand is soft, so the move is risk premium rather than tighter US balances.",
       "events": [
-        "Oil up ~6% on Iran strike report (Reuters, OilPrice)",
-        "Houthis claim attacks on Saudi energy sites (Reuters)"
+        "Oil prices up over 5% on US-Iran report (Reuters)"
       ]
     },
     "gold": {
@@ -275,6 +253,5 @@
         "Bangladesh enjoys ‘very good’ rice harvest (World Grain, 2026-12-30)"
       ]
     }
-  },
-  "bot_note": "Automatic backup read (GitHub Actions) at 2026-12-31 16:48 CT: Claude's desk read had not run for 5+ hours."
+  }
 }

@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-31 22:48 UTC",
- "by": "bot",
+ "updated": "2027-01-01 13:50 UTC",
+ "by": "claude",
  "views": {
   "corn": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.43
+   "score": -0.44
   },
   "soybeans": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.37
+   "score": 0.36
   },
   "meal": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.03
+   "score": 0.04
   },
   "oil": {
-   "view": "bearish",
-   "shade": "bear2",
-   "score": -0.4
+   "view": "strongly bearish",
+   "shade": "bear3",
+   "score": -0.46
   },
   "wheat": {
    "view": "bearish",
@@ -30,17 +30,17 @@
   "kc": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.29
+   "score": -0.3
   },
   "rice": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.37
+   "score": 0.36
   },
   "cotton": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.0
+   "score": -0.01
   },
   "hogs": {
    "view": "mildly bearish",
@@ -55,22 +55,22 @@
   "feeders": {
    "view": "bullish",
    "shade": "bull2",
-   "score": 0.22
+   "score": 0.27
   },
   "class3": {
    "view": "strongly bearish",
    "shade": "bear3",
-   "score": -0.58
+   "score": -0.54
   },
   "class4": {
    "view": "neutral",
    "shade": "neutral",
-   "score": 0.02
+   "score": 0.01
   },
   "palm": {
    "view": "neutral",
    "shade": "neutral",
-   "score": -0.06
+   "score": -0.02
   },
   "natgas": {
    "view": "bearish",
@@ -78,9 +78,9 @@
    "score": -0.44
   },
   "crude": {
-   "view": "neutral",
-   "shade": "neutral",
-   "score": 0.02
+   "view": "mildly bullish",
+   "shade": "bull1",
+   "score": 0.15
   },
   "ulsd": {
    "view": "mildly bearish",
@@ -90,12 +90,12 @@
   "rbob": {
    "view": "mildly bullish",
    "shade": "bull1",
-   "score": 0.13
+   "score": 0.1
   },
   "gold": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.37
+   "score": -0.45
   },
   "silver": {
    "view": "mildly bearish",
@@ -105,17 +105,17 @@
   "copper": {
    "view": "bearish",
    "shade": "bear2",
-   "score": -0.3
+   "score": -0.28
   },
   "aluminum": {
    "view": "mildly bearish",
    "shade": "bear1",
-   "score": -0.17
+   "score": -0.19
   },
   "platinum": {
    "view": "neutral",
    "shade": "neutral",
-   "score": 0.07
+   "score": 0.02
   },
   "palladium": {
    "view": "mildly bearish",
@@ -134,9 +134,7 @@
   "cotton": [],
   "hogs": [],
   "cattle": [],
-  "feeders": [
-   "Holding above the fund buy trigger (20-day breakout high) 326.075"
-  ],
+  "feeders": [],
   "class3": [],
   "class4": [],
   "palm": [],
@@ -196,6 +194,7 @@
   "2026-12-28 08:00 CT: softs selloff on the Monday open (TradingView, 10-min delayed): cotton Mar ~84.37 (-4.3%) below 85.99 fund trigger; sugar Mar ~17.13 (-2.1%) below 17.22/17.23 and the 200-day; coffee Mar ~286.6 (-2.2%) below 291.95/289.3; cocoa Mar ~5,595 (-1.7%) below 5,634. The intraday feed (markets.json) was still on Dec 24 quotes.",
   "2026-12-29 07:50 CT: China buying US soybeans again, near 25 Mt target (Reuters), beans Mar ~1,258 (+0.4%), view bullish -> mildly bullish; cotton view mildly bullish -> neutral (Mar ~83.5); copper ~5.489 above 5.481 and aluminum ~2,612 above 2,584.8; WTI ~80.3 (+0.5%) on fresh Hormuz tanker attacks.",
   "2026-12-30 07:45 CT: WTI Feb ~76.8 (-2.7%) below 78.10 on a big API crude build despite Houthi attacks; ULSD Feb ~3.061 below 3.0816/3.0681; cotton Mar ~83.3 above the 200-day 83.12; feeders Mar ~321.6 above 321.5 (Tuesday quote); rice above 52-wk high 20.10; copper ~5.507 above 5.4810/5.5015; aluminum ~2,591 above 2,584.8; palladium ~885.5 (-4%), view bearish -> mildly bearish.",
-  "2026-12-31 07:50 CT: WTI Feb ~81.1 (+6.2%) through 77.50/78.71 on report US weighing new Iran strikes and Houthi attacks on Saudi sites; RBOB ~2.51 (+4.2%) above 120-day fund buy trigger 2.4536; ULSD ~3.125 (+4%); soybeans Mar ~1,270.5 above 1,268.50; copper ~6.00 (+9.6%) above 5.67 fund trigger on 15% US refined-copper tariff from Jan 1; silver ~42.2 above 41.39; palm view mildly bearish -> neutral."
+  "2026-12-31 07:50 CT: WTI Feb ~81.1 (+6.2%) through 77.50/78.71 on report US weighing new Iran strikes and Houthi attacks on Saudi sites; RBOB ~2.51 (+4.2%) above 120-day fund buy trigger 2.4536; ULSD ~3.125 (+4%); soybeans Mar ~1,270.5 above 1,268.50; copper ~6.00 (+9.6%) above 5.67 fund trigger on 15% US refined-copper tariff from Jan 1; silver ~42.2 above 41.39; palm view mildly bearish -> neutral.",
+  "2027-01-01 07:45 CT: markets shut for New Year's Day, prices are Dec 31 settlements. Views: crude neutral -> mildly bullish (0.15, WTI Feb ~80.87) on Iran strike risk; soybean oil bearish -> strongly bearish (-0.46, Mar ~59.54). No level breaks."
  ]
 }

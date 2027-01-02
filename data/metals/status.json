@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 23:03 UTC",
+ "generated": "2027-01-02 02:52 UTC",
  "today": "2027-01-01",
  "sources": [
   {
@@ -269,8 +269,8 @@
   {
    "group": "Copper",
    "source": "LME copper cash, 3-month, stocks (westmetall.com)",
-   "latest": "2026-12-30",
-   "age": 2,
+   "latest": "2026-12-31",
+   "age": 1,
    "age_unit": "bd",
    "limit": 3,
    "cadence": "daily",
@@ -293,14 +293,26 @@
   {
    "group": "Aluminum",
    "source": "LME aluminium cash, 3-month, stocks (westmetall.com)",
-   "latest": "2026-12-30",
-   "age": 2,
+   "latest": "2026-12-31",
+   "age": 1,
    "age_unit": "bd",
    "limit": 3,
    "cadence": "daily",
    "manual": false,
    "state": "ok",
    "used_in": "aluminum desk"
+  },
+  {
+   "group": "Prices",
+   "source": "LME zinc, lead, nickel and tin cash, 3-month, stocks (westmetall.com)",
+   "latest": "2026-12-31",
+   "age": 1,
+   "age_unit": "bd",
+   "limit": 3,
+   "cadence": "daily",
+   "manual": false,
+   "state": "ok",
+   "used_in": "LME spreads table"
   },
   {
    "group": "Aluminum",

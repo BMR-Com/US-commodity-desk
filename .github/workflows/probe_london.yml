@@ -1,0 +1,20 @@
+name: probe_london
+on:
+  push:
+    branches: [probe-london]
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q pandas numpy requests xlrd ./vendor/tvdatafeed websocket-client
+      - run: python -u probe/london/probe.py
+      - name: keep the results on this branch
+        if: always()
+        run: |
+          git config user.name "bmr-data-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A probe/london && git commit -q -m "probe results [skip ci]" && git push -q origin HEAD:probe-london

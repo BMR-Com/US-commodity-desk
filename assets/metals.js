@@ -385,9 +385,10 @@ const Metals = (() => {
           : '<p class="note">The desk stores every ICSG release from the first one it read; revisions to the same periods show here after the next monthly release.</p>'}
         <h3>What the release says</h3><ul class="read">${(ic.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <p class="note">Positive balance = surplus. <a href="${ic.url}" target="_blank" rel="noopener">ICSG press release</a>. The full bulletin is paid; the press release is free.</p></div>` : none('ICSG data')}
-      ${lmeStocksCard(L, 'copper')}${comexCard(m.comex_stocks, 'copper')}
+      ${lmeStocksCard(L, 'copper')}${comexCard(m.comex_stocks, 'copper')}<div id="mtLon"></div>
       <div class="card" style="margin-top:12px"><h2>Not on this desk (no free automated source)</h2><p class="note">Shanghai Futures Exchange weekly copper stocks (the exchange site does not serve its data files to GitHub's servers), Chinese Yangshan import premium and spot treatment charges (paid price reporters), and the LME positions report. These matter: check them through a broker or the press when the balance or the arbitrage moves.</p></div>
       ${usgsCard(m.usgs)}`;
+    if (typeof London !== 'undefined') London.lme(document.getElementById('mtLon')).catch(e => console.warn('london', e));
     if (L) chart('mtLmeSt', { type: 'line', data: { labels: L.series.date, datasets: [ln(L.series.stock, 'LME stocks (t)', PAL[2], { fill: 'origin', backgroundColor: 'rgba(44,111,187,.08)' })] }, options: { plugins: { legend: { display: false } } } });
     if (m.comex_stocks) chart('mtCx', { type: 'line', data: { labels: m.comex_stocks.series.date, datasets: [ln(m.comex_stocks.series.v, 'COMEX stocks', PAL[1])] }, options: { plugins: { legend: { display: false } } } });
   }
@@ -399,9 +400,10 @@ const Metals = (() => {
         <p class="note">${esc(I.source)}; monthly, about the 20th. ${I.revisions && I.revisions.length ? `Revisions vs the ${esc(I.prev_release_month)} release: ${I.revisions.map(r => `${r.month} ${sgn(r.chg, 0)} kt`).join(', ')}.` : 'The desk stores what each release says about the last 13 months; revisions show from the next release.'}</p></div>
         <div class="card"><h2>By region, ${esc(I.month)} <span class="note">kt</span></h2><div class="tbl"><table>${Object.entries(I.regions).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td class="l">${esc(k)}</td><td>${fmt(v, 0)}</td><td>${fmt(100 * v / I.world, 1)}%</td></tr>`).join('')}</table></div>
         <p class="note">China's output runs close to its ~45 Mt/yr capacity cap, so growth elsewhere (Gulf, India, Indonesia) sets world supply growth.</p></div></div>` : none('IAI data')}
-      ${lmeStocksCard(L, 'aluminium')}${comexCard(m.comex_stocks, 'aluminum')}
+      ${lmeStocksCard(L, 'aluminium')}${comexCard(m.comex_stocks, 'aluminum')}<div id="mtLon"></div>
       ${usgsCard(m.usgs)}`;
     if (I) chart('mtIai', { type: 'line', data: { labels: I.series.month, datasets: [ln(I.series.world, 'World', PAL[0]), ...(I.series.china ? [ln(I.series.china, 'China (estimated)', PAL[1])] : [])] } });
+    if (typeof London !== 'undefined') London.lme(document.getElementById('mtLon')).catch(e => console.warn('london', e));
     if (L) chart('mtLmeSt', { type: 'line', data: { labels: L.series.date, datasets: [ln(L.series.stock, 'LME stocks (t)', PAL[2], { fill: 'origin', backgroundColor: 'rgba(44,111,187,.08)' })] }, options: { plugins: { legend: { display: false } } } });
     if (m.comex_stocks) chart('mtCx', { type: 'line', data: { labels: m.comex_stocks.series.date, datasets: [ln(m.comex_stocks.series.v, 'COMEX stocks', PAL[1])] }, options: { plugins: { legend: { display: false } } } });
   }

@@ -24,7 +24,7 @@
    "trade": "Buying or selling the last winter month against the first spring month.",
    "why": "Winter ends between the two, so the gap looks easy to judge.",
    "kills": "A cold spell or low storage sends March up with no limit. A mild winter wipes out the premium just as surely.",
-   "hist": "Both sides have been ruined. In February 2003 March gas rose $2.53 in one day and expired at $9.13. In 2006 the fund Amaranth held March long against April and lost about $6 billion as the gap shrank."
+   "hist": "Both sides have been ruined. In February 2003 March gas rose $2.53 in one day and closed as much as $2.98 over April, the widest since trading began in 1990. In 2006 the fund Amaranth held March long against April and lost about $6 billion as the gap shrank."
   },
   {
    "s": [
@@ -61,6 +61,25 @@
   },
   {
    "s": [
+    "NG"
+   ],
+   "n": "UK and Dutch winter gas",
+   "m": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "trade": "Selling European winter gas, or its March against its April, once storage is full.",
+   "why": "Storage is usually full by November.",
+   "kills": "Europe leans on shipped gas. A pipeline cut, a cold spell or lost cargoes lifts the nearest months with no limit.",
+   "hist": "Dutch gas settled at €339 a MWh on 26 August 2022. UK March gas stood 114p a therm over April on 16 December 2021 and 12p over it on 29 December."
+  },
+  {
+   "s": [
     "NG",
     "CL",
     "HO",
@@ -93,7 +112,7 @@
    "trade": "Betting that the gap returns to shipping cost.",
    "why": "Freight seems to cap the gap.",
    "kills": "Pipeline limits, export rules, reserve releases or Gulf conflict change what the cap is.",
-   "hist": "The gap passed $25 in 2011 when crude was trapped at Cushing."
+   "hist": "The gap passed $26 in 2011, when crude was trapped at Cushing, and $14 in October 2026."
   },
   {
    "s": [
@@ -130,6 +149,17 @@
    "why": "It looks far above normal.",
    "kills": "Diesel stocks are the thinnest in the barrel. War, cold or a refinery outage can double the premium.",
    "hist": "May 2022 diesel traded more than $1 a gallon over June in its last days."
+  },
+  {
+   "s": [
+    "HO"
+   ],
+   "n": "Short the front gasoil month in London",
+   "m": [],
+   "trade": "Selling the nearest London gasoil contract against the next one.",
+   "why": "The premium looks far too high.",
+   "kills": "Only gasoil in barges around Amsterdam, Rotterdam and Antwerp can be delivered, and that pool can run dry.",
+   "hist": "March 2022 gasoil stood $27 a tonne over April on 28 February and $518 over it on its last day, 10 March."
   },
   {
    "s": [
@@ -368,7 +398,7 @@
    "trade": "Selling the nearest month on the London exchange.",
    "why": "Stocks look adequate.",
    "kills": "A few holders can own most of the free stock. The exchange can also change the rules.",
-   "hist": "In March 2022 nickel doubled within hours, and the exchange cancelled the trades."
+   "hist": "In March 2022 nickel doubled within hours, and the exchange cancelled the trades. In November 2026 cash aluminium stood $405 a tonne over three months, the most since 1988. The exchange tightened its rules four times in a month, and by 28 December the premium was under $8."
   },
   {
    "s": [
@@ -457,7 +487,18 @@
    "trade": "Selling nearby cocoa against later months.",
    "why": "Warehouse stock looks ample or price looks too high.",
    "kills": "A West African crop failure leaves too few beans to deliver.",
-   "hist": "In 2024 May cocoa traded about $2,500 over December, and the front month passed $12,000."
+   "hist": "In 2024 May cocoa traded about $2,500 over December, and the front month passed $12,000. In London, July stood £1,244 a tonne over September on 3 July 2024."
+  },
+  {
+   "s": [
+    "CC"
+   ],
+   "n": "New York against London cocoa",
+   "m": [],
+   "trade": "Trading the gap back to its usual level.",
+   "why": "It is the same bean, priced in dollars and in pounds.",
+   "kills": "Origins, warehouses, tariffs and the pound all move the gap, and either exchange can be squeezed on its own.",
+   "hist": "London stood about $1,750 a tonne over New York in June 2024 and about $1,290 under it a year later."
   },
   {
    "s": [
@@ -490,6 +531,24 @@
   },
   {
    "s": [
+    "KC"
+   ],
+   "n": "Short the front robusta month",
+   "m": [
+    12,
+    1,
+    6,
+    7,
+    8,
+    9
+   ],
+   "trade": "Selling the nearest London robusta month against the next one.",
+   "why": "New coffee from Vietnam or Brazil is on its way.",
+   "kills": "Little certified coffee sits in the warehouses, and a few holders can own most of it.",
+   "hist": "The September 2024 contract stood $432 a tonne over November on 13 September 2024."
+  },
+  {
+   "s": [
     "SB"
    ],
    "n": "Short the front sugar month",
@@ -505,6 +564,17 @@
    "why": "Brazil’s harvest is always coming.",
    "kills": "Before it arrives, one or two merchants may hold most of the sugar that can be delivered.",
    "hist": "March stood 2¢ over May in both 2010 and 2012."
+  },
+  {
+   "s": [
+    "SB"
+   ],
+   "n": "White against raw sugar",
+   "m": [],
+   "trade": "Treating the white premium as a refining margin that must return to normal.",
+   "why": "Refiners start and stop as it moves.",
+   "kills": "An export ban, one large buyer or a thin London delivery can hold it far from cost for months.",
+   "hist": "The premium has run from $21 a tonne in October 2000 to $176 in June 2011."
   },
   {
    "s": [

@@ -115,6 +115,7 @@ SOURCES = [
     ("Copper", "LME copper cash, 3-month, stocks (westmetall.com)", "daily", 3, B, False, lambda: max_csv("lme_cu.csv"), "copper desk, COMEX–LME arbitrage"),
     ("Copper", "ICSG monthly press release (issue date)", "monthly (3rd-4th week)", 40, C, False, icsg_issued, "copper balance"),
     ("Aluminum", "LME aluminium cash, 3-month, stocks (westmetall.com)", "daily", 3, B, False, lambda: max_csv("lme_al.csv"), "aluminum desk"),
+    ("Prices", "LME zinc, lead, nickel and tin cash, 3-month, stocks (westmetall.com)", "daily", 3, B, False, lambda: min(max_csv(f"lme_{m}.csv") or "" for m in ("zn", "pb", "ni", "sn")) or None, "LME spreads table"),
     ("Aluminum", "IAI primary aluminium production (data month)", "monthly (~20th of next month)", 55, C, False, iai_month, "aluminum supply"),
     ("Prices", "NYMEX platinum and palladium futures (Yahoo, TradingView fallback)", "daily", 2, B, False, lambda: min(tech_last(s) for s in ("PL", "PA")), "platinum, palladium desks"),
     ("Prices", "Per-contract history, platinum and palladium (TradingView)", "daily", 3, B, False, lambda: min(contracts_last(s) for s in ("PL", "PA")), "seasonality, spreads"),

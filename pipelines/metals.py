@@ -13,8 +13,8 @@ Usage: python pipelines/metals.py [step ...]      steps: etf etf_more lme wgc ic
           the daily figure the pages load), abrdn PPLT / PALL / SGOL / SIVR shares outstanding and metal per basket
           (daily snapshot from the fund page's data service), GraniteShares PLTM / BAR daily NAV, AUM and metal per
           basket since 2020 (fund page's NAV-history feed)   -> raw/etf_sprott.csv, raw/etf_abrdn.csv, raw/etf_granite.csv
-  lme     LME copper and aluminium cash, 3-month and LME stocks (westmetall.com daily tables; current year each run,
-          earlier years once)                                                      -> raw/lme_cu.csv, raw/lme_al.csv
+  lme     LME cash, 3-month and stocks for copper, aluminium, zinc, lead, nickel and tin (westmetall.com daily tables;
+          current year each run, earlier years once, from 2008)                    -> raw/lme_<cu al zn pb ni sn>.csv
   wgc     World Gold Council Gold Demand Trends (quarterly): headline tonnages from the public report summary on gold.org
           (the Goldhub data API is disallowed by robots.txt; full tables need a login)      -> raw/wgc_gdt.json
   icsg    ICSG monthly press release (PDF): world refined copper balance table and text -> raw/icsg/<release>.json
@@ -229,7 +229,7 @@ def etf():
 
 
 # ───────── LME prices and stocks (westmetall.com) ─────────
-WM = {"cu": "LME_Cu_cash", "al": "LME_Al_cash"}
+WM = {"cu": "LME_Cu_cash", "al": "LME_Al_cash", "zn": "LME_Zn_cash", "pb": "LME_Pb_cash", "ni": "LME_Ni_cash", "sn": "LME_Sn_cash"}
 
 
 def wm_table(field, year=None):
@@ -253,7 +253,7 @@ def lme():
     for m, field in WM.items():
         p = RAW / f"lme_{m}.csv"
         have = set(pd.read_csv(p).date.str[:4]) if p.exists() else set()
-        years = [None] + [y for y in range(2012, TODAY.year) if str(y) not in have][:6]   # backfill a few years per run
+        years = [None] + [y for y in range(2008, TODAY.year) if str(y) not in have][:6]   # backfill a few years per run
         for y in years:
             d = wm_table(field, y)
             time.sleep(2)

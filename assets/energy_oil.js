@@ -264,10 +264,11 @@ const EnergyOil = (() => {
     return null;
   }
   async function curve(el, mk = 'CL') {
-    el.innerHTML = '<div id="eoilCvA"></div><div id="eoilCvB"></div><div id="eoilCvC"></div>';
+    el.innerHTML = '<div id="eoilCvA"></div><div id="eoilCvB"></div><div id="eoilCvC"></div><div id="eoilCvD"></div>';
     await part($('#eoilCvA', el), 'Futures curve', () => curveNow($('#eoilCvA', el), mk));
     await part($('#eoilCvB', el), 'Front spread history', () => curveSpread($('#eoilCvB', el), mk));
     await part($('#eoilCvC', el), 'Price history', () => curvePrice($('#eoilCvC', el), mk));
+    if (typeof London !== 'undefined' && mk !== 'RB') await part($('#eoilCvD', el), 'London prices', () => London.energy($('#eoilCvD', el), mk));
   }
   const CME_FIRST = '2026-10-15';   // first day of the CME settlement archive (data/cme)
   async function curveNow(host, mk) {

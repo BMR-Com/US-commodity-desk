@@ -1,0 +1,12 @@
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+RB_pre2015 120 contracts 64753 rows 2004-01-05 2014-11-27 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {23: 22478, 22: 42275} | missing 0 []
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+ZC_pre2006 80 contracts 31098 rows 1988-09-26 2005-12-14 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {0: 17691, 1: 13407} | missing 0 []
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+KE_pre2008 65 contracts 21063 rows 1993-12-27 2007-12-14 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {1: 8760, 0: 12303} | missing 0 []
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+ZW_pre2006 80 contracts 28825 rows 1989-01-05 2005-12-14 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {1: 12179, 0: 16646} | missing 0 []

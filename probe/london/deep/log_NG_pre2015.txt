@@ -1,0 +1,33 @@
+tradingview symbol_error for NYMEX:NGF1990: ['cs_lkhtbovfffkg', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGF1990: ['cs_lkhtbovfffkg', 's1', 's1', 'resolve error', 'sfo-charts-free-4-tvbs-gc8n5-2@sfo-charts-free-4-tvbs-gc8n5-2']
+no data, please check the exchange and symbol (NYMEX:NGF1990)
+tradingview symbol_error for NYMEX:NGF1990: ['cs_cetrlmsfrlml', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGF1990: ['cs_cetrlmsfrlml', 's1', 's1', 'resolve error', 'sfo-charts-free-3-tvbs-my93l-7@sfo-charts-free-3-tvbs-my93l-7']
+no data, please check the exchange and symbol (NYMEX:NGF1990)
+tradingview symbol_error for NYMEX:NGG1990: ['cs_sxyahculglmt', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGG1990: ['cs_sxyahculglmt', 's1', 's1', 'resolve error', 'sfo-charts-free-3-tvbs-my93l-5@sfo-charts-free-3-tvbs-my93l-5']
+no data, please check the exchange and symbol (NYMEX:NGG1990)
+tradingview symbol_error for NYMEX:NGG1990: ['cs_cdtripymknlc', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGG1990: ['cs_cdtripymknlc', 's1', 's1', 'resolve error', 'sfo-charts-free-4-tvbs-gc8n5-6@sfo-charts-free-4-tvbs-gc8n5-6']
+no data, please check the exchange and symbol (NYMEX:NGG1990)
+tradingview symbol_error for NYMEX:NGH1990: ['cs_fvcgofaavrgh', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGH1990: ['cs_fvcgofaavrgh', 's1', 's1', 'resolve error', 'sfo-charts-free-3-stress-tvbs-7qrl9-7@sfo-charts-free-3-stress-tvbs-7qrl9-7']
+no data, please check the exchange and symbol (NYMEX:NGH1990)
+tradingview symbol_error for NYMEX:NGH1990: ['cs_rmzgjkywifbt', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGH1990: ['cs_rmzgjkywifbt', 's1', 's1', 'resolve error', 'sfo-charts-free-4-tvbs-u5wt2-5@sfo-charts-free-4-tvbs-u5wt2-5']
+no data, please check the exchange and symbol (NYMEX:NGH1990)
+tradingview symbol_error for NYMEX:NGJ1990: ['cs_zkmubmxuhiot', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGJ1990: ['cs_zkmubmxuhiot', 's1', 's1', 'resolve error', 'sfo-charts-free-4-tvbs-gc8n5-2@sfo-charts-free-4-tvbs-gc8n5-2']
+no data, please check the exchange and symbol (NYMEX:NGJ1990)
+tradingview symbol_error for NYMEX:NGJ1990: ['cs_rfsqkfxszjmr', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGJ1990: ['cs_rfsqkfxszjmr', 's1', 's1', 'resolve error', 'sfo-charts-free-4-tvbs-u5wt2-4@sfo-charts-free-4-tvbs-u5wt2-4']
+no data, please check the exchange and symbol (NYMEX:NGJ1990)
+tradingview symbol_error for NYMEX:NGK1990: ['cs_mwhmctsxlahw', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGK1990: ['cs_mwhmctsxlahw', 's1', 's1', 'resolve error', 'sfo-charts-free-3-stress-tvbs-7qrl9-5@sfo-charts-free-3-stress-tvbs-7qrl9-5']
+no data, please check the exchange and symbol (NYMEX:NGK1990)
+tradingview symbol_error for NYMEX:NGK1990: ['cs_cbpussgcfusk', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:NGK1990: ['cs_cbpussgcfusk', 's1', 's1', 'resolve error', 'sfo-charts-free-3-tvbs-my93l-5@sfo-charts-free-3-tvbs-my93l-5']
+no data, please check the exchange and symbol (NYMEX:NGK1990)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+NG_pre2015 295 contracts 206973 rows 1990-04-03 2014-11-25 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {22: 125721, 23: 81252} | missing 5 ['F1990', 'G1990', 'H1990', 'J1990', 'K1990']

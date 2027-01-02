@@ -1,0 +1,9 @@
+tradingview symbol_error for ICEEUR:BRNG2000: ['cs_jttoyvdvxkux', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:BRNG2000: ['cs_jttoyvdvxkux', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-stress-tvbs-5h3pq-1@cnc1-charts-free-5-stress-tvbs-5h3pq-1']
+no data, please check the exchange and symbol (ICEEUR:BRNG2000)
+tradingview symbol_error for ICEEUR:BRNG2000: ['cs_xhnqwkuctjkd', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:BRNG2000: ['cs_xhnqwkuctjkd', 's1', 's1', 'resolve error', 'cnc1-charts-free-6-tvbs-zcd46-13@cnc1-charts-free-6-tvbs-zcd46-13']
+no data, please check the exchange and symbol (ICEEUR:BRNG2000)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+BRN 360 contracts 290063 rows 1997-12-17 2026-12-31 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {1: 82280, 23: 20384, 22: 37106, 0: 150246, 21: 47} | missing 1 ['G2000']

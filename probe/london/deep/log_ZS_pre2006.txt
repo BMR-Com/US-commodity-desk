@@ -1,0 +1,12 @@
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+ZS_pre2006 112 contracts 39788 rows 1988-09-22 2005-11-14 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {0: 22689, 1: 17099} | missing 0 []
+tradingview symbol_error for CBOT:ZMQ2000: ['cs_iuwjyigzsgfb', 'symbol_1', 'invalid symbol']
+tradingview series_error for CBOT:ZMQ2000: ['cs_iuwjyigzsgfb', 's1', 's1', 'resolve error', 'cnc1-charts-free-6-tvbs-zcd46-1@cnc1-charts-free-6-tvbs-zcd46-1']
+no data, please check the exchange and symbol (CBOT:ZMQ2000)
+tradingview symbol_error for CBOT:ZMQ2000: ['cs_dayqvituruwy', 'symbol_1', 'invalid symbol']
+tradingview series_error for CBOT:ZMQ2000: ['cs_dayqvituruwy', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-stress-tvbs-5h3pq-14@cnc1-charts-free-5-stress-tvbs-5h3pq-14']
+no data, please check the exchange and symbol (CBOT:ZMQ2000)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+ZM_pre2008 143 contracts 46690 rows 1988-12-28 2007-12-14 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {1: 19059, 0: 27631} | missing 1 ['Q2000']

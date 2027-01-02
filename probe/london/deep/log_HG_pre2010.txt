@@ -1,0 +1,39 @@
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+HG_pre2010 100 contracts 49210 rows 1988-07-29 2009-12-29 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {22: 28513, 23: 20697} | missing 0 []
+tradingview symbol_error for NYMEX:PLV1990: ['cs_lcpkmchtxsem', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1990: ['cs_lcpkmchtxsem', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-skp53-8@wdc-charts-free-3-tvbs-skp53-8']
+no data, please check the exchange and symbol (NYMEX:PLV1990)
+tradingview symbol_error for NYMEX:PLV1990: ['cs_zksspldzucvb', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1990: ['cs_zksspldzucvb', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-g2rua-3@wdc-charts-free-4-tvbs-g2rua-3']
+no data, please check the exchange and symbol (NYMEX:PLV1990)
+tradingview symbol_error for NYMEX:PLV1991: ['cs_ncmfuclnmzvp', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1991: ['cs_ncmfuclnmzvp', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-g2rua-8@wdc-charts-free-4-tvbs-g2rua-8']
+no data, please check the exchange and symbol (NYMEX:PLV1991)
+tradingview symbol_error for NYMEX:PLV1991: ['cs_eqgshzgymzca', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1991: ['cs_eqgshzgymzca', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-vz65k-2@wdc-charts-free-3-tvbs-vz65k-2']
+no data, please check the exchange and symbol (NYMEX:PLV1991)
+tradingview symbol_error for NYMEX:PLV1992: ['cs_xsyhttteurnx', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1992: ['cs_xsyhttteurnx', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-g2rua-5@wdc-charts-free-4-tvbs-g2rua-5']
+no data, please check the exchange and symbol (NYMEX:PLV1992)
+tradingview symbol_error for NYMEX:PLV1992: ['cs_qnmkqquavoqk', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1992: ['cs_qnmkqquavoqk', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-skp53-4@wdc-charts-free-3-tvbs-skp53-4']
+no data, please check the exchange and symbol (NYMEX:PLV1992)
+tradingview symbol_error for NYMEX:PLV1993: ['cs_igvmfwskvhyk', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1993: ['cs_igvmfwskvhyk', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-g2rua-1@wdc-charts-free-4-tvbs-g2rua-1']
+no data, please check the exchange and symbol (NYMEX:PLV1993)
+tradingview symbol_error for NYMEX:PLV1993: ['cs_ypquvzkymcon', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1993: ['cs_ypquvzkymcon', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-kl8t4-7@wdc-charts-free-4-tvbs-kl8t4-7']
+no data, please check the exchange and symbol (NYMEX:PLV1993)
+tradingview symbol_error for NYMEX:PLV1994: ['cs_jalaqgfisxrl', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1994: ['cs_jalaqgfisxrl', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-vz65k-2@wdc-charts-free-3-tvbs-vz65k-2']
+no data, please check the exchange and symbol (NYMEX:PLV1994)
+tradingview symbol_error for NYMEX:PLV1994: ['cs_zjwgirufirms', 'symbol_1', 'invalid symbol']
+tradingview series_error for NYMEX:PLV1994: ['cs_zjwgirufirms', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-kl8t4-2@wdc-charts-free-4-tvbs-kl8t4-2']
+no data, please check the exchange and symbol (NYMEX:PLV1994)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+PL_pre2010 75 contracts 18702 rows 1988-10-12 2009-10-28 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {22: 10782, 23: 7920} | missing 5 ['V1990', 'V1991', 'V1992', 'V1993', 'V1994']
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+PA_pre2010 80 contracts 18477 rows 1989-01-10 2009-12-29 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {23: 7792, 22: 10685} | missing 0 []

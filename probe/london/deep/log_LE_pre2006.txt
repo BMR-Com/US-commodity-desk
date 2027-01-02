@@ -1,0 +1,12 @@
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+LE_pre2006 96 contracts 25277 rows 1989-01-18 2005-12-30 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {14: 10895, 13: 14382} | missing 0 []
+tradingview symbol_error for CME:GFH2003: ['cs_srgafzzlkdwu', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:GFH2003: ['cs_srgafzzlkdwu', 's1', 's1', 'resolve error', 'wdc2-charts-free-3-tvbs-p8pk7-4@wdc2-charts-free-3-tvbs-p8pk7-4']
+no data, please check the exchange and symbol (CME:GFH2003)
+tradingview symbol_error for CME:GFH2003: ['cs_movcgwlqpfky', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:GFH2003: ['cs_movcgwlqpfky', 's1', 's1', 'resolve error', 'wdc2-charts-free-4-tvbs-f93ac-2@wdc2-charts-free-4-tvbs-f93ac-2']
+no data, please check the exchange and symbol (CME:GFH2003)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+GF_pre2006 127 contracts 29700 rows 1989-01-30 2005-11-18 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {14: 12498, 13: 17202} | missing 1 ['H2003']

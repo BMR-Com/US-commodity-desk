@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T22:09",
+ "generated": "2027-01-02T01:13",
  "regime": "LOW",
  "action": "No colder forecast trend; trade the fundamentals and the curve.",
  "cold_checks_on": 0,
@@ -31,19 +31,19 @@
   {
    "key": "ao",
    "on": false,
-   "text": "GEFS AO week 2 -0.81 (now -0.58)",
+   "text": "GEFS AO week 2 -0.89 (now -0.58)",
    "role": "pattern"
   },
   {
    "key": "pna",
    "on": false,
-   "text": "GEFS PNA week 2 +0.41 (western ridge / eastern trough)",
+   "text": "GEFS PNA week 2 +0.45 (western ridge / eastern trough)",
    "role": "pattern"
   },
   {
    "key": "ssw",
    "on": false,
-   "text": "stratospheric wind at 60N +27.8 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
+   "text": "stratospheric wind at 60N +24.0 m/s (below 0 = SSW; surface effect lags 2-8 weeks)",
    "role": "pattern"
   }
  ],
@@ -183,20 +183,20 @@
  "teleconnections": {
   "ao": {
    "now": -0.58,
-   "wk2_mean": -0.81,
+   "wk2_mean": -0.89,
    "min": -1.9
   },
   "nao": {
    "now": 1.03,
-   "wk2_mean": 0.09,
+   "wk2_mean": 0.01,
    "min": -0.15
   },
   "pna": {
    "now": -0.02,
-   "wk2_mean": 0.41,
+   "wk2_mean": 0.45,
    "min": -0.02
   },
-  "u10_min": 27.8,
+  "u10_min": 24.0,
   "ssw": false
  },
  "positioning": {
@@ -209,8 +209,8 @@
  },
  "price": {
   "date": "2026-12-31",
-  "last": 2.697,
-  "chg_5d_pct": -23.9,
+  "last": 2.689,
+  "chg_5d_pct": -24.1,
   "rsi14": 12.7
  },
  "exit_when": [

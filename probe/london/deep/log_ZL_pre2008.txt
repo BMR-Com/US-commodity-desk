@@ -1,0 +1,48 @@
+tradingview symbol_error for CBOT:ZLQ2000: ['cs_tyqnkzdbjfop', 'symbol_1', 'invalid symbol']
+tradingview series_error for CBOT:ZLQ2000: ['cs_tyqnkzdbjfop', 's1', 's1', 'resolve error', 'sfo2-charts-free-4-tvbs-dpvwc-4@sfo2-charts-free-4-tvbs-dpvwc-4']
+no data, please check the exchange and symbol (CBOT:ZLQ2000)
+tradingview symbol_error for CBOT:ZLQ2000: ['cs_uabaolafckim', 'symbol_1', 'invalid symbol']
+tradingview series_error for CBOT:ZLQ2000: ['cs_uabaolafckim', 's1', 's1', 'resolve error', 'sfo2-charts-free-4-tvbs-33shj-6@sfo2-charts-free-4-tvbs-33shj-6']
+no data, please check the exchange and symbol (CBOT:ZLQ2000)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+ZL_pre2008 143 contracts 48218 rows 1988-12-21 2007-12-14 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {1: 19714, 0: 28504} | missing 1 ['Q2000']
+tradingview symbol_error for CME:HEK1996: ['cs_jppbwztwlccl', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1996: ['cs_jppbwztwlccl', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-stress-tvbs-5h3pq-15@cnc1-charts-free-5-stress-tvbs-5h3pq-15']
+no data, please check the exchange and symbol (CME:HEK1996)
+tradingview symbol_error for CME:HEK1996: ['cs_wnqqocezwzac', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1996: ['cs_wnqqocezwzac', 's1', 's1', 'resolve error', 'cnc1-charts-free-6-tvbs-zcd46-16@cnc1-charts-free-6-tvbs-zcd46-16']
+no data, please check the exchange and symbol (CME:HEK1996)
+tradingview symbol_error for CME:HEK1997: ['cs_dgiqirgzywvp', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1997: ['cs_dgiqirgzywvp', 's1', 's1', 'resolve error', 'cnc1-charts-free-6-tvbs-aqi55-15@cnc1-charts-free-6-tvbs-aqi55-15']
+no data, please check the exchange and symbol (CME:HEK1997)
+tradingview symbol_error for CME:HEK1997: ['cs_mcwlhpznsxco', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1997: ['cs_mcwlhpznsxco', 's1', 's1', 'resolve error', 'cnc1-charts-free-6-tvbs-zcd46-2@cnc1-charts-free-6-tvbs-zcd46-2']
+no data, please check the exchange and symbol (CME:HEK1997)
+tradingview symbol_error for CME:HEK1998: ['cs_vqhypfzifwrz', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1998: ['cs_vqhypfzifwrz', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-tvbs-czkf2-11@cnc1-charts-free-5-tvbs-czkf2-11']
+no data, please check the exchange and symbol (CME:HEK1998)
+tradingview symbol_error for CME:HEK1998: ['cs_qgowwlvrbbes', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1998: ['cs_qgowwlvrbbes', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-tvbs-czkf2-2@cnc1-charts-free-5-tvbs-czkf2-2']
+no data, please check the exchange and symbol (CME:HEK1998)
+tradingview symbol_error for CME:HEK1999: ['cs_ydtqwvtdbiqe', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1999: ['cs_ydtqwvtdbiqe', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-stress-tvbs-5h3pq-10@cnc1-charts-free-5-stress-tvbs-5h3pq-10']
+no data, please check the exchange and symbol (CME:HEK1999)
+tradingview symbol_error for CME:HEK1999: ['cs_vvxudunygleo', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK1999: ['cs_vvxudunygleo', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-stress-tvbs-5h3pq-7@cnc1-charts-free-5-stress-tvbs-5h3pq-7']
+no data, please check the exchange and symbol (CME:HEK1999)
+tradingview symbol_error for CME:HEK2000: ['cs_jwyvugldrnpc', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK2000: ['cs_jwyvugldrnpc', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-stress-tvbs-5h3pq-3@cnc1-charts-free-5-stress-tvbs-5h3pq-3']
+no data, please check the exchange and symbol (CME:HEK2000)
+tradingview symbol_error for CME:HEK2000: ['cs_monhzalwpezb', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK2000: ['cs_monhzalwpezb', 's1', 's1', 'resolve error', 'cnc1-charts-free-6-tvbs-zcd46-9@cnc1-charts-free-6-tvbs-zcd46-9']
+no data, please check the exchange and symbol (CME:HEK2000)
+tradingview symbol_error for CME:HEK2001: ['cs_nujmeyldtfhn', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK2001: ['cs_nujmeyldtfhn', 's1', 's1', 'resolve error', 'cnc1-charts-free-6-tvbs-aqi55-12@cnc1-charts-free-6-tvbs-aqi55-12']
+no data, please check the exchange and symbol (CME:HEK2001)
+tradingview symbol_error for CME:HEK2001: ['cs_ivolltydwlet', 'symbol_1', 'invalid symbol']
+tradingview series_error for CME:HEK2001: ['cs_ivolltydwlet', 's1', 's1', 'resolve error', 'cnc1-charts-free-5-stress-tvbs-5h3pq-2@cnc1-charts-free-5-stress-tvbs-5h3pq-2']
+no data, please check the exchange and symbol (CME:HEK2001)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+HE_pre2006 74 contracts 20954 rows 1994-10-26 2005-12-14 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {13: 11709, 14: 9245} | missing 6 ['K1996', 'K1997', 'K1998', 'K1999', 'K2000', 'K2001']

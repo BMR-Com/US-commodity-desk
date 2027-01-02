@@ -39,6 +39,7 @@ const Specs = (() => {
     document.querySelectorAll('.specs-slot').forEach(el => { if (D) el.innerHTML = html(el.dataset.g, el.dataset.only ? el.dataset.only.split(',') : null); });
   }
   // placeholder that fills itself once the specs file is loaded
-  function slot(group, only) { setTimeout(() => load().then(fill), 0); return `<div class="specs-slot" data-g="${group}" data-only="${(only || []).join(',')}"></div>`; }
+  const TR = { hogs: ['HE'], cattle: ['LE', 'GF'], dairy: ['DC', 'CSC', 'CB', 'GDK', 'GNF'], coffee: ['KC'], cotton: ['CT'], sugar: ['SB'] };
+  function slot(group, only) { setTimeout(() => load().then(fill), 0); return `<div class="specs-slot" data-g="${group}" data-only="${(only || []).join(',')}"></div>${typeof Traps !== 'undefined' && (only || TR[group]) ? Traps.slot(only || TR[group]) : ''}`; }
   return { load, html, slot, fill };
 })();

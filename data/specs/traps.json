@@ -1,0 +1,521 @@
+{
+ "updated": "2027-01-01",
+ "rules": [
+  "Do not be short a contract near expiry that you cannot deliver, or long one you cannot receive.",
+  "A high win rate hides the risk. Judge a trade by its worst year, not its usual year.",
+  "A stop does not work over a closed weekend. Size for the gap, or use options with a fixed cost.",
+  "A ratio returns to normal only if something physical forces it back.",
+  "Near full or empty storage the usual spread limits stop working."
+ ],
+ "traps": [
+  {
+   "s": [
+    "NG"
+   ],
+   "n": "March against April gas",
+   "m": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "trade": "Buying or selling the last winter month against the first spring month.",
+   "why": "Winter ends between the two, so the gap looks easy to judge.",
+   "kills": "A cold spell or low storage sends March up with no limit. A mild winter wipes out the premium just as surely.",
+   "hist": "Both sides have been ruined. In February 2003 March gas rose $2.53 in one day and expired at $9.13. In 2006 the fund Amaranth held March long against April and lost about $6 billion as the gap shrank."
+  },
+  {
+   "s": [
+    "NG"
+   ],
+   "n": "Short the front winter month near expiry",
+   "m": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "trade": "Selling January to March gas because storage looks ample.",
+   "why": "Storage is high and the forecast is mild.",
+   "kills": "The front month prices this week’s cold, not the season. Long weekends let forecasts change while the market is shut.",
+   "hist": "February 2026 gas expired at $7.46, twice the March price of $3.73."
+  },
+  {
+   "s": [
+    "NG"
+   ],
+   "n": "Winter against summer",
+   "m": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "trade": "Selling the coming winter against the next summer in a warm autumn.",
+   "why": "Winter carries a premium that often fades.",
+   "kills": "A supply scare lifts winter far faster than summer.",
+   "hist": "Winter pulled sharply away from summer in autumn 2021."
+  },
+  {
+   "s": [
+    "NG",
+    "CL",
+    "HO",
+    "RB"
+   ],
+   "n": "Ratios with no physical link",
+   "m": [],
+   "trade": "Betting that oil and gas, or oil and gold, return to an average ratio.",
+   "why": "A long chart looks like a range.",
+   "kills": "Nothing forces them back together. The average itself moves.",
+   "hist": "Crude has traded from 6 to 52 times the price of gas since 2011."
+  },
+  {
+   "s": [
+    "CL"
+   ],
+   "n": "Holding the front contract into expiry",
+   "m": [],
+   "trade": "Staying long the nearest WTI contract in its last days.",
+   "why": "The price looks cheap against later months.",
+   "kills": "Delivery is at Cushing. With no tank space, a buyer must pay to get out.",
+   "hist": "May 2020 WTI settled at −$37.63 on 20 April 2020."
+  },
+  {
+   "s": [
+    "CL"
+   ],
+   "n": "WTI against Brent",
+   "m": [],
+   "trade": "Betting that the gap returns to shipping cost.",
+   "why": "Freight seems to cap the gap.",
+   "kills": "Pipeline limits, export rules, reserve releases or Gulf conflict change what the cap is.",
+   "hist": "The gap passed $25 in 2011 when crude was trapped at Cushing."
+  },
+  {
+   "s": [
+    "RB"
+   ],
+   "n": "Gasoline margin at the season change",
+   "m": [
+    8,
+    9,
+    10,
+    2,
+    3
+   ],
+   "trade": "Selling a rich gasoline margin or near-month premium.",
+   "why": "Margins usually ease after the driving season.",
+   "kills": "The fuel grade changes in spring and autumn, and hurricanes hit refineries at the same time.",
+   "hist": "September 2017 gasoline jumped about 16% over October when Hurricane Harvey struck."
+  },
+  {
+   "s": [
+    "HO"
+   ],
+   "n": "Diesel front premium and margin",
+   "m": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "trade": "Selling a high diesel margin or a steep near-month premium.",
+   "why": "It looks far above normal.",
+   "kills": "Diesel stocks are the thinnest in the barrel. War, cold or a refinery outage can double the premium.",
+   "hist": "May 2022 diesel traded more than $1 a gallon over June in its last days."
+  },
+  {
+   "s": [
+    "ZC"
+   ],
+   "n": "July against December corn",
+   "m": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "trade": "Selling old crop against new crop for the carry.",
+   "why": "In most years July loses ground to December.",
+   "kills": "If old stocks run short, users must buy July at any price. December then falls with the new crop, so both legs lose.",
+   "hist": "July stood far over December in 2011, 2012, 2013, 2021 and 2022, by as much as $1.94 a bushel."
+  },
+  {
+   "s": [
+    "ZS"
+   ],
+   "n": "July against November soybeans",
+   "m": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "trade": "Selling old crop against new crop.",
+   "why": "A large new crop is coming.",
+   "kills": "Strong exports or a South American loss empties US bins before harvest.",
+   "hist": "July stood $3.60 over November in 2013 and $2.69 in 2022."
+  },
+  {
+   "s": [
+    "ZS",
+    "ZM",
+    "ZL"
+   ],
+   "n": "The crush margin",
+   "m": [],
+   "trade": "Buying or selling the gap between soybeans and their meal and oil.",
+   "why": "It looks like a factory margin that must return to normal.",
+   "kills": "Biofuel rules change what oil is worth, and a drought changes what meal is worth. The normal level moves for years.",
+   "hist": "Soyoil’s price against meal has ranged more than threefold since 2005."
+  },
+  {
+   "s": [
+    "ZM"
+   ],
+   "n": "Old-crop meal",
+   "m": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "trade": "Selling the front meal month before harvest.",
+   "why": "Harvest will bring new beans within weeks.",
+   "kills": "Mills are empty until it does, and meal does not store well.",
+   "hist": "August 2014 meal traded more than $80 over September."
+  },
+  {
+   "s": [
+    "ZL",
+    "FCPO"
+   ],
+   "n": "Soyoil against palm oil",
+   "m": [],
+   "trade": "Betting that the two oils return to a normal gap.",
+   "why": "Buyers can switch between them.",
+   "kills": "Export bans, biodiesel rules and currencies break the switch.",
+   "hist": "Indonesia halted palm exports in April 2022, and the nearby palm premium had already passed 1,000 ringgit that winter."
+  },
+  {
+   "s": [
+    "ZW"
+   ],
+   "n": "Chicago wheat at expiry",
+   "m": [
+    2,
+    3,
+    6,
+    7,
+    11,
+    12
+   ],
+   "trade": "Selling the front month because supplies look large.",
+   "why": "World wheat is plentiful.",
+   "kills": "Only certain wheat in certain places can be delivered, and that pool is small.",
+   "hist": "March 2022 wheat ran about 20% over May when war closed the Black Sea."
+  },
+  {
+   "s": [
+    "KE",
+    "ZW"
+   ],
+   "n": "Kansas City against Chicago wheat",
+   "m": [],
+   "trade": "Betting that the two wheats return to a usual gap.",
+   "why": "Both are winter wheat.",
+   "kills": "They are different flours grown in different weather. Drought on the Plains moves one and not the other.",
+   "hist": "Kansas City has been $1.09 under Chicago (2019) and $2.60 over it (2023)."
+  },
+  {
+   "s": [
+    "ZR"
+   ],
+   "n": "July rice before harvest",
+   "m": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "trade": "Selling old-crop rice against September.",
+   "why": "New rice arrives in August.",
+   "kills": "The market is thin and stocks of US long grain are small. A few buyers can move it.",
+   "hist": "July 2020 rice ended above $16 while September traded near $12."
+  },
+  {
+   "s": [
+    "LE",
+    "GF"
+   ],
+   "n": "Live against feeder cattle",
+   "m": [],
+   "trade": "Betting that the ratio returns to normal.",
+   "why": "Feeders become live cattle.",
+   "kills": "Corn prices and the size of the herd sit between them, so it is really a three-way bet.",
+   "hist": "Live cattle have been worth from 64% to 100% of feeders since 2005."
+  },
+  {
+   "s": [
+    "GF",
+    "ZC"
+   ],
+   "n": "Feeder cattle against corn",
+   "m": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "trade": "Buying feeders and selling corn when the ratio is low.",
+   "why": "Cheap corn should lift feeders.",
+   "kills": "A drought lifts corn and cuts feeders at the same moment.",
+   "hist": "Both legs went the wrong way in the 2012 drought."
+  },
+  {
+   "s": [
+    "HE"
+   ],
+   "n": "Summer hogs and disease",
+   "m": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "trade": "Selling summer hogs because the premium is rich.",
+   "why": "Summer futures often start too high.",
+   "kills": "Pig disease can remove supply within weeks, and plant closures can trap it just as fast.",
+   "hist": "A piglet virus took hogs to record highs in 2014. In 2020 packing-plant closures whipped the front months."
+  },
+  {
+   "s": [
+    "GC",
+    "SI"
+   ],
+   "n": "The gold and silver ratio",
+   "m": [],
+   "trade": "Buying silver when it looks cheap against gold.",
+   "why": "The ratio looks like a range.",
+   "kills": "Nothing ties the two together. Silver follows industry and crowds.",
+   "hist": "An ounce of gold has bought from 32 to 126 ounces of silver since 2007."
+  },
+  {
+   "s": [
+    "GC",
+    "SI"
+   ],
+   "n": "London against New York",
+   "m": [],
+   "trade": "Treating New York futures and London metal as the same thing.",
+   "why": "The gap is usually a few cents.",
+   "kills": "Flights, refineries or tariffs can stop metal moving between them.",
+   "hist": "The gap blew out in March 2020 when refineries and flights shut."
+  },
+  {
+   "s": [
+    "SI"
+   ],
+   "n": "Selling silver rallies or calls",
+   "m": [],
+   "trade": "Selling options or fading a sharp rise.",
+   "why": "Silver spikes often fail.",
+   "kills": "The spike can double before it fails.",
+   "hist": "Silver went from about $50 in November 2025 to $115 in January 2026."
+  },
+  {
+   "s": [
+    "PL",
+    "PA"
+   ],
+   "n": "Platinum against palladium",
+   "m": [],
+   "trade": "Betting that the older order returns.",
+   "why": "Car makers can switch metals.",
+   "kills": "Switching takes years, and electric cars change demand for both.",
+   "hist": "Platinum has been worth from 0.3 to almost 5 times palladium since 2009."
+  },
+  {
+   "s": [
+    "HG"
+   ],
+   "n": "New York against London copper",
+   "m": [],
+   "trade": "Trading the gap back to shipping cost.",
+   "why": "It is the same metal.",
+   "kills": "Tariffs and warehouse location set the gap, and one announcement can reset it.",
+   "hist": "The US tariff news of July 2025 broke the gap in a single day."
+  },
+  {
+   "s": [
+    "HG",
+    "ALI"
+   ],
+   "n": "London squeezes and exchange rules",
+   "m": [],
+   "trade": "Selling the nearest month on the London exchange.",
+   "why": "Stocks look adequate.",
+   "kills": "A few holders can own most of the free stock. The exchange can also change the rules.",
+   "hist": "In March 2022 nickel doubled within hours, and the exchange cancelled the trades."
+  },
+  {
+   "s": [
+    "ALI"
+   ],
+   "n": "The US aluminium premium",
+   "m": [],
+   "trade": "Selling a high Midwest premium.",
+   "why": "It sits far above freight cost.",
+   "kills": "The tariff sets it, not freight.",
+   "hist": "It has jumped by tens of percent when tariffs were raised."
+  },
+  {
+   "s": [
+    "FCPO"
+   ],
+   "n": "Short the front month in the low season",
+   "m": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "trade": "Selling nearby palm oil into large stocks.",
+   "why": "Stocks can be high at the end of the year.",
+   "kills": "Output falls from November to February, and Indonesia can change its export rules overnight.",
+   "hist": "March 2022 palm oil traded 1,400 ringgit over May."
+  },
+  {
+   "s": [
+    "DC",
+    "CSC"
+   ],
+   "n": "Short the front milk month",
+   "m": [],
+   "trade": "Selling nearby Class III milk or cheese after a spike.",
+   "why": "Spot cheese spikes usually fade.",
+   "kills": "The contract settles on USDA’s monthly average, so a late fade does not help.",
+   "hist": "November 2020 Class III settled at $23.27 with December near $15."
+  },
+  {
+   "s": [
+    "CB",
+    "GDK",
+    "GNF"
+   ],
+   "n": "Thin dairy contracts",
+   "m": [],
+   "trade": "Trading butter, powder or Class IV as if they were liquid.",
+   "why": "The fundamentals are clear.",
+   "kills": "A handful of orders sets the price, and the way out is expensive.",
+   "hist": "Butter and powder can go days with very few trades."
+  },
+  {
+   "s": [
+    "CT"
+   ],
+   "n": "Short old-crop cotton",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "trade": "Selling May or July cotton against December.",
+   "why": "A new crop is coming and old crop looks dear.",
+   "kills": "Deliverable stock is small, and mills still have to fix prices on the same contracts.",
+   "hist": "July 2011 cotton stood 80¢ over December. March 2008 rose limit-up for days."
+  },
+  {
+   "s": [
+    "CC"
+   ],
+   "n": "Short the front cocoa month",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "trade": "Selling nearby cocoa against later months.",
+   "why": "Warehouse stock looks ample or price looks too high.",
+   "kills": "A West African crop failure leaves too few beans to deliver.",
+   "hist": "In 2024 May cocoa traded about $2,500 over December, and the front month passed $12,000."
+  },
+  {
+   "s": [
+    "KC"
+   ],
+   "n": "Selling coffee calls",
+   "m": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "trade": "Selling calls through the Brazilian winter and flowering.",
+   "why": "Option premiums look rich and most winters pass without frost.",
+   "kills": "Frost or drought moves price before anyone can hedge.",
+   "hist": "In July 2021 arabica rose 35% in ten sessions."
+  },
+  {
+   "s": [
+    "KC"
+   ],
+   "n": "Arabica against robusta",
+   "m": [],
+   "trade": "Selling arabica and buying robusta when the gap is wide.",
+   "why": "Roasters can switch to the cheaper bean.",
+   "kills": "Each bean has its own drought or frost, and switching is slow.",
+   "hist": "The gap was 6¢ a pound in August 2024 and above $2 in 2025."
+  },
+  {
+   "s": [
+    "SB"
+   ],
+   "n": "Short the front sugar month",
+   "m": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10
+   ],
+   "trade": "Selling March or October into large supplies.",
+   "why": "Brazil’s harvest is always coming.",
+   "kills": "Before it arrives, one or two merchants may hold most of the sugar that can be delivered.",
+   "hist": "March stood 2¢ over May in both 2010 and 2012."
+  },
+  {
+   "s": [
+    "SB"
+   ],
+   "n": "World against US sugar",
+   "m": [],
+   "trade": "Treating No. 11 and No. 16 as an arbitrage.",
+   "why": "US sugar costs far more.",
+   "kills": "Import quotas keep them apart. Sugar cannot move freely.",
+   "hist": "The gap has lasted for decades."
+  }
+ ]
+}

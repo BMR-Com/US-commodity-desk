@@ -122,7 +122,7 @@ const Overview = (() => {
   const weekly = /weekly export sales|on-call|Commitments of Traders|storage report|petroleum status|Cattle on Feed weekly|weekly/i;
   async function page(el, o) {
     if (!el) return;
-    el.innerHTML = `<div class="stack"><div class="stack" data-p="case"><div class="card"><p class="note">Loading…</p></div></div>${o.slot || ''}<div data-p="tech"></div>${o.after || ''}<div class="card"><h2>Headlines</h2><div data-p="news"></div></div>${o.more ? `<details class="card more"><summary>${esc(o.more[0])}</summary><div data-p="more"></div></details>` : ''}</div>`;
+    el.innerHTML = `<div class="stack"><div class="stack" data-p="case"><div class="card"><p class="note">Loading…</p></div></div><div data-p="traps"></div>${o.slot || ''}<div data-p="tech"></div>${o.after || ''}<div class="card"><h2>Headlines</h2><div data-p="news"></div></div>${o.more ? `<details class="card more"><summary>${esc(o.more[0])}</summary><div data-p="more"></div></details>` : ''}</div>`;
     const q = n => el.querySelector(`[data-p="${n}"]`), box = q('case'), [O, I, C] = await Promise.all([Shell.overview(), Shell.insight(), get('data/calendar/calendar.json')]);
     if (!box || !box.isConnected) return;
     const m = (O?.markets || []).find(m => m.sym === o.sym && !m.error), X = I && I.markets[o.sym], r = X && risk(X), nm = (D.lower || {})[o.sym] || (m ? m.name.toLowerCase() : '');
@@ -131,6 +131,7 @@ const Overview = (() => {
     box.innerHTML = `${X ? `<div class="card"><h2>The case for ${esc(nm)}</h2><p class="hl">${esc(X.headline || 'The evidence is balanced.')}</p>${evidence(X, { full: true })}${r ? `<p class="pos"><b>Positioning (shown, not scored):</b> ${esc(r.t)}</p>` : ''}</div>` : ''}
       ${m ? `<div class="grid g2"><div class="card"><h2>Price and the levels that matter</h2>${priceMap(m, X)}${m.vol && m.vol.text ? `<p>${esc(m.vol.text)}</p>` : ''}${m.support && m.support.idea && m.support.state === 'fired' ? `<p><b>Live setup at the 200-day average:</b> ${esc(m.support.idea.side)} ${esc(m.support.idea.instrument)} from ${esc(m.support.idea.entry)}, stop ${esc(m.support.idea.stop)}, target ${esc(m.support.idea.target)}.</p>` : ''}</div>
       <div class="card"><h2>What would change the view</h2>${lv.length ? flips({ flips: lv }) : ''}${ag.replace('<div class="card"><h2>Dates that matter <span class="note">next five weeks</span></h2>', '<h3>Dates</h3>').replace(/<\/div>$/, '')}${W.length ? `<p class="note keep">Also this week: ${W.filter((e, i) => W.findIndex(x => x.event.replace(/\s*\(.*$/, '') === e.event.replace(/\s*\(.*$/, '')) === i).slice(0, 4).map(e => `${esc(e.event.replace(/\s*\(.*$/, ''))}, ${day(e.date)}`).join('; ')}.</p>` : ''}</div></div>` : ''}`;
+    if (typeof Traps !== 'undefined') Traps.now(q('traps'), o.sym);
     if (o.tech && typeof Tech !== 'undefined') Tech.mount(q('tech'), o.tech, { part: 'chart' });
     if (o.tags && typeof Intel !== 'undefined') Intel.news(q('news'), { tags: o.tags, n: 8, chips: false });
     if (o.more) { const d = el.querySelector('details.more'); d.addEventListener('toggle', () => { if (d.open && !d.dataset.on) { d.dataset.on = 1; o.more[1](q('more')); } }); }

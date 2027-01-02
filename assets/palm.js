@@ -198,6 +198,7 @@ const Palm = (() => {
         <p><b>Price.</b> Palm is compared with soybean oil and with gasoil, and against a simple fit on soybean oil and Malaysian stocks.</p></div>
     </div>`);
     if (typeof Eudr !== 'undefined') Eudr.add($('#poBody'), 'palm');
+    if (typeof Traps !== 'undefined') $('#poBody').insertAdjacentHTML('beforeend', Traps.slot(['FCPO']));
   }
   return { show };
 })();

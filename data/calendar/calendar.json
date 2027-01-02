@@ -1,18 +1,6 @@
 {
-"generated": "2027-01-01 23:23 UTC",
+"generated": "2027-01-02 02:03 UTC",
 "events": [
-{
-"date": "2026-12-25",
-"time": "",
-"event": "US exchange holiday (CME ags closed)",
-"cat": "Holiday",
-"markets": [
-"ALL"
-],
-"importance": 2,
-"link": null,
-"estimated": false
-},
 {
 "date": "2026-12-28",
 "time": "10:00 AM CT",
@@ -3545,6 +3533,31 @@
 "importance": 1,
 "link": null,
 "estimated": true
+},
+{
+"date": "2027-04-02",
+"time": "12:00 PM CT",
+"event": "Baker Hughes rig count",
+"cat": "Energy",
+"markets": [
+"CL",
+"NG"
+],
+"importance": 2,
+"link": null,
+"estimated": false
+},
+{
+"date": "2027-04-02",
+"time": "2:30 PM CT",
+"event": "CFTC Commitments of Traders (positions as of Wednesday)",
+"cat": "CFTC",
+"markets": [
+"ALL"
+],
+"importance": 1,
+"link": null,
+"estimated": false
 }
 ]
 }

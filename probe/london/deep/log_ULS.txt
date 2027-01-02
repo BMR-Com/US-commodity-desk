@@ -1,0 +1,27 @@
+tradingview symbol_error for ICEEUR:ULSU1999: ['cs_sfvmcmryqrke', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSU1999: ['cs_sfvmcmryqrke', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-kl8t4-6@wdc-charts-free-4-tvbs-kl8t4-6']
+no data, please check the exchange and symbol (ICEEUR:ULSU1999)
+tradingview symbol_error for ICEEUR:ULSU1999: ['cs_hjjehwmzxkar', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSU1999: ['cs_hjjehwmzxkar', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-kl8t4-7@wdc-charts-free-4-tvbs-kl8t4-7']
+no data, please check the exchange and symbol (ICEEUR:ULSU1999)
+tradingview symbol_error for ICEEUR:ULSX1999: ['cs_thfojmwpsumn', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSX1999: ['cs_thfojmwpsumn', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-skp53-1@wdc-charts-free-3-tvbs-skp53-1']
+no data, please check the exchange and symbol (ICEEUR:ULSX1999)
+tradingview symbol_error for ICEEUR:ULSX1999: ['cs_gzpiwaemxjqw', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSX1999: ['cs_gzpiwaemxjqw', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-vz65k-8@wdc-charts-free-3-tvbs-vz65k-8']
+no data, please check the exchange and symbol (ICEEUR:ULSX1999)
+tradingview symbol_error for ICEEUR:ULSN2000: ['cs_oqxliovgpkmc', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSN2000: ['cs_oqxliovgpkmc', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-skp53-2@wdc-charts-free-3-tvbs-skp53-2']
+no data, please check the exchange and symbol (ICEEUR:ULSN2000)
+tradingview symbol_error for ICEEUR:ULSN2000: ['cs_jkfpduxcjgfm', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSN2000: ['cs_jkfpduxcjgfm', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-skp53-7@wdc-charts-free-3-tvbs-skp53-7']
+no data, please check the exchange and symbol (ICEEUR:ULSN2000)
+tradingview symbol_error for ICEEUR:ULSX2002: ['cs_lbtkxjvndkih', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSX2002: ['cs_lbtkxjvndkih', 's1', 's1', 'resolve error', 'wdc-charts-free-3-tvbs-vz65k-7@wdc-charts-free-3-tvbs-vz65k-7']
+no data, please check the exchange and symbol (ICEEUR:ULSX2002)
+tradingview symbol_error for ICEEUR:ULSX2002: ['cs_ffdmxpfseqep', 'symbol_1', 'invalid symbol']
+tradingview series_error for ICEEUR:ULSX2002: ['cs_ffdmxpfseqep', 's1', 's1', 'resolve error', 'wdc-charts-free-4-tvbs-kl8t4-2@wdc-charts-free-4-tvbs-kl8t4-2']
+no data, please check the exchange and symbol (ICEEUR:ULSX2002)
+/home/runner/work/US-commodity-desk/US-commodity-desk/probe/london/deep.py:39: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print(name, f.contract.nunique(), "contracts", len(f), "rows", f.date.min(), f.date.max(), "| days of week", sorted(pd.to_datetime(f.date).dt.dayofweek.unique()), "| bar hours", hours, "| missing", len(miss), miss[:30], flush=True)
+ULS 357 contracts 264594 rows 1997-09-12 2026-12-31 | days of week [np.int32(0), np.int32(1), np.int32(2), np.int32(3), np.int32(4)] | bar hours {1: 74693, 23: 18577, 22: 33956, 0: 137322, 21: 46} | missing 4 ['U1999', 'X1999', 'N2000', 'X2002']
